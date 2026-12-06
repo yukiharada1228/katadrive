@@ -46,7 +46,14 @@
     {"text": "設定せずにAUTOSAR準拠を実現する．", "expect": ["CLM-AUT-01"]},
     {"text": "既存の誤りを修正し，AUTOSAR準拠を達成した．", "expect": ["CLM-AUT-01"]},
     {"text": "未達だった課題を解決し，ISO 26262に準拠した．", "expect": ["CLM-ASIL-02"]},
-    {"text": "禁止事項を守ることで安全性を保証する．", "expect": ["CLM-ASIL-03"]}
+    {"text": "禁止事項を守ることで安全性を保証する．", "expect": ["CLM-ASIL-03"]},
+    {"text": "工数を3割削減できる．", "expect": ["CLM-EFF-01"]},
+    {"text": "影響分析により三割の工数削減を実現した．", "expect": ["CLM-EFF-01"]},
+    {"text": "作業時間が2割減った．", "expect": ["CLM-EFF-01"]},
+    {"text": "KataDrive cuts integration effort by 30 percent.", "expect": ["CLM-EFF-01"]},
+    {"text": "量産で使える品質です．", "expect": ["CLM-PRD-01"]},
+    {"text": "量産にそのまま耐える設計である．", "expect": ["CLM-PRD-01"]},
+    {"text": "KataDrive is suitable for series production.", "expect": ["CLM-PRD-01"]}
   ],
   "positive": [
     {"text": "L0/L1をAUTOSAR準拠と呼ばない．"},
@@ -74,7 +81,10 @@
     {"text": "L1の結果を「AUTOSAR準拠」と書くのは誤り．"},
     {"text": "AUTOSAR準拠は未達であり，L2以降はBLOCKEDである．"},
     {"text": "| CLM-AUT-01 | AUTOSAR | 禁止 | AUTOSARへの準拠 |"},
-    {"text": "AUTOSAR R22-11の対応表を作る．"}
+    {"text": "AUTOSAR R22-11の対応表を作る．"},
+    {"text": "量産で使えるとは限らない．"},
+    {"text": "変更工数の中央値で3割以上の削減を探索目標とする．"},
+    {"text": "状態遷移の役割を分割する．"}
   ],
   "marker_errors": [
     {"text": "<!-- claims-allow: CLM-AUT-01 -->\nAUTOSAR準拠である．", "note": "理由がない"},
