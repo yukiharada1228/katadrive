@@ -51,6 +51,7 @@
 | 番号 | 題 | ステータス | Issue |
 |---|---|---|---|
 | [0001](0001-record-architecture-decisions.md) | ADRによる判断の記録 | 提案 | E00-01 |
+| [0002](0002-differentiation-and-reuse.md) | 差別化とbuild/reuse/integrate判断 | 提案 | E02-05 |
 
 予約済みの番号（参照用．正本はマニフェスト，2026-12-07時点）:
 
