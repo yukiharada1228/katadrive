@@ -1,0 +1,33 @@
+# check_claims の自己テスト．負例で検査器が失敗し，正例で成功することを確かめる．
+name: claims-selftest
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  claims-selftest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Unit tests (negative and positive cases)
+        run: python3 -m unittest discover -s scripts/check_claims/tests -v
+      - name: Negative fixture must fail with exit code 1
+        run: |
+          set +e
+          python3 scripts/check_claims/check_claims.py scripts/check_claims/tests/fixtures/negative-release-notes.md
+          code=$?
+          set -e
+          if [ "$code" -ne 1 ]; then
+            echo "expected exit code 1 for the negative fixture, got $code"
+            exit 1
+          fi
+      - name: Positive fixture must pass
+        run: python3 scripts/check_claims/check_claims.py scripts/check_claims/tests/fixtures/positive-release-notes.md
