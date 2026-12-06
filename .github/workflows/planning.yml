@@ -1,0 +1,44 @@
+# Static checks of the planning manifest (Issue E00-02, requirements PLN-01 / OPS-01).
+# Runs on every PR that touches planning data, the planning scripts or the generated docs.
+# GitHub-state comparison (plan.py verify) lives in planning-verify.yml (one purpose per file, AGENTS.md §6).
+name: planning
+
+on:
+  pull_request:
+    paths:
+      - "docs/planning/**"
+      - "scripts/planning/**"
+      - "docs/roadmap.md"
+      - "docs/requirements.md"
+      - "docs/issue-map.md"
+      - "docs/dependency-graph.md"
+      - ".github/workflows/planning.yml"
+  push:
+    branches: [develop, main]
+    paths:
+      - "docs/planning/**"
+      - "scripts/planning/**"
+      - "docs/roadmap.md"
+      - "docs/requirements.md"
+      - "docs/issue-map.md"
+      - "docs/dependency-graph.md"
+      - ".github/workflows/planning.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  planning:
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Python version
+        run: python3 --version
+      - name: Validate manifest (schema, duplicates, requirement coverage, DAG, milestones)
+        run: python3 scripts/planning/plan.py validate
+      - name: Check generated docs are not stale
+        run: python3 scripts/planning/plan.py docs --check
+      - name: Run planning self-tests (positive and negative cases)
+        run: python3 -m unittest discover -s scripts/planning -p 'test_*.py' -v
