@@ -32,7 +32,7 @@
 | AUTOSAR Adaptive「Explanation of ARA Applications in Rust」 | Adaptive Platform向けのRustバインディングの説明文書．R23-11，R24-11版がある | Adaptive向け．Classic向けの同等文書は今回の検索では見つからなかった | 確認（存在）．Classic向けは未確認 |
 | AUTOSAR WG-SAF-Rust | AUTOSARでのRust利用を扱う作業部会．Adaptiveから始まりClassicへ拡張との記述 | Classic統合の標準的な方式が今後示される可能性がある．動向を追う | 二次情報で確認 |
 | Classic上のRust SW-C（ハイブリッド構成） | RTE・BSW・MCALはCのまま，SW-CをRustで書く．RTEのCインターフェースへFFIでアクセスし，unsafeを低レベルのバインディングcrateに隔離する構成が紹介されている | 仕様書§6のC shim方式と同じ方向．方式自体は独自ではない | 二次情報で確認 |
-| ベンダーのRust統合（AUTOSAR Classic BSW各社，AURIX向けRustコンパイラ） | ASIL D適格とされるRustコンパイラと，AUTOSAR Classic BSWへのRust SW-C統合が共同発表されている | 商用で先行している．KataDriveは同じ層で競合せず，ベンダー非依存のC ABI境界と移行手順・証跡に限定する | ベンダー発表 |
+| ベンダーのRust統合（AUTOSAR Classic BSW各社，AURIX向けRustコンパイラ） | ASIL D適格とされるRustコンパイラと，AUTOSAR Classic BSWへのRust SW-C統合が共同発表されている | 商用で先行している．KataDriveは同じ層で競合せず，ベンダー非依存のC ABI境界と移行手順・証跡に限定する | ベンダー発表 <!-- claims-allow: CLM-ASIL-01 理由: 第三者製品の公開情報の要約であり，本OSSの主張ではない --> |
 | Eclipse S-CORE | SDV向けの安全を志向したOSS基盤．0.5を2025年11月に公開，その後0.9マイルストーンを発表．v1.0で安全認証可能な状態を目指すとの記述 | 対象は高性能ECU向けの基盤であり，Classicのアプリ層判断ロジックとは層が異なる．プロセスとトレーサビリティの方式は参考にする | 確認 |
 | Eclipse OpenBSW | マイコン向けのC++製基本ソフトウェア．AUTOSARのBSW/RTEはライセンス上の理由で対象外．Rust対応は検討中との記述 | AUTOSARを使わないClassic風スタック．L2に到達できない場合の統合実証の候補になり得る | 確認 |
 
@@ -77,7 +77,7 @@
 | SCADE / Lustre，Heptagon | 同期データフロー言語．形式的な意味論と検証 | 設計の参考．言語処理系は作らない（非目標） | 未確認 |
 | Kani | Rustのモデル検査器（有界検査が基本．論文は関数契約・ループ契約による拡張に言及）．言語機能の多くに対応するが並行性は対象外．Ubuntu/macOSで検証．リリースごとにRustのnightlyへ同期する．ASE 2026に論文 | 不変条件の検証に利用する候補（E24）．固定ツールチェーンとの整合を確認する必要がある | 確認 |
 | Creusot，Verus，Prusti | Rustの演繹的検証ツール | 調査対象．初期は採用しない見込み | 未確認 |
-| Ferrocene | 適格性評価済みのRustツールチェーン．コンパイラはISO 26262 ASIL D，IEC 61508 SIL 3等で適格とされる．coreライブラリの一部がIEC 61508 SIL 2（2025年12月），ISO 26262 ASIL B（26.02.0）で認証との報道．対象ターゲットとしてArmv7E-M，Armv8-Aの記述 | 将来の移行先．適格性は対象版・ターゲット・利用条件に依存し，本OSSや生成コードを認証するものではない．MCU選定の条件になる（E04-03） | コンパイラ: 確認．coreの範囲と対象ターゲット: 二次情報 |
+| Ferrocene | 適格性評価済みのRustツールチェーン．コンパイラはISO 26262 ASIL D，IEC 61508 SIL 3等で適格とされる．coreライブラリの一部がIEC 61508 SIL 2（2025年12月），ISO 26262 ASIL B（26.02.0）で認証との報道．対象ターゲットとしてArmv7E-M，Armv8-Aの記述 | 将来の移行先．適格性は対象版・ターゲット・利用条件に依存し，本OSSや生成コードを認証するものではない．MCU選定の条件になる（E04-03） | コンパイラ: 確認．coreの範囲と対象ターゲット: 二次情報 <!-- claims-allow: CLM-ASIL-04 理由: 第三者製品の公開情報の要約であり，本OSSの主張ではない --> |
 | Safety-Critical Rust Consortium | Rust Foundation傘下．コーディング指針は策定の初期段階．2026年にMISRA C・CERT CのRustへの対応付けを目標とする記述．Clippyへの安全向けLintの追加がRustプロジェクトの2026年目標にある | コーディング規約の参照先．確定した規約はまだない | 確認 |
 | MISRA C:2025 Addendum 6 | MISRA C:2025のRustへの適用可能性に関する文書 | Cのベースラインと，Rustの規約の参考 | 二次情報で確認 |
 

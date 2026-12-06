@@ -111,7 +111,7 @@ RES-01の比較観点（対象層，ライセンス，実行時コスト，検�
 | プロジェクト | 対象層 | ライセンス | 実行時コスト | 検証・安全の位置づけ | 統合 | 保守 | KataDriveとの関係 | 根拠 |
 |---|---|---|---|---|---|---|---|---|
 | Eclipse S-CORE | 高性能ECU向けの基盤．OSの上のミドルウェア層（通信，永続化，ログ，ライフサイクル等のモジュール）．ADAS等の安全関連領域を対象とする記述 | 本体リポジトリ（eclipse-score/score）はApache-2.0（GitHub API）．公式サイトのフッタはEPL-2.0にリンクしている．モジュールごとのライセンスは未確認 | 未確認 | 各リリースは品質管理（QM）水準で，安全認証済みではないと明記．v1.0は「安全認証可能な状態へ向けた段階」と位置づけられ，2026年12月が目標とされている | Bazelによるビルド．QNX 8への対応記述あり．C++とRustの両方のAPIを目指し，Ferroceneの統合を計画（0.6の記述） | 活発（0.5: 2025-11-06，0.7: 2026-05-12，0.9: 2026-09-07，0.10: 2026-11-03．0.6.0は取り下げ）．本体リポジトリの最終push 2026-12-04 | **無関係**（実行基盤の層）．ただし開発支援のdocs-as-code（要求追跡）は**競合**候補としてE02-03で比較する | 公式ページ要約，一次確認（GitHub API） |
-| Eclipse OpenBSW | マイコン向けの基本ソフトウェア（BSW）．C++（C++14まで） | Apache-2.0（GitHub APIとプロジェクトページ）．一部のファイルは異なる条件の可能性があり，ファイルヘッダとNOTICEを参照するよう記載 | 未確認 | 未確認 | NXP S32K148とPOSIX（SocketCANによるCAN/UDS）．STM32はCIバッジの記述のみ | Eclipseでインキュベーション中．最終push 2026-12-03 | **補完**（AUTOSARを使わないマイコン向けスタックとして，L2に届かない場合の統合実証先の候補．AUTOSAR互換の証拠にはならない） | 公式ページ要約，一次確認（GitHub API） |
+| Eclipse OpenBSW | マイコン向けの基本ソフトウェア（BSW）．C++（C++14まで） | Apache-2.0（GitHub APIとプロジェクトページ）．一部のファイルは異なる条件の可能性があり，ファイルヘッダとNOTICEを参照するよう記載 | 未確認 | 未確認 | NXP S32K148とPOSIX（SocketCANによるCAN/UDS）．STM32はCIバッジの記述のみ | Eclipseでインキュベーション中．最終push 2026-12-03 | **補完**（AUTOSARを使わないマイコン向けスタックとして，L2に届かない場合の統合実証先の候補．AUTOSAR互換の証拠にはならない） | 公式ページ要約，一次確認（GitHub API） <!-- claims-allow: CLM-AUT-03 理由: 第三者製品・文献の公開情報の要約，または否定の文脈であり，本OSSの主張ではない --> |
 | （OpenBSWとAUTOSAR） | AUTOSARのBSWとRTEは，AUTOSARのライセンス条件のためプロジェクトに含めないとの記述（ガバナンスページ）．任意で軽量なICC1相当のAUTOSAR層を追加できるとの記述（公開時の告知） | — | — | — | — | — | — | 検索要約のみ（ガバナンスページと告知記事は本文を取得していない．告知記事はHTTP 403） |
 | （OpenBSWとRust） | Rustの採用を評価中で，将来対応予定との記述（公開時の告知）．リポジトリにCargoのファイルがあるが，用途はREADMEに説明がなく未確認 | — | — | — | — | — | — | 検索要約のみ，公式ページ要約 |
 | Veecle OS | アクターベースのRust実行時フレームワーク．OS抽象化層（OSAL）でFreeRTOS，Embassy，std（Linux）上に載る | Apache-2.0（GitHub API） | 未確認 | 未確認 | crate（veecle-os 0.1.0，2025-09-16） | 最終push 2026-08-10 | **無関係**（実行基盤．KataDriveの判断ロジックは特定の実行基盤に依存しない．将来の実行例の候補にはなり得る） | 一次確認（GitHub API），公式ページ要約（docs.rs） |
@@ -124,13 +124,13 @@ RES-01の比較観点（対象層，ライセンス，実行時コスト，検�
 
 | 製品・発表 | 対象層 | ライセンス | 実行時コスト | 検証・安全の主張 | 統合 | 保守 | KataDriveとの関係 | 根拠 |
 |---|---|---|---|---|---|---|---|---|
-| HighTec Rustコンパイラ | ツールチェーン（LLVMベース）．Infineon AURIX，STのArmベースのStellar，Armマイコン | 商用．30日の評価ライセンスがあると記載 | 未確認 | ISO 26262 ASIL Dで適格性評価済みとベンダーが主張．版番号の記載なし | Rust SW-CをRTEの上で動かし，既存のC製ClassicスタックとHighTecのツールでリンクできると記載．Vector，Elektrobit，ETASを提携先として列挙 | 未確認 | **補完**（MCU選定・ツールチェーン候補．E04-03） | ベンダー発表（製品ページ） |
-| Vector MICROSAR Classic Safe＋HighTec | Classic BSW（C）＋Rust SW-C | 商用 | 未確認 | 両社ともISO 26262 ASIL Dで認証済みと発表．第三者の評価・測定結果は示されていない | AURIX TC3x/TC4xでRustアプリケーションをC製BSWと統合したと発表（2024-08-06） | 未確認 | **補完**（L2統合先の候補．統合層ではKataDriveは競合しない） | ベンダー発表（HighTecのブログ．報道は二次情報） |
+| HighTec Rustコンパイラ | ツールチェーン（LLVMベース）．Infineon AURIX，STのArmベースのStellar，Armマイコン | 商用．30日の評価ライセンスがあると記載 | 未確認 | ISO 26262 ASIL Dで適格性評価済みとベンダーが主張．版番号の記載なし | Rust SW-CをRTEの上で動かし，既存のC製ClassicスタックとHighTecのツールでリンクできると記載．Vector，Elektrobit，ETASを提携先として列挙 | 未確認 | **補完**（MCU選定・ツールチェーン候補．E04-03） | ベンダー発表（製品ページ） <!-- claims-allow: CLM-ASIL-04 理由: 第三者製品・文献の公開情報の要約，または否定の文脈であり，本OSSの主張ではない --> |
+| Vector MICROSAR Classic Safe＋HighTec | Classic BSW（C）＋Rust SW-C | 商用 | 未確認 | 両社ともISO 26262 ASIL Dで認証済みと発表．第三者の評価・測定結果は示されていない | AURIX TC3x/TC4xでRustアプリケーションをC製BSWと統合したと発表（2024-08-06） | 未確認 | **補完**（L2統合先の候補．統合層ではKataDriveは競合しない） | ベンダー発表（HighTecのブログ．報道は二次情報） <!-- claims-allow: CLM-ASIL-04 理由: 第三者製品・文献の公開情報の要約，または否定の文脈であり，本OSSの主張ではない --> |
 | Elektrobit EB tresos AutoCore＋Ferrocene | Classic BSW（C）にRustのバインディングとClippyの支援を追加 | 商用（BSW）．Ferroceneは別製品 | 未確認 | ASIL-Dの機能安全を維持できる，チームで生産性向上があったとElektrobitが主張．根拠データは示されていない | C/Rustの言語バインディング（2024-10-30発表） | 未確認 | **補完**（L2統合先の候補） | ベンダー発表 |
 | ETAS（RTA-CAR） | Classic BSW | 商用 | 未確認 | 未確認 | HighTecの製品ページが提携先としてETASを挙げているのみ．ETAS自身のRust対応の発表は見つからなかった | 未確認 | **補完**（候補．対応有無は未確認） | ベンダー発表（第三者企業による言及のみ） |
 | Intellias＋HighTecのデモ | Rust SW-C（Runnable）の移行例 | 該当なし（デモ） | 未確認 | 未確認 | AURIX TC375，Vector Classicスタック，bindgenによるFFI，HighTecのRustコンパイラで静的ライブラリ化しTASKINGでリンク．超音波センサのSW-CをCからRustへ置き換えたと記述 | 該当なし | **補完**（方式の参考．C shim方式が既知であることの根拠） | ベンダー発表（提携企業の記事） |
 | Synopsys Silver（仮想ECU） | 仮想ECU．ARXMLから仮想RTEを生成しRust SW-Cをシミュレーション | 商用 | 未確認 | 未確認 | Synopsysが「AUTOSAR WG-SAF-Rustに参加している」とも記述 | 未確認 | **補完**（L3の候補．E03-03） | ベンダー発表（検索要約のみ） |
-| Ferrocene | 適格性評価済みとされるRustツールチェーン | 商用サポート付き．ツールチェーン自体はOSSとの記述（検索要約のみ） | 未確認 | 詳細は `competitive-landscape.md` §4 | — | — | **補完**（将来の移行先．E04-03） | `competitive-landscape.md` §4を参照．本Issueでは再確認していない |
+| Ferrocene | 適格性評価済みとされるRustツールチェーン | 商用サポート付き．ツールチェーン自体はOSSとの記述（検索要約のみ） | 未確認 | 詳細は `competitive-landscape.md` §4 | — | — | **補完**（将来の移行先．E04-03） | `competitive-landscape.md` §4を参照．本Issueでは再確認していない <!-- claims-allow: CLM-ASIL-04 理由: 第三者製品・文献の公開情報の要約，または否定の文脈であり，本OSSの主張ではない --> |
 
 ### 2.3 その他（AUTOSARの文書）
 
@@ -144,11 +144,11 @@ RES-01の比較観点（対象層，ライセンス，実行時コスト，検�
 
 | ID | 主張 | 発表元 | 確認できなかったこと |
 |---|---|---|---|
-| V-01 | HighTecのRustコンパイラがISO 26262 ASIL Dで適格性評価済み | HighTec | 評価機関の証明書，対象版，対象ターゲット，適用条件 |
+| V-01 | HighTecのRustコンパイラがISO 26262 ASIL Dで適格性評価済み | HighTec | 評価機関の証明書，対象版，対象ターゲット，適用条件 <!-- claims-allow: CLM-ASIL-04 理由: 第三者製品・文献の公開情報の要約，または否定の文脈であり，本OSSの主張ではない --> |
 | V-02 | Rust SW-CをRTEの上で動かし，既存のC製Classicスタックとリンクできる | HighTec | 公開された再現可能な例，対象RTE・BSWの版 |
 | V-03 | Vector・Elektrobit・ETASが提携先である | HighTec | ETAS自身による発表（見つからなかった） |
 | V-04 | Vector MICROSAR Classic SafeとHighTecのRustでRustアプリケーションをC製BSWに統合した（2024-08-06） | Vector，HighTec | 第三者による評価，性能・メモリ使用量の測定値，デモの詳細 |
-| V-05 | MICROSAR Classic SafeがISO 26262 ASIL Dで適格性評価済み | Vector（HighTecのブログ経由） | 証明書と適用条件 |
+| V-05 | MICROSAR Classic SafeがISO 26262 ASIL Dで適格性評価済み | Vector（HighTecのブログ経由） | 証明書と適用条件 <!-- claims-allow: CLM-ASIL-04 理由: 第三者製品・文献の公開情報の要約，または否定の文脈であり，本OSSの主張ではない --> |
 | V-06 | EB tresos AutoCoreがRustを「第一級」に支援し，ASIL-Dの機能安全を維持できる．社内で生産性が向上した | Elektrobit | 生産性の測定方法とデータ，安全面の根拠 |
 | V-07 | AURIX TC375で超音波センサのSW-CをRustへ移行し，bindgenのFFIとTASKINGリンクで統合した | Intellias（HighTecの提携先） | 公開コード，測定結果 |
 | V-08 | 仮想ECU上でRust SW-Cを含むClassic ECUを検証できる | Synopsys | 製品文書での確認（検索要約のみ） |
@@ -158,7 +158,7 @@ RES-01の比較観点（対象層，ライセンス，実行時コスト，検�
 
 ## 4. OSEK/Classic風のOSSスタック（統合実証の代替候補）
 
-ベンダーRTE（L2）が入手できない場合の代替として，OSEK/VDXやAUTOSAR OSに近いAPIを持つOSSを調べた．これらで動かした結果は「AUTOSAR互換」「AUTOSAR準拠」の証拠にはならない（仕様書§6，E18-01）．L1（自作mock RTE）とも別のものとして，「OSEK風のOSS上での実行」と呼ぶ．
+ベンダーRTE（L2）が入手できない場合の代替として，OSEK/VDXやAUTOSAR OSに近いAPIを持つOSSを調べた．これらで動かした結果は「AUTOSAR互換」「AUTOSAR準拠」の証拠にはならない（仕様書§6，E18-01）．L1（自作mock RTE）とも別のものとして，「OSEK風のOSS上での実行」と呼ぶ． <!-- claims-allow: CLM-AUT-01,CLM-AUT-03 理由: 第三者製品・文献の公開情報の要約，または否定の文脈であり，本OSSの主張ではない -->
 
 | プロジェクト | 内容 | ライセンス | 保守 | 実証候補としての評価 | 根拠 |
 |---|---|---|---|---|---|

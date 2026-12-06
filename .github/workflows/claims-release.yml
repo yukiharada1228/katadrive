@@ -1,0 +1,26 @@
+# GitHub Releaseのリリースノートの禁止表現を検査する．本文は環境変数で渡し，シェルに展開しない．
+name: claims-release
+
+on:
+  release:
+    types: [created, edited, published]
+
+permissions:
+  contents: read
+
+jobs:
+  claims-release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check claims in the release notes
+        env:
+          RELEASE_NAME: ${{ github.event.release.name }}
+          RELEASE_BODY: ${{ github.event.release.body }}
+          RELEASE_LABEL: ${{ github.repository }}@${{ github.event.release.tag_name }}
+        run: |
+          printf '%s\n%s\n' "$RELEASE_NAME" "$RELEASE_BODY" \
+            | python3 scripts/check_claims/check_claims.py - --label "$RELEASE_LABEL" --show-exempt

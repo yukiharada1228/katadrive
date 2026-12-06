@@ -1,0 +1,17 @@
+{
+  "description": "例外マーカーを書き込めない文書（仕様書の正本，plan.py が生成する文書）に対する例外．path は検査時の表示パスに対する glob，contains は該当行に含まれる文字列，reason は例外の理由．追加・変更はレビューで承認を得る（docs/claims-guideline.md「例外の申請方法」）．",
+  "exceptions": [
+    {
+      "path": "docs/katadrive_agent_spec_v0.2.md",
+      "rule": "CLM-ASIL-04",
+      "contains": "Ferrocene: https://github.com/ferrocene/ferrocene — 適格性評価済みRustツールチェーンの情報",
+      "reason": "第三者製品（Ferrocene）の公開情報への参照であり，本OSSの主張ではない．仕様書の正本は本Issueで編集しない"
+    },
+    {
+      "path": "*#137",
+      "rule": "CLM-AUT-01",
+      "contains": "mock RTEでの動作を「AUTOSAR対応」と表現すると，採用側の信頼を失い",
+      "reason": "Issue E18-01（#137）のBackgroundで，避けるべき表現として引用している．本文は docs/planning/issue-manifest.json から生成され，本Issueでは編集しない"
+    }
+  ]
+}
