@@ -1,0 +1,655 @@
+{
+ "schema_version": "1.0",
+ "spec": "docs/katadrive_agent_spec_v0.2.md",
+ "note": "origin=spec: 仕様書v0.2に明示されたID．origin=derived: 仕様書の規範的記述に本計画が付与したID（E00-03で正式採番を判断）",
+ "requirements": [
+  {
+   "id": "CORE-01",
+   "kind": "technical",
+   "priority": "MUST",
+   "spec_section": "§4",
+   "text": "コアはno_std，allocator不要．ターゲットビルドと依存グラフで確認",
+   "origin": "spec"
+  },
+  {
+   "id": "CORE-02",
+   "kind": "technical",
+   "priority": "MUST",
+   "spec_section": "§4",
+   "text": "ADT・非公開フィールド・検証済み値型で仕様上排他的な状態や値範囲を表現",
+   "origin": "spec"
+  },
+  {
+   "id": "CORE-03",
+   "kind": "technical",
+   "priority": "MUST",
+   "spec_section": "§4",
+   "text": "動的イベントは網羅的matchと明示的エラーで処理．静的な操作順序に限りTypestateを適用",
+   "origin": "spec"
+  },
+  {
+   "id": "CORE-04",
+   "kind": "technical",
+   "priority": "MUST",
+   "spec_section": "§4",
+   "text": "時刻・入力・設定を明示し，同一入力で同一判断を返す．コアのI/O禁止を依存検査とレビューで確認",
+   "origin": "spec"
+  },
+  {
+   "id": "CORE-05",
+   "kind": "technical",
+   "priority": "MUST",
+   "spec_section": "§4",
+   "text": "オーバーフロー・単位・丸め・境界値の仕様を明示．失敗を暗黙に無視しない",
+   "origin": "spec"
+  },
+  {
+   "id": "CORE-06",
+   "kind": "technical",
+   "priority": "SHOULD",
+   "spec_section": "§4",
+   "text": "Resultを使った静的関数合成．通常のRustより記述・変更が容易であることを示す",
+   "origin": "spec"
+  },
+  {
+   "id": "ARCH-01",
+   "kind": "technical",
+   "priority": "MUST",
+   "spec_section": "§3,§4",
+   "text": "ドメインにRTE/HAL/RTOS依存を含めない．CIで禁止依存を検査",
+   "origin": "spec"
+  },
+  {
+   "id": "ARCH-02",
+   "kind": "technical",
+   "priority": "MUST",
+   "spec_section": "§3,§4",
+   "text": "入出力変換と副作用の実行責任をshell/adapterに置く",
+   "origin": "spec"
+  },
+  {
+   "id": "INT-01",
+   "kind": "technical",
+   "priority": "MUST",
+   "spec_section": "§4,§6",
+   "text": "既存CホストがRust静的ライブラリを呼べる．公開Cヘッダと往復テストを提供",
+   "origin": "spec"
+  },
+  {
+   "id": "INT-02",
+   "kind": "technical",
+   "priority": "MUST",
+   "spec_section": "§4,§6",
+   "text": "ABIの固定幅整数・明示タグ・サイズ・アラインメント・エラーコード・版管理を定義",
+   "origin": "spec"
+  },
+  {
+   "id": "INT-03",
+   "kind": "technical",
+   "priority": "MUST",
+   "spec_section": "§4,§6",
+   "text": "不正タグ・長さ・範囲等を境界で検査．ポインタの有効性は呼出契約として明示",
+   "origin": "spec"
+  },
+  {
+   "id": "INT-04",
+   "kind": "technical",
+   "priority": "SHOULD",
+   "spec_section": "§4,§6",
+   "text": "特定AUTOSAR ClassicツールチェーンとのSW-C/Runnable統合を実証．模擬RTEと区別",
+   "origin": "spec"
+  },
+  {
+   "id": "RT-01",
+   "kind": "technical",
+   "priority": "MUST",
+   "spec_section": "§4",
+   "text": "コアに必須のヒープ割当・無制限再帰・無制限リトライを導入しない",
+   "origin": "spec"
+  },
+  {
+   "id": "RT-02",
+   "kind": "technical",
+   "priority": "MUST",
+   "spec_section": "§4,§8",
+   "text": "ターゲットでROM/RAM/stack/実行時間を記録．WCETの上界と観測最大値を区別",
+   "origin": "spec"
+  },
+  {
+   "id": "RT-03",
+   "kind": "technical",
+   "priority": "MUST",
+   "spec_section": "§4",
+   "text": "割り込み・並行実行・状態所有者・周期・deadline・失敗時動作を統合契約に記載",
+   "origin": "spec"
+  },
+  {
+   "id": "VFY-01",
+   "kind": "technical",
+   "priority": "MUST",
+   "spec_section": "§4,§7",
+   "text": "ユニット・境界値・プロパティ・compile-fail・FFIテストを実装",
+   "origin": "spec"
+  },
+  {
+   "id": "VFY-02",
+   "kind": "technical",
+   "priority": "MUST",
+   "spec_section": "§4,§7",
+   "text": "要求IDとテスト・検証結果の紐付けをCIで検査．孤立したリンクを検出",
+   "origin": "spec"
+  },
+  {
+   "id": "VFY-03",
+   "kind": "technical",
+   "priority": "SHOULD",
+   "spec_section": "§4,§7",
+   "text": "Kani等で選択した不変条件を検証．仮定・探索上限・未検証事項を記録",
+   "origin": "spec"
+  },
+  {
+   "id": "OPS-01",
+   "kind": "technical",
+   "priority": "MUST",
+   "spec_section": "§4,§10",
+   "text": "固定ツールチェーン・lockfile・CIログ・再現手順・依存SBOMを管理",
+   "origin": "spec"
+  },
+  {
+   "id": "OPS-02",
+   "kind": "technical",
+   "priority": "MUST",
+   "spec_section": "§4,§11",
+   "text": "ライセンス検査・セキュリティ窓口・変更管理・リリース方針を整備",
+   "origin": "spec"
+  },
+  {
+   "id": "DDD-01",
+   "kind": "technical",
+   "priority": "MUST",
+   "spec_section": "§4",
+   "text": "ユビキタス言語・境界づけられたコンテキスト・不変条件の所有者・外部契約を例題で明示",
+   "origin": "spec"
+  },
+  {
+   "id": "DDD-02",
+   "kind": "technical",
+   "priority": "SHOULD",
+   "spec_section": "§4",
+   "text": "車種差分を明示的な検証済み設定または別ポリシーで表現し，条件分岐の散在を抑える",
+   "origin": "spec"
+  },
+  {
+   "id": "GRF-01",
+   "kind": "technical",
+   "priority": "MUST",
+   "spec_section": "§4,§16",
+   "text": "版管理された型付きグラフを決定的に生成し，孤立参照・重複IDを検出",
+   "origin": "spec"
+  },
+  {
+   "id": "GRF-02",
+   "kind": "technical",
+   "priority": "MUST",
+   "spec_section": "§4,§16",
+   "text": "各辺に根拠・抽出方法・構成・信頼区分を保存し，未解析範囲を明示",
+   "origin": "spec"
+  },
+  {
+   "id": "IMP-01",
+   "kind": "technical",
+   "priority": "MUST",
+   "spec_section": "§4,§17",
+   "text": "base/head間の追加・削除・変更を検出し，影響先と根拠経路を出力",
+   "origin": "spec"
+  },
+  {
+   "id": "IMP-02",
+   "kind": "technical",
+   "priority": "MUST",
+   "spec_section": "§4,§17",
+   "text": "影響する要求・テスト・証明・外部契約を列挙し，解析不能時は保守的に再検証範囲を拡大",
+   "origin": "spec"
+  },
+  {
+   "id": "GEN-01",
+   "kind": "technical",
+   "priority": "MUST",
+   "spec_section": "§4,§18",
+   "text": "グラフから状態図・依存図・要求対応表を決定的に生成し，CIで陳腐化を検出",
+   "origin": "spec"
+  },
+  {
+   "id": "GEN-02",
+   "kind": "technical",
+   "priority": "SHOULD",
+   "spec_section": "§4,§18",
+   "text": "明示された遷移・契約からテスト候補と検証ハーネスを生成．独立オラクルを必須とする",
+   "origin": "spec"
+  },
+  {
+   "id": "GEN-03",
+   "kind": "technical",
+   "priority": "SHOULD",
+   "spec_section": "§4,§18",
+   "text": "許諾済みの対象契約からC ABI/RTE接続コードを生成し，手書き実装との一致を検証",
+   "origin": "spec"
+  },
+  {
+   "id": "CLI-01",
+   "kind": "technical",
+   "priority": "MUST",
+   "spec_section": "§4,§19",
+   "text": "check/graph/impact/generate/testを一貫した設定・終了コード・機械可読出力で提供",
+   "origin": "spec"
+  },
+  {
+   "id": "CLI-02",
+   "kind": "technical",
+   "priority": "SHOULD",
+   "spec_section": "§4,§19",
+   "text": "verify/simulate/export/bench/initを既存ツールの薄い統合として提供",
+   "origin": "spec"
+  },
+  {
+   "id": "SIM-01",
+   "kind": "technical",
+   "priority": "MUST",
+   "spec_section": "§4,§19.2",
+   "text": "仮想時刻と固定入力でイベント列を決定的に再生し，判断・指令・応答を区別",
+   "origin": "spec"
+  },
+  {
+   "id": "SIM-02",
+   "kind": "technical",
+   "priority": "SHOULD",
+   "spec_section": "§4,§19.2",
+   "text": "欠損・遅延・重複・順序違い・通信失敗を注入し，異常系を再現",
+   "origin": "spec"
+  },
+  {
+   "id": "EVD-01",
+   "kind": "technical",
+   "priority": "MUST",
+   "spec_section": "§4,§18.2",
+   "text": "変更後の証跡を新旧コミット・設定・ツール版・入力ハッシュに結び付ける",
+   "origin": "spec"
+  },
+  {
+   "id": "EVAL-01",
+   "kind": "technical",
+   "priority": "MUST",
+   "spec_section": "§4,§8,§20",
+   "text": "変更影響分析・生成・CLIの追加価値を通常Rustおよび既存ツールとの比較で測定",
+   "origin": "spec"
+  },
+  {
+   "id": "LGT-001",
+   "kind": "usecase",
+   "priority": "MUST",
+   "spec_section": "§5",
+   "text": "Off/Manual/Auto/Faultを排他的な指令状態として表現",
+   "origin": "spec"
+  },
+  {
+   "id": "LGT-002",
+   "kind": "usecase",
+   "priority": "MUST",
+   "spec_section": "§5",
+   "text": "0〜100以外の輝度を受け付けない",
+   "origin": "spec"
+  },
+  {
+   "id": "LGT-003",
+   "kind": "usecase",
+   "priority": "MUST",
+   "spec_section": "§5",
+   "text": "Fault中の通常点灯要求は拒否し，復帰条件を満たしたリセットのみ許可",
+   "origin": "spec"
+  },
+  {
+   "id": "LGT-004",
+   "kind": "usecase",
+   "priority": "MUST",
+   "spec_section": "§5",
+   "text": "入力の期限切れ時は装飾照明の消灯指令を選ぶ",
+   "origin": "spec"
+  },
+  {
+   "id": "LGT-005",
+   "kind": "usecase",
+   "priority": "MUST",
+   "spec_section": "§5",
+   "text": "アクチュエータ応答失敗を観測し，要求状態と確認状態を区別",
+   "origin": "spec"
+  },
+  {
+   "id": "LGT-006",
+   "kind": "usecase",
+   "priority": "MUST",
+   "spec_section": "§5",
+   "text": "HostとC ABIで同じ入力列に対して同じ判断を返す",
+   "origin": "spec"
+  },
+  {
+   "id": "H1",
+   "kind": "hypothesis",
+   "priority": "-",
+   "spec_section": "§1",
+   "text": "ドメイン境界の明示により変更工数が下がる",
+   "origin": "spec"
+  },
+  {
+   "id": "H2",
+   "kind": "hypothesis",
+   "priority": "-",
+   "spec_section": "§1",
+   "text": "ADT・検証済み型により対象とした不正操作を早期検出できる",
+   "origin": "spec"
+  },
+  {
+   "id": "H3",
+   "kind": "hypothesis",
+   "priority": "-",
+   "spec_section": "§1",
+   "text": "静的構成により従来実装と比較可能な性能を保てる",
+   "origin": "spec"
+  },
+  {
+   "id": "H4",
+   "kind": "hypothesis",
+   "priority": "-",
+   "spec_section": "§1",
+   "text": "要求と検証証跡の自動連携によりレビュー・統合工数が下がる",
+   "origin": "spec"
+  },
+  {
+   "id": "H5",
+   "kind": "hypothesis",
+   "priority": "-",
+   "spec_section": "§1",
+   "text": "既存コンポーネントを段階的に移行できる",
+   "origin": "spec"
+  },
+  {
+   "id": "H6",
+   "kind": "hypothesis",
+   "priority": "-",
+   "spec_section": "§1",
+   "text": "意味的依存グラフによる変更影響分析は手作業より見落としと調査工数を削減する",
+   "origin": "spec"
+  },
+  {
+   "id": "H7",
+   "kind": "hypothesis",
+   "priority": "-",
+   "spec_section": "§1",
+   "text": "同一モデルから設計成果物を再生成することで文書・実装の不整合を削減する",
+   "origin": "spec"
+  },
+  {
+   "id": "H8",
+   "kind": "hypothesis",
+   "priority": "-",
+   "spec_section": "§1",
+   "text": "統合CLIは個別ツールの操作・設定・証跡収集コストを削減する",
+   "origin": "spec"
+  },
+  {
+   "id": "NG-01",
+   "kind": "nongoal",
+   "priority": "-",
+   "spec_section": "§1",
+   "text": "非目標: AUTOSAR全体（RTE/BSW/OS）の再実装",
+   "origin": "derived"
+  },
+  {
+   "id": "NG-02",
+   "kind": "nongoal",
+   "priority": "-",
+   "spec_section": "§1",
+   "text": "非目標: RTOS/HALの再発明",
+   "origin": "derived"
+  },
+  {
+   "id": "NG-03",
+   "kind": "nongoal",
+   "priority": "-",
+   "spec_section": "§1",
+   "text": "非目標: Simulinkの全面代替",
+   "origin": "derived"
+  },
+  {
+   "id": "NG-04",
+   "kind": "nongoal",
+   "priority": "-",
+   "spec_section": "§1",
+   "text": "非目標: 汎用DIコンテナ",
+   "origin": "derived"
+  },
+  {
+   "id": "NG-05",
+   "kind": "nongoal",
+   "priority": "-",
+   "spec_section": "§1",
+   "text": "非目標: 独自言語処理系",
+   "origin": "derived"
+  },
+  {
+   "id": "NG-06",
+   "kind": "nongoal",
+   "priority": "-",
+   "spec_section": "§1",
+   "text": "非目標: ASIL認証の自動取得（量産投入・実車制御・安全認証の主張は初期範囲外）",
+   "origin": "derived"
+  },
+  {
+   "id": "AG-01",
+   "kind": "adoption-gate",
+   "priority": "-",
+   "spec_section": "§2",
+   "text": "採用ゲート: 既存ビルドへの追加が小さい",
+   "origin": "derived"
+  },
+  {
+   "id": "AG-02",
+   "kind": "adoption-gate",
+   "priority": "-",
+   "spec_section": "§2",
+   "text": "採用ゲート: C ABIで境界が明確",
+   "origin": "derived"
+  },
+  {
+   "id": "AG-03",
+   "kind": "adoption-gate",
+   "priority": "-",
+   "spec_section": "§2",
+   "text": "採用ゲート: 依存ライセンスが承認可能",
+   "origin": "derived"
+  },
+  {
+   "id": "AG-04",
+   "kind": "adoption-gate",
+   "priority": "-",
+   "spec_section": "§2",
+   "text": "採用ゲート: ターゲット性能予算が明確",
+   "origin": "derived"
+  },
+  {
+   "id": "AG-05",
+   "kind": "adoption-gate",
+   "priority": "-",
+   "spec_section": "§2",
+   "text": "採用ゲート: 要求・テスト・成果物を追跡可能",
+   "origin": "derived"
+  },
+  {
+   "id": "AG-06",
+   "kind": "adoption-gate",
+   "priority": "-",
+   "spec_section": "§2",
+   "text": "採用ゲート: 保守と障害対応の方針が存在",
+   "origin": "derived"
+  },
+  {
+   "id": "RES-01",
+   "kind": "derived",
+   "priority": "MUST",
+   "spec_section": "§2",
+   "text": "公開資料の調査で事実・推測・未確認を分離し，競合ごとに対象層・ライセンス・実行時コスト・検証・統合・保守を比較",
+   "origin": "derived"
+  },
+  {
+   "id": "RES-02",
+   "kind": "derived",
+   "priority": "MUST",
+   "spec_section": "§2",
+   "text": "開発者に確認すべき仮説の質問票と想定採用フローを作成．未実施の段階で業界実態と断定しない",
+   "origin": "derived"
+  },
+  {
+   "id": "ABS-01",
+   "kind": "derived",
+   "priority": "MUST",
+   "spec_section": "§3,§20.3",
+   "text": "独自マクロ・DSL・Effect・追加crateは比較実験で価値が確認できるまで導入しない．通常Rustで同等なら独自APIを削減",
+   "origin": "derived"
+  },
+  {
+   "id": "AUT-01",
+   "kind": "derived",
+   "priority": "MUST",
+   "spec_section": "§6",
+   "text": "AUTOSAR互換性の証拠レベルL0〜L4を区別して記録．L0/L1をAUTOSAR準拠と呼ばない．未入手はBLOCKEDと記載",
+   "origin": "derived"
+  },
+  {
+   "id": "AUT-02",
+   "kind": "derived",
+   "priority": "MUST",
+   "spec_section": "§6",
+   "text": "C shim経由のRunnable統合でRTE読出失敗・無効値・書込失敗・初期化・再起動・複数インスタンスをテスト",
+   "origin": "derived"
+  },
+  {
+   "id": "AUT-03",
+   "kind": "derived",
+   "priority": "MUST",
+   "spec_section": "§6",
+   "text": "ARXML生成はライセンス・対象版・ツール互換性の確認後に限る．既存RTE/BSW/OSを再実装しない",
+   "origin": "derived"
+  },
+  {
+   "id": "SAF-01",
+   "kind": "derived",
+   "priority": "MUST",
+   "spec_section": "§7",
+   "text": "安全成果物（scope/assumptions/failure-analysis/integration-manual/known-limitations/verification-plan）を整備",
+   "origin": "derived"
+  },
+  {
+   "id": "SAF-02",
+   "kind": "derived",
+   "priority": "MUST",
+   "spec_section": "§7,§20.3",
+   "text": "独立した安全専門家の評価なしに量産利用可・ASIL対応済み・WCET保証等を主張しない．ツール信頼性評価の要否を整理",
+   "origin": "derived"
+  },
+  {
+   "id": "SEC-01",
+   "kind": "derived",
+   "priority": "MUST",
+   "spec_section": "§7",
+   "text": "ISO/SAE 21434を参照し脅威分析・依存管理・脆弱性対応の入口を整備",
+   "origin": "derived"
+  },
+  {
+   "id": "EXP-01",
+   "kind": "derived",
+   "priority": "MUST",
+   "spec_section": "§8",
+   "text": "比較対象A（良いC）/B（通常Rust）/C（KataDrive）/D（既存状態機械OSS）を同一要求・入力・ターゲット・最適化・テスト品質で比較．弱い比較対象を作らない",
+   "origin": "derived"
+  },
+  {
+   "id": "EXP-02",
+   "kind": "derived",
+   "priority": "MUST",
+   "spec_section": "§8,§20.2",
+   "text": "変更タスク（モード追加・範囲変更・タイムアウト・エラー種追加・移植・C接続・外部契約変更・削除・設定差分）の数と条件を事前登録",
+   "origin": "derived"
+  },
+  {
+   "id": "EXP-03",
+   "kind": "derived",
+   "priority": "MUST",
+   "spec_section": "§8,§20.2",
+   "text": "測定項目（人時・変更ファイル・欠陥検出段階・mutation score・追跡率・ROM/RAM/stack・実行時間・統合工数・学習コスト等）を固定条件で記録",
+   "origin": "derived"
+  },
+  {
+   "id": "EXP-04",
+   "kind": "derived",
+   "priority": "MUST",
+   "spec_section": "§8",
+   "text": "暫定目標（B比で変更・検証工数中央値20%削減等）は探索目標として扱い，未達時は原因分析と抽象化削除を選択肢に含め，反証も公開",
+   "origin": "derived"
+  },
+  {
+   "id": "EXP-05",
+   "kind": "derived",
+   "priority": "MUST",
+   "spec_section": "§20.1",
+   "text": "静的型保証とグラフ・生成・CLIの効果をアブレーションで切り分ける",
+   "origin": "derived"
+  },
+  {
+   "id": "MVP-01",
+   "kind": "derived",
+   "priority": "MUST",
+   "spec_section": "§20.1",
+   "text": "Welcomeモード追加の縦断フロー（要求→型→グラフ差分→再生成→検証→Host/C ABI一致）を最初に成立させる",
+   "origin": "derived"
+  },
+  {
+   "id": "GOV-01",
+   "kind": "derived",
+   "priority": "MUST",
+   "spec_section": "§11",
+   "text": "ライセンス選定・SPDX・NOTICE・DCO/CLA・CONTRIBUTING・行動規範・互換性ポリシー・保守対象版を用意．第三者由来物は審査前に公開しない",
+   "origin": "derived"
+  },
+  {
+   "id": "GOV-02",
+   "kind": "derived",
+   "priority": "MUST",
+   "spec_section": "§11",
+   "text": "段階的採用経路の各段階で既存手法へ戻せること，導入と撤去の費用を記録",
+   "origin": "derived"
+  },
+  {
+   "id": "GOV-03",
+   "kind": "derived",
+   "priority": "SHOULD",
+   "spec_section": "§21",
+   "text": "名称KataDriveのクレート名・商標・名称重複を調査",
+   "origin": "derived"
+  },
+  {
+   "id": "PLN-01",
+   "kind": "derived",
+   "priority": "MUST",
+   "spec_section": "§15",
+   "text": "GitHub計画（Milestone・親Issue・Sub-issue・依存・要求対応）をマニフェストで管理し，登録結果と一致させる",
+   "origin": "derived"
+  },
+  {
+   "id": "PRC-01",
+   "kind": "derived",
+   "priority": "MUST",
+   "spec_section": "§10",
+   "text": "各タスクは要求ID・前提・受入条件・証拠パスを持ち，フェーズ完了前に独立レビュー担当が新規クローンから再現．フェーズ報告テンプレートを用いる",
+   "origin": "derived"
+  }
+ ]
+}
