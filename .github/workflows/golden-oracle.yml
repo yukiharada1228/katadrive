@@ -1,0 +1,30 @@
+name: golden-oracle
+
+on:
+  pull_request:
+    paths:
+      - "testdata/golden/**"
+      - "scripts/golden/**"
+      - "docs/requirements/**"
+      - ".github/workflows/golden-oracle.yml"
+  push:
+    branches: [develop, main]
+    paths:
+      - "testdata/golden/**"
+      - "scripts/golden/**"
+      - "docs/requirements/**"
+      - ".github/workflows/golden-oracle.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  golden-oracle:
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Re-derive golden expectations from the transition table and check coverage
+        run: python3 scripts/golden/check_golden.py
+      - name: Run checker self-tests (positive and negative cases)
+        run: python3 -m unittest discover -s scripts/golden -p 'test_*.py' -v

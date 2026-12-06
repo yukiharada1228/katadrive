@@ -1,0 +1,21 @@
+{"kind":"header","format":"katadrive.golden.lighting.deadline_monitor","format_version":"1.0.0","spec":"docs/requirements/lighting.md v1 (E06-01)","scenario_id":"M03","title":"応答期限の境界（200 ms）と応答による停止","requirements":["LGT-004.2","LGT-005.6","LGT-005.4"],"note":"同じ時刻に入力と期限が重なれば入力を先に処理する（§5.4）．ACK_OK・ACK_FAILは判断種別によらずその指令IDの応答期限を止める．","start_t_ms":0,"input_deadline_ms":500,"ack_deadline_ms":200}
+{"kind":"notify","seq":1,"t_ms":0,"event":"REQ_MANUAL","event_kind":"REQUEST","decision":"ACCEPTED","issued_command_id":1,"why":"指令1の応答期限を0から開始．入力起点も0"}
+{"kind":"tick","seq":2,"t_ms":199,"expect_generated":[],"why":""}
+{"kind":"notify","seq":3,"t_ms":200,"event":"ACK_OK","event_kind":"OTHER","event_command_id":1,"decision":"ACCEPTED","issued_command_id":null,"why":"200 msちょうどの応答は先に処理され受理"}
+{"kind":"tick","seq":4,"t_ms":200,"expect_generated":[],"why":"指令1の期限は停止済み"}
+{"kind":"notify","seq":5,"t_ms":450,"event":"REQ_MANUAL","event_kind":"REQUEST","decision":"ACCEPTED","issued_command_id":2,"why":"入力起点450．指令2の期限開始"}
+{"kind":"tick","seq":6,"t_ms":649,"expect_generated":[],"why":""}
+{"kind":"tick","seq":7,"t_ms":650,"expect_generated":[{"type":"ACK_TIMEOUT","command_id":2}],"why":"指令2の応答期限切れ"}
+{"kind":"notify","seq":8,"t_ms":650,"event":"ACK_TIMEOUT","event_kind":"OTHER","event_command_id":2,"decision":"SAFE_SIDE","issued_command_id":3,"why":"FAULTへの遷移で消灯指令3を発行．種類OTHERなので入力起点は不変"}
+{"kind":"tick","seq":9,"t_ms":849,"expect_generated":[],"why":"指令2は再生成しない"}
+{"kind":"tick","seq":10,"t_ms":850,"expect_generated":[{"type":"ACK_TIMEOUT","command_id":3}],"why":"指令3の応答期限切れ"}
+{"kind":"notify","seq":11,"t_ms":850,"event":"ACK_TIMEOUT","event_kind":"OTHER","event_command_id":3,"decision":"SAFE_SIDE","issued_command_id":null,"why":"FAULT中の消灯無応答．指令なし"}
+{"kind":"tick","seq":12,"t_ms":949,"expect_generated":[],"why":""}
+{"kind":"tick","seq":13,"t_ms":950,"expect_generated":[{"type":"INPUT_TIMEOUT"}],"why":"入力起点450から500 ms"}
+{"kind":"notify","seq":14,"t_ms":950,"event":"INPUT_TIMEOUT","event_kind":"OTHER","decision":"SAFE_SIDE","issued_command_id":null,"why":""}
+{"kind":"notify","seq":15,"t_ms":1000,"event":"REQ_OFF","event_kind":"REQUEST","decision":"ACCEPTED","issued_command_id":4,"why":"FAULT中の再消灯．入力起点1000"}
+{"kind":"notify","seq":16,"t_ms":1050,"event":"ACK_FAIL","event_kind":"OTHER","event_command_id":4,"decision":"SAFE_SIDE","issued_command_id":null,"why":"失敗応答で指令4の期限を停止"}
+{"kind":"tick","seq":17,"t_ms":1200,"expect_generated":[],"why":"停止済みの指令4は期限切れにならない"}
+{"kind":"notify","seq":18,"t_ms":1300,"event":"ACK_OK","event_kind":"OTHER","event_command_id":4,"decision":"IGNORED","issued_command_id":null,"why":"遅延応答．停止済み"}
+{"kind":"tick","seq":19,"t_ms":1499,"expect_generated":[],"why":""}
+{"kind":"tick","seq":20,"t_ms":1500,"expect_generated":[{"type":"INPUT_TIMEOUT"}],"why":"入力起点1000から500 ms"}
