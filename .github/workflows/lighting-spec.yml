@@ -1,0 +1,28 @@
+name: lighting-spec
+
+on:
+  pull_request:
+    paths:
+      - "docs/requirements/**"
+      - "scripts/requirements/**"
+      - ".github/workflows/lighting-spec.yml"
+  push:
+    branches: [develop, main]
+    paths:
+      - "docs/requirements/**"
+      - "scripts/requirements/**"
+      - ".github/workflows/lighting-spec.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  lighting-spec:
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Check lighting spec and transition table
+        run: python3 scripts/requirements/check_lighting_spec.py
+      - name: Run checker self-tests (positive and negative cases)
+        run: python3 -m unittest discover -s scripts/requirements -p 'test_*.py' -v
