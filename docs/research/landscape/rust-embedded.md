@@ -14,7 +14,7 @@
 ## 2. 調査方法と根拠の区分
 
 - **確認（レジストリ）**: crates.io API（`https://crates.io/api/v1/crates/<name>`）を2026-12-07に取得し，最新安定版・その版のライセンス・公開日・features・カテゴリを読んだ．
-- **確認（リポジトリ）**: GitHub REST API（`repos/<owner>/<repo>`）で archived 属性と最終push日時を，raw.githubusercontent.com で README・`Cargo.toml`・`lib.rs` の該当箇所を2026-12-07に読んだ．READMEは既定ブランチのもので，最新リリースのタグ時点と一致するかは確かめていない（差がある場合は本文に書いた）．
+- **確認（リポジトリ）**: GitHub REST API（`repos/<owner>/<repo>`）で archived 属性と最終push日時を，raw.githubusercontent.com で README・`Cargo.toml`・`lib.rs`・CHANGELOG の該当箇所を，static.crates.io で版ごとのREADME（statig 0.3.0／0.4.1，smlang 0.8.0）を2026-12-07に読んだ．raw.githubusercontent.com のREADMEは既定ブランチのもので，最新リリースのタグ時点と一致するかは，crates.io掲載版のREADMEを読んだ statig・smlang 以外は確かめていない（差がある場合は本文に書いた）．
 - **推測**: 上記の事実から筆者が導いた判断．照明例題の記述量見積もりはすべて推測である．
 - **未確認**: 本調査で一次資料を読んでいない事項．
 
@@ -40,8 +40,8 @@
 | finny | 0.3.0 | MIT OR Apache-2.0 | 2026-09-30 | 2026-12-07 | hashmismatch/finny.rs | false | 2026-09-30 | [crates.io](https://crates.io/crates/finny)，[GitHub](https://github.com/hashmismatch/finny.rs) |
 | typestate | 0.8.0（0.9.0-rc2 が 2021-09-02 に公開） | MIT OR Apache-2.0 | 2021-07-16 | 2026-12-07 | rustype/typestate-rs | **true** | 2023-07-04 | [crates.io](https://crates.io/crates/typestate)，[GitHub](https://github.com/rustype/typestate-rs) |
 | sm | 0.9.0 | MIT OR Apache-2.0 | 2019-11-09 | 2026-12-07 | rustic-games/sm | **true** | 2020-12-10 | [crates.io](https://crates.io/crates/sm)，[GitHub](https://github.com/rustic-games/sm) |
-| heapless | 0.9.4 | MIT OR Apache-2.0 | 2026-11-18 | 2026-12-07 | rust-embedded/heapless | 未確認 | 未確認 | [crates.io](https://crates.io/crates/heapless) |
-| cbindgen | 0.29.4 | MPL-2.0 | 2026-06-09 | 2026-12-07 | mozilla/cbindgen | 未確認 | 未確認 | [crates.io](https://crates.io/crates/cbindgen) |
+| heapless | 0.9.4 | MIT OR Apache-2.0 | 2026-11-18 | 2026-12-07 | rust-embedded/heapless | false | 2026-12-01 | [crates.io](https://crates.io/crates/heapless)，[GitHub](https://github.com/rust-embedded/heapless) |
+| cbindgen | 0.29.4 | MPL-2.0 | 2026-06-09 | 2026-12-07 | mozilla/cbindgen | false | 2026-08-22 | [crates.io](https://crates.io/crates/cbindgen)，[GitHub](https://github.com/mozilla/cbindgen) |
 | veecle-os | 0.1.0 | Apache-2.0 | 2025-09-16 | 2026-12-07 | veecle/veecle-os | false | 2026-08-10 | [crates.io](https://crates.io/crates/veecle-os)，[GitHub](https://github.com/veecle/veecle-os) |
 
 保守状況の読み方（推測）: 最終リリースからの期間とarchived属性だけで保守の質は判断できない．embedded-hal は 1.0 で安定化した後リリースが少ないが，リポジトリは更新が続いている．typestate と sm は archived であり，新規採用の候補から外す．
@@ -55,7 +55,7 @@
 | RTIC 2.x | 割り込み駆動の並行実行フレームワーク．タスク，メッセージ受け渡し，タイマキュー，優先度ベースの資源共有 | 対応（カテゴリ） | READMEは，単一スタックで動的確保に依存しないこと，コンパイル時のデッドロック回避，Cortex-Mの全面対応とRISC-Vの大半の対応を主張している．バックエンドは features で `thumbv6`〜`thumbv8main`，RISC-V系を選ぶ．ホストPC上での実行は対象外と推測 | 確認（README，レジストリ）．主張はプロジェクト自身のもの |
 | Embassy（executor/time/sync） | asyncの実行器，時刻，同期プリミティブ．チップ別HAL（stm32，nrf，rp 等）も同リポジトリ | 対応（カテゴリ．embassy-syncは「no-std, no-alloc」と記載） | executor は `platform-std` feature を持ち，ホスト上でも動かせる．embassy-time は `mock-driver` feature を持つ（仮想時刻に使える可能性．詳細は未確認） | 確認（レジストリのfeatures，README） |
 | statig 0.4.1 | 階層型状態機械（HSM）．superstate，entry/exit action，状態ローカル記憶，共有記憶，context，introspection | 対応（`lib.rs` が無条件に `#![no_std]`．READMEは「ROM上に定義しヒープ確保なし」と記載） | `#[state_machine]` マクロは任意（`macro` feature，既定で有効）．マクロなしの記述例もある．`async` feature は0.4.1で追加依存なし（`async = []`） | 確認（README，crates.io の0.4.1 features・依存一覧） |
-| smlang 0.8.0 | 遷移表DSL（`*Src + Event [guard] / action = Dst`）を手続きマクロで展開 | 対応（README見出し「no_std State Machine Language DSL」） | guard式（`&&`，`||`，`!`），状態・イベントへのデータ付与，entry/exit関数，async guard/action，ログ用フック，`graphviz` feature．README上に階層状態の記述は見当たらない | 確認（README） |
+| smlang 0.8.0 | 遷移表DSL（`*Src + Event [guard] / action = Dst`）を手続きマクロで展開 | 対応（README見出し「no_std State Machine Language DSL」） | guard式（`&&`，`||`，`!`），状態・イベントへのデータ付与，entry/exit関数，async guard/action，ログ用フック，`graphviz` feature．入力状態のワイルドカード（`_ + ToState4 = State4`）とパターン（`State1 \| State3 + ToState2 = State2`）を書け，マクロが状態ごとの遷移に展開する．ワイルドカードの内部遷移（`_ + Event2 / event2_action`）も書ける．README上に階層状態（superstate，親状態のentry/exit）の記述は見当たらない | 確認（README，CHANGELOG．入力状態のパターンとワイルドカードは v0.5.0，ワイルドカードより前に明示した入力状態を優先する機能は v0.6.0，ワイルドカードの内部遷移は v0.8.0 で追加と記載．crates.io の0.8.0 READMEにも同じ記述がある） |
 | rust-fsm 0.8.0 | 有限状態機械（Mealy型．遷移ごとに出力を定義できる）のDSLと実行器 | `default-features = false` で対応（`std` はErrorトレイトのみに影響とREADMEに記載） | `diagram` feature でMermaid図をdocに生成．利用者定義の状態・入力・出力型も使える．データを持つ状態（例: `Manual(Brightness)`）の扱いは未確認 | 確認（README） |
 | finny 0.3.0 | 手続き的ビルダーAPIによるHSM（サブマシン，guard，action，タイマ） | READMEに「no_std support」，カテゴリに「No standard library」 | async機能は tokio 前提とREADMEに記載 | 確認（README，レジストリ） |
 | typestate 0.8.0 | typestateパターンを生成する手続きマクロDSL | 未確認（`std` featureあり） | リポジトリはarchived．学術論文（SBLP'21）に基づく | 確認（README，GitHub API） |
@@ -66,7 +66,7 @@
 
 ### 既存文書との差分
 
-- `competitive-landscape.md` §1 は statig について「async機能はstd限定」と書いている．今回の確認では，0.4.1 の `async` feature は追加依存を持たず，`lib.rs` は無条件に `#![no_std]` である．「std限定」は裏付けられなかった．ただし async の状態機械を no_std ターゲットで実際にビルドしたわけではない（未確認）．
+- `competitive-landscape.md` §1 は statig について「async機能はstd限定」と書いている．今回の確認では，0.4.1 の `async` feature は追加依存を持たず，`lib.rs` は無条件に `#![no_std]` である．0.4.1 では「std限定」は裏付けられなかった．差分の由来は版の違いと推測する: crates.io に掲載された statig 0.3.0 のREADMEは機能一覧に「Support for async actions and handlers (only on std).」，Async節に「only available on std for now」と書いているが，0.4.1 のREADMEではこの記述が消え，「requires the async feature to be enabled」のみになっている（いずれも [0.3.0 README](https://static.crates.io/readmes/statig/statig-0.3.0.html)，[0.4.1 README](https://static.crates.io/readmes/statig/statig-0.4.1.html) を2026-12-07に確認）．既存文書がどの版を見たかは記録がなく未確認．なお async の状態機械を no_std ターゲットで実際にビルドしたわけではない（未確認）．
 - 同 §1 で「未確認」だった embedded-hal，RTIC，Embassy のライセンスは，いずれも MIT OR Apache-2.0 と確認した（crates.io）．smlang も MIT OR Apache-2.0 と確認した．
 
 ## 5. 照明例題の机上比較
@@ -108,7 +108,7 @@ pub fn decide(state: State, event: Event) -> Decision {
 statemachine! {
     transitions: {
         *Off + Request(Req) [is_manual] / start_manual = Manual(Brightness),
-        Manual(Brightness) + Timeout / emit_off = Off,
+        Off | Manual(Brightness) | Auto(Brightness) + Timeout / emit_off = Off,  // 共通遷移（データ付き状態のパターンは未確認）
         Fault(FaultReason) + Reset [recovery_ok] / clear = Off,
         // Fault + Request は遷移を定義しない（拒否）
     }
@@ -116,7 +116,8 @@ statemachine! {
 ```
 
 - 遷移表がそのままDSLになり，仕様の表との対応は読みやすい（推測）．guard と action は生成された `StateMachineContext` トレイトのメソッドとして別に実装する．
-- 階層状態の記述がREADMEに見当たらないため，「全状態でTimeout→Off」は状態ごとに1行ずつ書く必要がある（推測）．状態数4・イベント5の照明例題では許容範囲と見込む．
+- 階層状態（superstate，親状態のentry/exit）の記述はREADMEに見当たらない．一方，共通遷移は入力状態のワイルドカードとパターンで1行に書ける（READMEで確認）．例えば「Fault以外でTimeoutなら消灯」は `Off | Manual | Auto + Timeout / emit_off = Off`，または Fault の行を先に明示したうえでの `_ + Timeout / emit_off = Off`（明示した入力状態をワイルドカードより優先する機能は v0.6.0 で追加とCHANGELOGに記載）で表せる見込み（推測）．データを持つ状態（`Manual(Brightness)`）をパターンに並べたときの action の引数の扱いは未確認．
+- したがって smlang と statig の差は「共通遷移を書けるか」ではなく，「共通処理を親状態として構造化し，entry/exit を持たせられるか」にある（推測）．ワイルドカードはマクロが状態ごとの遷移に展開する記法であり，階層状態の代わりにはならない．
 - 未定義の遷移はエラーとして返る（README の記述から推測．エラー型の詳細は未確認）．これを「拒否」の表現に使えるかはE05-04で確かめる．
 
 ### 5.4 rust-fsm
@@ -131,13 +132,13 @@ statemachine! {
 
 ### 5.6 比較のまとめ（推測）
 
-| 手法 | 状態のデータ保持 | 指令の出力 | 階層・共通遷移 | `decide(state, event)` 形 | 追加依存 | 記述量の見込み |
-|---|---|---|---|---|---|---|
-| 通常Rust | `enum` のバリアント | 戻り値 | `match` のワイルドカード | そのまま | なし | 基準 |
-| statig | 状態ローカル記憶 | 共有記憶/contextへ書き出し | superstate | ラッパーが必要 | statig（＋任意でマクロ） | 基準よりやや多い |
-| smlang | 状態データ | action（context経由） | なし（状態ごとに列挙） | ラッパーが必要 | smlang（手続きマクロ） | 遷移表は短いが guard/action 実装が別に要る |
-| rust-fsm | 未確認 | 遷移の出力（Mealy） | なし | ラッパーが必要 | rust-fsm（DSL） | 未確認 |
-| typestate系 | 型パラメータ | 戻り値 | — | 実行時入力には不向き | 不要（パターンとして） | 照明例題には不向き |
+| 手法 | 状態のデータ保持 | 指令の出力 | 階層状態 | 共通遷移の書き方 | `decide(state, event)` 形 | 追加依存 | 記述量の見込み |
+|---|---|---|---|---|---|---|---|
+| 通常Rust | `enum` のバリアント | 戻り値 | なし（言語機能としては持たない） | `match` のワイルドカード・orパターン | そのまま | なし | 基準 |
+| statig | 状態ローカル記憶 | 共有記憶/contextへ書き出し | あり（superstate，entry/exit） | superstate に置く | ラッパーが必要 | statig（＋任意でマクロ） | 基準よりやや多い |
+| smlang | 状態データ | action（context経由） | なし（READMEに記述なし） | 入力状態のワイルドカード（`_`）・パターン（`A \| B`） | ラッパーが必要 | smlang（手続きマクロ） | 遷移表は短いが guard/action 実装が別に要る |
+| rust-fsm | 未確認 | 遷移の出力（Mealy） | なし（READMEに記述なし） | READMEにワイルドカードの記述なし（未確認） | ラッパーが必要 | rust-fsm（DSL） | 未確認 |
+| typestate系 | 型パラメータ | 戻り値 | — | — | 実行時入力には不向き | 不要（パターンとして） | 照明例題には不向き |
 
 ## 6. KataDriveコアの候補機能と既存での代替可否
 
@@ -172,7 +173,7 @@ statemachine! {
 | 順位 | crate | 選定理由 | 懸念 |
 |---|---|---|---|
 | 第一候補 | statig 0.4.1 | no_std・ヒープ確保なし（READMEとlib.rsで確認），MIT，archivedでない，ダウンロード数が状態機械crateの中で多い（crates.io 累計約478万．参考値），階層状態とentry/exitを持ち，通常Rustとの差が最も出やすい | 最終リリースは2025-07-05で，それ以降のリリースはない．指令の出力が戻り値でなく共有記憶/context経由になる（§5.2）．`decide` 形へのラッパーの書き方がベースラインの公平性に影響する |
-| 代替候補 | smlang 0.8.0 | no_std，MIT OR Apache-2.0，遷移表DSLで仕様の表と対応しやすい．statigと異なる設計（表駆動）を比較できる | 最終リリースは2024-08-09，最終pushは2025-01-31で，更新が止まっている可能性がある．階層状態がない |
+| 代替候補 | smlang 0.8.0 | no_std，MIT OR Apache-2.0，遷移表DSLで仕様の表と対応しやすい．statigと異なる設計（表駆動）を比較できる | 最終リリースは2024-08-09，最終pushは2025-01-31で，更新が止まっている可能性がある．階層状態（superstate，entry/exit）がない．共通遷移は入力状態のワイルドカード・パターンで書けるため，statig との比較点は「共通遷移を書けるか」ではなく「階層として構造化できるか」になる（§5.3） |
 
 候補から外したもの: typestate，sm（archived），finny（async が tokio 前提とREADMEに記載．ダウンロード数が少ない），rust-fsm（状態データの扱いが未確認．E05-04の開始時に再確認すれば代替候補になり得る）．
 
@@ -185,21 +186,23 @@ E05-04への申し送り:
 ## 8. 未確認事項・既知の制限
 
 - 記述量の比較（§5）は机上見積もりであり，コードを書いていない．実測はE05-03・E05-04
-- READMEは既定ブランチのものを読んだ．最新リリースのタグ時点の内容と一致するかは，statig の features・依存一覧（crates.io の0.4.1データで確認）を除き確かめていない
-- heapless，cbindgen のリポジトリの archived 属性と最終pushは確認していない
+- READMEは既定ブランチのものを読んだ．最新リリースのタグ時点の内容と一致するかは，statig の features・依存一覧（crates.io の0.4.1データで確認）と statig 0.3.0／0.4.1・smlang 0.8.0 のREADME（crates.io掲載版で確認）を除き確かめていない
+- smlang の入力状態パターンにデータを持つ状態を並べたときの action の引数の扱いは未確認
 - RTIC・Embassy の主張（デッドロック回避，低消費電力など）はプロジェクト自身の記述であり，第三者の検証を確認していない．本プロジェクトはWCETや安全性について何も主張しない
 - embassy-time の `mock-driver` が仮想時刻として使えるかは未確認
 - rust-fsm の状態データ，statig の状態機械オブジェクトの `Clone`/`PartialEq`，smlang の未定義遷移のエラー型は未確認
 - cbindgen（MPL-2.0）の生成物へのライセンス上の影響は未評価
 - ライセンスの承認可否（採用ゲート）は本Issueで判断していない
-- WebSearch による二次情報の検索は行っていない．すべての記述は crates.io API と GitHub 上の一次資料（README，Cargo.toml，ソース）に基づく
+- 本書の記述は crates.io API と GitHub・crates.io 上の一次資料（README，CHANGELOG，Cargo.toml，ソース）に基づく．smlang のワイルドカードについては，PRレビューでWebSearchの結果も同じだったと報告されたが，本書の根拠は一次資料のみとした
 
 ## 出典（2026-12-07確認）
 
 - crates.io API: `https://crates.io/api/v1/crates/{embedded-hal,embedded-hal-async,embedded-hal-nb,rtic,rtic-monotonics,embassy-executor,embassy-time,embassy-sync,statig,smlang,typestate,rust-fsm,sm,finny,heapless,cbindgen,veecle-os}`
 - statig 0.4.1 の features・依存: https://crates.io/api/v1/crates/statig/0.4.1 ，https://crates.io/api/v1/crates/statig/0.4.1/dependencies
 - statig README・Cargo.toml・lib.rs: https://github.com/mdeloof/statig
-- smlang README: https://github.com/korken89/smlang-rs
+- statig 0.3.0／0.4.1 のREADME（crates.io掲載版）: https://static.crates.io/readmes/statig/statig-0.3.0.html ，https://static.crates.io/readmes/statig/statig-0.4.1.html
+- smlang README・CHANGELOG: https://github.com/korken89/smlang-rs ，https://github.com/korken89/smlang-rs/blob/master/CHANGELOG.md ，0.8.0 のREADME（crates.io掲載版）: https://static.crates.io/readmes/smlang/smlang-0.8.0.html
+- heapless，cbindgen のリポジトリ状態: GitHub REST API `repos/rust-embedded/heapless`，`repos/mozilla/cbindgen`
 - rust-fsm README: https://github.com/eugene-babichenko/rust-fsm
 - finny README: https://github.com/hashmismatch/finny.rs
 - typestate README: https://github.com/rustype/typestate-rs
