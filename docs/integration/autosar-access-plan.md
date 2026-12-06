@@ -34,7 +34,7 @@
 3. AUTOSARのパートナーシップは企業単位の制度とみられ（FAQの記述が「your company」），会費なしの区分は Associate Partner [Light] と Attendee の2つである［A1］［A2］．Lightで商用利用できる範囲はバス・プロトコル関連の文書に限られ，RTEの仕様は含まれない［A3］．Attendeeは大学・非営利団体の参加が多いが，資格と権利は公式ページに記載がない［A4］．KataDriveがパートナーになれるか，なる必要があるかは未確認であり，問い合わせ（§6）で確かめる．
 4. L3は，仮想ECU（Synopsys Silver の無償トライアル［A10］，Vector vVIRTUALtarget［A5］［A6］，dSPACE VEOS［A12］）か，評価ボード＋ベンダー評価版（ElektrobitはNXP S32K14X等の評価パッケージを列挙［A7］）のどちらかで到達し得る．いずれもL2の成立が前提である．
 5. L4（利用企業の独立レビュー）は，ツールではなく協力企業が必要で，候補はまだない．インタビュー（E01-03）とパートナー評価の段階（`industrial-requirements.md` §1）で協力先が得られるまで「不明」とする．
-6. 入手できない場合の代替として，**OSEK風OSS（Trampoline）上でC ABIをタスクから呼ぶ実証**と，**Eclipse OpenBSW（POSIX版）上での実行**を挙げる（§5）．どちらもAUTOSAR互換の証拠にはならず，L1とも別の記録にする．
+6. 入手できない場合の代替として，**OSEK風OSS（Trampoline）上でC ABIをタスクから呼ぶ実証**と，**Eclipse OpenBSW（POSIX版）上での実行**を挙げる（§5）．どちらもAUTOSAR互換性の証拠にはならず，L1とも別の記録にする．
 7. ホスト側の価値検証（M2〜M3）はL2以降の成否に依存させない（`docs/project-mission.md`「計画上の原則」）．L2以降が恒久的にBLOCKEDでも，L0/L1と代替実証の結果を「AUTOSAR互換性は未実証」と明記して公開する．
 
 ## 1. 証拠レベル別の必要資産・入手経路・条件・到達見込み
