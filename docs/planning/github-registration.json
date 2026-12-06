@@ -30,6 +30,30 @@
    "number": 31,
    "url": "https://github.com/yukiharada1228/katadrive/issues/31"
   },
+  "E00-05": {
+   "id": 6831321306,
+   "node_id": "I_kwDOWJMle88AAAABly2w2g",
+   "number": 172,
+   "url": "https://github.com/yukiharada1228/katadrive/issues/172"
+  },
+  "E00-06": {
+   "id": 6831325192,
+   "node_id": "I_kwDOWJMle88AAAABly3ACA",
+   "number": 180,
+   "url": "https://github.com/yukiharada1228/katadrive/issues/180"
+  },
+  "E00-07": {
+   "id": 6831327035,
+   "node_id": "I_kwDOWJMle88AAAABly3HOw",
+   "number": 184,
+   "url": "https://github.com/yukiharada1228/katadrive/issues/184"
+  },
+  "E00-08": {
+   "id": 6831327429,
+   "node_id": "I_kwDOWJMle88AAAABly3IxQ",
+   "number": 185,
+   "url": "https://github.com/yukiharada1228/katadrive/issues/185"
+  },
   "E01": {
    "id": 6830899316,
    "node_id": "I_kwDOWJMle88AAAABlydAdA",
@@ -258,6 +282,18 @@
    "number": 68,
    "url": "https://github.com/yukiharada1228/katadrive/issues/68"
   },
+  "E06-08": {
+   "id": 6831320284,
+   "node_id": "I_kwDOWJMle88AAAABly2s3A",
+   "number": 170,
+   "url": "https://github.com/yukiharada1228/katadrive/issues/170"
+  },
+  "E06-09": {
+   "id": 6831320795,
+   "node_id": "I_kwDOWJMle88AAAABly2u2w",
+   "number": 171,
+   "url": "https://github.com/yukiharada1228/katadrive/issues/171"
+  },
   "E07": {
    "id": 6830902297,
    "node_id": "I_kwDOWJMle88AAAABlydMGQ",
@@ -414,6 +450,12 @@
    "number": 92,
    "url": "https://github.com/yukiharada1228/katadrive/issues/92"
   },
+  "E11-07": {
+   "id": 6831322317,
+   "node_id": "I_kwDOWJMle88AAAABly20zQ",
+   "number": 174,
+   "url": "https://github.com/yukiharada1228/katadrive/issues/174"
+  },
   "E12": {
    "id": 6830905228,
    "node_id": "I_kwDOWJMle88AAAABlydXjA",
@@ -456,6 +498,24 @@
    "number": 104,
    "url": "https://github.com/yukiharada1228/katadrive/issues/104"
   },
+  "E12-07": {
+   "id": 6831322874,
+   "node_id": "I_kwDOWJMle88AAAABly22-g",
+   "number": 175,
+   "url": "https://github.com/yukiharada1228/katadrive/issues/175"
+  },
+  "E12-08": {
+   "id": 6831323358,
+   "node_id": "I_kwDOWJMle88AAAABly243g",
+   "number": 176,
+   "url": "https://github.com/yukiharada1228/katadrive/issues/176"
+  },
+  "E12-09": {
+   "id": 6831323825,
+   "node_id": "I_kwDOWJMle88AAAABly26sQ",
+   "number": 177,
+   "url": "https://github.com/yukiharada1228/katadrive/issues/177"
+  },
   "E13": {
    "id": 6830905663,
    "node_id": "I_kwDOWJMle88AAAABlydZPw",
@@ -492,6 +552,12 @@
    "number": 109,
    "url": "https://github.com/yukiharada1228/katadrive/issues/109"
   },
+  "E13-06": {
+   "id": 6831324280,
+   "node_id": "I_kwDOWJMle88AAAABly28eA",
+   "number": 178,
+   "url": "https://github.com/yukiharada1228/katadrive/issues/178"
+  },
   "E14": {
    "id": 6830906153,
    "node_id": "I_kwDOWJMle88AAAABlydbKQ",
@@ -527,6 +593,12 @@
    "node_id": "I_kwDOWJMle88AAAABlyf_Xw",
    "number": 113,
    "url": "https://github.com/yukiharada1228/katadrive/issues/113"
+  },
+  "E14-06": {
+   "id": 6831324737,
+   "node_id": "I_kwDOWJMle88AAAABly2-QQ",
+   "number": 179,
+   "url": "https://github.com/yukiharada1228/katadrive/issues/179"
   },
   "E15": {
    "id": 6830906660,
@@ -594,6 +666,12 @@
    "number": 128,
    "url": "https://github.com/yukiharada1228/katadrive/issues/128"
   },
+  "E16-07": {
+   "id": 6831325717,
+   "node_id": "I_kwDOWJMle88AAAABly3CFQ",
+   "number": 181,
+   "url": "https://github.com/yukiharada1228/katadrive/issues/181"
+  },
   "E17": {
    "id": 6830907601,
    "node_id": "I_kwDOWJMle88AAAABlydg0Q",
@@ -629,6 +707,18 @@
    "node_id": "I_kwDOWJMle88AAAABlygiVg",
    "number": 133,
    "url": "https://github.com/yukiharada1228/katadrive/issues/133"
+  },
+  "E17-06": {
+   "id": 6831326175,
+   "node_id": "I_kwDOWJMle88AAAABly3D3w",
+   "number": 182,
+   "url": "https://github.com/yukiharada1228/katadrive/issues/182"
+  },
+  "E17-07": {
+   "id": 6831326613,
+   "node_id": "I_kwDOWJMle88AAAABly3FlQ",
+   "number": 183,
+   "url": "https://github.com/yukiharada1228/katadrive/issues/183"
   },
   "E18": {
    "id": 6830908105,
@@ -731,6 +821,12 @@
    "node_id": "I_kwDOWJMle88AAAABlyhCIw",
    "number": 151,
    "url": "https://github.com/yukiharada1228/katadrive/issues/151"
+  },
+  "E19-09": {
+   "id": 6831327864,
+   "node_id": "I_kwDOWJMle88AAAABly3KeA",
+   "number": 186,
+   "url": "https://github.com/yukiharada1228/katadrive/issues/186"
   },
   "E20": {
    "id": 6830909315,
@@ -905,6 +1001,12 @@
    "node_id": "I_kwDOWJMle88AAAABlygKJg",
    "number": 119,
    "url": "https://github.com/yukiharada1228/katadrive/issues/119"
+  },
+  "E24-05": {
+   "id": 6831321816,
+   "node_id": "I_kwDOWJMle88AAAABly2y2A",
+   "number": 173,
+   "url": "https://github.com/yukiharada1228/katadrive/issues/173"
   },
   "E25": {
    "id": 6830910168,

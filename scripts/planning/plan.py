@@ -157,6 +157,10 @@ def validate(m, r):
                     errs.append("%s: dependency %s is an epic (use leaf issues)" % (k, d))
                 elif idx[by[d]["milestone"]] > idx[i["milestone"]]:
                     errs.append("%s (%s) depends on %s in a later milestone (%s)" % (k, i["milestone"], d, by[d]["milestone"]))
+                if d in by and by[d]["kind"] == "task" and by[d]["priority"] > i["priority"]:
+                    errs.append("%s (%s) depends on lower-priority %s (%s)" % (k, i["priority"], d, by[d]["priority"]))
+            if "needs:human" in i.get("labels", []) and not i.get("human_action"):
+                errs.append("%s: needs:human without human_action" % k)
             if len(i["depends_on"]) != len(set(i["depends_on"])):
                 errs.append("%s: duplicate dependencies" % k)
         else:
@@ -252,6 +256,8 @@ def render_body(i, m, r, reg):
         else:
             o.append("- 先行Issueなし（着手可能）")
         o += ["- 外部依存: " + e for e in i.get("external_deps", [])]
+        if i.get("human_action"):
+            o.append("- 人間が行うこと（`needs:human`）: " + i["human_action"])
     o += ["", "## Acceptance Criteria"] + ["- [ ] " + s for s in i["acceptance"]]
     o += ["", "## Verification Plan"] + ["- " + s for s in i["verification"]]
     if i["kind"] == "task":
@@ -547,6 +553,7 @@ def sync(m, r, reg):
         api("POST", "repos/%s/issues/%d/sub_issues" % (repo, num[t["parent"]]), {"sub_issue_id": reg["issues"][t["key"]]["id"]})
         time.sleep(0.7)
     print("dependencies…", flush=True)
+    rnum = {v: k for k, v in num.items()}
     for t in tasks_of(m):
         have = {x["number"] for x in remote[t["key"]]["blockedBy"]["nodes"]}
         for d in t["depends_on"]:
@@ -554,6 +561,11 @@ def sync(m, r, reg):
                 continue
             api("POST", "repos/%s/issues/%d/dependencies/blocked_by" % (repo, num[t["key"]]), {"issue_id": reg["issues"][d]["id"]})
             time.sleep(0.7)
+        for n in sorted(have - {num[d] for d in t["depends_on"]}):
+            if n in rnum:  # only edges between managed issues are removed
+                api("DELETE", "repos/%s/issues/%d/dependencies/blocked_by/%d" % (repo, num[t["key"]], reg["issues"][rnum[n]]["id"]))
+                print("  removed dependency %s -> %s" % (t["key"], rnum[n]), flush=True)
+                time.sleep(0.7)
     save_reg(reg)
     print("sync done", flush=True)
 
