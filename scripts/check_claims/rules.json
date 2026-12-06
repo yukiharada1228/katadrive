@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "description": "KataDrive 主張ガイドライン（docs/claims-guideline.md）の語句検査ルール．pattern と condition は Python の re（IGNORECASE）で評価する．kind=forbid は否定・禁止の文脈か例外マーカーがない限り違反，kind=conditional は同じ文に condition が現れなければ違反．",
+  "categories": {
+    "autosar": "AUTOSAR",
+    "asil": "ASIL・機能安全・認証",
+    "wcet": "WCET・リアルタイム性",
+    "production": "量産利用",
+    "effort": "工数削減率"
+  },
+  "negation_cues": [
+    "しない", "しません", "せず", "されない", "使わない", "呼ばない", "書かない", "含めない", "作らない", "名乗らない",
+    "ではない", "ではなく", "ではありません", "でない", "とは限らない", "ものではない", "ことはできない",
+    "禁止", "範囲外", "非目標", "混同しない", "避ける", "虚偽", "誤り", "NG例",
+    "未実証", "未取得", "未達",
+    "別の証拠", "証拠が必要", "審査が必要", "評価が必要",
+    "\\bnot\\b", "\\bnever\\b", "n't\\b", "\\bwithout\\b"
+  ],
+  "negation_headings": [
+    "non-?goals?", "非目標", "禁止", "使わない", "NG例", "anti-?patterns?", "do\\s+not\\s+say"
+  ],
+  "rules": [
+    {
+      "id": "CLM-AUT-01",
+      "category": "autosar",
+      "kind": "forbid",
+      "pattern": "AUTOSAR\\s*(?:に|へ|の)?\\s*(?:完全)?(?:準拠|適合|認証|認定|コンフォーマンス|対応(?!付け|表|関係|方針|範囲))",
+      "message": "AUTOSARへの準拠・適合・対応を主張している",
+      "suggestion": "到達した互換性の証拠レベル（L0〜L4）と未到達のレベルを書く．例: 「L1（自作mock RTE）でRunnable呼び出しを確認．L2以降はBLOCKED」"
+    },
+    {
+      "id": "CLM-AUT-02",
+      "category": "autosar",
+      "kind": "forbid",
+      "pattern": "AUTOSAR[- ]?(?:compliant|compliance|conformant|conformance|certified)|(?:compliant|conformant|certified)\\s+(?:with|to)\\s+AUTOSAR",
+      "message": "AUTOSARへの準拠・適合を英語で主張している",
+      "suggestion": "Write the reached evidence level, e.g. \"evidence level L1 (self-made mock RTE); L2+ BLOCKED\""
+    },
+    {
+      "id": "CLM-AUT-03",
+      "category": "autosar",
+      "kind": "conditional",
+      "pattern": "AUTOSAR\\s*(?:と|との)?\\s*互換(?!性)|AUTOSAR[- ]compatible|compatible\\s+with\\s+AUTOSAR",
+      "condition": "(?<![A-Za-z0-9])L[2-4](?![A-Za-z0-9])",
+      "message": "AUTOSAR互換を証拠レベル（L2〜L4）の併記なしに書いている",
+      "suggestion": "同じ文に証拠レベルを併記する．L0/L1しかない場合は「互換」と書かず，L0/L1で確認した範囲を書く"
+    },
+    {
+      "id": "CLM-ASIL-01",
+      "category": "asil",
+      "kind": "forbid",
+      "pattern": "ASIL\\s*-?\\s*(?:[A-D](?![A-Za-z]))?\\s*(?:に|へ|の|を)?\\s*(?:対応|準拠|適合|適格|達成|取得|認証|認定|compliant|certified|ready|capable)",
+      "message": "ASILへの対応・適合・認証を主張している",
+      "suggestion": "適用範囲，前提，既知の制限，未検証事項を書く．ASILの割当てや適合判断は独立した安全専門家の評価が必要であることを明記する"
+    },
+    {
+      "id": "CLM-ASIL-02",
+      "category": "asil",
+      "kind": "forbid",
+      "pattern": "(?:ISO\\s*26262|IEC\\s*61508|ISO/SAE\\s*21434|(?:Automotive\\s*)?SPICE)\\s*(?:に|へ|の)?\\s*(?:準拠|適合|対応済|認証|認定|compliant|certified|conformant)|(?:compliant|certified|conformant)\\s+(?:with|to)\\s+(?:ISO\\s*26262|IEC\\s*61508|(?:Automotive\\s*)?SPICE)",
+      "message": "機能安全・セキュリティ・プロセス規格への準拠・認証を主張している",
+      "suggestion": "「ISO 26262を参照して適用範囲・前提を整理した」のように参照した事実と範囲を書く．準拠判断は組織と審査の責任であり本OSSは代替しない"
+    },
+    {
+      "id": "CLM-ASIL-03",
+      "category": "asil",
+      "kind": "forbid",
+      "pattern": "安全(?:性)?\\s*(?:を|が|の|も)?\\s*(?:保証|保障|担保)|guarantee[sd]?\\s+(?:functional\\s+)?safety|safety[- ]guaranteed|(?:is|are)\\s+(?:functionally\\s+)?safe\\b",
+      "message": "安全性の保証を主張している",
+      "suggestion": "確認した性質・検証手段・前提・未検証事項を具体的に書く．例: 「Kaniで有限イベント範囲（N=8）の不変条件成立を確認．範囲外は未検証」"
+    },
+    {
+      "id": "CLM-ASIL-04",
+      "category": "asil",
+      "kind": "forbid",
+      "pattern": "(?:安全)?認証(?:取得)?済|認証を(?:取得|受け)(?:済|た|ました)|(?:ツール)?(?:認定|適格性評価)済|safety[- ]certified|tool[- ]qualified|certified\\s+for\\s+(?:safety|production|automotive)",
+      "message": "認証・ツール適格性評価の取得を主張している",
+      "suggestion": "第三者製品の事実を書く場合は，対象製品名・範囲・出典URL・確認日を併記し，例外マーカーで理由を残す．本OSS自体については書かない"
+    },
+    {
+      "id": "CLM-WCET-01",
+      "category": "wcet",
+      "kind": "forbid",
+      "pattern": "(?:WCET|最悪(?:ケース)?実行時間)\\s*(?:を|が|の|も)?\\s*(?:保証|保障|担保|証明済|確定)|guaranteed\\s+WCET|WCET\\s+guarantee|(?:リアルタイム性|実時間性|デッドライン(?:遵守)?)\\s*(?:を|が|の)?\\s*(?:保証|保障|担保)|(?:hard\\s+)?real[- ]time\\s+guarantee",
+      "message": "WCETやリアルタイム性の保証を主張している",
+      "suggestion": "観測最大値とその測定条件（ターゲット・クロック・コンパイラ・フラグ・入力集合・反復回数）を書く．上界が未取得ならその旨を書く"
+    },
+    {
+      "id": "CLM-WCET-02",
+      "category": "wcet",
+      "kind": "conditional",
+      "pattern": "WCET\\s*(?:は|が|=|＝|:|：|of)?\\s*(?:約|最大)?\\s*\\d",
+      "condition": "観測|測定条件|上界|解析ツール|observed|measured|upper\\s+bound",
+      "message": "WCETの数値を，観測値か解析上の上界かの区別なしに書いている",
+      "suggestion": "「観測最大値 12.3µs（測定条件: …）」または「静的解析による上界 …（ツール・版・仮定）」と書き分ける"
+    },
+    {
+      "id": "CLM-PRD-01",
+      "category": "production",
+      "kind": "forbid",
+      "pattern": "量産\\s*(?:車|品)?\\s*(?:利用|採用|適用|投入|搭載|開発)?\\s*(?:可能|可(?![視変搬])|対応|済|実績|品質|レベル|準備完了|向け品質)|production[- ](?:ready|grade|quality|proven)|ready\\s+for\\s+(?:series\\s+)?production",
+      "message": "量産での利用可能性・品質を主張している",
+      "suggestion": "研究開発・仮想ECU・非安全クリティカルな用途向けであること，量産利用は範囲外であることを書く"
+    },
+    {
+      "id": "CLM-PRD-02",
+      "category": "production",
+      "kind": "forbid",
+      "pattern": "実車\\s*(?:で|にて)?\\s*(?:実証|検証|動作確認)済|(?:量産車|実車)\\s*(?:に|へ)\\s*(?:搭載|採用)(?:済|され)|(?:OEM|Tier\\s*1|自動車メーカー)\\s*(?:各社)?\\s*(?:で|に)\\s*(?:採用|導入)(?:済|され|実績)|(?:deployed|used)\\s+in\\s+(?:production|series)\\s+vehicles",
+      "message": "実車・量産車・企業での採用実績を主張している",
+      "suggestion": "実績がある場合も対象・範囲・出典を書き，レビューで確認する．ない場合は書かない"
+    },
+    {
+      "id": "CLM-EFF-01",
+      "category": "effort",
+      "kind": "conditional",
+      "pattern": "\\d+(?:\\.\\d+)?\\s*[%％]\\s*(?:以上|程度|超|も|近く)?\\s*(?:の)?\\s*(?:工数|コスト|時間|作業(?:量|時間)?|期間)?\\s*(?:を|が)?\\s*(?:削減|短縮|低減|減少|改善|効率化|向上)|(?:工数|コスト|作業(?:量|時間)?|開発期間|時間)\\s*(?:を|が)?\\s*(?:約|最大|平均)?\\s*\\d+(?:\\.\\d+)?\\s*[%％]\\s*(?:以上|程度)?\\s*(?:削減|短縮|低減|減)|(?:reduc|cut|sav|lower)\\w*\\s+(?:\\w+\\s+){0,4}by\\s+\\d+(?:\\.\\d+)?\\s*%|\\d+(?:\\.\\d+)?\\s*%\\s+(?:less|fewer|faster|reduction|savings?|lower)",
+      "condition": "探索目標|暫定目標|研究目標|目標値|仮説|事前登録|成功基準|実績ではない|ケーススタディ|exploratory\\s+target|hypothes[ie]s|pre-?registered|case\\s+study",
+      "message": "工数・コストの削減率を，目標・仮説か事前登録実験の実測かを示さずに書いている",
+      "suggestion": "目標なら「探索目標」「仮説」と明記する．実測なら事前登録した実験の条件・対象・人数と「小規模ケーススタディ」である旨を同じ文に書く"
+    },
+    {
+      "id": "CLM-EFF-02",
+      "category": "effort",
+      "kind": "conditional",
+      "pattern": "\\d+(?:\\.\\d+)?\\s*倍\\s*(?:速|高速|の(?:生産性|効率|速度|開発速度)|効率)|(?:工数|コスト|作業(?:量|時間)?)\\s*(?:を|が)?\\s*(?:半減|激減|大幅(?:に)?\\s*(?:削減|短縮|低減))|(?:dramatically|drastically|significantly)\\s+(?:reduc|cut|lower)\\w*|\\d+\\s*x\\s+(?:faster|productivity)",
+      "condition": "探索目標|暫定目標|研究目標|仮説|事前登録|成功基準|実績ではない|ケーススタディ|exploratory\\s+target|hypothes[ie]s|pre-?registered|case\\s+study",
+      "message": "倍率や「大幅削減」など定量の裏付けがない効果を書いている",
+      "suggestion": "測定した指標・条件・実測値を書くか，仮説・目標として書く"
+    }
+  ]
+}
