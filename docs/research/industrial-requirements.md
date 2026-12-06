@@ -178,15 +178,27 @@ ISO/SAE 21434（脅威分析・依存管理・脆弱性対応）は本Issueの�
 
 ## 4. AUTOSAR環境の入手条件
 
+状態: E03-03の調査結果（確認日 2026-12-07）．公開情報だけに基づく．ベンダー・AUTOSAR事務局への問い合わせと購入はしていない．詳細（レベル別の必要資産・入手経路・BLOCKED条件，代替実証案，問い合わせ先と質問，E18-04の着手条件）と出典は `docs/integration/autosar-access-plan.md` に置く．要求ID: INT-04，AUT-01，AUT-03，AG-03．
+
 | 項目 | 現状 | 根拠 |
 |---|---|---|
-| AUTOSAR公開資料の商用利用 | 商用利用（commercial exploitation）にはパートナーシップの申請を求めている | 確認 |
-| パートナーシップの種別 | 年会費と人的貢献が種別により異なる．Associate Partner [Light] は会費なしだが，商用利用できる範囲が限定される | 確認 |
+| AUTOSAR公開資料の商用利用 | 商用利用（commercial exploitation）にはパートナーシップの申請を求めている．FAQは企業単位で記述しており，個人運営のOSSが申請できるかは未確認 | 確認（公式ページ要約） |
+| パートナーシップの種別と費用 | 年間管理費は Premium Partner Plus 90,000ユーロ，Premium 31,000ユーロ，Development 10,000ユーロ，Associate 21,000ユーロ，Subscriber 3,000ユーロ，Associate Partner [Light] と Attendee は無料．人的貢献は区分により0〜5 FTE＋1 | 確認（公式ページ要約） |
+| Associate Partner [Light] の範囲 | 利用できるのはバス・プロトコル関連の文書10件と1つの用途に限られ，RTE・BSW・OSの仕様は含まれない．KataDriveのRTE統合には使えない（推測） | 確認（Cross Reference 1.1.1のPDF） |
 | 実装のオープン化 | AUTOSARのスコープ文書に，Adaptiveの実装をオープンなライセンスで利用可能にする目標の記述がある．Classicについては未確認 | 二次情報 |
-| RTE生成ツール・仮想ECU | 商用製品．評価・学術ライセンスの有無は未調査 | 未確認 |
+| RTE生成ツールの評価版 | Elektrobit EB tresos は「無償・非商用」の評価パッケージを承認制で提供．Vector は MICROSAR Classic の評価バンドルをフォームで申請させる．ETAS・dSPACEの評価版は公開情報で確認できず．RTE生成の有無，申請資格，結果の公開可否は全て未確認．アカデミックライセンスは dSPACE の大学向けキット等に限られ，大学に属さないKataDriveは対象外と推測 | 確認（公式ページ要約），一部検索要約のみ |
+| 仮想ECU | Synopsys Silver（無償トライアルの記載あり），Vector vVIRTUALtarget，dSPACE VEOS．EBの評価パッケージに Silver・VEOS 向け版がある | ベンダー発表，公式ページ要約 |
 | AUTOSARを含まないOSSスタック | Eclipse OpenBSWはAUTOSARのBSW/RTEをライセンス上の理由で対象外としている | 確認 |
 
-含意: 証拠レベルL2（ベンダーRTE生成コードとのビルド）以降は，現在の体制では到達できない可能性が高い．その場合は未実証と明記し，L0（Cハーネス）とL1（自作mock RTE）の成果だけを公開する．L0/L1をAUTOSAR準拠と呼ばない．入手条件の調査はE03-03でM0から始める．
+到達見込み（2026-12-07）:
+
+| レベル | 到達見込み | 主な理由 |
+|---|---|---|
+| L2 | 不明 | 評価版の経路はあるが，申請資格・RTE生成の有無・結果の公開可否が未確認 |
+| L3 | 不明 | 仮想ECU・評価ボードの候補はあるが，L2が前提 |
+| L4 | 不明 | 独立レビューに協力する企業の候補がない |
+
+含意: E18-04（L2）は，`autosar-access-plan.md` §7 の着手条件（問い合わせの承認と回答，RTE生成を含む許諾，結果の公開範囲など）が満たされるまでBLOCKEDとする．その間は未実証と明記し，L0（Cハーネス）とL1（自作mock RTE）の成果と，代替実証（OSEK風OSSのTrampoline上での実行等．AUTOSAR互換の証拠ではない）だけを公開する．L0/L1をAUTOSAR準拠と呼ばない．
 
 ## 5. 現時点で採用の障害と考えられるもの
 
