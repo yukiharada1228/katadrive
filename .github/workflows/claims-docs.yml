@@ -1,0 +1,22 @@
+# 公開文書（README・docs・リリースノート・Issueテンプレート）の禁止表現を検査する．
+# 規則と例外の申請方法: docs/claims-guideline.md
+name: claims-docs
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  claims-docs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check claims in public documents
+        run: python3 scripts/check_claims/check_claims.py --show-exempt
