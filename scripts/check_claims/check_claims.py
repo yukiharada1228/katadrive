@@ -86,7 +86,10 @@ class Finding:
 @dataclass
 class Config:
     rules: List[Rule]
+    # 同じ文のどこにあっても否定・禁止の文脈とみなす語（「非目標」「NG例」，表の「| 禁止 |」，英語の not 等）
     negation: "re.Pattern[str]"
+    # 同じ文の一致箇所より後にあるときだけ否定・禁止の文脈とみなす語（「しない」「せず」「誤り」「未達」等）
+    negation_after: Optional["re.Pattern[str]"] = None
     # 見出しがこれに一致する節（Non-goals 等）の中は否定・禁止の文脈とみなす
     negation_heading: Optional["re.Pattern[str]"] = None
     categories: Dict[str, str] = field(default_factory=dict)
@@ -135,13 +138,16 @@ def load_config(path: str = DEFAULT_RULES, exceptions: Optional[str] = None) -> 
             condition=re.compile(r["condition"], re.IGNORECASE) if r.get("condition") else None,
         ))
     negation = re.compile("|".join(f"(?:{c})" for c in data["negation_cues"]), re.IGNORECASE)
+    after = data.get("negation_cues_after", [])
+    negation_after = re.compile("|".join(f"(?:{c})" for c in after), re.IGNORECASE) if after else None
     heads = data.get("negation_headings", [])
     negation_heading = re.compile("|".join(f"(?:{h})" for h in heads), re.IGNORECASE) if heads else None
     exc = load_exceptions(exceptions)
     for i, e in enumerate(exc):
         if e["rule"] not in seen:
             raise ConfigError(f"exceptions[{i}]: 未知の規則ID {e['rule']}")
-    return Config(rules=rules, negation=negation, negation_heading=negation_heading,
+    return Config(rules=rules, negation=negation, negation_after=negation_after,
+                  negation_heading=negation_heading,
                   categories=categories, exceptions=exc)
 
 
@@ -231,7 +237,8 @@ def check_text(text: str, source: str, cfg: Config) -> Tuple[List[Finding], List
                     exempt = f"例外ファイル: {exc['reason']}"
                 elif rule.kind == "conditional" and rule.condition.search(sentence):
                     exempt = "条件つき表現の条件を満たす"
-                elif cfg.negation.search(sentence):
+                elif cfg.negation.search(sentence) or (
+                        cfg.negation_after is not None and cfg.negation_after.search(scan, m.end(), e)):
                     exempt = "否定・禁止の文脈"
                 elif neg_section is not None and not hm:
                     exempt = f"否定・禁止の節（見出し「{neg_section[1]}」）"

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "KataDrive 主張ガイドライン（docs/claims-guideline.md）の語句検査ルール．pattern と condition は Python の re（IGNORECASE）で評価する．kind=forbid は否定・禁止の文脈か例外マーカーがない限り違反，kind=conditional は同じ文に condition が現れなければ違反．",
+  "description": "KataDrive 主張ガイドライン（docs/claims-guideline.md）の語句検査ルール．pattern と condition は Python の re（IGNORECASE）で評価する．kind=forbid は否定・禁止の文脈か例外マーカーがない限り違反，kind=conditional は同じ文に condition が現れなければ違反．否定・禁止の文脈は，negation_cues が同じ文のどこかにあるか，negation_cues_after が同じ文の一致箇所より後にあるときとする．",
   "categories": {
     "autosar": "AUTOSAR",
     "asil": "ASIL・機能安全・認証",
@@ -9,30 +9,69 @@
     "effort": "工数削減率"
   },
   "negation_cues": [
-    "しない", "しません", "せず", "されない", "使わない", "呼ばない", "書かない", "含めない", "作らない", "名乗らない",
-    "ではない", "ではなく", "ではありません", "でない", "とは限らない", "ものではない", "ことはできない",
-    "禁止", "範囲外", "非目標", "混同しない", "避ける", "虚偽", "誤り", "NG例",
-    "未実証", "未取得", "未達",
-    "別の証拠", "証拠が必要", "審査が必要", "評価が必要",
-    "\\bnot\\b", "\\bnever\\b", "n't\\b", "\\bwithout\\b"
+    "禁止\\s*[|:：]",
+    "非目標",
+    "NG例",
+    "\\bnot\\b",
+    "\\bnever\\b",
+    "n't\\b",
+    "\\bwithout\\b"
+  ],
+  "negation_cues_after": [
+    "しない",
+    "しません",
+    "せず",
+    "されない",
+    "使わない",
+    "呼ばない",
+    "書かない",
+    "含めない",
+    "作らない",
+    "名乗らない",
+    "ではない",
+    "ではなく",
+    "ではありません",
+    "でない",
+    "とは限らない",
+    "ものではない",
+    "ことはできない",
+    "禁止",
+    "範囲外",
+    "混同しない",
+    "避ける",
+    "虚偽",
+    "誤り",
+    "未実証",
+    "未取得",
+    "未達",
+    "別の証拠",
+    "証拠が必要",
+    "審査が必要",
+    "評価が必要"
   ],
   "negation_headings": [
-    "non-?goals?", "非目標", "禁止", "使わない", "NG例", "anti-?patterns?", "do\\s+not\\s+say"
+    "non-?goals?",
+    "非目標",
+    "禁止",
+    "使わない",
+    "NG例",
+    "anti-?patterns?",
+    "do\\s+not\\s+say"
   ],
   "rules": [
     {
       "id": "CLM-AUT-01",
       "category": "autosar",
       "kind": "forbid",
-      "pattern": "AUTOSAR\\s*(?:に|へ|の)?\\s*(?:完全)?(?:準拠|適合|認証|認定|コンフォーマンス|対応(?!付け|表|関係|方針|範囲))",
-      "message": "AUTOSARへの準拠・適合・対応を主張している",
+      "pattern": "AUTOSAR(?:[\\s\\-]*(?:[A-Za-z0-9][A-Za-z0-9.\\-]*|クラシック|アダプティブ|プラットフォーム|リリース|の?(?:規格|仕様|標準))){0,4}?\\s*(?:に|へ|の)?\\s*(?:完全)?(?:準拠|適合|認証|認定|コンフォーマンス|対応(?!付け|表|関係|方針|範囲))",
+      "message": "AUTOSARへの準拠・適合・対応を主張している（「AUTOSAR Classic準拠」のようにプラットフォーム名・版を挟む場合を含む）",
       "suggestion": "到達した互換性の証拠レベル（L0〜L4）と未到達のレベルを書く．例: 「L1（自作mock RTE）でRunnable呼び出しを確認．L2以降はBLOCKED」"
     },
     {
       "id": "CLM-AUT-02",
       "category": "autosar",
       "kind": "forbid",
-      "pattern": "AUTOSAR[- ]?(?:compliant|compliance|conformant|conformance|certified)|(?:compliant|conformant|certified)\\s+(?:with|to)\\s+AUTOSAR",
+      "pattern": "AUTOSAR(?:[\\s\\-]+(?:Classic|Adaptive|Platform|Foundation|CP|AP|R?\\d+(?:[-.]\\d+)*|Release\\s+\\d+(?:[-.]\\d+)*)(?![A-Za-z0-9]))*[- ]?(?:compliant|compliance|conformant|conformance|certified)|(?:compliant|conformant|certified)\\s+(?:with|to)\\s+AUTOSAR",
       "message": "AUTOSARへの準拠・適合を英語で主張している",
       "suggestion": "Write the reached evidence level, e.g. \"evidence level L1 (self-made mock RTE); L2+ BLOCKED\""
     },
@@ -40,7 +79,7 @@
       "id": "CLM-AUT-03",
       "category": "autosar",
       "kind": "conditional",
-      "pattern": "AUTOSAR\\s*(?:と|との)?\\s*互換(?!性)|AUTOSAR[- ]compatible|compatible\\s+with\\s+AUTOSAR",
+      "pattern": "AUTOSAR(?:[\\s\\-]*(?:[A-Za-z0-9][A-Za-z0-9.\\-]*|クラシック|アダプティブ|プラットフォーム|リリース|の?(?:規格|仕様|標準))){0,4}?\\s*(?:と|との)?\\s*互換(?!性)|AUTOSAR(?:[\\s\\-]+(?:Classic|Adaptive|Platform|Foundation|CP|AP|R?\\d+(?:[-.]\\d+)*|Release\\s+\\d+(?:[-.]\\d+)*)(?![A-Za-z0-9]))*[- ]compatible|compatible\\s+with\\s+AUTOSAR",
       "condition": "(?<![A-Za-z0-9])L[2-4](?![A-Za-z0-9])",
       "message": "AUTOSAR互換を証拠レベル（L2〜L4）の併記なしに書いている",
       "suggestion": "同じ文に証拠レベルを併記する．L0/L1しかない場合は「互換」と書かず，L0/L1で確認した範囲を書く"

@@ -6,6 +6,7 @@
 ## v9.9.9
 
 - C shimがAUTOSAR準拠になりました．
+- 生成するRTEはAUTOSAR Classic Platform準拠です．
 - ドメインコアはASIL D対応です．型システムにより安全性を保証します．
 - 遷移関数のWCETを保証します．
 - 本リリースは量産利用可です．

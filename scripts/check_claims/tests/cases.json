@@ -36,7 +36,17 @@
     {"text": "KataDrive reduces integration effort by 35%.", "expect": ["CLM-EFF-01"]},
     {"text": "レビュー工数を大幅に削減します．", "expect": ["CLM-EFF-02"]},
     {"text": "従来比で3倍速の開発ができる．", "expect": ["CLM-EFF-02"]},
-    {"text": "It dramatically reduces review effort.", "expect": ["CLM-EFF-02"]}
+    {"text": "It dramatically reduces review effort.", "expect": ["CLM-EFF-02"]},
+    {"text": "KataDriveはAUTOSAR Classic準拠である．", "expect": ["CLM-AUT-01"]},
+    {"text": "AUTOSAR R22-11に準拠したRTEを生成する．", "expect": ["CLM-AUT-01"]},
+    {"text": "生成コードはAUTOSARの仕様に準拠している．", "expect": ["CLM-AUT-01"]},
+    {"text": "AUTOSAR Classic Platform 4.4対応のC shimを提供する．", "expect": ["CLM-AUT-01"]},
+    {"text": "C shimはAUTOSAR Adaptive互換である．", "expect": ["CLM-AUT-03"]},
+    {"text": "The shim is AUTOSAR Classic compliant.", "expect": ["CLM-AUT-02"]},
+    {"text": "設定せずにAUTOSAR準拠を実現する．", "expect": ["CLM-AUT-01"]},
+    {"text": "既存の誤りを修正し，AUTOSAR準拠を達成した．", "expect": ["CLM-AUT-01"]},
+    {"text": "未達だった課題を解決し，ISO 26262に準拠した．", "expect": ["CLM-ASIL-02"]},
+    {"text": "禁止事項を守ることで安全性を保証する．", "expect": ["CLM-ASIL-03"]}
   ],
   "positive": [
     {"text": "L0/L1をAUTOSAR準拠と呼ばない．"},
@@ -58,7 +68,13 @@
     {"text": "This is not production-ready and must not be used in vehicles."},
     {"text": "Rustの型だけで実時間制約が保証されるとは主張しない．"},
     {"text": "AUTOSARへの対応付けは今後の課題である．"},
-    {"text": "量産車への投入は初期範囲外とする．"}
+    {"text": "量産車への投入は初期範囲外とする．"},
+    {"text": "C shimをAUTOSAR Classic準拠と呼ばない．"},
+    {"text": "AUTOSAR準拠を主張せず，到達した証拠レベルを書く．"},
+    {"text": "L1の結果を「AUTOSAR準拠」と書くのは誤り．"},
+    {"text": "AUTOSAR準拠は未達であり，L2以降はBLOCKEDである．"},
+    {"text": "| CLM-AUT-01 | AUTOSAR | 禁止 | AUTOSARへの準拠 |"},
+    {"text": "AUTOSAR R22-11の対応表を作る．"}
   ],
   "marker_errors": [
     {"text": "<!-- claims-allow: CLM-AUT-01 -->\nAUTOSAR準拠である．", "note": "理由がない"},
