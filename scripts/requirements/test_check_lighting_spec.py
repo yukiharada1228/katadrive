@@ -70,6 +70,22 @@ class CheckLightingSpecTest(unittest.TestCase):
         self.assert_fails("Rust の数値型名", doc=DOC + "\n輝度は u8 で表す．\n")
         self.assert_fails("C の型名", doc=DOC + "\n輝度は uint8_t で表す．\n")
         self.assert_fails("Rust の型名", csv_text=CSV + "T-999,OFF,RESET,9,ALWAYS,IGNORED,OFF,-,NO_CHANGE,NOT_IN_FAULT,Option\n")
+        for word in ("int x", "float y", "double z", "long n", "short s", "const c", "static v"):
+            with self.subTest(word=word):
+                self.assert_fails("C の型名", doc=DOC + f"\n輝度は {word} で表す．\n")
+        for word in ("&str", "Self"):
+            with self.subTest(word=word):
+                self.assert_fails("Rust の型名", doc=DOC + f"\n型は{word}とする．\n")
+
+    def test_forbidden_word_adjacent_to_japanese_fails(self) -> None:
+        self.assert_fails("コード片の記法", doc=DOC + "\n指令がなければNULLを返す．\n")
+        self.assert_fails("C の型名", doc=DOC + "\n輝度はintで表す．\n")
+
+    def test_fault_automatic_command_fails(self) -> None:
+        csv_text = CSV.replace("T-058,FAULT,INPUT_TIMEOUT,1,ALWAYS,SAFE_SIDE,FAULT,最終環境光:=未受信,NO_CHANGE",
+                               "T-058,FAULT,INPUT_TIMEOUT,1,ALWAYS,SAFE_SIDE,FAULT,最終環境光:=未受信,CMD(0)")
+        self.assertNotEqual(csv_text, CSV)
+        self.assert_fails("FAULT 中に指令を出せるのは REQ_OFF のみ", csv_text=csv_text)
 
     def test_code_block_fails(self) -> None:
         self.assert_fails("コードブロック", doc=DOC + "\n```rust\nlet x = 1;\n```\n")

@@ -6,7 +6,8 @@
   2. 各組の priority が1からの連番で，条件が完結している
      （1行なら ALWAYS，複数行なら最後だけ OTHERWISE，途中に ALWAYS/OTHERWISE がない）
   3. 列の値（条件・判断種別・次状態・理由コード・要求ID・指令）が仕様書で定義済み
-  4. ERROR・REJECTED・IGNORED の行は状態を変えず，指令を出さない
+  4. ERROR・REJECTED・IGNORED の行は状態を変えず，指令を出さない．
+     FAULT の行で指令（CMD）を持つのは REQ_OFF の行のみ
   5. 理由コードと判断種別の組が仕様書の理由コード表と一致する
   6. 仕様書の各要求IDに検証方法があり，ID が重複しない．LGT-001〜005 は遷移表から参照される
   7. 仕様書と遷移表に Rust・C のコード片や言語固有の型名が含まれない
@@ -33,18 +34,25 @@ COLUMNS = [
 ]
 DECISIONS = {"ACCEPTED", "SAFE_SIDE", "REJECTED", "IGNORED", "ERROR"}
 NON_MUTATING = {"REJECTED", "IGNORED", "ERROR"}
-COMMAND_RE = re.compile(r"^(NO_CHANGE|CMD\((0|要求輝度|自動輝度)\))$")
+COMMAND_RE = re.compile(r"^(NO_CHANGE|CMD\((0|要求輝度|自動輝度|目標出力)\))$")
+# FAULT 中に指令（CMD）を持ってよいイベント．再消灯は明示的な要求でのみ行う（LGT-003.4）．
+FAULT_COMMAND_EVENTS = {"REQ_OFF"}
 ROW_ID_RE = re.compile(r"^T-\d{3}$")
 REQ_ID_RE = re.compile(r"^(LGT-\d{3}|DDD-\d{2})\.\d+$")
 TRACED_PARENTS = ["LGT-001", "LGT-002", "LGT-003", "LGT-004", "LGT-005"]
 
 # 言語固有の型名・キーワード・コード片（大文字小文字を区別し，ASCII の語境界で照合する）．
+# 語境界は ASCII の英数字と '_' のみで判定する．和文字に隣接していても検出する（例:「NULLを返す」）．
+_B = r"(?<![A-Za-z0-9_])"
+_E = r"(?![A-Za-z0-9_])"
 FORBIDDEN_PATTERNS = [
-    (r"(?<![A-Za-z0-9_])(u8|u16|u32|u64|u128|usize|i8|i16|i32|i64|i128|isize|f32|f64)(?![A-Za-z0-9_])", "Rust の数値型名"),
-    (r"(?<![A-Za-z0-9_])(u?int(8|16|32|64)_t|size_t|uintptr_t|bool|char|unsigned|signed|typedef|struct|union|enum|void)(?![A-Za-z0-9_])", "C の型名・キーワード"),
-    (r"(?<![A-Za-z0-9_])(Option|Result|Some|None|Ok|Err|Vec|Box|String|TryFrom|From|Into|impl|fn|pub|let|mut|match|trait|unsafe|extern|crate|mod|unwrap|expect|panic)(?![A-Za-z0-9_])", "Rust の型名・キーワード"),
-    (r"repr\(C\)|#\[|#include|::|(?<!-)->|&mut|\bNULL\b|nullptr", "コード片の記法"),
-    (r"```\s*(rust|rs|c|cpp|c\+\+|h)\b", "Rust・C のコードブロック"),
+    (_B + r"(u8|u16|u32|u64|u128|usize|i8|i16|i32|i64|i128|isize|f32|f64)" + _E, "Rust の数値型名"),
+    (_B + r"(u?int(8|16|32|64)_t|size_t|uintptr_t|bool|char|int|float|double|long|short|const|static"
+     r"|unsigned|signed|typedef|struct|union|enum|void)" + _E, "C の型名・キーワード"),
+    (_B + r"(Option|Result|Some|None|Ok|Err|Vec|Box|String|str|Self|TryFrom|From|Into|impl|fn|pub|let|mut"
+     r"|match|trait|unsafe|extern|crate|mod|unwrap|expect|panic)" + _E, "Rust の型名・キーワード"),
+    (r"repr\(C\)|#\[|#include|::|(?<!-)->|&mut|" + _B + r"(NULL|nullptr)" + _E, "コード片の記法"),
+    (r"```\s*(rust|rs|c|cpp|c\+\+|h)" + _E, "Rust・C のコードブロック"),
 ]
 
 
@@ -162,6 +170,8 @@ def check(doc_path: Path, csv_path: Path) -> tuple[list[str], dict]:
         if r["decision"] in NON_MUTATING:
             if r["next_state"] != r["state"] or r["updates"] != "-" or r["command"] != "NO_CHANGE":
                 errors.append(f"{where}: {r['decision']} の行は状態・指令を変えてはならない")
+        if r["state"] == "FAULT" and r["command"] != "NO_CHANGE" and r["event"] not in FAULT_COMMAND_EVENTS:
+            errors.append(f"{where}: FAULT 中に指令を出せるのは REQ_OFF のみ（自動の再消灯は禁止）")
         try:
             prio = int(r["priority"])
         except ValueError:
