@@ -11202,5 +11202,9 @@
    ],
    "references": []
   }
- ]
+ ],
+ "operational_labels": [
+  "ci:unverified"
+ ],
+ "operational_labels_note": "実行中に付ける運用ラベル．計画の一部ではないため，plan.py verify は照合から除外し，sync は外さない．ci:unverified = 受入条件のCI検査をローカル実行でのみ確認（GitHub Actionsのランナー未割当のため．2026-12-07）"
 }
