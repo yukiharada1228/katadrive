@@ -1,0 +1,14 @@
+[deps] python3 scripts/deps/check_deps.py
+check_deps: root=<tmp>/ac1-std locked=True today=2026-12-07
+ERROR DR-05 kd-lighting-domain: `extern crate std/alloc`: extern crate std; [examples/cabin-lighting/domain/src/lib.rs:39]
+ERROR DR-05 kd-lighting-domain: `Instant`: pub fn now() -> std::time::Instant { [examples/cabin-lighting/domain/src/lib.rs:41]
+ERROR DR-05 kd-lighting-domain: `std::`: pub fn now() -> std::time::Instant { [examples/cabin-lighting/domain/src/lib.rs:41]
+ERROR DR-05 kd-lighting-domain: `Instant`: std::time::Instant::now() [examples/cabin-lighting/domain/src/lib.rs:42]
+ERROR DR-05 kd-lighting-domain: `std::`: std::time::Instant::now() [examples/cabin-lighting/domain/src/lib.rs:42]
+check_deps: errors=5 config_errors=0 excepted=0 warnings=0 rules=DR-05
+check_deps: failed
+
+| check | result | log |
+|---|---|---|
+| deps | failed | target/ci-logs/deps.log |
+exit_code: 1

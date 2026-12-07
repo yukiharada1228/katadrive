@@ -96,7 +96,7 @@ ADRの記載からの解釈・変更（いずれも推測ではなく本Issueで
 
 ADR-0004の仮定「Clippyの `disallowed_methods` 等をcrateごとに設定できる」を確かめ，語句の照合の補助として採用した．
 
-- 事実（2026-12-07，ローカルで確認）: `examples/cabin-lighting/domain/clippy.toml` に `disallowed-types`（`core::cell::UnsafeCell`，`std::time::Instant`）と `disallowed-macros`（`std::println`）を置き，ドメインに `use core::cell as c;` と `c::UnsafeCell`，`std::println!`，`std::time::Instant::now()` を書いたコピーで `cargo clippy -p kd-lighting-domain -p kd-lighting-app` を実行すると，ドメインで4件の警告が出た（別名 `c::UnsafeCell` も検出）．同じ型を使った `kd-lighting-app`（`clippy.toml` なし）では警告が出なかった．つまり設定はそのcrateのディレクトリにだけ効く．環境: cargo 1.97.1，Clippy（同ツールチェーン付属），macOS arm64．
+- 事実（2026-12-07，ローカルで確認）: 本Issueで置いた `examples/cabin-lighting/domain/clippy.toml` のまま，ドメインに `use core::cell as c;` と `c::UnsafeCell`，`std::println!`，`std::time::Instant::now()` を書き，applicationに `core::cell::UnsafeCell` を書いて（applicationの `clippy.toml` は削除して）`cargo clippy -p kd-lighting-domain -p kd-lighting-app --locked` を実行すると，ドメインだけで5件の警告が出た（別名 `c::UnsafeCell` も検出）．applicationでは警告が出なかった．つまり設定はそのcrateのディレクトリにだけ効く．手順は `evidence/test/2026-12-08-e09-03-dependency-rules/clippy-probe.sh`，出力は同 `logs/clippy-probe.out`．環境: cargo 1.97.1，clippy 0.1.97，macOS 26.5（arm64）．
 - 事実: `no_std` のcrateの `clippy.toml` に `std::` のパスを書いても，現在のコードでは警告・エラーは出なかった（`cargo clippy --workspace --all-targets --locked -- -D warnings` が成功）．
 - 採用: `examples/cabin-lighting/domain/clippy.toml` と `examples/cabin-lighting/app/clippy.toml`（同じ内容）に，`UnsafeCell`・原子型，`std::time::Instant`・`SystemTime`，`Instant::now` 等の関数，`print!` 系のマクロを置いた．CIの `clippy` 検査（`-D warnings`）で違反が失敗になる．
 - 制限: Clippyの設定は語句の照合（DR-05）を置き換えない．`clippy.toml` の削除・変更は検査では検出しないため，レビューで確認する．新しい内側の層のcrateを作るときは同じ `clippy.toml` を置く．

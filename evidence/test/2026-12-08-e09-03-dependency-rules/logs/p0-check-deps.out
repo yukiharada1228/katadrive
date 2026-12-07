@@ -1,0 +1,9 @@
+[deps] python3 scripts/deps/check_deps.py
+check_deps: root=<repo> locked=True today=2026-12-07
+check_deps: errors=0 config_errors=0 excepted=0 warnings=0 rules=-
+check_deps: passed
+
+| check | result | log |
+|---|---|---|
+| deps | passed | target/ci-logs/deps.log |
+exit_code: 0

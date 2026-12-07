@@ -1,0 +1,12 @@
+warning: use of a disallowed type `core::cell::UnsafeCell`
+  --> examples/cabin-lighting/domain/src/lib.rs:41:19
+warning: use of a disallowed macro `std::println`
+  --> examples/cabin-lighting/domain/src/lib.rs:41:39
+warning: use of a disallowed method `std::time::Instant::now`
+  --> examples/cabin-lighting/domain/src/lib.rs:41:68
+warning: use of a disallowed type `std::time::Instant`
+  --> examples/cabin-lighting/domain/src/lib.rs:41:68
+warning: use of a disallowed type `core::cell::UnsafeCell`
+  --> examples/cabin-lighting/domain/src/lib.rs:41:95
+warning: `kd-lighting-domain` (lib) generated 5 warnings
+exit_code: 0

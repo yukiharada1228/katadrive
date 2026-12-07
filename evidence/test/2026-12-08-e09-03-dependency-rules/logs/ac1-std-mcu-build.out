@@ -1,0 +1,12 @@
+   Compiling kd-lighting-domain v0.0.0 (<tmp>/ac1-std/examples/cabin-lighting/domain)
+error[E0463]: can't find crate for `std`
+  --> examples/cabin-lighting/domain/src/lib.rs:39:1
+   |
+39 | extern crate std;
+   | ^^^^^^^^^^^^^^^^^ can't find crate
+   |
+   = note: the `thumbv7em-none-eabihf` target may not support the standard library
+
+For more information about this error, try `rustc --explain E0463`.
+error: could not compile `kd-lighting-domain` (lib) due to 1 previous error
+exit_code: 101
