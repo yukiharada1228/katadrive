@@ -185,7 +185,7 @@ impl TryFrom<u8> for OnBrightness {
     fn try_from(raw: u8) -> Result<Self, Self::Error> {
         match NonZeroU8::new(raw) {
             Some(n) if raw <= Brightness::MAX_PERCENT => Ok(Self(n)),
-            _ => Err(OutOfRange),
+            Some(_) | None => Err(OutOfRange),
         }
     }
 }

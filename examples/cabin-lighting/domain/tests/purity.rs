@@ -125,17 +125,12 @@ fn rt_01_no_loops_or_recursion() {
     }
 }
 
-/// CORE-03: no wildcard arm `_ =>` in the domain sources (the lints in
-/// `Cargo.toml` deny them for enums; this also catches other matches).
+/// CORE-03: no wildcard arm `_ =>` in any domain source (the lints in
+/// `Cargo.toml` deny them for enums; this text check also covers matches the
+/// lints skip, such as a `_` arm after a guarded arm).
 #[test]
 fn core_03_no_wildcard_arms() {
-    for f in [
-        "decide.rs",
-        "decision.rs",
-        "state.rs",
-        "mode.rs",
-        "command.rs",
-    ] {
+    for f in SOURCES {
         let text = src(f);
         assert!(!text.contains("_ =>"), "{f} has a wildcard arm");
     }
