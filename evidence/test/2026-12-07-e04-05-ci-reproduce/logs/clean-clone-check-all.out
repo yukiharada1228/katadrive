@@ -1,0 +1,95 @@
+[fmt] cargo fmt --all --check
+[clippy] cargo clippy --workspace --all-targets --locked -- -D warnings
+    Checking kd-lighting-app v0.0.0 (<clone>/examples/cabin-lighting/app)
+    Checking kd-harness v0.0.0 (<clone>/tools/harness)
+    Checking kd-graph v0.0.0 (<clone>/tools/graph)
+    Checking kd-lighting-host v0.0.0 (<clone>/examples/cabin-lighting/host)
+    Checking kd-lighting-domain v0.0.0 (<clone>/examples/cabin-lighting/domain)
+    Checking kd-impact v0.0.0 (<clone>/tools/impact)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.42s
+[test] cargo test --workspace --locked
+   Compiling kd-harness v0.0.0 (<clone>/tools/harness)
+   Compiling kd-lighting-app v0.0.0 (<clone>/examples/cabin-lighting/app)
+   Compiling kd-impact v0.0.0 (<clone>/tools/impact)
+   Compiling kd-lighting-domain v0.0.0 (<clone>/examples/cabin-lighting/domain)
+   Compiling kd-graph v0.0.0 (<clone>/tools/graph)
+   Compiling kd-lighting-host v0.0.0 (<clone>/examples/cabin-lighting/host)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.40s
+     Running unittests src/lib.rs (target/debug/deps/kd_graph-4ee6f8e002b62d1a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/kd_harness-972522a28582c0ed)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/kd_impact-2940e04809068233)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/kd_lighting_app-a8d283f2773abad6)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/kd_lighting_domain-a87d98816266fe6c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/kd_lighting_host-bd8c7289e80ca8be)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests kd_graph
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests kd_harness
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests kd_impact
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests kd_lighting_app
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests kd_lighting_domain
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[c-harness] make -C tools/harness/c CC=gcc test
+mkdir -p ../../../target/c-harness
+gcc -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Werror -o ../../../target/c-harness/harness_selftest src/harness_selftest.c
+../../../target/c-harness/harness_selftest
+harness_selftest: ok (C 201112)
+
+| check | result | log |
+|---|---|---|
+| fmt | passed | target/ci-logs/fmt.log |
+| clippy | passed | target/ci-logs/clippy.log |
+| test | passed | target/ci-logs/test.log |
+| c-harness | passed | target/ci-logs/c-harness.log |

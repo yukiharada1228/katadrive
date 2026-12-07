@@ -1,0 +1,17 @@
+== check: clippy
+== command: cargo clippy --workspace --all-targets --locked -- -D warnings
+== commit: e8ab5cbe9809a58bd69ecc8999a671728988c02d
+== date: 2026-12-07T09:01:30Z
+== os: Darwin arm64
+== tool versions:
+rustc 1.97.1 (8bab26f4f 2026-07-14)
+cargo 1.97.1 (c980f4866 2026-06-30)
+clippy 0.1.97 (8bab26f4f6 2026-07-14)
+    Checking kd-lighting-app v0.0.0 (<clone>/examples/cabin-lighting/app)
+    Checking kd-harness v0.0.0 (<clone>/tools/harness)
+    Checking kd-graph v0.0.0 (<clone>/tools/graph)
+    Checking kd-lighting-host v0.0.0 (<clone>/examples/cabin-lighting/host)
+    Checking kd-lighting-domain v0.0.0 (<clone>/examples/cabin-lighting/domain)
+    Checking kd-impact v0.0.0 (<clone>/tools/impact)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.42s
+== exit_code: 0

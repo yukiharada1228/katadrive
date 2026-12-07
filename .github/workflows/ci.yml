@@ -1,0 +1,71 @@
+# Reusable CI check (Issue E04-05; requirement IDs OPS-01, VFY-01).
+#
+# Not triggered on its own: each check has its own caller workflow file
+# (ci-fmt.yml, ci-clippy.yml, ci-test.yml, ci-c-harness.yml; AGENTS.md §6).
+# Every caller gets the same two jobs:
+#   run     - runs `scripts/ci/check.sh <check>` (the same command as a local
+#             run, see docs/development/reproduce.md) and uploads the log.
+#   summary - always runs; writes 成功 / 失敗 / 未実行 to the run summary and
+#             fails unless `run` succeeded, so a skipped or cancelled check is
+#             shown as 未実行 and never as a green check.
+name: ci
+
+on:
+  workflow_call:
+    inputs:
+      check:
+        description: "Check name passed to scripts/ci/check.sh (fmt, clippy, test, c-harness)"
+        type: string
+        required: true
+      run:
+        description: "false skips the run job; the summary then reports 未実行"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    if: ${{ inputs.run }}
+    # Fixed image instead of ubuntu-latest (ADR-0006 §4 assumes Ubuntu 24.04).
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CHECK: ${{ inputs.check }}
+      CC: gcc
+      CARGO_TERM_COLOR: never
+    steps:
+      # actions/checkout v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install the pinned Rust toolchain (rust-toolchain.toml)
+        run: scripts/ci/setup-rust.sh
+      - name: Run check
+        run: scripts/ci/check.sh "$CHECK"
+      # actions/upload-artifact v7.0.2
+      - name: Save the check log
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ci-log-${{ inputs.check }}
+          path: target/ci-logs/
+          if-no-files-found: error
+          retention-days: 90
+
+  summary:
+    needs: run
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      CHECK: ${{ inputs.check }}
+      RUN_RESULT: ${{ needs.run.result }}
+    steps:
+      # actions/checkout v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Report 成功 / 失敗 / 未実行
+        run: scripts/ci/summary.sh "$CHECK" "$RUN_RESULT"
