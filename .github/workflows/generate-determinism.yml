@@ -1,0 +1,60 @@
+# Generator framework (Issue E13-01, requirement IDs GEN-01, EVD-01): outputs
+# generated in two different roots, from two working directories and in two
+# run orders must be byte-identical to the stored golden directory; `check`
+# after an input change must exit 1 without writing; generating onto a
+# hand-written file must exit 2; the evidence records must pass the
+# evidence-v0 checker. One purpose per workflow file (AGENTS.md §6). The
+# command is the same as a local run: scripts/generate/determinism.sh.
+# Unit, golden and CLI tests of kd-generate run in ci-test.yml.
+name: generate-determinism
+
+on:
+  pull_request:
+    paths:
+      - "tools/generate/**"
+      - "tools/graph/**"
+      - "testdata/generate/**"
+      - "scripts/generate/**"
+      - "scripts/evidence/**"
+      - "docs/schemas/evidence-v0.schema.json"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "rust-toolchain.toml"
+      - ".github/workflows/generate-determinism.yml"
+  push:
+    branches: [develop, main]
+    paths:
+      - "tools/generate/**"
+      - "tools/graph/**"
+      - "testdata/generate/**"
+      - "scripts/generate/**"
+      - "scripts/evidence/**"
+      - "docs/schemas/evidence-v0.schema.json"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "rust-toolchain.toml"
+      - ".github/workflows/generate-determinism.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate-determinism:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CARGO_TERM_COLOR: never
+    steps:
+      # actions/checkout v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install the pinned Rust toolchain (rust-toolchain.toml)
+        run: scripts/ci/setup-rust.sh
+      - name: Install pinned evidence checker dependencies
+        run: |
+          python3 -m venv .venv-evidence
+          .venv-evidence/bin/pip install --disable-pip-version-check -r scripts/evidence/requirements.txt
+      - name: Byte identity, staleness, separation and evidence checks
+        run: PYTHON=.venv-evidence/bin/python scripts/generate/determinism.sh

@@ -1,0 +1,23 @@
+[package]
+name = "kd-generate"
+description = "Generator framework (host tool): deterministic output, separation from hand-written files, staleness check (--check) and provenance (E13-01)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# Layer declaration read by the dependency rules (ADR-0004 §2, ADR-0005 §2).
+[package.metadata.katadrive]
+layer = "host-tool"
+target = "host"
+
+[dependencies]
+# IR core (ADR-0007 decision 2 and §5 C-04: generate depends only on the IR
+# core, which is kd-graph). Used for graph-v0 reading and checking, the strict
+# JSON reader/writer and SHA-256. No external crate is added.
+kd-graph = { path = "../graph" }
+
+[[bin]]
+name = "kd-generate"
+path = "src/main.rs"

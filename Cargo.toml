@@ -16,6 +16,7 @@ members = [
     "examples/cabin-lighting/host",
     "tools/graph",
     "tools/impact",
+    "tools/generate",
     "tools/harness",
 ]
 exclude = ["benchmarks"]
