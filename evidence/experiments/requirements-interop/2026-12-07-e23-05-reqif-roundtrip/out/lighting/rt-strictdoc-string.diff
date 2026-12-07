@@ -1,0 +1,21 @@
+--- evidence/experiments/requirements-interop/2026-12-07-e23-05-reqif-roundtrip/out/lighting/original.json
++++ evidence/experiments/requirements-interop/2026-12-07-e23-05-reqif-roundtrip/out/lighting/rt-strictdoc-string.json
+@@ -1,9 +1,5 @@
+ {
+   "document": {
+-    "id": "lighting",
+-    "issue": "E06-01",
+-    "source": "docs/requirements/lighting.md",
+-    "source_version": "確定版 v1",
+     "title": "照明例題 要求仕様（研究用仮仕様）"
+   },
+   "requirements": [
+@@ -443,7 +439,5 @@
+       },
+       "version": 1
+     }
+-  ],
+-  "schema": "katadrive.requirements",
+-  "schema_version": "0.1.0"
++  ]
+ }

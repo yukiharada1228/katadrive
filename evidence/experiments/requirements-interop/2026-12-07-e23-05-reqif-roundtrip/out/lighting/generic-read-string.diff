@@ -1,0 +1,406 @@
+--- evidence/experiments/requirements-interop/2026-12-07-e23-05-reqif-roundtrip/out/lighting/original.json
++++ evidence/experiments/requirements-interop/2026-12-07-e23-05-reqif-roundtrip/out/lighting/generic-read-string.json
+@@ -1,9 +1,5 @@
+ {
+   "document": {
+-    "id": "lighting",
+-    "issue": "E06-01",
+-    "source": "docs/requirements/lighting.md",
+-    "source_version": "確定版 v1",
+     "title": "照明例題 要求仕様（研究用仮仕様）"
+   },
+   "requirements": [
+@@ -15,7 +11,7 @@
+         "section": "8",
+         "table": "requirements"
+       },
+-      "statement": "要求モードはOFF・MANUAL・AUTO・FAULTのちょうど一つであり，同時に二つを取らない",
++      "statement": "\\u8981\\u6c42\\u30e2\\u30fc\\u30c9\\u306fOFF\\u30fbMANUAL\\u30fbAUTO\\u30fbFAULT\\u306e\\u3061\\u3087\\u3046\\u3069\\u4e00\\u3064\\u3067\\u3042\\u308a\\uff0c\\u540c\\u6642\\u306b\\u4e8c\\u3064\\u3092\\u53d6\\u3089\\u306a\\u3044",
+       "statement_sha256": "a52201eed6a431025586583d86cca826d1f5adca94efb9cc28d6f209c998e1f0",
+       "status": "active",
+       "verification": {
+@@ -24,7 +20,7 @@
+           "compile-fail",
+           "unit-test"
+         ],
+-        "text": "型またはデータ表現のレビュー，表現できない組合せのcompile-fail（言語が対応する場合）または不正状態の構築失敗テスト"
++        "text": "\\u578b\\u307e\\u305f\\u306f\\u30c7\\u30fc\\u30bf\\u8868\\u73fe\\u306e\\u30ec\\u30d3\\u30e5\\u30fc\\uff0c\\u8868\\u73fe\\u3067\\u304d\\u306a\\u3044\\u7d44\\u5408\\u305b\\u306ecompile-fail\\uff08\\u8a00\\u8a9e\\u304c\\u5bfe\\u5fdc\\u3059\\u308b\\u5834\\u5408\\uff09\\u307e\\u305f\\u306f\\u4e0d\\u6b63\\u72b6\\u614b\\u306e\\u69cb\\u7bc9\\u5931\\u6557\\u30c6\\u30b9\\u30c8"
+       },
+       "version": 1
+     },
+@@ -36,7 +32,7 @@
+         "section": "8",
+         "table": "requirements"
+       },
+-      "statement": "MANUALは手動輝度を，AUTOは自動輝度を，FAULTは故障理由を必ず持ち，OFFはパラメータを持たない",
++      "statement": "MANUAL\\u306f\\u624b\\u52d5\\u8f1d\\u5ea6\\u3092\\uff0cAUTO\\u306f\\u81ea\\u52d5\\u8f1d\\u5ea6\\u3092\\uff0cFAULT\\u306f\\u6545\\u969c\\u7406\\u7531\\u3092\\u5fc5\\u305a\\u6301\\u3061\\uff0cOFF\\u306f\\u30d1\\u30e9\\u30e1\\u30fc\\u30bf\\u3092\\u6301\\u305f\\u306a\\u3044",
+       "statement_sha256": "a41bf0dc452858e86cefeae08201e752322b621bba92904216fafac27b11e72d",
+       "status": "active",
+       "verification": {
+@@ -46,7 +42,7 @@
+           "unit-test",
+           "table-check"
+         ],
+-        "text": "同上．遷移表の全行で次状態のパラメータが決まることを遷移表検査で確認"
++        "text": "\\u540c\\u4e0a\\uff0e\\u9077\\u79fb\\u8868\\u306e\\u5168\\u884c\\u3067\\u6b21\\u72b6\\u614b\\u306e\\u30d1\\u30e9\\u30e1\\u30fc\\u30bf\\u304c\\u6c7a\\u307e\\u308b\\u3053\\u3068\\u3092\\u9077\\u79fb\\u8868\\u691c\\u67fb\\u3067\\u78ba\\u8a8d"
+       },
+       "version": 1
+     },
+@@ -58,7 +54,7 @@
+         "section": "8",
+         "table": "requirements"
+       },
+-      "statement": "要求輝度が0〜100の整数のときだけ受理し，101以上はERROR（INVALID_BRIGHTNESS）とし状態を変えない",
++      "statement": "\\u8981\\u6c42\\u8f1d\\u5ea6\\u304c0\\u301c100\\u306e\\u6574\\u6570\\u306e\\u3068\\u304d\\u3060\\u3051\\u53d7\\u7406\\u3057\\uff0c101\\u4ee5\\u4e0a\\u306fERROR\\uff08INVALID_BRIGHTNESS\\uff09\\u3068\\u3057\\u72b6\\u614b\\u3092\\u5909\\u3048\\u306a\\u3044",
+       "statement_sha256": "fd6575334b78b24a5a1ec7711fd9ef3cf67d72138e58d1779f04ec89e4798451",
+       "status": "active",
+       "verification": {
+@@ -66,7 +62,7 @@
+           "boundary-test",
+           "exhaustive-test"
+         ],
+-        "text": "境界値テスト（0，100，101）と入力全域（言語間境界では0〜255の全値）の検査"
++        "text": "\\u5883\\u754c\\u5024\\u30c6\\u30b9\\u30c8\\uff080\\uff0c100\\uff0c101\\uff09\\u3068\\u5165\\u529b\\u5168\\u57df\\uff08\\u8a00\\u8a9e\\u9593\\u5883\\u754c\\u3067\\u306f0\\u301c255\\u306e\\u5168\\u5024\\uff09\\u306e\\u691c\\u67fb"
+       },
+       "version": 1
+     },
+@@ -78,7 +74,7 @@
+         "section": "8",
+         "table": "requirements"
+       },
+-      "statement": "輝度を丸め・飽和で範囲内に変換しない",
++      "statement": "\\u8f1d\\u5ea6\\u3092\\u4e38\\u3081\\u30fb\\u98fd\\u548c\\u3067\\u7bc4\\u56f2\\u5185\\u306b\\u5909\\u63db\\u3057\\u306a\\u3044",
+       "statement_sha256": "159ebf2907ecaad26c051381ef790b2a052db9d4f48dbd991fcc31406489cca6",
+       "status": "active",
+       "verification": {
+@@ -86,7 +82,7 @@
+           "review",
+           "boundary-test"
+         ],
+-        "text": "境界値テストで101→ERRORを確認．コードレビュー"
++        "text": "\\u5883\\u754c\\u5024\\u30c6\\u30b9\\u30c8\\u3067101\\u2192ERROR\\u3092\\u78ba\\u8a8d\\uff0e\\u30b3\\u30fc\\u30c9\\u30ec\\u30d3\\u30e5\\u30fc"
+       },
+       "version": 1
+     },
+@@ -98,14 +94,14 @@
+         "section": "8",
+         "table": "requirements"
+       },
+-      "statement": "照度が0〜100000の整数のときだけ受理し，範囲外はERROR（INVALID_SAMPLE）とする",
++      "statement": "\\u7167\\u5ea6\\u304c0\\u301c100000\\u306e\\u6574\\u6570\\u306e\\u3068\\u304d\\u3060\\u3051\\u53d7\\u7406\\u3057\\uff0c\\u7bc4\\u56f2\\u5916\\u306fERROR\\uff08INVALID_SAMPLE\\uff09\\u3068\\u3059\\u308b",
+       "statement_sha256": "3588e02a911463888f5280be9a8e3d42d227a247aa5e1bc4cf5edc71e63fadd1",
+       "status": "active",
+       "verification": {
+         "methods": [
+           "boundary-test"
+         ],
+-        "text": "境界値テスト（0，100000，100001）"
++        "text": "\\u5883\\u754c\\u5024\\u30c6\\u30b9\\u30c8\\uff080\\uff0c100000\\uff0c100001\\uff09"
+       },
+       "version": 1
+     },
+@@ -117,7 +113,7 @@
+         "section": "8",
+         "table": "requirements"
+       },
+-      "statement": "自動輝度は§5.2の換算式で切り捨てにより求め，20〜80の範囲に収まる",
++      "statement": "\\u81ea\\u52d5\\u8f1d\\u5ea6\\u306f\\xa75.2\\u306e\\u63db\\u7b97\\u5f0f\\u3067\\u5207\\u308a\\u6368\\u3066\\u306b\\u3088\\u308a\\u6c42\\u3081\\uff0c20\\u301c80\\u306e\\u7bc4\\u56f2\\u306b\\u53ce\\u307e\\u308b",
+       "statement_sha256": "90b287fef51615670116469ca6ef046324bd291377b9ed9022f7b33606755232",
+       "status": "active",
+       "verification": {
+@@ -125,7 +121,7 @@
+           "boundary-test",
+           "property-test"
+         ],
+-        "text": "境界値テスト（照度0，16，17，999，1000，100000）とプロパティテスト（全照度で20〜80）"
++        "text": "\\u5883\\u754c\\u5024\\u30c6\\u30b9\\u30c8\\uff08\\u7167\\u5ea60\\uff0c16\\uff0c17\\uff0c999\\uff0c1000\\uff0c100000\\uff09\\u3068\\u30d7\\u30ed\\u30d1\\u30c6\\u30a3\\u30c6\\u30b9\\u30c8\\uff08\\u5168\\u7167\\u5ea6\\u306720\\u301c80\\uff09"
+       },
+       "version": 1
+     },
+@@ -137,7 +133,7 @@
+         "section": "8",
+         "table": "requirements"
+       },
+-      "statement": "FAULT中のREQ_MANUAL・REQ_AUTOはREJECTED（FAULT_ACTIVE）とし，状態を変えない",
++      "statement": "FAULT\\u4e2d\\u306eREQ_MANUAL\\u30fbREQ_AUTO\\u306fREJECTED\\uff08FAULT_ACTIVE\\uff09\\u3068\\u3057\\uff0c\\u72b6\\u614b\\u3092\\u5909\\u3048\\u306a\\u3044",
+       "statement_sha256": "31739c7660341648ea22cc2166264411134a7c6b68acb039241d0bb23d2f1843",
+       "status": "active",
+       "verification": {
+@@ -145,7 +141,7 @@
+           "transition-row-test",
+           "model-check"
+         ],
+-        "text": "遷移表の行単位テスト，モデル検査（FAULTから復帰条件を満たすRESET以外でOFF・MANUAL・AUTOへ到達しない）"
++        "text": "\\u9077\\u79fb\\u8868\\u306e\\u884c\\u5358\\u4f4d\\u30c6\\u30b9\\u30c8\\uff0c\\u30e2\\u30c7\\u30eb\\u691c\\u67fb\\uff08FAULT\\u304b\\u3089\\u5fa9\\u5e30\\u6761\\u4ef6\\u3092\\u6e80\\u305f\\u3059RESET\\u4ee5\\u5916\\u3067OFF\\u30fbMANUAL\\u30fbAUTO\\u3078\\u5230\\u9054\\u3057\\u306a\\u3044\\uff09"
+       },
+       "version": 1
+     },
+@@ -157,7 +153,7 @@
+         "section": "8",
+         "table": "requirements"
+       },
+-      "statement": "FAULTからの遷移は，復帰条件（保留中指令なし，確認済み出力0）を満たすRESETのみ許可し，満たさないRESETはREJECTEDとする",
++      "statement": "FAULT\\u304b\\u3089\\u306e\\u9077\\u79fb\\u306f\\uff0c\\u5fa9\\u5e30\\u6761\\u4ef6\\uff08\\u4fdd\\u7559\\u4e2d\\u6307\\u4ee4\\u306a\\u3057\\uff0c\\u78ba\\u8a8d\\u6e08\\u307f\\u51fa\\u529b0\\uff09\\u3092\\u6e80\\u305f\\u3059RESET\\u306e\\u307f\\u8a31\\u53ef\\u3057\\uff0c\\u6e80\\u305f\\u3055\\u306a\\u3044RESET\\u306fREJECTED\\u3068\\u3059\\u308b",
+       "statement_sha256": "d48a724c11da7f9a15b7202d2d1ba4f49ba804f6f57fc043196ecb790f543ba3",
+       "status": "active",
+       "verification": {
+@@ -165,7 +161,7 @@
+           "transition-row-test",
+           "model-check"
+         ],
+-        "text": "遷移表の行単位テスト，モデル検査"
++        "text": "\\u9077\\u79fb\\u8868\\u306e\\u884c\\u5358\\u4f4d\\u30c6\\u30b9\\u30c8\\uff0c\\u30e2\\u30c7\\u30eb\\u691c\\u67fb"
+       },
+       "version": 1
+     },
+@@ -177,14 +173,14 @@
+         "section": "8",
+         "table": "requirements"
+       },
+-      "statement": "FAULTへは保留中指令の失敗応答または応答期限切れでのみ遷移し，遷移時に消灯指令を発行する",
++      "statement": "FAULT\\u3078\\u306f\\u4fdd\\u7559\\u4e2d\\u6307\\u4ee4\\u306e\\u5931\\u6557\\u5fdc\\u7b54\\u307e\\u305f\\u306f\\u5fdc\\u7b54\\u671f\\u9650\\u5207\\u308c\\u3067\\u306e\\u307f\\u9077\\u79fb\\u3057\\uff0c\\u9077\\u79fb\\u6642\\u306b\\u6d88\\u706f\\u6307\\u4ee4\\u3092\\u767a\\u884c\\u3059\\u308b",
+       "statement_sha256": "dc553b158ef534ab6d7af3aeafceded25e6ca8a2c8c57d9a9836beac78ad926a",
+       "status": "active",
+       "verification": {
+         "methods": [
+           "transition-row-test"
+         ],
+-        "text": "遷移表の行単位テスト"
++        "text": "\\u9077\\u79fb\\u8868\\u306e\\u884c\\u5358\\u4f4d\\u30c6\\u30b9\\u30c8"
+       },
+       "version": 1
+     },
+@@ -196,7 +192,7 @@
+         "section": "8",
+         "table": "requirements"
+       },
+-      "statement": "FAULT中に指令を発行するのはREQ_OFFのみとし，INPUT_TIMEOUT・応答・応答期限切れでは指令を自動で発行しない",
++      "statement": "FAULT\\u4e2d\\u306b\\u6307\\u4ee4\\u3092\\u767a\\u884c\\u3059\\u308b\\u306e\\u306fREQ_OFF\\u306e\\u307f\\u3068\\u3057\\uff0cINPUT_TIMEOUT\\u30fb\\u5fdc\\u7b54\\u30fb\\u5fdc\\u7b54\\u671f\\u9650\\u5207\\u308c\\u3067\\u306f\\u6307\\u4ee4\\u3092\\u81ea\\u52d5\\u3067\\u767a\\u884c\\u3057\\u306a\\u3044",
+       "statement_sha256": "efc90e2dc17ba7c7b7e010621b911d2c46ab17eb577d044d1791816174a680c0",
+       "status": "active",
+       "verification": {
+@@ -204,7 +200,7 @@
+           "table-check",
+           "scenario-test"
+         ],
+-        "text": "遷移表検査（FAULT行でCMDを持つのはREQ_OFFの行のみ），シナリオテスト（FAULT中の消灯失敗→INPUT_TIMEOUTで指令が出ない）"
++        "text": "\\u9077\\u79fb\\u8868\\u691c\\u67fb\\uff08FAULT\\u884c\\u3067CMD\\u3092\\u6301\\u3064\\u306e\\u306fREQ_OFF\\u306e\\u884c\\u306e\\u307f\\uff09\\uff0c\\u30b7\\u30ca\\u30ea\\u30aa\\u30c6\\u30b9\\u30c8\\uff08FAULT\\u4e2d\\u306e\\u6d88\\u706f\\u5931\\u6557\\u2192INPUT_TIMEOUT\\u3067\\u6307\\u4ee4\\u304c\\u51fa\\u306a\\u3044\\uff09"
+       },
+       "version": 1
+     },
+@@ -216,7 +212,7 @@
+         "section": "8",
+         "table": "requirements"
+       },
+-      "statement": "INPUT_TIMEOUTではどの状態でも消灯を目標とし，判断種別をSAFE_SIDEとする．OFF・MANUAL・AUTOではCMD(0)を判定し，FAULTでは指令を出さない",
++      "statement": "INPUT_TIMEOUT\\u3067\\u306f\\u3069\\u306e\\u72b6\\u614b\\u3067\\u3082\\u6d88\\u706f\\u3092\\u76ee\\u6a19\\u3068\\u3057\\uff0c\\u5224\\u65ad\\u7a2e\\u5225\\u3092SAFE_SIDE\\u3068\\u3059\\u308b\\uff0eOFF\\u30fbMANUAL\\u30fbAUTO\\u3067\\u306fCMD(0)\\u3092\\u5224\\u5b9a\\u3057\\uff0cFAULT\\u3067\\u306f\\u6307\\u4ee4\\u3092\\u51fa\\u3055\\u306a\\u3044",
+       "statement_sha256": "893b465316d1d490ed4f694611caec6add61d13a7672be07ec90fb3904e95af9",
+       "status": "active",
+       "verification": {
+@@ -224,7 +220,7 @@
+           "scenario-test",
+           "fault-injection"
+         ],
+-        "text": "仮想時計を使ったシナリオテスト，障害注入（入力欠損）"
++        "text": "\\u4eee\\u60f3\\u6642\\u8a08\\u3092\\u4f7f\\u3063\\u305f\\u30b7\\u30ca\\u30ea\\u30aa\\u30c6\\u30b9\\u30c8\\uff0c\\u969c\\u5bb3\\u6ce8\\u5165\\uff08\\u5165\\u529b\\u6b20\\u640d\\uff09"
+       },
+       "version": 1
+     },
+@@ -236,7 +232,7 @@
+         "section": "8",
+         "table": "requirements"
+       },
+-      "statement": "期限監視は最後の有効入力（判断種別がERROR以外の要求・SAMPLE．§7.4）から500 ms以上経過したときINPUT_TIMEOUTを1回生成する．499 msでは生成しない",
++      "statement": "\\u671f\\u9650\\u76e3\\u8996\\u306f\\u6700\\u5f8c\\u306e\\u6709\\u52b9\\u5165\\u529b\\uff08\\u5224\\u65ad\\u7a2e\\u5225\\u304cERROR\\u4ee5\\u5916\\u306e\\u8981\\u6c42\\u30fbSAMPLE\\uff0e\\xa77.4\\uff09\\u304b\\u3089500 ms\\u4ee5\\u4e0a\\u7d4c\\u904e\\u3057\\u305f\\u3068\\u304dINPUT_TIMEOUT\\u30921\\u56de\\u751f\\u6210\\u3059\\u308b\\uff0e499 ms\\u3067\\u306f\\u751f\\u6210\\u3057\\u306a\\u3044",
+       "statement_sha256": "01fa48e1b77431f9e67a4338d7d9759bc0d4a5b671ebe0c99350f9cd61da3c36",
+       "status": "active",
+       "verification": {
+@@ -244,7 +240,7 @@
+           "boundary-test",
+           "unit-test"
+         ],
+-        "text": "仮想時計による境界値テスト（499 ms，500 ms），ERRORの入力で起点が更新されないことのテスト"
++        "text": "\\u4eee\\u60f3\\u6642\\u8a08\\u306b\\u3088\\u308b\\u5883\\u754c\\u5024\\u30c6\\u30b9\\u30c8\\uff08499 ms\\uff0c500 ms\\uff09\\uff0cERROR\\u306e\\u5165\\u529b\\u3067\\u8d77\\u70b9\\u304c\\u66f4\\u65b0\\u3055\\u308c\\u306a\\u3044\\u3053\\u3068\\u306e\\u30c6\\u30b9\\u30c8"
+       },
+       "version": 1
+     },
+@@ -256,14 +252,14 @@
+         "section": "8",
+         "table": "requirements"
+       },
+-      "statement": "入力回復後も自動では点灯に戻らない",
++      "statement": "\\u5165\\u529b\\u56de\\u5fa9\\u5f8c\\u3082\\u81ea\\u52d5\\u3067\\u306f\\u70b9\\u706f\\u306b\\u623b\\u3089\\u306a\\u3044",
+       "statement_sha256": "865cd7b70480d84cb1ab830c6bef8c80cb1ce3427e84e8c96365dd5886e1a8d8",
+       "status": "active",
+       "verification": {
+         "methods": [
+           "scenario-test"
+         ],
+-        "text": "シナリオテスト（期限切れ→SAMPLE→OFFのまま）"
++        "text": "\\u30b7\\u30ca\\u30ea\\u30aa\\u30c6\\u30b9\\u30c8\\uff08\\u671f\\u9650\\u5207\\u308c\\u2192SAMPLE\\u2192OFF\\u306e\\u307e\\u307e\\uff09"
+       },
+       "version": 1
+     },
+@@ -275,7 +271,7 @@
+         "section": "8",
+         "table": "requirements"
+       },
+-      "statement": "要求モードと確認済み出力を別の状態変数として保持し，確認済み出力は一致した成功応答でのみ更新する",
++      "statement": "\\u8981\\u6c42\\u30e2\\u30fc\\u30c9\\u3068\\u78ba\\u8a8d\\u6e08\\u307f\\u51fa\\u529b\\u3092\\u5225\\u306e\\u72b6\\u614b\\u5909\\u6570\\u3068\\u3057\\u3066\\u4fdd\\u6301\\u3057\\uff0c\\u78ba\\u8a8d\\u6e08\\u307f\\u51fa\\u529b\\u306f\\u4e00\\u81f4\\u3057\\u305f\\u6210\\u529f\\u5fdc\\u7b54\\u3067\\u306e\\u307f\\u66f4\\u65b0\\u3059\\u308b",
+       "statement_sha256": "efab4d32ba5e4d493ee169f1f5500caf63a19ea73abb398f5130de769dd494b3",
+       "status": "active",
+       "verification": {
+@@ -283,7 +279,7 @@
+           "transition-row-test",
+           "property-test"
+         ],
+-        "text": "遷移表の行単位テスト，応答のない列で確認済み出力が変わらないことのプロパティテスト"
++        "text": "\\u9077\\u79fb\\u8868\\u306e\\u884c\\u5358\\u4f4d\\u30c6\\u30b9\\u30c8\\uff0c\\u5fdc\\u7b54\\u306e\\u306a\\u3044\\u5217\\u3067\\u78ba\\u8a8d\\u6e08\\u307f\\u51fa\\u529b\\u304c\\u5909\\u308f\\u3089\\u306a\\u3044\\u3053\\u3068\\u306e\\u30d7\\u30ed\\u30d1\\u30c6\\u30a3\\u30c6\\u30b9\\u30c8"
+       },
+       "version": 1
+     },
+@@ -295,7 +291,7 @@
+         "section": "8",
+         "table": "requirements"
+       },
+-      "statement": "保留中指令は最大1件とし，保留中の間は新しい指令を発行しない（置き換えない）．成功応答で解消した後に目標出力を判定する．指令IDは1〜65535を巡回し0を使わない",
++      "statement": "\\u4fdd\\u7559\\u4e2d\\u6307\\u4ee4\\u306f\\u6700\\u59271\\u4ef6\\u3068\\u3057\\uff0c\\u4fdd\\u7559\\u4e2d\\u306e\\u9593\\u306f\\u65b0\\u3057\\u3044\\u6307\\u4ee4\\u3092\\u767a\\u884c\\u3057\\u306a\\u3044\\uff08\\u7f6e\\u304d\\u63db\\u3048\\u306a\\u3044\\uff09\\uff0e\\u6210\\u529f\\u5fdc\\u7b54\\u3067\\u89e3\\u6d88\\u3057\\u305f\\u5f8c\\u306b\\u76ee\\u6a19\\u51fa\\u529b\\u3092\\u5224\\u5b9a\\u3059\\u308b\\uff0e\\u6307\\u4ee4ID\\u306f1\\u301c65535\\u3092\\u5de1\\u56de\\u30570\\u3092\\u4f7f\\u308f\\u306a\\u3044",
+       "statement_sha256": "6a59794adeffe64a14d42e34262a3befb272ba271442390affd60e5dc1a70d6d",
+       "status": "active",
+       "verification": {
+@@ -303,7 +299,7 @@
+           "boundary-test",
+           "property-test"
+         ],
+-        "text": "指令IDの巡回（65535→1）の境界値テスト，プロパティテスト（任意のイベント列で保留中指令がある間に指令が発行されない）"
++        "text": "\\u6307\\u4ee4ID\\u306e\\u5de1\\u56de\\uff0865535\\u21921\\uff09\\u306e\\u5883\\u754c\\u5024\\u30c6\\u30b9\\u30c8\\uff0c\\u30d7\\u30ed\\u30d1\\u30c6\\u30a3\\u30c6\\u30b9\\u30c8\\uff08\\u4efb\\u610f\\u306e\\u30a4\\u30d9\\u30f3\\u30c8\\u5217\\u3067\\u4fdd\\u7559\\u4e2d\\u6307\\u4ee4\\u304c\\u3042\\u308b\\u9593\\u306b\\u6307\\u4ee4\\u304c\\u767a\\u884c\\u3055\\u308c\\u306a\\u3044\\uff09"
+       },
+       "version": 1
+     },
+@@ -315,7 +311,7 @@
+         "section": "8",
+         "table": "requirements"
+       },
+-      "statement": "発行した全ての指令は，一致する成功応答・失敗応答・応答期限切れのいずれかで解消される．入力が応答期限より短い周期で変わり続けても，無応答・失敗の機器ではFAULTへ遷移する",
++      "statement": "\\u767a\\u884c\\u3057\\u305f\\u5168\\u3066\\u306e\\u6307\\u4ee4\\u306f\\uff0c\\u4e00\\u81f4\\u3059\\u308b\\u6210\\u529f\\u5fdc\\u7b54\\u30fb\\u5931\\u6557\\u5fdc\\u7b54\\u30fb\\u5fdc\\u7b54\\u671f\\u9650\\u5207\\u308c\\u306e\\u3044\\u305a\\u308c\\u304b\\u3067\\u89e3\\u6d88\\u3055\\u308c\\u308b\\uff0e\\u5165\\u529b\\u304c\\u5fdc\\u7b54\\u671f\\u9650\\u3088\\u308a\\u77ed\\u3044\\u5468\\u671f\\u3067\\u5909\\u308f\\u308a\\u7d9a\\u3051\\u3066\\u3082\\uff0c\\u7121\\u5fdc\\u7b54\\u30fb\\u5931\\u6557\\u306e\\u6a5f\\u5668\\u3067\\u306fFAULT\\u3078\\u9077\\u79fb\\u3059\\u308b",
+       "statement_sha256": "2ff462f42ff896a4249d08b10162b0de405895a544e47542c66871ba85648510",
+       "status": "active",
+       "verification": {
+@@ -323,7 +319,7 @@
+           "property-test",
+           "scenario-test"
+         ],
+-        "text": "シナリオテスト（AUTOで100 msごとに照度を変え，機器が応答しない→最初の指令の発行から200 msでFAULT），プロパティテスト（発行した指令IDの応答・期限切れがIGNOREDにならない）"
++        "text": "\\u30b7\\u30ca\\u30ea\\u30aa\\u30c6\\u30b9\\u30c8\\uff08AUTO\\u3067100 ms\\u3054\\u3068\\u306b\\u7167\\u5ea6\\u3092\\u5909\\u3048\\uff0c\\u6a5f\\u5668\\u304c\\u5fdc\\u7b54\\u3057\\u306a\\u3044\\u2192\\u6700\\u521d\\u306e\\u6307\\u4ee4\\u306e\\u767a\\u884c\\u304b\\u3089200 ms\\u3067FAULT\\uff09\\uff0c\\u30d7\\u30ed\\u30d1\\u30c6\\u30a3\\u30c6\\u30b9\\u30c8\\uff08\\u767a\\u884c\\u3057\\u305f\\u6307\\u4ee4ID\\u306e\\u5fdc\\u7b54\\u30fb\\u671f\\u9650\\u5207\\u308c\\u304cIGNORED\\u306b\\u306a\\u3089\\u306a\\u3044\\uff09"
+       },
+       "version": 1
+     },
+@@ -335,7 +331,7 @@
+         "section": "8",
+         "table": "requirements"
+       },
+-      "statement": "保留中指令と一致しない応答・応答期限切れはIGNOREDとし，状態を変えない（重複・遅延・順序違い）",
++      "statement": "\\u4fdd\\u7559\\u4e2d\\u6307\\u4ee4\\u3068\\u4e00\\u81f4\\u3057\\u306a\\u3044\\u5fdc\\u7b54\\u30fb\\u5fdc\\u7b54\\u671f\\u9650\\u5207\\u308c\\u306fIGNORED\\u3068\\u3057\\uff0c\\u72b6\\u614b\\u3092\\u5909\\u3048\\u306a\\u3044\\uff08\\u91cd\\u8907\\u30fb\\u9045\\u5ef6\\u30fb\\u9806\\u5e8f\\u9055\\u3044\\uff09",
+       "statement_sha256": "d1f36db310b1504fc8c404e5c85e465a2c834be0436e989786a9913fb16ab996",
+       "status": "active",
+       "verification": {
+@@ -343,7 +339,7 @@
+           "scenario-test",
+           "fault-injection"
+         ],
+-        "text": "障害注入（重複・遅延・順序違い）シナリオテスト"
++        "text": "\\u969c\\u5bb3\\u6ce8\\u5165\\uff08\\u91cd\\u8907\\u30fb\\u9045\\u5ef6\\u30fb\\u9806\\u5e8f\\u9055\\u3044\\uff09\\u30b7\\u30ca\\u30ea\\u30aa\\u30c6\\u30b9\\u30c8"
+       },
+       "version": 1
+     },
+@@ -355,7 +351,7 @@
+         "section": "8",
+         "table": "requirements"
+       },
+-      "statement": "一致した失敗応答・応答期限切れを観測した場合，確認済み出力を不明にする．自動再送しない",
++      "statement": "\\u4e00\\u81f4\\u3057\\u305f\\u5931\\u6557\\u5fdc\\u7b54\\u30fb\\u5fdc\\u7b54\\u671f\\u9650\\u5207\\u308c\\u3092\\u89b3\\u6e2c\\u3057\\u305f\\u5834\\u5408\\uff0c\\u78ba\\u8a8d\\u6e08\\u307f\\u51fa\\u529b\\u3092\\u4e0d\\u660e\\u306b\\u3059\\u308b\\uff0e\\u81ea\\u52d5\\u518d\\u9001\\u3057\\u306a\\u3044",
+       "statement_sha256": "3657f25bc491fcf9bfc0be599df98fb22de3413b509c62c79268764281eb6abf",
+       "status": "active",
+       "verification": {
+@@ -363,7 +359,7 @@
+           "transition-row-test",
+           "integration-test"
+         ],
+-        "text": "遷移表の行単位テスト，統合テスト（失敗を返す模擬機器）"
++        "text": "\\u9077\\u79fb\\u8868\\u306e\\u884c\\u5358\\u4f4d\\u30c6\\u30b9\\u30c8\\uff0c\\u7d71\\u5408\\u30c6\\u30b9\\u30c8\\uff08\\u5931\\u6557\\u3092\\u8fd4\\u3059\\u6a21\\u64ec\\u6a5f\\u5668\\uff09"
+       },
+       "version": 1
+     },
+@@ -375,14 +371,14 @@
+         "section": "8",
+         "table": "requirements"
+       },
+-      "statement": "指令IDが0または65536以上の応答・応答期限切れは，呼出し経路によらずERROR（INVALID_COMMAND_ID）とする",
++      "statement": "\\u6307\\u4ee4ID\\u304c0\\u307e\\u305f\\u306f65536\\u4ee5\\u4e0a\\u306e\\u5fdc\\u7b54\\u30fb\\u5fdc\\u7b54\\u671f\\u9650\\u5207\\u308c\\u306f\\uff0c\\u547c\\u51fa\\u3057\\u7d4c\\u8def\\u306b\\u3088\\u3089\\u305aERROR\\uff08INVALID_COMMAND_ID\\uff09\\u3068\\u3059\\u308b",
+       "statement_sha256": "c75c95177de6d70d34513ff2f4287e924668068b439f0466ac32452bf983abb4",
+       "status": "active",
+       "verification": {
+         "methods": [
+           "boundary-test"
+         ],
+-        "text": "境界値テスト（0，1，65535，65536）"
++        "text": "\\u5883\\u754c\\u5024\\u30c6\\u30b9\\u30c8\\uff080\\uff0c1\\uff0c65535\\uff0c65536\\uff09"
+       },
+       "version": 1
+     },
+@@ -394,14 +390,14 @@
+         "section": "8",
+         "table": "requirements"
+       },
+-      "statement": "ホスト直接呼出しと言語間境界経由で，同じイベント列に対し全イベントの判断が一致する．比較対象は両方の経路で表現できる値のイベント列とする（§7.3）",
++      "statement": "\\u30db\\u30b9\\u30c8\\u76f4\\u63a5\\u547c\\u51fa\\u3057\\u3068\\u8a00\\u8a9e\\u9593\\u5883\\u754c\\u7d4c\\u7531\\u3067\\uff0c\\u540c\\u3058\\u30a4\\u30d9\\u30f3\\u30c8\\u5217\\u306b\\u5bfe\\u3057\\u5168\\u30a4\\u30d9\\u30f3\\u30c8\\u306e\\u5224\\u65ad\\u304c\\u4e00\\u81f4\\u3059\\u308b\\uff0e\\u6bd4\\u8f03\\u5bfe\\u8c61\\u306f\\u4e21\\u65b9\\u306e\\u7d4c\\u8def\\u3067\\u8868\\u73fe\\u3067\\u304d\\u308b\\u5024\\u306e\\u30a4\\u30d9\\u30f3\\u30c8\\u5217\\u3068\\u3059\\u308b\\uff08\\xa77.3\\uff09",
+       "statement_sha256": "2bdd8c320462b7e8b40d2964f316fa3378d30495dd34139883f9700c70698801",
+       "status": "active",
+       "verification": {
+         "methods": [
+           "differential-test"
+         ],
+-        "text": "差分テスト（E16-04）．ゴールデン入力列（E06-02）全件と，境界で表現できる範囲外値を含む入力"
++        "text": "\\u5dee\\u5206\\u30c6\\u30b9\\u30c8\\uff08E16-04\\uff09\\uff0e\\u30b4\\u30fc\\u30eb\\u30c7\\u30f3\\u5165\\u529b\\u5217\\uff08E06-02\\uff09\\u5168\\u4ef6\\u3068\\uff0c\\u5883\\u754c\\u3067\\u8868\\u73fe\\u3067\\u304d\\u308b\\u7bc4\\u56f2\\u5916\\u5024\\u3092\\u542b\\u3080\\u5165\\u529b"
+       },
+       "version": 1
+     },
+@@ -413,14 +409,14 @@
+         "section": "8",
+         "table": "requirements"
+       },
+-      "statement": "安全側判断（SAFE_SIDE）とエラー（ERROR）を別の判断種別として区別し，ERRORでは状態・指令を変えない（仕様書§5「Errorと安全側の判断を混同しない」）",
++      "statement": "\\u5b89\\u5168\\u5074\\u5224\\u65ad\\uff08SAFE_SIDE\\uff09\\u3068\\u30a8\\u30e9\\u30fc\\uff08ERROR\\uff09\\u3092\\u5225\\u306e\\u5224\\u65ad\\u7a2e\\u5225\\u3068\\u3057\\u3066\\u533a\\u5225\\u3057\\uff0cERROR\\u3067\\u306f\\u72b6\\u614b\\u30fb\\u6307\\u4ee4\\u3092\\u5909\\u3048\\u306a\\u3044\\uff08\\u4ed5\\u69d8\\u66f8\\xa75\\u300cError\\u3068\\u5b89\\u5168\\u5074\\u306e\\u5224\\u65ad\\u3092\\u6df7\\u540c\\u3057\\u306a\\u3044\\u300d\\uff09",
+       "statement_sha256": "155447f05c6bbd956565d095bd8c09bde5220305cb133e09a4814dc61fcba562",
+       "status": "active",
+       "verification": {
+         "methods": [
+           "table-check"
+         ],
+-        "text": "遷移表検査（ERROR行の次状態が元の状態，指令がNO_CHANGE，状態更新なし）"
++        "text": "\\u9077\\u79fb\\u8868\\u691c\\u67fb\\uff08ERROR\\u884c\\u306e\\u6b21\\u72b6\\u614b\\u304c\\u5143\\u306e\\u72b6\\u614b\\uff0c\\u6307\\u4ee4\\u304cNO_CHANGE\\uff0c\\u72b6\\u614b\\u66f4\\u65b0\\u306a\\u3057\\uff09"
+       },
+       "version": 1
+     },
+@@ -432,18 +428,16 @@
+         "section": "8",
+         "table": "requirements"
+       },
+-      "statement": "ユビキタス言語・境界づけられたコンテキスト・不変条件の所有者・外部契約を例題で明示する",
++      "statement": "\\u30e6\\u30d3\\u30ad\\u30bf\\u30b9\\u8a00\\u8a9e\\u30fb\\u5883\\u754c\\u3065\\u3051\\u3089\\u308c\\u305f\\u30b3\\u30f3\\u30c6\\u30ad\\u30b9\\u30c8\\u30fb\\u4e0d\\u5909\\u6761\\u4ef6\\u306e\\u6240\\u6709\\u8005\\u30fb\\u5916\\u90e8\\u5951\\u7d04\\u3092\\u4f8b\\u984c\\u3067\\u660e\\u793a\\u3059\\u308b",
+       "statement_sha256": "c452b1c9b89a600350bc14a8b7bb0179fdd532dfecbf29ea11d7ad16e450b4a8",
+       "status": "active",
+       "verification": {
+         "methods": [
+           "review"
+         ],
+-        "text": "本書§2・§3・§7のレビュー．詳細はE07-01"
++        "text": "\\u672c\\u66f8\\xa72\\u30fb\\xa73\\u30fb\\xa77\\u306e\\u30ec\\u30d3\\u30e5\\u30fc\\uff0e\\u8a73\\u7d30\\u306fE07-01"
+       },
+       "version": 1
+     }
+-  ],
+-  "schema": "katadrive.requirements",
+-  "schema_version": "0.1.0"
++  ]
+ }

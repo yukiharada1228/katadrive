@@ -55,7 +55,18 @@ KataDriveへの含意（推論）: ISO規格は有償の著作物であり，本
 
 KataDriveへの含意（推論）: PAM本文の再配布は不可．ツールへの組み込みは「アセスメント支援」「非販売」「無償配布」の条件付きであり，Apache-2.0は第三者による有償販売を妨げないため，PAMの記述をKataDriveへ取り込むと条件と両立しないおそれがある（§5 Q6）．プロセスID（例: SWE.1）への言及にとどめ，記述本文は取り込まない．
 
-### 1.4 ツールベンダー資料・生成物
+### 1.4 要求交換形式 ReqIF（OMG）と実装ガイド（E23-05で参照）
+
+| 資料 | URL | 確認日 | 区分 | 確認した内容（要約） |
+|---|---|---|---|---|
+| OMG ReqIF 仕様の掲載ページ（1.2，2016年7月，formal） | https://www.omg.org/spec/ReqIF | 2026-12-07 | 検索要約のみ | 仕様PDFと機械可読ファイル（XSD等）の掲載ページがある．IPRモードの表示は「RF-Limited」とされる．仕様PDFの利用許諾の文言は読んでいない |
+| OMG ReqIF XSD（`reqif.xsd`，`driver.xsd`．E23-05のPoCで実行時に取得し，XSD検証に使用） | https://www.omg.org/spec/ReqIF/20110401/reqif.xsd ，https://www.omg.org/spec/ReqIF/20110402/driver.xsd | 2026-12-07 | 一次確認（ファイル本体）／利用条件は検索要約のみ | 取得したXSD本体（ルートのSHA-256 `ded0e69d95821e7bd736a585088b496ef82c90a9309a874d3e9c2f3fbd323d77`）には著作権表示・利用条件の記載がなかった．依存先としてW3CのXML・XHTMLモジュールのXSD 22件を合わせて取得した．OMGの一般的な利用許諾（著作権表示と許諾表示を複製物に付すことを条件に，複製・配布やソフトウェア作成への利用を認めるとされる）は，第三者（Eclipse RMF）が同梱した写しを検索要約で見ただけで，ReqIF 1.2に付く正式な文言は未確認 |
+| ReqIF Implementor Forum「ReqIF Implementation Guideline referring to OMG ReqIF1.2」Version 1.10（2024-01-26，prostep ivip） | https://www.prostep.org/fileadmin/prod-download/ProSTEP_iViP_ImplementationGuide_ReqIF_V1-10_aw.pdf | 2026-12-07 | 一次確認（E23-05の実装時に該当頁を読んだ） | 無改変での複製・配布は認めるが，改変は認めない旨の記載がある．権利はprostep ivip協会と会員に留保されるとされる（検索要約でも同趣旨） |
+| W3C XML・XHTML ModularizationのXSD（ReqIF XSDの依存として取得） | https://www.w3.org/TR/xhtml-modularization/ | — | 未確認 | W3Cの文書・ソフトウェアの利用条件は確認していない．取得のみで，リポジトリには置いていない |
+
+KataDriveへの含意（推論）: ReqIFのXSDの再配布条件は確定していないため，XSDと，XSDから機械的に生成したコード・データはリポジトリに置かない（PoCは検証時に実行時取得する．`spikes/e23-05-requirements-interop/scripts/mirror_reqif_xsd.py`）．実装ガイドは改変不可のため，文章・表を転載・翻訳せず，節番号への言及と自前の要約にとどめる．ReqIFの入出力を正式に提供する場合は，ReqIF 1.2の正式な許諾文言を確認する（§5 Q11）．
+
+### 1.5 ツールベンダー資料・生成物
 
 | 対象 | 区分 | 内容 |
 |---|---|---|
@@ -142,6 +153,7 @@ git grep -n -I -E '[A-Za-z ,;]{200,}' -- 'docs/*.md' ':(exclude)docs/legal/stand
 | Q8 | 規格本文を（正規に購入した者が）AIエージェントへ入力して作業させることの可否．ISO以外の規格・仕様についての条件 | 規格本文をエージェントへ入力しない．入力した場合の生成物はコミットしない |
 | Q9 | 商用ツールの評価版・研究用ライセンスで得た生成コードやログを，実験の証跡として公開できる範囲 | 公開しない．証跡は数値と手順のみとし，契約を確認してから判断する（E03-03，E18-04） |
 | Q10 | AUTOSARの免責事項が「車載用途のみを想定」としている点が，ホスト上の研究用デモでの利用に影響するか | 影響なしと仮定せず未決として記録する |
+| Q11 | OMG ReqIF 1.2の仕様とXSDの正式な利用許諾（「RF-Limited」の意味を含む）．XSDの同梱，XSDからの型生成，ReqIF入出力機能の提供に条件があるか（E23-05） | XSDと生成物を置かない．検証は実行時取得で行う．ReqIFの正式対応は本項の確認後とする |
 
 ## 6. 既知の制限
 

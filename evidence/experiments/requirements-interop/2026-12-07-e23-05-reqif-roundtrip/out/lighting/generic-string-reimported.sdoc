@@ -1,0 +1,379 @@
+[DOCUMENT]
+TITLE: 照明例題 要求仕様（研究用仮仕様）
+
+[GRAMMAR]
+ELEMENTS:
+- TAG: REQUIREMENT
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: False
+  - TITLE: PARENT_ID
+    TYPE: String
+    REQUIRED: False
+  - TITLE: VERSION
+    TYPE: String
+    REQUIRED: False
+  - TITLE: STATUS
+    TYPE: String
+    REQUIRED: False
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: False
+  - TITLE: STATEMENT_SHA256
+    TYPE: String
+    REQUIRED: False
+  - TITLE: VERIFICATION
+    TYPE: String
+    REQUIRED: False
+  - TITLE: VERIFICATION_METHODS
+    TYPE: String
+    REQUIRED: False
+  - TITLE: SOURCE_PATH
+    TYPE: String
+    REQUIRED: False
+  - TITLE: SOURCE_SECTION
+    TYPE: String
+    REQUIRED: False
+  - TITLE: SOURCE_TABLE
+    TYPE: String
+    REQUIRED: False
+  - TITLE: DEPRECATED_REASON
+    TYPE: String
+    REQUIRED: False
+  - TITLE: DEPRECATED_ISSUE
+    TYPE: String
+    REQUIRED: False
+  - TITLE: SUPERSEDED_BY
+    TYPE: String
+    REQUIRED: False
+
+[REQUIREMENT]
+UID: LGT-001.1
+PARENT_ID: LGT-001
+VERSION: 1
+STATUS: active
+STATEMENT: >>>
+è¦æ±ã¢ã¼ãã¯OFFã»MANUALã»AUTOã»FAULTã®ã¡ããã©ä¸ã¤ã§ããï¼åæã«äºã¤ãåããªã
+<<<
+STATEMENT_SHA256: a52201eed6a431025586583d86cca826d1f5adca94efb9cc28d6f209c998e1f0
+VERIFICATION: åã¾ãã¯ãã¼ã¿è¡¨ç¾ã®ã¬ãã¥ã¼ï¼è¡¨ç¾ã§ããªãçµåãã®compile-failï¼è¨èªãå¯¾å¿ããå ´åï¼ã¾ãã¯ä¸æ­£ç¶æã®æ§ç¯å¤±æãã¹ã
+VERIFICATION_METHODS: review, compile-fail, unit-test
+SOURCE_PATH: docs/requirements/lighting.md
+SOURCE_SECTION: 8
+SOURCE_TABLE: requirements
+
+[REQUIREMENT]
+UID: LGT-001.2
+PARENT_ID: LGT-001
+VERSION: 1
+STATUS: active
+STATEMENT: >>>
+MANUALã¯æåè¼åº¦ãï¼AUTOã¯èªåè¼åº¦ãï¼FAULTã¯æéçç±ãå¿ãæã¡ï¼OFFã¯ãã©ã¡ã¼ã¿ãæããªã
+<<<
+STATEMENT_SHA256: a41bf0dc452858e86cefeae08201e752322b621bba92904216fafac27b11e72d
+VERIFICATION: åä¸ï¼é·ç§»è¡¨ã®å¨è¡ã§æ¬¡ç¶æã®ãã©ã¡ã¼ã¿ãæ±ºã¾ããã¨ãé·ç§»è¡¨æ¤æ»ã§ç¢ºèª
+VERIFICATION_METHODS: review, compile-fail, unit-test, table-check
+SOURCE_PATH: docs/requirements/lighting.md
+SOURCE_SECTION: 8
+SOURCE_TABLE: requirements
+
+[REQUIREMENT]
+UID: LGT-002.1
+PARENT_ID: LGT-002
+VERSION: 1
+STATUS: active
+STATEMENT: >>>
+è¦æ±è¼åº¦ã0ã100ã®æ´æ°ã®ã¨ãã ãåçãï¼101ä»¥ä¸ã¯ERRORï¼INVALID_BRIGHTNESSï¼ã¨ãç¶æãå¤ããªã
+<<<
+STATEMENT_SHA256: fd6575334b78b24a5a1ec7711fd9ef3cf67d72138e58d1779f04ec89e4798451
+VERIFICATION: å¢çå¤ãã¹ãï¼0ï¼100ï¼101ï¼ã¨å¥åå¨åï¼è¨èªéå¢çã§ã¯0ã255ã®å¨å¤ï¼ã®æ¤æ»
+VERIFICATION_METHODS: boundary-test, exhaustive-test
+SOURCE_PATH: docs/requirements/lighting.md
+SOURCE_SECTION: 8
+SOURCE_TABLE: requirements
+
+[REQUIREMENT]
+UID: LGT-002.2
+PARENT_ID: LGT-002
+VERSION: 1
+STATUS: active
+STATEMENT: >>>
+è¼åº¦ãä¸¸ãã»é£½åã§ç¯å²åã«å¤æããªã
+<<<
+STATEMENT_SHA256: 159ebf2907ecaad26c051381ef790b2a052db9d4f48dbd991fcc31406489cca6
+VERIFICATION: å¢çå¤ãã¹ãã§101âERRORãç¢ºèªï¼ã³ã¼ãã¬ãã¥ã¼
+VERIFICATION_METHODS: review, boundary-test
+SOURCE_PATH: docs/requirements/lighting.md
+SOURCE_SECTION: 8
+SOURCE_TABLE: requirements
+
+[REQUIREMENT]
+UID: LGT-002.3
+PARENT_ID: LGT-002
+VERSION: 1
+STATUS: active
+STATEMENT: >>>
+ç§åº¦ã0ã100000ã®æ´æ°ã®ã¨ãã ãåçãï¼ç¯å²å¤ã¯ERRORï¼INVALID_SAMPLEï¼ã¨ãã
+<<<
+STATEMENT_SHA256: 3588e02a911463888f5280be9a8e3d42d227a247aa5e1bc4cf5edc71e63fadd1
+VERIFICATION: å¢çå¤ãã¹ãï¼0ï¼100000ï¼100001ï¼
+VERIFICATION_METHODS: boundary-test
+SOURCE_PATH: docs/requirements/lighting.md
+SOURCE_SECTION: 8
+SOURCE_TABLE: requirements
+
+[REQUIREMENT]
+UID: LGT-002.4
+PARENT_ID: LGT-002
+VERSION: 1
+STATUS: active
+STATEMENT: >>>
+èªåè¼åº¦ã¯Â§5.2ã®æç®å¼ã§åãæ¨ã¦ã«ããæ±ãï¼20ã80ã®ç¯å²ã«åã¾ã
+<<<
+STATEMENT_SHA256: 90b287fef51615670116469ca6ef046324bd291377b9ed9022f7b33606755232
+VERIFICATION: å¢çå¤ãã¹ãï¼ç§åº¦0ï¼16ï¼17ï¼999ï¼1000ï¼100000ï¼ã¨ãã­ããã£ãã¹ãï¼å¨ç§åº¦ã§20ã80ï¼
+VERIFICATION_METHODS: boundary-test, property-test
+SOURCE_PATH: docs/requirements/lighting.md
+SOURCE_SECTION: 8
+SOURCE_TABLE: requirements
+
+[REQUIREMENT]
+UID: LGT-003.1
+PARENT_ID: LGT-003
+VERSION: 1
+STATUS: active
+STATEMENT: >>>
+FAULTä¸­ã®REQ_MANUALã»REQ_AUTOã¯REJECTEDï¼FAULT_ACTIVEï¼ã¨ãï¼ç¶æãå¤ããªã
+<<<
+STATEMENT_SHA256: 31739c7660341648ea22cc2166264411134a7c6b68acb039241d0bb23d2f1843
+VERIFICATION: é·ç§»è¡¨ã®è¡åä½ãã¹ãï¼ã¢ãã«æ¤æ»ï¼FAULTããå¾©å¸°æ¡ä»¶ãæºããRESETä»¥å¤ã§OFFã»MANUALã»AUTOã¸å°éããªãï¼
+VERIFICATION_METHODS: transition-row-test, model-check
+SOURCE_PATH: docs/requirements/lighting.md
+SOURCE_SECTION: 8
+SOURCE_TABLE: requirements
+
+[REQUIREMENT]
+UID: LGT-003.2
+PARENT_ID: LGT-003
+VERSION: 1
+STATUS: active
+STATEMENT: >>>
+FAULTããã®é·ç§»ã¯ï¼å¾©å¸°æ¡ä»¶ï¼ä¿çä¸­æä»¤ãªãï¼ç¢ºèªæ¸ã¿åºå0ï¼ãæºããRESETã®ã¿è¨±å¯ãï¼æºãããªãRESETã¯REJECTEDã¨ãã
+<<<
+STATEMENT_SHA256: d48a724c11da7f9a15b7202d2d1ba4f49ba804f6f57fc043196ecb790f543ba3
+VERIFICATION: é·ç§»è¡¨ã®è¡åä½ãã¹ãï¼ã¢ãã«æ¤æ»
+VERIFICATION_METHODS: transition-row-test, model-check
+SOURCE_PATH: docs/requirements/lighting.md
+SOURCE_SECTION: 8
+SOURCE_TABLE: requirements
+
+[REQUIREMENT]
+UID: LGT-003.3
+PARENT_ID: LGT-003
+VERSION: 1
+STATUS: active
+STATEMENT: >>>
+FAULTã¸ã¯ä¿çä¸­æä»¤ã®å¤±æå¿ç­ã¾ãã¯å¿ç­æéåãã§ã®ã¿é·ç§»ãï¼é·ç§»æã«æ¶ç¯æä»¤ãçºè¡ãã
+<<<
+STATEMENT_SHA256: dc553b158ef534ab6d7af3aeafceded25e6ca8a2c8c57d9a9836beac78ad926a
+VERIFICATION: é·ç§»è¡¨ã®è¡åä½ãã¹ã
+VERIFICATION_METHODS: transition-row-test
+SOURCE_PATH: docs/requirements/lighting.md
+SOURCE_SECTION: 8
+SOURCE_TABLE: requirements
+
+[REQUIREMENT]
+UID: LGT-003.4
+PARENT_ID: LGT-003
+VERSION: 1
+STATUS: active
+STATEMENT: >>>
+FAULTä¸­ã«æä»¤ãçºè¡ããã®ã¯REQ_OFFã®ã¿ã¨ãï¼INPUT_TIMEOUTã»å¿ç­ã»å¿ç­æéåãã§ã¯æä»¤ãèªåã§çºè¡ããªã
+<<<
+STATEMENT_SHA256: efc90e2dc17ba7c7b7e010621b911d2c46ab17eb577d044d1791816174a680c0
+VERIFICATION: é·ç§»è¡¨æ¤æ»ï¼FAULTè¡ã§CMDãæã¤ã®ã¯REQ_OFFã®è¡ã®ã¿ï¼ï¼ã·ããªãªãã¹ãï¼FAULTä¸­ã®æ¶ç¯å¤±æâINPUT_TIMEOUTã§æä»¤ãåºãªãï¼
+VERIFICATION_METHODS: table-check, scenario-test
+SOURCE_PATH: docs/requirements/lighting.md
+SOURCE_SECTION: 8
+SOURCE_TABLE: requirements
+
+[REQUIREMENT]
+UID: LGT-004.1
+PARENT_ID: LGT-004
+VERSION: 1
+STATUS: active
+STATEMENT: >>>
+INPUT_TIMEOUTã§ã¯ã©ã®ç¶æã§ãæ¶ç¯ãç®æ¨ã¨ãï¼å¤æ­ç¨®å¥ãSAFE_SIDEã¨ããï¼OFFã»MANUALã»AUTOã§ã¯CMD(0)ãå¤å®ãï¼FAULTã§ã¯æä»¤ãåºããªã
+<<<
+STATEMENT_SHA256: 893b465316d1d490ed4f694611caec6add61d13a7672be07ec90fb3904e95af9
+VERIFICATION: ä»®æ³æè¨ãä½¿ã£ãã·ããªãªãã¹ãï¼éå®³æ³¨å¥ï¼å¥åæ¬ æï¼
+VERIFICATION_METHODS: scenario-test, fault-injection
+SOURCE_PATH: docs/requirements/lighting.md
+SOURCE_SECTION: 8
+SOURCE_TABLE: requirements
+
+[REQUIREMENT]
+UID: LGT-004.2
+PARENT_ID: LGT-004
+VERSION: 1
+STATUS: active
+STATEMENT: >>>
+æéç£è¦ã¯æå¾ã®æå¹å¥åï¼å¤æ­ç¨®å¥ãERRORä»¥å¤ã®è¦æ±ã»SAMPLEï¼Â§7.4ï¼ãã500 msä»¥ä¸çµéããã¨ãINPUT_TIMEOUTã1åçæããï¼499 msã§ã¯çæããªã
+<<<
+STATEMENT_SHA256: 01fa48e1b77431f9e67a4338d7d9759bc0d4a5b671ebe0c99350f9cd61da3c36
+VERIFICATION: ä»®æ³æè¨ã«ããå¢çå¤ãã¹ãï¼499 msï¼500 msï¼ï¼ERRORã®å¥åã§èµ·ç¹ãæ´æ°ãããªããã¨ã®ãã¹ã
+VERIFICATION_METHODS: boundary-test, unit-test
+SOURCE_PATH: docs/requirements/lighting.md
+SOURCE_SECTION: 8
+SOURCE_TABLE: requirements
+
+[REQUIREMENT]
+UID: LGT-004.3
+PARENT_ID: LGT-004
+VERSION: 1
+STATUS: active
+STATEMENT: >>>
+å¥ååå¾©å¾ãèªåã§ã¯ç¹ç¯ã«æ»ããªã
+<<<
+STATEMENT_SHA256: 865cd7b70480d84cb1ab830c6bef8c80cb1ce3427e84e8c96365dd5886e1a8d8
+VERIFICATION: ã·ããªãªãã¹ãï¼æéåãâSAMPLEâOFFã®ã¾ã¾ï¼
+VERIFICATION_METHODS: scenario-test
+SOURCE_PATH: docs/requirements/lighting.md
+SOURCE_SECTION: 8
+SOURCE_TABLE: requirements
+
+[REQUIREMENT]
+UID: LGT-005.1
+PARENT_ID: LGT-005
+VERSION: 1
+STATUS: active
+STATEMENT: >>>
+è¦æ±ã¢ã¼ãã¨ç¢ºèªæ¸ã¿åºåãå¥ã®ç¶æå¤æ°ã¨ãã¦ä¿æãï¼ç¢ºèªæ¸ã¿åºåã¯ä¸è´ããæåå¿ç­ã§ã®ã¿æ´æ°ãã
+<<<
+STATEMENT_SHA256: efab4d32ba5e4d493ee169f1f5500caf63a19ea73abb398f5130de769dd494b3
+VERIFICATION: é·ç§»è¡¨ã®è¡åä½ãã¹ãï¼å¿ç­ã®ãªãåã§ç¢ºèªæ¸ã¿åºåãå¤ãããªããã¨ã®ãã­ããã£ãã¹ã
+VERIFICATION_METHODS: transition-row-test, property-test
+SOURCE_PATH: docs/requirements/lighting.md
+SOURCE_SECTION: 8
+SOURCE_TABLE: requirements
+
+[REQUIREMENT]
+UID: LGT-005.2
+PARENT_ID: LGT-005
+VERSION: 1
+STATUS: active
+STATEMENT: >>>
+ä¿çä¸­æä»¤ã¯æå¤§1ä»¶ã¨ãï¼ä¿çä¸­ã®éã¯æ°ããæä»¤ãçºè¡ããªãï¼ç½®ãæããªãï¼ï¼æåå¿ç­ã§è§£æ¶ããå¾ã«ç®æ¨åºåãå¤å®ããï¼æä»¤IDã¯1ã65535ãå·¡åã0ãä½¿ããªã
+<<<
+STATEMENT_SHA256: 6a59794adeffe64a14d42e34262a3befb272ba271442390affd60e5dc1a70d6d
+VERIFICATION: æä»¤IDã®å·¡åï¼65535â1ï¼ã®å¢çå¤ãã¹ãï¼ãã­ããã£ãã¹ãï¼ä»»æã®ã¤ãã³ãåã§ä¿çä¸­æä»¤ãããéã«æä»¤ãçºè¡ãããªãï¼
+VERIFICATION_METHODS: boundary-test, property-test
+SOURCE_PATH: docs/requirements/lighting.md
+SOURCE_SECTION: 8
+SOURCE_TABLE: requirements
+
+[REQUIREMENT]
+UID: LGT-005.6
+PARENT_ID: LGT-005
+VERSION: 1
+STATUS: active
+STATEMENT: >>>
+çºè¡ããå¨ã¦ã®æä»¤ã¯ï¼ä¸è´ããæåå¿ç­ã»å¤±æå¿ç­ã»å¿ç­æéåãã®ããããã§è§£æ¶ãããï¼å¥åãå¿ç­æéããç­ãå¨æã§å¤ããç¶ãã¦ãï¼ç¡å¿ç­ã»å¤±æã®æ©å¨ã§ã¯FAULTã¸é·ç§»ãã
+<<<
+STATEMENT_SHA256: 2ff462f42ff896a4249d08b10162b0de405895a544e47542c66871ba85648510
+VERIFICATION: ã·ããªãªãã¹ãï¼AUTOã§100 msãã¨ã«ç§åº¦ãå¤ãï¼æ©å¨ãå¿ç­ããªãâæåã®æä»¤ã®çºè¡ãã200 msã§FAULTï¼ï¼ãã­ããã£ãã¹ãï¼çºè¡ããæä»¤IDã®å¿ç­ã»æéåããIGNOREDã«ãªããªãï¼
+VERIFICATION_METHODS: property-test, scenario-test
+SOURCE_PATH: docs/requirements/lighting.md
+SOURCE_SECTION: 8
+SOURCE_TABLE: requirements
+
+[REQUIREMENT]
+UID: LGT-005.3
+PARENT_ID: LGT-005
+VERSION: 1
+STATUS: active
+STATEMENT: >>>
+ä¿çä¸­æä»¤ã¨ä¸è´ããªãå¿ç­ã»å¿ç­æéåãã¯IGNOREDã¨ãï¼ç¶æãå¤ããªãï¼éè¤ã»éå»¶ã»é åºéãï¼
+<<<
+STATEMENT_SHA256: d1f36db310b1504fc8c404e5c85e465a2c834be0436e989786a9913fb16ab996
+VERIFICATION: éå®³æ³¨å¥ï¼éè¤ã»éå»¶ã»é åºéãï¼ã·ããªãªãã¹ã
+VERIFICATION_METHODS: scenario-test, fault-injection
+SOURCE_PATH: docs/requirements/lighting.md
+SOURCE_SECTION: 8
+SOURCE_TABLE: requirements
+
+[REQUIREMENT]
+UID: LGT-005.4
+PARENT_ID: LGT-005
+VERSION: 1
+STATUS: active
+STATEMENT: >>>
+ä¸è´ããå¤±æå¿ç­ã»å¿ç­æéåããè¦³æ¸¬ããå ´åï¼ç¢ºèªæ¸ã¿åºåãä¸æã«ããï¼èªååéããªã
+<<<
+STATEMENT_SHA256: 3657f25bc491fcf9bfc0be599df98fb22de3413b509c62c79268764281eb6abf
+VERIFICATION: é·ç§»è¡¨ã®è¡åä½ãã¹ãï¼çµ±åãã¹ãï¼å¤±æãè¿ãæ¨¡æ¬æ©å¨ï¼
+VERIFICATION_METHODS: transition-row-test, integration-test
+SOURCE_PATH: docs/requirements/lighting.md
+SOURCE_SECTION: 8
+SOURCE_TABLE: requirements
+
+[REQUIREMENT]
+UID: LGT-005.5
+PARENT_ID: LGT-005
+VERSION: 1
+STATUS: active
+STATEMENT: >>>
+æä»¤IDã0ã¾ãã¯65536ä»¥ä¸ã®å¿ç­ã»å¿ç­æéåãã¯ï¼å¼åºãçµè·¯ã«ãããERRORï¼INVALID_COMMAND_IDï¼ã¨ãã
+<<<
+STATEMENT_SHA256: c75c95177de6d70d34513ff2f4287e924668068b439f0466ac32452bf983abb4
+VERIFICATION: å¢çå¤ãã¹ãï¼0ï¼1ï¼65535ï¼65536ï¼
+VERIFICATION_METHODS: boundary-test
+SOURCE_PATH: docs/requirements/lighting.md
+SOURCE_SECTION: 8
+SOURCE_TABLE: requirements
+
+[REQUIREMENT]
+UID: LGT-006.1
+PARENT_ID: LGT-006
+VERSION: 1
+STATUS: active
+STATEMENT: >>>
+ãã¹ãç´æ¥å¼åºãã¨è¨èªéå¢ççµç±ã§ï¼åãã¤ãã³ãåã«å¯¾ãå¨ã¤ãã³ãã®å¤æ­ãä¸è´ããï¼æ¯è¼å¯¾è±¡ã¯ä¸¡æ¹ã®çµè·¯ã§è¡¨ç¾ã§ããå¤ã®ã¤ãã³ãåã¨ããï¼Â§7.3ï¼
+<<<
+STATEMENT_SHA256: 2bdd8c320462b7e8b40d2964f316fa3378d30495dd34139883f9700c70698801
+VERIFICATION: å·®åãã¹ãï¼E16-04ï¼ï¼ã´ã¼ã«ãã³å¥ååï¼E06-02ï¼å¨ä»¶ã¨ï¼å¢çã§è¡¨ç¾ã§ããç¯å²å¤å¤ãå«ãå¥å
+VERIFICATION_METHODS: differential-test
+SOURCE_PATH: docs/requirements/lighting.md
+SOURCE_SECTION: 8
+SOURCE_TABLE: requirements
+
+[REQUIREMENT]
+UID: LGT-004.4
+PARENT_ID: LGT-004
+VERSION: 1
+STATUS: active
+STATEMENT: >>>
+å®å¨å´å¤æ­ï¼SAFE_SIDEï¼ã¨ã¨ã©ã¼ï¼ERRORï¼ãå¥ã®å¤æ­ç¨®å¥ã¨ãã¦åºå¥ãï¼ERRORã§ã¯ç¶æã»æä»¤ãå¤ããªãï¼ä»æ§æ¸Â§5ãErrorã¨å®å¨å´ã®å¤æ­ãæ··åããªããï¼
+<<<
+STATEMENT_SHA256: 155447f05c6bbd956565d095bd8c09bde5220305cb133e09a4814dc61fcba562
+VERIFICATION: é·ç§»è¡¨æ¤æ»ï¼ERRORè¡ã®æ¬¡ç¶æãåã®ç¶æï¼æä»¤ãNO_CHANGEï¼ç¶ææ´æ°ãªãï¼
+VERIFICATION_METHODS: table-check
+SOURCE_PATH: docs/requirements/lighting.md
+SOURCE_SECTION: 8
+SOURCE_TABLE: requirements
+
+[REQUIREMENT]
+UID: DDD-01.1
+PARENT_ID: DDD-01
+VERSION: 1
+STATUS: active
+STATEMENT: >>>
+ã¦ãã­ã¿ã¹è¨èªã»å¢çã¥ããããã³ã³ãã­ã¹ãã»ä¸å¤æ¡ä»¶ã®ææèã»å¤é¨å¥ç´ãä¾é¡ã§æç¤ºãã
+<<<
+STATEMENT_SHA256: c452b1c9b89a600350bc14a8b7bb0179fdd532dfecbf29ea11d7ad16e450b4a8
+VERIFICATION: æ¬æ¸Â§2ã»Â§3ã»Â§7ã®ã¬ãã¥ã¼ï¼è©³ç´°ã¯E07-01
+VERIFICATION_METHODS: review
+SOURCE_PATH: docs/requirements/lighting.md
+SOURCE_SECTION: 8
+SOURCE_TABLE: requirements

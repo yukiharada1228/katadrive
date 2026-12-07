@@ -1,0 +1,2 @@
+negative.reqif INVALID
+   line 13 Element '{http://www.omg.org/spec/ReqIF/20110401/reqif.xsd}REQ-IF-CONTENT-BROKEN': This element is not expected. Expected is ( {http://www.omg.org/spec/ReqIF/20110401/reqif.xsd}REQ-IF-CONTENT ).

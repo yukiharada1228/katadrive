@@ -1,0 +1,5 @@
+route	sdoc_file_name
+strictdoc-string	.sdoc
+strictdoc-xhtml	.sdoc
+generic-string	.sdoc
+generic-integer	.sdoc

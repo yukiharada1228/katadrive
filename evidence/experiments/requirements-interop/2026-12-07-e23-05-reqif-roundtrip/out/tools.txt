@@ -1,0 +1,4 @@
+strictdoc: 0.33.0
+python: Python 3.12.12
+os: Darwin 25.5.0 arm64
+reqif_xsd_root_sha256: ded0e69d95821e7bd736a585088b496ef82c90a9309a874d3e9c2f3fbd323d77
