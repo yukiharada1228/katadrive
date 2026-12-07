@@ -1,0 +1,18 @@
+# Throwaway stand-in fixture for the E11-02 extraction spike.
+# Modeled on the cabin-lighting example in the spec (section 5). It is NOT
+# baseline B (E05-03, not merged yet) and must not be used as product code.
+[package]
+name = "lighting-standin"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "MIT OR Apache-2.0"
+
+[features]
+default = []
+welcome = []
+
+[dependencies]
+
+# Keep this crate out of any surrounding workspace.
+[workspace]

@@ -1,0 +1,93 @@
+{
+ "edges": [
+  {
+   "from": "fn:domain::decide",
+   "kind": "declares_transition",
+   "method": "manual-metadata",
+   "origin": "declared",
+   "to": "tr:fault-reset"
+  },
+  {
+   "from": "fn:domain::decide",
+   "kind": "declares_transition",
+   "method": "manual-metadata",
+   "origin": "declared",
+   "to": "tr:fault-reset"
+  },
+  {
+   "from": "fn:domain::decide_v0",
+   "kind": "implements",
+   "method": "manual-metadata",
+   "origin": "declared",
+   "to": "req:LGT-003"
+  },
+  {
+   "from": "tr:fault-reset",
+   "kind": "from_state",
+   "method": "manual-metadata",
+   "origin": "declared",
+   "to": "variant:domain::Mode::Fault"
+  },
+  {
+   "from": "tr:fault-reset",
+   "kind": "from_state",
+   "method": "manual-metadata",
+   "origin": "declared",
+   "to": "variant:domain::Mode::Fault"
+  },
+  {
+   "from": "tr:fault-reset",
+   "kind": "on_event",
+   "method": "manual-metadata",
+   "origin": "declared",
+   "to": "variant:domain::Event::Reset"
+  },
+  {
+   "from": "tr:fault-reset",
+   "kind": "on_event",
+   "method": "manual-metadata",
+   "origin": "declared",
+   "to": "variant:domain::Event::Reset"
+  },
+  {
+   "from": "tr:fault-reset",
+   "kind": "to_state",
+   "method": "manual-metadata",
+   "origin": "declared",
+   "to": "variant:domain::Mode::Off"
+  },
+  {
+   "from": "tr:fault-reset",
+   "kind": "to_state",
+   "method": "manual-metadata",
+   "origin": "declared",
+   "to": "variant:domain::Mode::Off"
+  }
+ ],
+ "errors": [
+  {
+   "at": "link[0]",
+   "kind": "missing_reference",
+   "ref": "fn:domain::decide_v0"
+  },
+  {
+   "count": 2,
+   "kind": "duplicate_id",
+   "ref": "tr:fault-reset"
+  }
+ ],
+ "method": "manual metadata + syn cross-check",
+ "nodes": [
+  {
+   "id": "req:LGT-003",
+   "kind": "Requirement"
+  },
+  {
+   "cfg_declared": null,
+   "cfg_on_arm": [],
+   "id": "tr:fault-reset",
+   "kind": "Transition",
+   "syntactic_arm_found": true
+  }
+ ]
+}

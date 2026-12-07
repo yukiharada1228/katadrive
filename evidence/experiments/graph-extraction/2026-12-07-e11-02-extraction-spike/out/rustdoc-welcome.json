@@ -1,0 +1,498 @@
+{
+ "absolute_paths_in_raw": 3,
+ "format_version": 57,
+ "function_item_keys": [
+  "generics",
+  "has_body",
+  "header",
+  "sig"
+ ],
+ "includes_private": true,
+ "items_with_span_outside_crate_root": [
+  "REASON_CODES"
+ ],
+ "local_impl_counts": {
+  "<inherent>": 2,
+  "Clone": 6,
+  "Copy": 6,
+  "Debug": 7,
+  "Eq": 7,
+  "OutputPort": 2,
+  "PartialEq": 7,
+  "StructuralPartialEq": 7,
+  "TryFrom": 1,
+  "blanket": 69,
+  "synthetic(auto trait)": 63
+ },
+ "local_named_items": [
+  {
+   "file": "src/domain.rs",
+   "kind": "module",
+   "line": 1,
+   "name": "domain"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "macro",
+   "line": 5,
+   "name": "fault_reasons"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "variant",
+   "line": 18,
+   "name": "ActuatorFailed"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "variant",
+   "line": 18,
+   "name": "ActuatorNoResponse"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "enum",
+   "line": 18,
+   "name": "FaultReason"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "function",
+   "line": 18,
+   "name": "clone"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "function",
+   "line": 18,
+   "name": "code"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "function",
+   "line": 18,
+   "name": "eq"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "function",
+   "line": 18,
+   "name": "fmt"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "function",
+   "line": 21,
+   "name": "clone"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "function",
+   "line": 21,
+   "name": "eq"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "function",
+   "line": 21,
+   "name": "fmt"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "struct_field",
+   "line": 22,
+   "name": "0"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "struct",
+   "line": 22,
+   "name": "Brightness"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "function",
+   "line": 24,
+   "name": "eq"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "function",
+   "line": 24,
+   "name": "fmt"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "struct",
+   "line": 25,
+   "name": "InvalidBrightness"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "assoc_type",
+   "line": 28,
+   "name": "Error"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "function",
+   "line": 30,
+   "name": "try_from"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "function",
+   "line": 40,
+   "name": "get"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "function",
+   "line": 45,
+   "name": "clone"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "function",
+   "line": 45,
+   "name": "eq"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "function",
+   "line": 45,
+   "name": "fmt"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "enum",
+   "line": 46,
+   "name": "Mode"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "variant",
+   "line": 47,
+   "name": "Off"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "struct_field",
+   "line": 48,
+   "name": "0"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "variant",
+   "line": 48,
+   "name": "Manual"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "struct_field",
+   "line": 49,
+   "name": "0"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "variant",
+   "line": 49,
+   "name": "Auto"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "struct_field",
+   "line": 50,
+   "name": "0"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "variant",
+   "line": 50,
+   "name": "Fault"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "struct_field",
+   "line": 53,
+   "name": "0"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "variant",
+   "line": 53,
+   "name": "Welcome"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "function",
+   "line": 56,
+   "name": "clone"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "function",
+   "line": 56,
+   "name": "eq"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "function",
+   "line": 56,
+   "name": "fmt"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "enum",
+   "line": 57,
+   "name": "Event"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "variant",
+   "line": 58,
+   "name": "RequestOff"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "struct_field",
+   "line": 59,
+   "name": "0"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "variant",
+   "line": 59,
+   "name": "RequestManual"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "variant",
+   "line": 60,
+   "name": "InputTimeout"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "variant",
+   "line": 61,
+   "name": "AckFail"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "variant",
+   "line": 62,
+   "name": "Reset"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "variant",
+   "line": 64,
+   "name": "RequestWelcome"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "function",
+   "line": 67,
+   "name": "clone"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "function",
+   "line": 67,
+   "name": "eq"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "function",
+   "line": 67,
+   "name": "fmt"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "enum",
+   "line": 68,
+   "name": "Command"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "variant",
+   "line": 69,
+   "name": "NoChange"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "struct_field",
+   "line": 70,
+   "name": "0"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "variant",
+   "line": 70,
+   "name": "Set"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "variant",
+   "line": 71,
+   "name": "Off"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "function",
+   "line": 74,
+   "name": "clone"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "function",
+   "line": 74,
+   "name": "eq"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "function",
+   "line": 74,
+   "name": "fmt"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "struct",
+   "line": 75,
+   "name": "Decision"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "struct_field",
+   "line": 76,
+   "name": "next"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "struct_field",
+   "line": 77,
+   "name": "command"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "function",
+   "line": 80,
+   "name": "keep"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "function",
+   "line": 87,
+   "name": "to_off"
+  },
+  {
+   "file": "src/domain.rs",
+   "kind": "function",
+   "line": 97,
+   "name": "decide"
+  },
+  {
+   "file": "src/ffi.rs",
+   "kind": "module",
+   "line": 1,
+   "name": "ffi"
+  },
+  {
+   "file": "src/ffi.rs",
+   "kind": "function",
+   "line": 7,
+   "name": "kd_platform_now_ms"
+  },
+  {
+   "file": "src/ffi.rs",
+   "kind": "function",
+   "line": 12,
+   "name": "kd_brightness_is_valid"
+  },
+  {
+   "file": "src/ffi.rs",
+   "kind": "function",
+   "line": 17,
+   "name": "now_ms"
+  },
+  {
+   "file": "src/lib.rs",
+   "kind": "module",
+   "line": 1,
+   "name": "lighting_standin"
+  },
+  {
+   "file": "src/lib.rs",
+   "kind": "module",
+   "line": 8,
+   "name": "generated"
+  },
+  {
+   "file": "src/shell.rs",
+   "kind": "module",
+   "line": 1,
+   "name": "shell"
+  },
+  {
+   "file": "src/shell.rs",
+   "kind": "trait",
+   "line": 6,
+   "name": "OutputPort"
+  },
+  {
+   "file": "src/shell.rs",
+   "kind": "function",
+   "line": 7,
+   "name": "apply"
+  },
+  {
+   "file": "src/shell.rs",
+   "kind": "struct",
+   "line": 11,
+   "name": "RecordingPort"
+  },
+  {
+   "file": "src/shell.rs",
+   "kind": "struct_field",
+   "line": 12,
+   "name": "last"
+  },
+  {
+   "file": "src/shell.rs",
+   "kind": "function",
+   "line": 16,
+   "name": "apply"
+  },
+  {
+   "file": "src/shell.rs",
+   "kind": "struct",
+   "line": 26,
+   "name": "NullPort"
+  },
+  {
+   "file": "src/shell.rs",
+   "kind": "function",
+   "line": 29,
+   "name": "apply"
+  },
+  {
+   "file": "src/shell.rs",
+   "kind": "function",
+   "line": 33,
+   "name": "step"
+  },
+  {
+   "file": "target/debug/build/lighting-standin-bd9d663780e8e6e8/out/reason_table.rs",
+   "kind": "constant",
+   "line": 2,
+   "name": "REASON_CODES"
+  }
+ ],
+ "method": "rustdoc --output-format json (-Z unstable-options)",
+ "trait_implementors": {
+  "OutputPort": [
+   "NullPort",
+   "RecordingPort"
+  ]
+ }
+}

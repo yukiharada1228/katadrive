@@ -1,0 +1,43 @@
+# Hand-written metadata for the E11-02 spike (throwaway format).
+# The real declaration format for transitions is decided by E11-06 and the
+# requirement registry by E23-01. Do not reuse this layout as a contract.
+# Symbol IDs use the syn-probe naming (fn:<module path>, variant:<...>, test:<...>).
+
+[[link]]
+from = "fn:domain::decide"
+to = "req:LGT-003"
+kind = "implements"
+
+[[link]]
+from = "test:tests/fault_reset::fault_reset_returns_off"
+to = "req:LGT-003"
+kind = "verifies"
+
+[[link]]
+from = "test:tests/fault_reset::fault_rejects_manual_request"
+to = "req:LGT-003"
+kind = "verifies"
+
+[[transition]]
+id = "tr:fault-reject-manual"
+function = "fn:domain::decide"
+from = "variant:domain::Mode::Fault"
+event = "variant:domain::Event::RequestManual"
+to = "variant:domain::Mode::Fault"
+requirement = "req:LGT-003"
+
+[[transition]]
+id = "tr:fault-reset"
+function = "fn:domain::decide"
+from = "variant:domain::Mode::Fault"
+event = "variant:domain::Event::Reset"
+to = "variant:domain::Mode::Off"
+requirement = "req:LGT-003"
+
+[[transition]]
+id = "tr:off-welcome"
+function = "fn:domain::decide"
+from = "variant:domain::Mode::Off"
+event = "variant:domain::Event::RequestWelcome"
+to = "variant:domain::Mode::Welcome"
+cfg = "feature = \"welcome\""

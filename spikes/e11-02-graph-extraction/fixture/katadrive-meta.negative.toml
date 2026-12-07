@@ -1,0 +1,21 @@
+# Negative example for the E11-02 spike: a stale symbol reference and a
+# duplicate transition ID. The cross-check must report both.
+
+[[link]]
+from = "fn:domain::decide_v0"
+to = "req:LGT-003"
+kind = "implements"
+
+[[transition]]
+id = "tr:fault-reset"
+function = "fn:domain::decide"
+from = "variant:domain::Mode::Fault"
+event = "variant:domain::Event::Reset"
+to = "variant:domain::Mode::Off"
+
+[[transition]]
+id = "tr:fault-reset"
+function = "fn:domain::decide"
+from = "variant:domain::Mode::Fault"
+event = "variant:domain::Event::Reset"
+to = "variant:domain::Mode::Off"

@@ -1,0 +1,11 @@
+# Throwaway probes for the E11-02 extraction spike. Not product code.
+# Kept out of any surrounding workspace on purpose.
+[workspace]
+resolver = "3"
+members = ["syn-probe", "scip-probe"]
+
+[workspace.package]
+edition = "2024"
+publish = false
+license = "MIT OR Apache-2.0"
+version = "0.0.0"
