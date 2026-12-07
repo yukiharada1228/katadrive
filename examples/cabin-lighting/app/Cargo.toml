@@ -11,3 +11,12 @@ publish.workspace = true
 [package.metadata.katadrive]
 layer = "application"
 target = "any"
+
+[dev-dependencies]
+# Compile-fail tests of the time units only (E07-03). A host test crate,
+# allowed by ADR-0004 DR-09. Same pinned version as kd-lighting-domain.
+trybuild = "=1.0.126"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"

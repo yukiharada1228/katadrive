@@ -1,0 +1,13 @@
+error[E0369]: cannot add `DurationMs` to `TimestampMs`
+ --> tests/compile_fail/unchecked_add.rs:5:37
+  |
+5 |     let _ = TimestampMs::from_ms(0) + DurationMs::INPUT_DEADLINE;
+  |             ----------------------- ^ -------------------------- DurationMs
+  |             |
+  |             TimestampMs
+  |
+note: `TimestampMs` does not implement `Add<DurationMs>`
+ --> src/time.rs
+  |
+  | pub struct TimestampMs(u64);
+  | ^^^^^^^^^^^^^^^^^^^^^^ `TimestampMs` is defined in another crate

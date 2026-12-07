@@ -1,0 +1,24 @@
+   Compiling kd-lighting-app v0.0.0 (<repo>/examples/cabin-lighting/app)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.20s
+     Running tests/time_golden.rs (target/debug/deps/time_golden-b453518abc2aa7ae)
+
+running 1 test
+test time_golden_matches_baseline_a ... FAILED
+
+failures:
+
+---- time_golden_matches_baseline_a stdout ----
+
+thread 'time_golden_matches_baseline_a' (418683309) panicked at examples/cabin-lighting/app/tests/time_golden.rs:48:9:
+assertion `left == right` failed: input_deadline	0	500	ok due 500
+  left: "ok none"
+ right: "ok due 500"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    time_golden_matches_baseline_a
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p kd-lighting-app --test time_golden`

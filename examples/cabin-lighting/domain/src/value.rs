@@ -62,6 +62,7 @@ impl TryFrom<u32> for Brightness {
     /// Accepts 0..=100. Values from 256 upwards are rejected, not truncated
     /// modulo 256 (lighting.md §5.2).
     fn try_from(raw: u32) -> Result<Self, Self::Error> {
+        // NUM-01: checked narrowing u32 -> u8; failure is OutOfRange.
         u8::try_from(raw)
             .map_err(|_| OutOfRange)
             .and_then(Self::try_from)
@@ -78,9 +79,9 @@ impl From<Brightness> for u8 {
 /// AUTO. A separate type so that AUTO cannot carry a brightness outside
 /// 20..=80.
 ///
-/// The conversion from ambient light (`20 + floor(60 * min(lux, 1000) /
-/// 1000)`) is not defined here; its arithmetic policy belongs to E07-03 and
-/// its use to E08-02.
+/// [`AutoBrightness::from_lux`] converts ambient light with the formula of
+/// lighting.md §5.2 (E07-03, `docs/domain/numeric-spec.md` NUM-04..NUM-07).
+/// Its use in the decision is E08-02.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct AutoBrightness(u8);
 
@@ -89,6 +90,54 @@ impl AutoBrightness {
     pub const MIN_PERCENT: u8 = 20;
     /// Highest automatic brightness in percent.
     pub const MAX_PERCENT: u8 = 80;
+    /// Illuminance in lx from which the automatic brightness stays at
+    /// [`Self::MAX_PERCENT`] (the `1000` of lighting.md §5.2).
+    pub const KNEE_LX: u16 = 1000;
+    /// Width of the automatic range in percent (the `60` of lighting.md §5.2).
+    pub const SPAN_PERCENT: u16 = 60;
+
+    /// Automatic brightness for an ambient light sample (lighting.md §5.2,
+    /// LGT-002.4):
+    ///
+    /// `20 + floor(60 * min(lux, 1000) / 1000)`
+    ///
+    /// Integer arithmetic only; the division truncates (the only rounding of
+    /// the example, UL-006). Every step is checked (`docs/domain/numeric-spec.md`
+    /// NUM-04..NUM-07). For every [`Lux`] none of the checked steps fails:
+    /// the capped illuminance is at most 1000, so the product is at most
+    /// 60000 (fits `u16`), the quotient at most 60 and the sum at most 80.
+    /// `tests/numeric.rs` confirms this for all 100001 values of [`Lux`].
+    #[must_use]
+    pub fn from_lux(lux: Lux) -> Self {
+        // NUM-04: min(lux, 1000) with a checked narrowing u32 -> u16. A value
+        // that does not fit u16 is at least 65536, i.e. above the knee, so
+        // the Err arm is the cap itself, not a fallback.
+        let capped = match u16::try_from(lux.get()) {
+            Ok(v) if v < Self::KNEE_LX => v,
+            _ => Self::KNEE_LX,
+        };
+        match Self::percent_for_capped(capped) {
+            Some(a) => a,
+            // Not reached for capped <= 1000 (all 1001 values are checked by
+            // `tests/numeric.rs`). The value keeps the type invariant 20..=80.
+            None => Self(Self::MAX_PERCENT),
+        }
+    }
+
+    /// The formula for a capped illuminance (0..=1000), every step checked.
+    fn percent_for_capped(capped: u16) -> Option<Self> {
+        // NUM-05: 60 * capped, checked (at most 60000 for capped <= 1000).
+        let scaled = Self::SPAN_PERCENT.checked_mul(capped)?;
+        // NUM-06: floor(scaled / 1000), checked (divisor is a non-zero
+        // constant). Integer division truncates: the rounding rule (UL-006).
+        let step = scaled.checked_div(Self::KNEE_LX)?;
+        // NUM-07: checked narrowing u16 -> u8 (at most 60).
+        let step = u8::try_from(step).ok()?;
+        // NUM-07: 20 + step, checked; the result goes through the range check
+        // of TryFrom<u8> (20..=80).
+        let percent = Self::MIN_PERCENT.checked_add(step)?;
+        Self::try_from(percent).ok()
+    }
 
     /// The brightness in percent (20..=80).
     #[must_use]
@@ -226,6 +275,8 @@ impl CommandId {
     /// (LGT-005.2).
     #[must_use]
     pub const fn next(self) -> Self {
+        // NUM-03: checked +1; 65535 + 1 is the specified wrap to 1, written
+        // as an explicit branch instead of a modular add.
         match self.0.checked_add(1) {
             Some(n) => Self(n),
             None => Self::FIRST,
@@ -248,6 +299,7 @@ impl TryFrom<u32> for CommandId {
     /// Rejects 0 and values from 65536 upwards. No truncation modulo 65536
     /// (lighting.md §5.2).
     fn try_from(raw: u32) -> Result<Self, Self::Error> {
+        // NUM-02: checked narrowing u32 -> u16; failure is OutOfRange.
         u16::try_from(raw)
             .map_err(|_| OutOfRange)
             .and_then(Self::try_from)

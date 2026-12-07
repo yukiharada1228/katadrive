@@ -21,8 +21,29 @@
 //!
 //! This is research code for a comparison experiment. It is not a vehicle
 //! function and makes no safety claim.
+//!
+//! Numeric rules (E07-03, CORE-05): `docs/domain/numeric-spec.md` lists every
+//! arithmetic operation and integer conversion of this crate with its
+//! overflow policy (ID `NUM-xx`, written as a comment at the operation). The
+//! lints below reject `as` casts, floating point and unchecked integer
+//! operators in the library. A lint can only be silenced with
+//! `#[expect(..., reason = "...")]`, and `scripts/domain/check_numeric_spec.py`
+//! requires a `NUM-xx` tag next to it.
 #![no_std]
 #![forbid(unsafe_code)]
+// E07-03: numeric lints (docs/domain/numeric-spec.md §5). `forbid` cannot be
+// overridden; `deny` can only be overridden by a tagged `#[expect]`.
+#![forbid(
+    clippy::as_conversions,
+    clippy::cast_lossless,
+    clippy::cast_possible_truncation,
+    clippy::cast_possible_wrap,
+    clippy::cast_sign_loss,
+    clippy::float_arithmetic,
+    clippy::allow_attributes,
+    clippy::allow_attributes_without_reason
+)]
+#![deny(clippy::arithmetic_side_effects, clippy::integer_division)]
 
 pub mod command;
 pub mod event;

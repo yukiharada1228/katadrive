@@ -1,0 +1,43 @@
+# CI check: numeric specification of the core (Issue E07-03; CORE-05, LGT-002).
+# One purpose per workflow file (AGENTS.md §6): docs/domain/numeric-spec.md §8.
+#   - every arithmetic operation of the core is classified (NUM-xx table)
+#   - the checker rejects its negative cases (self-test)
+#   - the numeric Clippy lints reject a planted violation of each kind
+#   - testdata/numeric/c-baseline-a-v1.tsv is the current output of baseline A
+# The lints themselves run in ci-clippy.yml and the golden comparison and
+# boundary tests in ci-test.yml (cargo test --workspace).
+name: numeric-spec
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  numeric-spec:
+    # Fixed image instead of ubuntu-latest (ADR-0006 §4 assumes Ubuntu 24.04).
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CARGO_TERM_COLOR: never
+      CC: gcc
+    steps:
+      # actions/checkout v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install the pinned Rust toolchain (rust-toolchain.toml)
+        run: scripts/ci/setup-rust.sh
+      - name: Every arithmetic operation is classified
+        run: python3 scripts/domain/check_numeric_spec.py
+      - name: Checker self-tests (positive and negative cases)
+        run: python3 -m unittest discover -s scripts/domain -p 'test_*.py' -v
+      - name: Numeric lints reject planted violations
+        run: python3 scripts/domain/check_numeric_lints.py
+      - name: Numeric golden is the current output of baseline A
+        run: scripts/domain/numeric_golden.sh --check

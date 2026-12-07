@@ -1,0 +1,60 @@
+== check: clippy
+== command: cargo clippy --workspace --all-targets --locked -- -D warnings
+== commit: 468d617440132fa2edf399ab0c4792181141ebe9
+== date: 2026-12-07T18:11:24Z
+== os: Darwin arm64
+== tool versions:
+rustc 1.97.1 (8bab26f4f 2026-07-14)
+cargo 1.97.1 (c980f4866 2026-06-30)
+clippy 0.1.97 (8bab26f4f6 2026-07-14)
+    Checking kd-lighting-domain v0.0.0 (<repo>/examples/cabin-lighting/domain)
+error: arithmetic operation that can potentially result in unexpected side-effects
+   --> examples/cabin-lighting/domain/src/value.rs:311:5
+    |
+311 |     (raw as u8) + 1
+    |     ^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#arithmetic_side_effects
+note: the lint level is defined here
+   --> examples/cabin-lighting/domain/src/lib.rs:46:9
+    |
+ 46 | #![deny(clippy::arithmetic_side_effects, clippy::integer_division)]
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: casting `u32` to `u8` may truncate the value
+   --> examples/cabin-lighting/domain/src/value.rs:311:5
+    |
+311 |     (raw as u8) + 1
+    |     ^^^^^^^^^^^
+    |
+    = help: if this is intentional allow the lint with `#[allow(clippy::cast_possible_truncation)]` ...
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#cast_possible_truncation
+note: the lint level is defined here
+   --> examples/cabin-lighting/domain/src/lib.rs:39:5
+    |
+ 39 |     clippy::cast_possible_truncation,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: ... or use `try_from` and handle the error accordingly
+    |
+311 -     (raw as u8) + 1
+311 +     u8::try_from(raw) + 1
+    |
+
+error: using a potentially dangerous silent `as` conversion
+   --> examples/cabin-lighting/domain/src/value.rs:311:5
+    |
+311 |     (raw as u8) + 1
+    |     ^^^^^^^^^^^
+    |
+    = help: consider using a safe wrapper for this conversion
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#as_conversions
+note: the lint level is defined here
+   --> examples/cabin-lighting/domain/src/lib.rs:37:5
+    |
+ 37 |     clippy::as_conversions,
+    |     ^^^^^^^^^^^^^^^^^^^^^^
+
+error: could not compile `kd-lighting-domain` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `kd-lighting-domain` (lib test) due to 3 previous errors
+== exit_code: 101

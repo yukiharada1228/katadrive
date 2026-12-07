@@ -1,0 +1,2 @@
+examples/cabin-lighting/domain/src/lib.rs:33:#![forbid(unsafe_code)]
+examples/cabin-lighting/app/src/lib.rs:6:#![forbid(unsafe_code)]
