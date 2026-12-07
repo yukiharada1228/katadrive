@@ -1,0 +1,15 @@
+fmt: passed (job result: 'success')
+exit=0
+| fmt | 成功 | passed | 0000000000000000000000000000000000000000 | artifact `ci-log-fmt` |
+fmt: failed (job result: 'failure')
+exit=1
+| fmt | 失敗 | failed | 0000000000000000000000000000000000000000 | artifact `ci-log-fmt` |
+fmt: not_run (job result: 'skipped')
+exit=1
+| fmt | 未実行（スキップ） | not_run | 0000000000000000000000000000000000000000 | artifact `ci-log-fmt` |
+fmt: not_run (job result: 'cancelled')
+exit=1
+| fmt | 未実行（取消） | not_run | 0000000000000000000000000000000000000000 | artifact `ci-log-fmt` |
+fmt: not_run (job result: '')
+exit=1
+| fmt | 未実行（結果不明: ''） | not_run | 0000000000000000000000000000000000000000 | artifact `ci-log-fmt` |

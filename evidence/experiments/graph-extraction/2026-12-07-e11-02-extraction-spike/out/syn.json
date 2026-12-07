@@ -1,0 +1,816 @@
+{
+  "extractor": "syn-probe (E11-02 spike)",
+  "nodes": [
+    {
+      "id": "abi_export:ffi::kd_brightness_is_valid",
+      "kind": "ABI(export)",
+      "file": "src/ffi.rs",
+      "line": 12
+    },
+    {
+      "id": "abi_import:ffi::kd_platform_now_ms",
+      "kind": "ABI(import)",
+      "file": "src/ffi.rs",
+      "line": 7
+    },
+    {
+      "id": "fn:domain::Brightness::get",
+      "kind": "Function(method)",
+      "file": "src/domain.rs",
+      "line": 40
+    },
+    {
+      "id": "fn:domain::Brightness::try_from",
+      "kind": "Function(method)",
+      "file": "src/domain.rs",
+      "line": 30
+    },
+    {
+      "id": "fn:domain::decide",
+      "kind": "Function",
+      "file": "src/domain.rs",
+      "line": 97,
+      "doc_tags": [
+        "Requirement: LGT-003"
+      ]
+    },
+    {
+      "id": "fn:domain::keep",
+      "kind": "Function",
+      "file": "src/domain.rs",
+      "line": 80
+    },
+    {
+      "id": "fn:domain::to_off",
+      "kind": "Function",
+      "file": "src/domain.rs",
+      "line": 87
+    },
+    {
+      "id": "fn:ffi::now_ms",
+      "kind": "Function",
+      "file": "src/ffi.rs",
+      "line": 17
+    },
+    {
+      "id": "fn:shell::NullPort::apply",
+      "kind": "Function(method)",
+      "file": "src/shell.rs",
+      "line": 29
+    },
+    {
+      "id": "fn:shell::RecordingPort::apply",
+      "kind": "Function(method)",
+      "file": "src/shell.rs",
+      "line": 16
+    },
+    {
+      "id": "fn:shell::step",
+      "kind": "Function",
+      "file": "src/shell.rs",
+      "line": 33
+    },
+    {
+      "id": "impl:domain::Brightness",
+      "kind": "Impl",
+      "file": "src/domain.rs",
+      "line": 39
+    },
+    {
+      "id": "impl:domain::Brightness as TryFrom",
+      "kind": "Impl",
+      "file": "src/domain.rs",
+      "line": 27
+    },
+    {
+      "id": "impl:shell::NullPort as OutputPort",
+      "kind": "Impl",
+      "file": "src/shell.rs",
+      "line": 28
+    },
+    {
+      "id": "impl:shell::RecordingPort as OutputPort",
+      "kind": "Impl",
+      "file": "src/shell.rs",
+      "line": 15
+    },
+    {
+      "id": "macro:domain::fault_reasons",
+      "kind": "MacroDefinition",
+      "file": "src/domain.rs",
+      "line": 5
+    },
+    {
+      "id": "mod:domain",
+      "kind": "Module",
+      "file": "src/lib.rs",
+      "line": 4
+    },
+    {
+      "id": "mod:ffi",
+      "kind": "Module",
+      "file": "src/lib.rs",
+      "line": 5
+    },
+    {
+      "id": "mod:generated",
+      "kind": "Module",
+      "file": "src/lib.rs",
+      "line": 8
+    },
+    {
+      "id": "mod:shell",
+      "kind": "Module",
+      "file": "src/lib.rs",
+      "line": 6
+    },
+    {
+      "id": "test:tests/fault_reset::fault_rejects_manual_request",
+      "kind": "Test",
+      "file": "tests/fault_reset.rs",
+      "line": 13,
+      "doc_tags": [
+        "Verifies: LGT-003"
+      ]
+    },
+    {
+      "id": "test:tests/fault_reset::fault_reset_returns_off",
+      "kind": "Test",
+      "file": "tests/fault_reset.rs",
+      "line": 5,
+      "doc_tags": [
+        "Verifies: LGT-003"
+      ]
+    },
+    {
+      "id": "trait:shell::OutputPort",
+      "kind": "Trait(Port?)",
+      "file": "src/shell.rs",
+      "line": 6
+    },
+    {
+      "id": "type:domain::Brightness",
+      "kind": "DomainType(struct)",
+      "file": "src/domain.rs",
+      "line": 22
+    },
+    {
+      "id": "type:domain::Command",
+      "kind": "DomainType(enum)",
+      "file": "src/domain.rs",
+      "line": 68
+    },
+    {
+      "id": "type:domain::Decision",
+      "kind": "DomainType(struct)",
+      "file": "src/domain.rs",
+      "line": 75
+    },
+    {
+      "id": "type:domain::Event",
+      "kind": "DomainType(enum)",
+      "file": "src/domain.rs",
+      "line": 57
+    },
+    {
+      "id": "type:domain::InvalidBrightness",
+      "kind": "DomainType(struct)",
+      "file": "src/domain.rs",
+      "line": 25
+    },
+    {
+      "id": "type:domain::Mode",
+      "kind": "DomainType(enum)",
+      "file": "src/domain.rs",
+      "line": 46
+    },
+    {
+      "id": "type:shell::NullPort",
+      "kind": "DomainType(struct)",
+      "file": "src/shell.rs",
+      "line": 26
+    },
+    {
+      "id": "type:shell::RecordingPort",
+      "kind": "DomainType(struct)",
+      "file": "src/shell.rs",
+      "line": 11
+    },
+    {
+      "id": "variant:domain::Command::NoChange",
+      "kind": "Variant",
+      "file": "src/domain.rs",
+      "line": 69
+    },
+    {
+      "id": "variant:domain::Command::Off",
+      "kind": "Variant",
+      "file": "src/domain.rs",
+      "line": 71
+    },
+    {
+      "id": "variant:domain::Command::Set",
+      "kind": "Variant",
+      "file": "src/domain.rs",
+      "line": 70
+    },
+    {
+      "id": "variant:domain::Event::AckFail",
+      "kind": "Variant",
+      "file": "src/domain.rs",
+      "line": 61
+    },
+    {
+      "id": "variant:domain::Event::InputTimeout",
+      "kind": "Variant",
+      "file": "src/domain.rs",
+      "line": 60
+    },
+    {
+      "id": "variant:domain::Event::RequestManual",
+      "kind": "Variant",
+      "file": "src/domain.rs",
+      "line": 59
+    },
+    {
+      "id": "variant:domain::Event::RequestOff",
+      "kind": "Variant",
+      "file": "src/domain.rs",
+      "line": 58
+    },
+    {
+      "id": "variant:domain::Event::RequestWelcome",
+      "kind": "Variant",
+      "file": "src/domain.rs",
+      "line": 64,
+      "cfg": [
+        "cfg (feature = \"welcome\")"
+      ]
+    },
+    {
+      "id": "variant:domain::Event::Reset",
+      "kind": "Variant",
+      "file": "src/domain.rs",
+      "line": 62
+    },
+    {
+      "id": "variant:domain::Mode::Auto",
+      "kind": "Variant",
+      "file": "src/domain.rs",
+      "line": 49
+    },
+    {
+      "id": "variant:domain::Mode::Fault",
+      "kind": "Variant",
+      "file": "src/domain.rs",
+      "line": 50
+    },
+    {
+      "id": "variant:domain::Mode::Manual",
+      "kind": "Variant",
+      "file": "src/domain.rs",
+      "line": 48
+    },
+    {
+      "id": "variant:domain::Mode::Off",
+      "kind": "Variant",
+      "file": "src/domain.rs",
+      "line": 47
+    },
+    {
+      "id": "variant:domain::Mode::Welcome",
+      "kind": "Variant",
+      "file": "src/domain.rs",
+      "line": 53,
+      "cfg": [
+        "cfg (feature = \"welcome\")"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "fn:domain::decide",
+      "to": "fn:domain::keep",
+      "kind": "calls",
+      "method": "syn",
+      "status": "name_match"
+    },
+    {
+      "from": "fn:domain::decide",
+      "to": "fn:domain::to_off",
+      "kind": "calls",
+      "method": "syn",
+      "status": "name_match"
+    },
+    {
+      "from": "fn:domain::decide",
+      "to": "variant:domain::Command::Off",
+      "kind": "refers",
+      "method": "syn",
+      "status": "name_match"
+    },
+    {
+      "from": "fn:domain::decide",
+      "to": "variant:domain::Command::Set",
+      "kind": "refers",
+      "method": "syn",
+      "status": "name_match"
+    },
+    {
+      "from": "fn:domain::decide",
+      "to": "variant:domain::Event::AckFail",
+      "kind": "refers",
+      "method": "syn",
+      "status": "name_match"
+    },
+    {
+      "from": "fn:domain::decide",
+      "to": "variant:domain::Event::InputTimeout",
+      "kind": "refers",
+      "method": "syn",
+      "status": "name_match"
+    },
+    {
+      "from": "fn:domain::decide",
+      "to": "variant:domain::Event::RequestManual",
+      "kind": "refers",
+      "method": "syn",
+      "status": "name_match"
+    },
+    {
+      "from": "fn:domain::decide",
+      "to": "variant:domain::Event::RequestOff",
+      "kind": "refers",
+      "method": "syn",
+      "status": "name_match"
+    },
+    {
+      "from": "fn:domain::decide",
+      "to": "variant:domain::Event::RequestWelcome",
+      "kind": "refers",
+      "method": "syn",
+      "status": "name_match"
+    },
+    {
+      "from": "fn:domain::decide",
+      "to": "variant:domain::Event::Reset",
+      "kind": "refers",
+      "method": "syn",
+      "status": "name_match"
+    },
+    {
+      "from": "fn:domain::decide",
+      "to": "variant:domain::Mode::Fault",
+      "kind": "refers",
+      "method": "syn",
+      "status": "name_match"
+    },
+    {
+      "from": "fn:domain::decide",
+      "to": "variant:domain::Mode::Manual",
+      "kind": "refers",
+      "method": "syn",
+      "status": "name_match"
+    },
+    {
+      "from": "fn:domain::decide",
+      "to": "variant:domain::Mode::Off",
+      "kind": "refers",
+      "method": "syn",
+      "status": "name_match"
+    },
+    {
+      "from": "fn:domain::decide",
+      "to": "variant:domain::Mode::Welcome",
+      "kind": "refers",
+      "method": "syn",
+      "status": "name_match"
+    },
+    {
+      "from": "fn:domain::keep",
+      "to": "variant:domain::Command::NoChange",
+      "kind": "refers",
+      "method": "syn",
+      "status": "name_match"
+    },
+    {
+      "from": "fn:domain::to_off",
+      "to": "variant:domain::Command::Off",
+      "kind": "refers",
+      "method": "syn",
+      "status": "name_match"
+    },
+    {
+      "from": "fn:domain::to_off",
+      "to": "variant:domain::Mode::Off",
+      "kind": "refers",
+      "method": "syn",
+      "status": "name_match"
+    },
+    {
+      "from": "fn:shell::RecordingPort::apply",
+      "to": "variant:domain::Command::NoChange",
+      "kind": "refers",
+      "method": "syn",
+      "status": "name_match"
+    },
+    {
+      "from": "fn:shell::RecordingPort::apply",
+      "to": "variant:domain::Command::Off",
+      "kind": "refers",
+      "method": "syn",
+      "status": "name_match"
+    },
+    {
+      "from": "fn:shell::RecordingPort::apply",
+      "to": "variant:domain::Command::Set",
+      "kind": "refers",
+      "method": "syn",
+      "status": "name_match"
+    },
+    {
+      "from": "fn:shell::step",
+      "to": "fn:domain::decide",
+      "kind": "calls",
+      "method": "syn",
+      "status": "name_match"
+    },
+    {
+      "from": "impl:domain::Brightness",
+      "to": "fn:domain::Brightness::get",
+      "kind": "contains",
+      "method": "syn",
+      "status": "syntactic"
+    },
+    {
+      "from": "impl:domain::Brightness as TryFrom",
+      "to": "fn:domain::Brightness::try_from",
+      "kind": "contains",
+      "method": "syn",
+      "status": "syntactic"
+    },
+    {
+      "from": "impl:shell::NullPort as OutputPort",
+      "to": "fn:shell::NullPort::apply",
+      "kind": "contains",
+      "method": "syn",
+      "status": "syntactic"
+    },
+    {
+      "from": "impl:shell::NullPort as OutputPort",
+      "to": "trait:shell::OutputPort",
+      "kind": "implements_trait",
+      "method": "syn",
+      "status": "name_match"
+    },
+    {
+      "from": "impl:shell::RecordingPort as OutputPort",
+      "to": "fn:shell::RecordingPort::apply",
+      "kind": "contains",
+      "method": "syn",
+      "status": "syntactic"
+    },
+    {
+      "from": "impl:shell::RecordingPort as OutputPort",
+      "to": "trait:shell::OutputPort",
+      "kind": "implements_trait",
+      "method": "syn",
+      "status": "name_match"
+    },
+    {
+      "from": "test:tests/fault_reset::fault_rejects_manual_request",
+      "to": "fn:domain::decide",
+      "kind": "calls",
+      "method": "syn",
+      "status": "name_match"
+    },
+    {
+      "from": "test:tests/fault_reset::fault_rejects_manual_request",
+      "to": "variant:domain::Event::RequestManual",
+      "kind": "refers",
+      "method": "syn",
+      "status": "name_match"
+    },
+    {
+      "from": "test:tests/fault_reset::fault_rejects_manual_request",
+      "to": "variant:domain::Mode::Fault",
+      "kind": "refers",
+      "method": "syn",
+      "status": "name_match"
+    },
+    {
+      "from": "test:tests/fault_reset::fault_reset_returns_off",
+      "to": "fn:domain::decide",
+      "kind": "calls",
+      "method": "syn",
+      "status": "name_match"
+    },
+    {
+      "from": "test:tests/fault_reset::fault_reset_returns_off",
+      "to": "variant:domain::Event::Reset",
+      "kind": "refers",
+      "method": "syn",
+      "status": "name_match"
+    },
+    {
+      "from": "test:tests/fault_reset::fault_reset_returns_off",
+      "to": "variant:domain::Mode::Fault",
+      "kind": "refers",
+      "method": "syn",
+      "status": "name_match"
+    },
+    {
+      "from": "type:domain::Command",
+      "to": "variant:domain::Command::NoChange",
+      "kind": "has_variant",
+      "method": "syn",
+      "status": "syntactic"
+    },
+    {
+      "from": "type:domain::Command",
+      "to": "variant:domain::Command::Off",
+      "kind": "has_variant",
+      "method": "syn",
+      "status": "syntactic"
+    },
+    {
+      "from": "type:domain::Command",
+      "to": "variant:domain::Command::Set",
+      "kind": "has_variant",
+      "method": "syn",
+      "status": "syntactic"
+    },
+    {
+      "from": "type:domain::Event",
+      "to": "variant:domain::Event::AckFail",
+      "kind": "has_variant",
+      "method": "syn",
+      "status": "syntactic"
+    },
+    {
+      "from": "type:domain::Event",
+      "to": "variant:domain::Event::InputTimeout",
+      "kind": "has_variant",
+      "method": "syn",
+      "status": "syntactic"
+    },
+    {
+      "from": "type:domain::Event",
+      "to": "variant:domain::Event::RequestManual",
+      "kind": "has_variant",
+      "method": "syn",
+      "status": "syntactic"
+    },
+    {
+      "from": "type:domain::Event",
+      "to": "variant:domain::Event::RequestOff",
+      "kind": "has_variant",
+      "method": "syn",
+      "status": "syntactic"
+    },
+    {
+      "from": "type:domain::Event",
+      "to": "variant:domain::Event::RequestWelcome",
+      "kind": "has_variant",
+      "method": "syn",
+      "status": "syntactic"
+    },
+    {
+      "from": "type:domain::Event",
+      "to": "variant:domain::Event::Reset",
+      "kind": "has_variant",
+      "method": "syn",
+      "status": "syntactic"
+    },
+    {
+      "from": "type:domain::Mode",
+      "to": "variant:domain::Mode::Auto",
+      "kind": "has_variant",
+      "method": "syn",
+      "status": "syntactic"
+    },
+    {
+      "from": "type:domain::Mode",
+      "to": "variant:domain::Mode::Fault",
+      "kind": "has_variant",
+      "method": "syn",
+      "status": "syntactic"
+    },
+    {
+      "from": "type:domain::Mode",
+      "to": "variant:domain::Mode::Manual",
+      "kind": "has_variant",
+      "method": "syn",
+      "status": "syntactic"
+    },
+    {
+      "from": "type:domain::Mode",
+      "to": "variant:domain::Mode::Off",
+      "kind": "has_variant",
+      "method": "syn",
+      "status": "syntactic"
+    },
+    {
+      "from": "type:domain::Mode",
+      "to": "variant:domain::Mode::Welcome",
+      "kind": "has_variant",
+      "method": "syn",
+      "status": "syntactic"
+    }
+  ],
+  "match_expressions": [
+    {
+      "fn": "fn:domain::decide",
+      "file": "src/domain.rs",
+      "line": 108,
+      "scrutinee": "Brightness :: try_from (raw)",
+      "arms": [
+        {
+          "line": 109,
+          "pattern": "Ok (level)"
+        },
+        {
+          "line": 113,
+          "pattern": "Err (_)"
+        }
+      ]
+    },
+    {
+      "fn": "fn:domain::decide",
+      "file": "src/domain.rs",
+      "line": 98,
+      "scrutinee": "(state , event)",
+      "arms": [
+        {
+          "line": 100,
+          "pattern": "(Mode :: Fault (reason) , Event :: RequestManual (_))"
+        },
+        {
+          "line": 101,
+          "pattern": "(Mode :: Fault (_) , Event :: Reset)"
+        },
+        {
+          "line": 102,
+          "pattern": "(_ , Event :: AckFail)"
+        },
+        {
+          "line": 106,
+          "pattern": "(_ , Event :: InputTimeout)"
+        },
+        {
+          "line": 107,
+          "pattern": "(_ , Event :: RequestOff)"
+        },
+        {
+          "line": 108,
+          "pattern": "(current , Event :: RequestManual (raw))"
+        },
+        {
+          "line": 116,
+          "pattern": "(Mode :: Off , Event :: RequestWelcome)",
+          "cfg": [
+            "cfg (feature = \"welcome\")"
+          ]
+        },
+        {
+          "line": 124,
+          "pattern": "(current , Event :: RequestWelcome)",
+          "cfg": [
+            "cfg (feature = \"welcome\")"
+          ]
+        },
+        {
+          "line": 125,
+          "pattern": "(current , Event :: Reset)"
+        }
+      ]
+    },
+    {
+      "fn": "fn:shell::RecordingPort::apply",
+      "file": "src/shell.rs",
+      "line": 17,
+      "scrutinee": "command",
+      "arms": [
+        {
+          "line": 18,
+          "pattern": "Command :: NoChange"
+        },
+        {
+          "line": 19,
+          "pattern": "Command :: Set (level)"
+        },
+        {
+          "line": 20,
+          "pattern": "Command :: Off"
+        }
+      ]
+    }
+  ],
+  "unknown": [
+    {
+      "at": "abi_export:ffi::kd_brightness_is_valid",
+      "kind": "call_external_or_unresolved",
+      "detail": "Brightness::try_from"
+    },
+    {
+      "at": "abi_export:ffi::kd_brightness_is_valid",
+      "kind": "method_call_unresolved",
+      "detail": "src/ffi.rs:13 .is_ok() receiver type not resolved (trait/inherent dispatch unknown)"
+    },
+    {
+      "at": "fn:domain::Brightness::try_from",
+      "kind": "call_external_or_unresolved",
+      "detail": "Brightness"
+    },
+    {
+      "at": "fn:domain::Brightness::try_from",
+      "kind": "call_external_or_unresolved",
+      "detail": "Err"
+    },
+    {
+      "at": "fn:domain::Brightness::try_from",
+      "kind": "call_external_or_unresolved",
+      "detail": "Ok"
+    },
+    {
+      "at": "fn:domain::decide",
+      "kind": "call_external_or_unresolved",
+      "detail": "Brightness"
+    },
+    {
+      "at": "fn:domain::decide",
+      "kind": "call_external_or_unresolved",
+      "detail": "Brightness::try_from"
+    },
+    {
+      "at": "fn:domain::decide",
+      "kind": "path_unresolved",
+      "detail": "FaultReason::ActuatorFailed"
+    },
+    {
+      "at": "fn:ffi::now_ms",
+      "kind": "call_external_or_unresolved",
+      "detail": "kd_platform_now_ms"
+    },
+    {
+      "at": "fn:shell::RecordingPort::apply",
+      "kind": "call_external_or_unresolved",
+      "detail": "Some"
+    },
+    {
+      "at": "fn:shell::RecordingPort::apply",
+      "kind": "method_call_unresolved",
+      "detail": "src/shell.rs:19 .get() receiver type not resolved (trait/inherent dispatch unknown)"
+    },
+    {
+      "at": "fn:shell::step",
+      "kind": "method_call_unresolved",
+      "detail": "src/shell.rs:35 .apply() receiver type not resolved (trait/inherent dispatch unknown)"
+    },
+    {
+      "at": "impl:domain::Brightness as TryFrom",
+      "kind": "trait_external",
+      "detail": "TryFrom"
+    },
+    {
+      "at": "mod:domain",
+      "kind": "macro_not_expanded",
+      "detail": "src/domain.rs:18 fault_reasons! (items it generates are invisible)"
+    },
+    {
+      "at": "mod:generated",
+      "kind": "macro_not_expanded",
+      "detail": "src/lib.rs:9 include! (items it generates are invisible)"
+    },
+    {
+      "at": "test:tests/fault_reset::fault_rejects_manual_request",
+      "kind": "macro_not_expanded",
+      "detail": "tests/fault_reset.rs:16 assert_eq!"
+    },
+    {
+      "at": "test:tests/fault_reset::fault_rejects_manual_request",
+      "kind": "macro_not_expanded",
+      "detail": "tests/fault_reset.rs:17 assert_eq!"
+    },
+    {
+      "at": "test:tests/fault_reset::fault_rejects_manual_request",
+      "kind": "path_unresolved",
+      "detail": "FaultReason::ActuatorNoResponse"
+    },
+    {
+      "at": "test:tests/fault_reset::fault_reset_returns_off",
+      "kind": "macro_not_expanded",
+      "detail": "tests/fault_reset.rs:7 assert_eq!"
+    },
+    {
+      "at": "test:tests/fault_reset::fault_reset_returns_off",
+      "kind": "macro_not_expanded",
+      "detail": "tests/fault_reset.rs:8 assert_eq!"
+    },
+    {
+      "at": "test:tests/fault_reset::fault_reset_returns_off",
+      "kind": "path_unresolved",
+      "detail": "FaultReason::ActuatorFailed"
+    }
+  ]
+}

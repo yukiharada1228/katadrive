@@ -1,0 +1,45 @@
+{
+  "schema": "katadrive.evidence",
+  "schema_version": "0.1.0",
+  "run_id": "2026-12-07-e12-08-t2-p01-sample",
+  "issue": "E12-08",
+  "requirement_ids": ["EVD-01", "IMP-02"],
+  "kind": "experiment",
+  "producer": null,
+  "actor": {"type": "human", "role": "評価者P01", "ai_model": null},
+  "site": "other",
+  "started_at": "2026-12-07T10:00:00+09:00",
+  "finished_at": "2026-12-07T11:30:00+09:00",
+  "source": {
+    "commit": "2669ec4194515a79bc434e3d585273c56f2b208f",
+    "base_commit": "31e29b20e715fa19abf17bf64ac1f600ccd34385",
+    "head_commit": "2669ec4194515a79bc434e3d585273c56f2b208f",
+    "worktree_clean": true,
+    "worktree_patch": null
+  },
+  "config": {"id": "none", "path": null, "sha256": null},
+  "tools": [{"name": "none", "version": "none", "version_output": "手作業の読解のみ．ツールは使っていない"}],
+  "environment": {"os": "macOS 26.5", "arch": "aarch64", "target": null},
+  "inputs": [
+    {"path": "docs/requirements/lighting.md", "sha256": "17eefa51e3ca65a3c8d1f793f0bc750fd44185372dbe5b28c78cf657b7f46d4f", "schema": null, "schema_version": null}
+  ],
+  "commands": [
+    {
+      "id": "manual-read",
+      "execution": "manual",
+      "cmd": "要求文書と差分を読み，影響する遷移を列挙した（手順は record.md の「手順」）",
+      "cwd": ".",
+      "started_at": "2026-12-07T10:00:00+09:00",
+      "finished_at": "2026-12-07T11:30:00+09:00",
+      "exit_code": null,
+      "result": "passed",
+      "reason": null,
+      "log": null
+    }
+  ],
+  "outputs": [],
+  "result": "passed",
+  "result_reason": null,
+  "supersedes": null,
+  "notes": "サンプル（実際の評価の記録ではない）．evidence/README.md の record.md を evidence-v0 に写した例．"
+}

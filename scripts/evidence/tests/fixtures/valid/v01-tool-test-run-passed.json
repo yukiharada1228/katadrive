@@ -1,0 +1,49 @@
+{
+  "schema": "katadrive.evidence",
+  "schema_version": "0.1.0",
+  "run_id": "2026-12-07-e06-02-golden-oracle-sample",
+  "issue": "E06-02",
+  "requirement_ids": ["GEN-02", "EVD-01"],
+  "kind": "test-run",
+  "producer": {"name": "katadrive", "version": "0.0.0-sample", "command": "test"},
+  "actor": {"type": "tool", "role": "katadrive test (sample)", "ai_model": null},
+  "site": "local",
+  "started_at": "2026-12-07T10:00:00+09:00",
+  "finished_at": "2026-12-07T10:00:05+09:00",
+  "source": {
+    "commit": "2669ec4194515a79bc434e3d585273c56f2b208f",
+    "base_commit": null,
+    "head_commit": null,
+    "worktree_clean": true,
+    "worktree_patch": null
+  },
+  "config": {"id": "host-default", "path": "rust-toolchain.toml", "sha256": "91e01c8e1bac092909d035474e941aa5d57cac3404246c196f9b13af5ea8cf74"},
+  "tools": [
+    {"name": "python3", "version": "3.14.2", "version_output": "Python 3.14.2"}
+  ],
+  "environment": {"os": "macOS 26.5", "arch": "aarch64", "target": null},
+  "inputs": [
+    {"path": "docs/requirements/lighting-transitions.csv", "sha256": "7666a5ca47de69f0df0975ab55cb0ffa98ca47900a41db608481111a1edb90b1", "schema": null, "schema_version": null},
+    {"path": "testdata/golden/s01-manual-basic.jsonl", "sha256": "7b384f8aaa78dac8e7b531289412ba0aa8cee61baf4f1fd010a798e6c2c4cbd7", "schema": "katadrive.golden.lighting.decision", "schema_version": "1.0.0"}
+  ],
+  "commands": [
+    {
+      "id": "golden-oracle",
+      "execution": "process",
+      "cmd": "python3 scripts/golden/check_golden.py",
+      "cwd": ".",
+      "started_at": "2026-12-07T10:00:00+09:00",
+      "finished_at": "2026-12-07T10:00:05+09:00",
+      "exit_code": 0,
+      "result": "passed",
+      "reason": null,
+      "log": {"path": "logs/golden-oracle.txt", "sha256": "0000000000000000000000000000000000000000000000000000000000000001"}
+    }
+  ],
+  "outputs": [],
+  "result": "passed",
+  "result_reason": null,
+  "links": [{"id": "test:golden/s01-manual-basic", "graph_sha256": null}],
+  "supersedes": null,
+  "notes": "Sample record for the schema tests. Not a record of an actual run; timestamps and the log hash are placeholders."
+}

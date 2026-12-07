@@ -1,0 +1,494 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yukiharada1228/katadrive/docs/evaluation/schemas/effort-record.schema.json",
+  "title": "KataDrive effort and event record",
+  "description": "One record per actor (human or AI) per task attempt. Defined by Issue E06-05 (EXP-03, EXP-02). Rules for categories, start/end judgement and aggregation are in docs/evaluation/measurement-protocol.md. Human records carry person-hours; AI records carry wall-clock hours, tokens and human interventions. The two are never merged.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "format_version",
+    "data_status",
+    "record_id",
+    "issue",
+    "requirement_ids",
+    "protocol",
+    "prereg_tag",
+    "context",
+    "actor",
+    "isolation",
+    "clock",
+    "intervals",
+    "events",
+    "unmeasured",
+    "evidence",
+    "notes"
+  ],
+  "properties": {
+    "format": { "const": "katadrive.effort-record" },
+    "format_version": { "const": "1.0.0" },
+    "data_status": {
+      "description": "sample: fictitious example, never analysed. pilot: E19-01. experiment: main experiment. reference: baseline initial implementation and other reference-only records. adoption: onboarding/removal measurements (MET-14).",
+      "enum": ["sample", "pilot", "experiment", "reference", "adoption"]
+    },
+    "record_id": {
+      "description": "Same as the evidence run ID (evidence/README.md section 3.1).",
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}-e[0-9]{2}-[0-9]{2}-[a-z0-9-]{3,40}$"
+    },
+    "issue": { "type": "string", "pattern": "^E[0-9]{2}-[0-9]{2}$" },
+    "requirement_ids": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[A-Z]+-[0-9]{2,3}$" }
+    },
+    "protocol": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["document", "version"],
+      "properties": {
+        "document": { "const": "docs/evaluation/measurement-protocol.md" },
+        "version": { "type": "string", "pattern": "^[0-9]+$" }
+      }
+    },
+    "prereg_tag": {
+      "description": "Frozen preregistration tag (e.g. eval-prereg-v3) or none.",
+      "type": "string",
+      "pattern": "^(none|eval-prereg-v[0-9]+)$"
+    },
+    "context": { "$ref": "#/$defs/context" },
+    "actor": { "$ref": "#/$defs/actor" },
+    "isolation": { "$ref": "#/$defs/isolation" },
+    "clock": { "$ref": "#/$defs/clock" },
+    "intervals": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/interval" }
+    },
+    "events": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/event" }
+    },
+    "ai_usage": { "$ref": "#/$defs/ai_usage" },
+    "unmeasured": {
+      "description": "Items that could not be measured, with reasons. Never record them as 0.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["item", "reason"],
+        "properties": {
+          "item": { "type": "string", "minLength": 1 },
+          "reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["record_md", "session_log"],
+      "properties": {
+        "record_md": { "$ref": "#/$defs/repo_path_or_none" },
+        "session_log": { "$ref": "#/$defs/repo_path_or_none" }
+      }
+    },
+    "notes": { "type": "string" }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "actor": { "properties": { "actor_type": { "const": "ai" } } } }
+      },
+      "then": {
+        "required": ["ai_usage"],
+        "properties": {
+          "actor": {
+            "required": ["ai_profile"],
+            "not": {
+              "anyOf": [
+                { "required": ["human_profile"] },
+                { "required": ["consent"] },
+                { "required": ["ai_assistance"] }
+              ]
+            }
+          }
+        }
+      },
+      "else": {
+        "not": { "required": ["ai_usage"] },
+        "properties": {
+          "actor": {
+            "required": ["human_profile", "consent", "ai_assistance"],
+            "not": { "required": ["ai_profile"] }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "data_status": { "const": "experiment" } }
+      },
+      "then": {
+        "properties": {
+          "prereg_tag": { "pattern": "^eval-prereg-v[0-9]+$" },
+          "isolation": { "properties": { "applicable": { "const": true } } }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha1": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "repo_path_or_none": {
+      "description": "Repository-relative path (no absolute path, no home directory) or none.",
+      "type": "string",
+      "pattern": "^(none|(?![/~\\\\])(?![A-Za-z]:)[A-Za-z0-9._/-]+)$"
+    },
+    "date_time": {
+      "description": "ISO 8601 date-time with an explicit offset, e.g. 2027-03-02T10:00:00+09:00.",
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "category": {
+      "description": "Work category. Each value has start and end rules in measurement-protocol.md section 4.",
+      "enum": [
+        "learning",
+        "setup",
+        "implementation",
+        "test_authoring",
+        "documentation",
+        "traceability",
+        "metadata",
+        "evidence_collection",
+        "review",
+        "integration",
+        "impact_analysis",
+        "other"
+      ]
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "comparison_target",
+        "task",
+        "series",
+        "order_position",
+        "base_ref",
+        "base_commit",
+        "head_commit",
+        "first_attempt"
+      ],
+      "properties": {
+        "comparison_target": { "enum": ["A", "B", "C", "D", "B-L1", "B-L2", "M", "none"] },
+        "task": {
+          "enum": [
+            "T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9",
+            "initial_implementation",
+            "adoption",
+            "removal",
+            "review_only",
+            "other"
+          ]
+        },
+        "series": { "type": "string", "pattern": "^(none|S[0-9]+)$" },
+        "order_position": {
+          "description": "Position of this attempt in the actor's (or AI series') order, 1-based. null when not part of an ordered design.",
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "base_ref": { "type": "string", "minLength": 1 },
+        "base_commit": { "anyOf": [{ "$ref": "#/$defs/sha1" }, { "const": "none" }] },
+        "head_commit": { "anyOf": [{ "$ref": "#/$defs/sha1" }, { "const": "none" }] },
+        "first_attempt": {
+          "description": "true when the actor performs this task for the first time (preregistration section 4.2).",
+          "type": "boolean"
+        }
+      }
+    },
+    "experience": { "enum": ["none", "lt_1y", "1y_3y", "gt_3y", "not_disclosed"] },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["actor_type", "pseudonym", "role", "project_involvement"],
+      "properties": {
+        "actor_type": { "enum": ["human", "ai"] },
+        "pseudonym": {
+          "description": "Pseudonym only (P01, AI-S1, R01). Never a real name or account name.",
+          "type": "string",
+          "pattern": "^(P[0-9]{2}|R[0-9]{2}|AI-[A-Z0-9]{1,8})$"
+        },
+        "role": { "enum": ["performer", "reviewer", "operator", "evaluator"] },
+        "project_involvement": {
+          "description": "Whether the actor (or, for AI, the operator) develops KataDrive.",
+          "enum": ["core_developer", "contributor", "external", "not_applicable"]
+        },
+        "human_profile": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["rust_experience", "automotive_experience", "c_experience", "katadrive_prior_use"],
+          "properties": {
+            "rust_experience": { "$ref": "#/$defs/experience" },
+            "automotive_experience": { "$ref": "#/$defs/experience" },
+            "c_experience": { "$ref": "#/$defs/experience" },
+            "katadrive_prior_use": { "type": "boolean" }
+          }
+        },
+        "consent": {
+          "description": "Informed consent (measurement-protocol.md section 9). The signed form itself is kept outside the repository.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["explained", "obtained", "form_version", "date"],
+          "properties": {
+            "explained": { "const": true },
+            "obtained": { "const": true },
+            "form_version": { "type": "string", "pattern": "^consent-v[0-9]+$" },
+            "date": { "type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+          }
+        },
+        "ai_assistance": {
+          "description": "Whether a human actor used AI assistance (completion, chat). Such records form a separate group.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["used", "tools"],
+          "properties": {
+            "used": { "type": "boolean" },
+            "tools": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+          }
+        },
+        "ai_profile": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["model_id", "harness", "harness_version", "settings", "new_session", "operator_pseudonym"],
+          "properties": {
+            "model_id": { "type": "string", "minLength": 1 },
+            "harness": { "type": "string", "minLength": 1 },
+            "harness_version": { "type": "string", "minLength": 1 },
+            "settings": {
+              "description": "Settings that affect behaviour (effort level, tool permissions, temperature if exposed). Free-form but must be identical across comparison targets.",
+              "type": "object"
+            },
+            "new_session": {
+              "description": "true when the session started without memory, summaries or notes from previous sessions.",
+              "type": "boolean"
+            },
+            "operator_pseudonym": { "type": "string", "pattern": "^(P[0-9]{2}|R[0-9]{2})$" }
+          }
+        }
+      }
+    },
+    "declaration": {
+      "description": "Preregistration section 4.3 self-declaration (a)-(d). true means yes.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["no_fixtures_access", "no_answer_set_access", "no_other_target_impl_access", "task_not_done_before"],
+      "properties": {
+        "no_fixtures_access": { "type": "boolean" },
+        "no_answer_set_access": { "type": "boolean" },
+        "no_other_target_impl_access": { "type": "boolean" },
+        "task_not_done_before": { "type": "boolean" }
+      }
+    },
+    "isolation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["applicable", "before", "after", "reason"],
+      "properties": {
+        "applicable": { "type": "boolean" },
+        "before": { "anyOf": [{ "$ref": "#/$defs/declaration" }, { "type": "null" }] },
+        "after": { "anyOf": [{ "$ref": "#/$defs/declaration" }, { "type": "null" }] },
+        "reason": { "type": "string" }
+      },
+      "if": { "properties": { "applicable": { "const": true } } },
+      "then": {
+        "properties": {
+          "before": { "$ref": "#/$defs/declaration" },
+          "after": { "$ref": "#/$defs/declaration" }
+        }
+      },
+      "else": {
+        "properties": {
+          "before": { "type": "null" },
+          "after": { "type": "null" },
+          "reason": { "minLength": 1 }
+        }
+      }
+    },
+    "clock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "resolution_seconds"],
+      "properties": {
+        "source": { "enum": ["live_timer", "manual_sheet", "harness_log", "reconstructed"] },
+        "resolution_seconds": { "type": "integer", "minimum": 1, "maximum": 300 }
+      }
+    },
+    "interval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "category", "start", "end", "start_rule", "end_rule", "recorded", "tags", "note"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^I[0-9]{3,}$" },
+        "session": {
+          "description": "Session or timeline identifier. Intervals of the same session must not overlap.",
+          "type": "string",
+          "pattern": "^[a-z0-9-]{1,32}$"
+        },
+        "category": { "$ref": "#/$defs/category" },
+        "start": { "$ref": "#/$defs/date_time" },
+        "end": { "$ref": "#/$defs/date_time" },
+        "start_rule": { "type": "string", "pattern": "^S-[A-Z]{3,4}-[0-9]+$" },
+        "end_rule": { "type": "string", "pattern": "^E-[A-Z]{3,4}-[0-9]+$" },
+        "recorded": { "enum": ["live", "reconstructed"] },
+        "learning_subject": { "enum": ["katadrive", "rust_general", "c_or_baseline_tool", "domain", "other"] },
+        "tags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["removal", "legal_procurement", "requirement_link", "rework", "review_response"] }
+        },
+        "note": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "category": { "const": "learning" } } },
+          "then": { "required": ["learning_subject"] },
+          "else": { "not": { "required": ["learning_subject"] } }
+        },
+        {
+          "if": { "properties": { "category": { "const": "other" } } },
+          "then": { "properties": { "note": { "minLength": 1 } } }
+        },
+        {
+          "if": { "properties": { "recorded": { "const": "reconstructed" } } },
+          "then": { "properties": { "note": { "minLength": 1 } } }
+        }
+      ]
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "type", "at", "interval_id", "note"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^V[0-9]{3,}$" },
+        "type": {
+          "enum": [
+            "task_start",
+            "tests_all_passed",
+            "oracle_matched",
+            "impact_set_fixed",
+            "handoff_ready",
+            "defect_detection",
+            "manual_fix",
+            "stumble",
+            "check_run",
+            "intervention",
+            "protocol_deviation"
+          ]
+        },
+        "at": { "$ref": "#/$defs/date_time" },
+        "interval_id": {
+          "description": "Interval during which the event happened, or none when it happened outside any work interval (e.g. task_start before work begins, or an intervention while the AI waited).",
+          "type": "string",
+          "pattern": "^(none|I[0-9]{3,})$"
+        },
+        "catalog": { "enum": ["defect", "omission", "inconsistency"] },
+        "item_id": { "type": "string", "minLength": 1 },
+        "stage": {
+          "enum": ["compile", "lint_static", "test", "impact_analysis", "artifact_check", "review", "not_detected"]
+        },
+        "artifact": { "enum": ["state_diagram", "trace_matrix", "verification_report", "generated_test_candidate", "other"] },
+        "resolved": { "type": "boolean" },
+        "check": { "enum": ["build", "test", "lint", "impact", "generate", "trace", "golden", "other"] },
+        "result": { "enum": ["passed", "failed", "error", "timeout"] },
+        "kind": {
+          "enum": ["clarification", "correction", "approval", "environment_fix", "abort", "help_request", "other"]
+        },
+        "initiated_by": { "enum": ["actor", "operator", "experimenter"] },
+        "human_minutes": { "type": "number", "minimum": 0 },
+        "wait_minutes": { "type": "number", "minimum": 0 },
+        "note": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "defect_detection" } } },
+          "then": { "required": ["catalog", "item_id", "stage"] },
+          "else": { "not": { "anyOf": [{ "required": ["catalog"] }, { "required": ["stage"] }] } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "manual_fix" } } },
+          "then": { "required": ["artifact"] },
+          "else": { "not": { "required": ["artifact"] } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "stumble" } } },
+          "then": { "required": ["resolved"], "properties": { "note": { "minLength": 1 } } },
+          "else": { "not": { "required": ["resolved"] } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "check_run" } } },
+          "then": { "required": ["check", "result"] },
+          "else": { "not": { "anyOf": [{ "required": ["check"] }, { "required": ["result"] }] } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "intervention" } } },
+          "then": { "required": ["kind", "initiated_by", "human_minutes", "wait_minutes"] },
+          "else": {
+            "not": {
+              "anyOf": [
+                { "required": ["kind"] },
+                { "required": ["initiated_by"] },
+                { "required": ["human_minutes"] },
+                { "required": ["wait_minutes"] }
+              ]
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "protocol_deviation" } } },
+          "then": { "properties": { "note": { "minLength": 1 } } }
+        }
+      ]
+    },
+    "count_or_null": { "type": ["integer", "null"], "minimum": 0 },
+    "ai_usage": {
+      "description": "Required for AI records only. Wall-clock hours are derived from intervals; they are not person-hours.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sessions", "tokens", "tool_calls", "intervention_count", "intervention_human_minutes"],
+      "properties": {
+        "sessions": { "type": "integer", "minimum": 1 },
+        "tokens": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["input", "output", "cache_read", "cache_write", "source", "unavailable_reason"],
+          "properties": {
+            "input": { "$ref": "#/$defs/count_or_null" },
+            "output": { "$ref": "#/$defs/count_or_null" },
+            "cache_read": { "$ref": "#/$defs/count_or_null" },
+            "cache_write": { "$ref": "#/$defs/count_or_null" },
+            "source": { "enum": ["harness_report", "api_usage", "session_log", "unavailable"] },
+            "unavailable_reason": { "type": "string" }
+          },
+          "if": { "properties": { "source": { "const": "unavailable" } } },
+          "then": {
+            "properties": {
+              "input": { "type": "null" },
+              "output": { "type": "null" },
+              "unavailable_reason": { "minLength": 1 }
+            }
+          },
+          "else": {
+            "properties": {
+              "input": { "type": "integer" },
+              "output": { "type": "integer" }
+            }
+          }
+        },
+        "tool_calls": { "$ref": "#/$defs/count_or_null" },
+        "intervention_count": { "type": "integer", "minimum": 0 },
+        "intervention_human_minutes": { "type": "number", "minimum": 0 }
+      }
+    }
+  }
+}

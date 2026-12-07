@@ -1,0 +1,27 @@
+# CI check: cargo test on the host (workspace) (Issue E04-05; requirement IDs OPS-01, VFY-01).
+# One check per workflow file (AGENTS.md §6). The jobs are defined in ci.yml;
+# the command is `scripts/ci/check.sh test` (docs/development/reproduce.md).
+name: ci-test
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+  workflow_dispatch:
+    inputs:
+      skip:
+        description: "Skip the check (the summary must then show 未実行 and fail)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+    with:
+      check: test
+      # inputs.skip is empty outside workflow_dispatch, so the check runs.
+      run: ${{ !inputs.skip }}

@@ -1,0 +1,13 @@
+[package]
+name = "kd-lighting-host"
+description = "Cabin lighting example: host composition root. Skeleton only (E04-05)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# Layer declaration read by the dependency rules (ADR-0004 §2, ADR-0005 §2).
+[package.metadata.katadrive]
+layer = "composition"
+target = "host"

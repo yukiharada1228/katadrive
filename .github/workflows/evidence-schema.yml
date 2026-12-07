@@ -1,0 +1,42 @@
+name: evidence-schema
+
+on:
+  pull_request:
+    paths:
+      - "docs/schemas/evidence-v0.schema.json"
+      - "docs/architecture/evidence.md"
+      - "scripts/evidence/**"
+      - "evidence/**/evidence.json"
+      - ".github/workflows/evidence-schema.yml"
+  push:
+    branches: [develop, main]
+    paths:
+      - "docs/schemas/evidence-v0.schema.json"
+      - "docs/architecture/evidence.md"
+      - "scripts/evidence/**"
+      - "evidence/**/evidence.json"
+      - ".github/workflows/evidence-schema.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  evidence-schema:
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install pinned validator dependencies
+        run: |
+          python3 -m venv .venv-evidence
+          .venv-evidence/bin/pip install --disable-pip-version-check -r scripts/evidence/requirements.txt
+      - name: Self-test the schema and checker (positive and negative records)
+        run: .venv-evidence/bin/python -m unittest discover -s scripts/evidence/tests -v
+      - name: Validate committed evidence records
+        run: |
+          files=$(find evidence -name evidence.json -type f | sort)
+          if [ -z "$files" ]; then
+            echo "no evidence.json committed yet"
+          else
+            .venv-evidence/bin/python scripts/evidence/check_evidence.py $files
+          fi
