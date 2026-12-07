@@ -1,0 +1,14 @@
+{
+  "task": "T9",
+  "diff": "docs/requirements/changes/t9-c-integration.md",
+  "diff_sha256": "72fce772c51562806d86f81f0db2ace931e76a03a12aea990e20ee9b7131b501",
+  "task_golden_version": "1.0.0",
+  "reuse_only": true,
+  "compare": [
+    "decision",
+    "reason",
+    "command",
+    "state"
+  ],
+  "note": "判断オラクルの追加シナリオは不要（要求差分§4）．基本ゴールデン（E06-02）を変更なしで再利用する．"
+}

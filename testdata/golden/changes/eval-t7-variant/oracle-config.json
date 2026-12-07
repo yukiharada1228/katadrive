@@ -1,0 +1,35 @@
+{
+  "task": "T7",
+  "diff": "docs/requirements/changes/eval-t7-variant.md",
+  "diff_sha256": "28d8019c87d9f36a34852c076b9ad26fae44593db9733095539ec8ba6b9902eb",
+  "task_golden_version": "1.0.0",
+  "variants": {
+    "STANDARD": {},
+    "COMPACT": {
+      "auto": {
+        "low": 10,
+        "high": 60,
+        "knee": 500
+      },
+      "monitor": {
+        "deadlines": [
+          {
+            "event": "INPUT_TIMEOUT",
+            "header_key": "input_deadline_ms",
+            "ms": 300,
+            "origin_kinds": [
+              "REQUEST",
+              "SAMPLE"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "default_variant": "STANDARD",
+  "requirements_out_of_scope": {
+    "DDD-02.1": "未定義の車種構成での起動の失敗は判断関数の判断ではなく，判断オラクルの対象外（要求差分§4）．各実装の起動の負例テストで扱う",
+    "DDD-02.2": "車種による条件分岐の箇所数はコードレビューで扱う（T7-AC4）"
+  },
+  "note": "要求差分§2.1〜§2.3から手で転記した．STANDARDはv1と同じ値．COMPACTは自動輝度10〜60・折れ点500 lx・入力期限300 ms．"
+}

@@ -1,0 +1,28 @@
+{
+  "task": "T1",
+  "diff": "docs/requirements/changes/t1-welcome-mode.md",
+  "diff_sha256": "6714438dfd806989e6f08638b262113f0941cf84380184bf11a3d1454cbc0735",
+  "task_golden_version": "1.0.0",
+  "overrides": {
+    "events": {
+      "REQ_WELCOME": []
+    },
+    "request_events": [
+      "REQ_OFF",
+      "REQ_MANUAL",
+      "REQ_AUTO",
+      "REQ_WELCOME"
+    ],
+    "paramless_modes": [
+      "OFF",
+      "WELCOME"
+    ],
+    "target_output": {
+      "WELCOME": "Welcome輝度"
+    },
+    "command_constants": {
+      "Welcome輝度": 30
+    }
+  },
+  "note": "要求差分§2.1〜§2.6から手で転記した．Welcome輝度30，WELCOMEはパラメータを持たない，REQ_WELCOMEは要求イベント．"
+}

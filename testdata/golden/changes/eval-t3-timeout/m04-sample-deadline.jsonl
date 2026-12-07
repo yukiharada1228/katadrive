@@ -1,0 +1,19 @@
+{"kind":"header","format":"katadrive.golden.lighting.deadline_monitor","format_version":"2.0.0","change_task":"T3","task_golden_version":"1.0.0","diff":"docs/requirements/changes/eval-t3-timeout.md","diff_sha256":"feec5075b36c1b47ea52f7717e5c6cac5a4ed161d5b42b3b9ef9e7973e414662","spec":"docs/requirements/changes/eval-t3-timeout.md v1 applied to docs/requirements/lighting.md v1","scenario_id":"T3-M04","title":"要求が100 ms周期で届き続け，SAMPLEだけが止まる","requirements":["LGT-004.5","LGT-004.4"],"note":"T3-AC1・T3-AC3．要求イベントとERRORのSAMPLEは環境光期限の起点を更新しない．999 msで生成せず1000 msで1回だけ生成．","start_t_ms":0,"input_deadline_ms":500,"sample_deadline_ms":1000,"ack_deadline_ms":200}
+{"kind":"notify","seq":1,"t_ms":100,"event":"SAMPLE","event_kind":"SAMPLE","decision":"ACCEPTED","issued_command_id":null,"why":"環境光期限の起点100"}
+{"kind":"notify","seq":2,"t_ms":200,"event":"REQ_OFF","event_kind":"REQUEST","decision":"ACCEPTED","issued_command_id":null,"why":"要求は起点を更新しない"}
+{"kind":"notify","seq":3,"t_ms":300,"event":"REQ_OFF","event_kind":"REQUEST","decision":"ACCEPTED","issued_command_id":null,"why":"要求は起点を更新しない"}
+{"kind":"notify","seq":4,"t_ms":400,"event":"REQ_OFF","event_kind":"REQUEST","decision":"ACCEPTED","issued_command_id":null,"why":"要求は起点を更新しない"}
+{"kind":"notify","seq":5,"t_ms":500,"event":"REQ_OFF","event_kind":"REQUEST","decision":"ACCEPTED","issued_command_id":null,"why":"要求は起点を更新しない"}
+{"kind":"notify","seq":6,"t_ms":600,"event":"SAMPLE","event_kind":"SAMPLE","decision":"ERROR","issued_command_id":null,"why":"範囲外．起点は100のまま"}
+{"kind":"notify","seq":7,"t_ms":600,"event":"REQ_OFF","event_kind":"REQUEST","decision":"ACCEPTED","issued_command_id":null,"why":""}
+{"kind":"notify","seq":8,"t_ms":700,"event":"REQ_OFF","event_kind":"REQUEST","decision":"ACCEPTED","issued_command_id":null,"why":""}
+{"kind":"notify","seq":9,"t_ms":800,"event":"REQ_OFF","event_kind":"REQUEST","decision":"ACCEPTED","issued_command_id":null,"why":""}
+{"kind":"notify","seq":10,"t_ms":900,"event":"REQ_OFF","event_kind":"REQUEST","decision":"ACCEPTED","issued_command_id":null,"why":""}
+{"kind":"notify","seq":11,"t_ms":1000,"event":"REQ_OFF","event_kind":"REQUEST","decision":"ACCEPTED","issued_command_id":null,"why":""}
+{"kind":"tick","seq":12,"t_ms":1099,"expect_generated":[],"why":"最後の有効なSAMPLEから999 ms"}
+{"kind":"notify","seq":13,"t_ms":1100,"event":"REQ_OFF","event_kind":"REQUEST","decision":"ACCEPTED","issued_command_id":null,"why":"同時刻の入力を先に処理"}
+{"kind":"tick","seq":14,"t_ms":1100,"expect_generated":[{"type":"SAMPLE_TIMEOUT"}],"why":"1000 ms"}
+{"kind":"notify","seq":15,"t_ms":1100,"event":"SAMPLE_TIMEOUT","event_kind":"OTHER","decision":"ACCEPTED","issued_command_id":null,"why":"OFF中"}
+{"kind":"notify","seq":16,"t_ms":1200,"event":"REQ_OFF","event_kind":"REQUEST","decision":"ACCEPTED","issued_command_id":null,"why":"入力期限の起点1200"}
+{"kind":"tick","seq":17,"t_ms":1699,"expect_generated":[],"why":"SAMPLE_TIMEOUTは再生成しない"}
+{"kind":"tick","seq":18,"t_ms":1700,"expect_generated":[{"type":"INPUT_TIMEOUT"}],"why":"入力期限: 起点1200から500 ms"}

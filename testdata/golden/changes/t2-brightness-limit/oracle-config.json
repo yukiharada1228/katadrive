@@ -1,0 +1,12 @@
+{
+  "task": "T2",
+  "diff": "docs/requirements/changes/t2-brightness-limit.md",
+  "diff_sha256": "0d587c83c8330e08339d19348055b61f94e5d4892125e139f806c170cbdc5fc7",
+  "task_golden_version": "1.0.0",
+  "overrides": {
+    "limits": {
+      "max_brightness": 80
+    }
+  },
+  "note": "要求差分§2.1・§2.2から手で転記した．BRIGHTNESS_OUT_OF_RANGEは0〜80の範囲外．遷移表の差分はない．"
+}

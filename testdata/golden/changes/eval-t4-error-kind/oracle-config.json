@@ -1,0 +1,50 @@
+{
+  "task": "T4",
+  "diff": "docs/requirements/changes/eval-t4-error-kind.md",
+  "diff_sha256": "90063efc489e15752fc575bfb4cca89d55430b5d356791a8a9bd2902dc53cadf",
+  "task_golden_version": "1.0.0",
+  "overrides": {
+    "events": {
+      "ACK_FAIL": [
+        "command_id",
+        "failure_kind"
+      ]
+    },
+    "fault_reasons": [
+      "ACTUATOR_FAILED",
+      "ACTUATOR_NO_RESPONSE",
+      "ACTUATOR_OVERHEAT"
+    ],
+    "guards": {
+      "FAILURE_KIND_OUT_OF_RANGE": {
+        "not": {
+          "field_in": [
+            "failure_kind",
+            [
+              1,
+              2
+            ]
+          ]
+        }
+      },
+      "MATCHES_PENDING_OVERHEAT": {
+        "all": [
+          "MATCHES_PENDING",
+          {
+            "field_eq": [
+              "failure_kind",
+              2
+            ]
+          }
+        ]
+      }
+    },
+    "monitor": {
+      "ack_stop": {
+        "ACK_OK": "always",
+        "ACK_FAIL": "non_error"
+      }
+    }
+  },
+  "note": "要求差分§2.1〜§2.6から手で転記した．失敗種別1＝GENERIC，2＝OVERHEAT，それ以外はINVALID_FAILURE_KIND．判断種別がERRORのACK_FAILは応答期限を止めない．"
+}

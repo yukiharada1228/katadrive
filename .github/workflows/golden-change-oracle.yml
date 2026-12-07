@@ -1,0 +1,40 @@
+name: golden-change-oracle
+
+# Post-change golden oracles of the change tasks (Issue E06-08): re-derive every expectation
+# from the requirement diffs applied to the v1 transition table, and check the base mapping,
+# coverage and frozen hashes.
+
+on:
+  pull_request:
+    paths:
+      - "testdata/golden/**"
+      - "scripts/golden/**"
+      - "scripts/evaluation/check_change_tasks.py"
+      - "scripts/requirements/check_lighting_spec.py"
+      - "docs/requirements/**"
+      - "docs/evaluation/change-tasks.md"
+      - ".github/workflows/golden-change-oracle.yml"
+  push:
+    branches: [develop, main]
+    paths:
+      - "testdata/golden/**"
+      - "scripts/golden/**"
+      - "scripts/evaluation/check_change_tasks.py"
+      - "scripts/requirements/check_lighting_spec.py"
+      - "docs/requirements/**"
+      - "docs/evaluation/change-tasks.md"
+      - ".github/workflows/golden-change-oracle.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  golden-change-oracle:
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Re-derive post-change golden expectations from the requirement diffs
+        run: python3 scripts/golden/check_change_golden.py
+      - name: Run checker self-tests (positive and negative cases)
+        run: python3 -m unittest discover -s scripts/golden -p 'test_check_change_golden.py' -v

@@ -1,0 +1,33 @@
+{
+  "task": "T3",
+  "diff": "docs/requirements/changes/eval-t3-timeout.md",
+  "diff_sha256": "feec5075b36c1b47ea52f7717e5c6cac5a4ed161d5b42b3b9ef9e7973e414662",
+  "task_golden_version": "1.0.0",
+  "overrides": {
+    "events": {
+      "SAMPLE_TIMEOUT": []
+    },
+    "monitor": {
+      "deadlines": [
+        {
+          "event": "INPUT_TIMEOUT",
+          "header_key": "input_deadline_ms",
+          "ms": 500,
+          "origin_kinds": [
+            "REQUEST",
+            "SAMPLE"
+          ]
+        },
+        {
+          "event": "SAMPLE_TIMEOUT",
+          "header_key": "sample_deadline_ms",
+          "ms": 1000,
+          "origin_kinds": [
+            "SAMPLE"
+          ]
+        }
+      ]
+    }
+  },
+  "note": "要求差分§2.1〜§2.5から手で転記した．環境光期限1000 ms，起点は起動時刻とERROR以外のSAMPLE．同時刻はINPUT・SAMPLE・ACKの順．"
+}
