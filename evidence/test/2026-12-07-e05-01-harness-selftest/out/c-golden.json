@@ -1,0 +1,7009 @@
+{
+  "format": "katadrive.harness.result",
+  "format_version": "1.0.0",
+  "harness": {
+    "name": "kd-harness",
+    "version": "0.0.0",
+    "protocol": "KDH/1"
+  },
+  "source_commit": "0c6b896910438667bcbe1b4cf4d6d8c9007d1e59",
+  "adapter": {
+    "argv": [
+      "target/c-harness/dummy_adapter"
+    ],
+    "name": "dummy-c",
+    "capabilities": [
+      "decision",
+      "deadline",
+      "state",
+      "inject",
+      "wide"
+    ]
+  },
+  "timeout_ms": 10000,
+  "inputs": [
+    {
+      "path": "testdata/golden/m01-input-deadline-boundary.jsonl",
+      "sha256": "5b7dffb3875c940318628d87c87d4ea9f2484c0f7cef79f6fc0f664fa11d02dd"
+    },
+    {
+      "path": "testdata/golden/m02-error-does-not-refresh.jsonl",
+      "sha256": "8dd0975a03c486be7f68031fcc9fdde18a64ce336b310036671037afe566b08d"
+    },
+    {
+      "path": "testdata/golden/m03-ack-deadline-boundary.jsonl",
+      "sha256": "1d173ff22ff6494605d52f4d37848d11ae285d62ff4a3427b0d89276370269f4"
+    },
+    {
+      "path": "testdata/golden/s01-manual-basic.jsonl",
+      "sha256": "7b384f8aaa78dac8e7b531289412ba0aa8cee61baf4f1fd010a798e6c2c4cbd7"
+    },
+    {
+      "path": "testdata/golden/s02-brightness-boundaries.jsonl",
+      "sha256": "9a9a4c2cbfaf75ad9217f00513998c0a500cfcf6c9970fea54eb1b5b15feef18"
+    },
+    {
+      "path": "testdata/golden/s03-auto-conversion-boundaries.jsonl",
+      "sha256": "1b9ff52c02baadb32c8f39dcf4aad6a99188619c543164d7e4f20d994da610a9"
+    },
+    {
+      "path": "testdata/golden/s04-mode-switching.jsonl",
+      "sha256": "ac0d827fcf2ade136fa9077bf84d5df4f4ae3ea380eecc595f693bd377a1061e"
+    },
+    {
+      "path": "testdata/golden/s05-input-timeout.jsonl",
+      "sha256": "310fdc014f9c760427fcd097561e0dbafc97c1640f39d07ac4fae094eb21c2cc"
+    },
+    {
+      "path": "testdata/golden/s06-fault-reject-and-reset.jsonl",
+      "sha256": "10676d5c6e47c45d73a0961ded14fbbb0547f95510ae4e972483eb8564243ef6"
+    },
+    {
+      "path": "testdata/golden/s07-fault-off-retry.jsonl",
+      "sha256": "3d02baf59a4cb6535183dae852085ca4692d94b71e57c4b9dc90dbde455e41dc"
+    },
+    {
+      "path": "testdata/golden/s08-fault-entry-each-state.jsonl",
+      "sha256": "32c925a3f68810b22eaad7eba54bd37c09264406cfd18c63c38ba9d22f4b42de"
+    },
+    {
+      "path": "testdata/golden/s09-stale-duplicate-invalid-acks.jsonl",
+      "sha256": "1c199d4165f31a8a7021cf557d60fa4049b7d7a7e8b679a2fe225d90799b03eb"
+    },
+    {
+      "path": "testdata/golden/s10-pending-not-replaced-no-response.jsonl",
+      "sha256": "1cf8b471c143e82296d8a47ef73e37949e1b215cadff424f4d7fb25524f983c0"
+    },
+    {
+      "path": "testdata/golden/s11-follow-after-ack.jsonl",
+      "sha256": "46f75158460f60854b3b3b068de2481d0808ae101f4505d62fafbb42c58bfdb1"
+    },
+    {
+      "path": "testdata/golden/s12-command-id-wrap.jsonl",
+      "sha256": "fcac45d93267b2d1658d16b05a2a3ccfd645a1d3392159e369ed853cd9d87da3"
+    },
+    {
+      "path": "testdata/golden/s13-wide-out-of-range-values.jsonl",
+      "sha256": "da748d2ce04c10ffeb6c0188121f015ed05b9cfffdaae8ec17d77e1068812f69"
+    }
+  ],
+  "overall": "failed",
+  "summary": {
+    "scenarios": 16,
+    "passed": 1,
+    "failed": 15,
+    "not_run": 0,
+    "error": 0,
+    "steps_total": 215,
+    "steps_run": 215,
+    "steps_failed": 164
+  },
+  "scenarios": [
+    {
+      "scenario_id": "M01",
+      "title": "入力期限の境界（499 ms・500 ms）と1回だけの生成",
+      "file": "testdata/golden/m01-input-deadline-boundary.jsonl",
+      "sha256": "5b7dffb3875c940318628d87c87d4ea9f2484c0f7cef79f6fc0f664fa11d02dd",
+      "kind": "deadline",
+      "status": "failed",
+      "reason": null,
+      "steps_total": 7,
+      "steps_run": 7,
+      "steps_failed": 1,
+      "not_compared": [],
+      "adapter_exit": "exit code 0",
+      "adapter_stderr": null,
+      "steps": [
+        {
+          "seq": 1,
+          "request": "TICK 1 499",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 2,
+          "request": "TICK 2 500",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 3,
+          "request": "NOTIFY 3 500 INPUT_TIMEOUT OTHER SAFE_SIDE - -",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 4,
+          "request": "TICK 4 1000",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 5,
+          "request": "NOTIFY 5 1100 SAMPLE SAMPLE ACCEPTED - -",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 6,
+          "request": "TICK 6 1599",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 7,
+          "request": "TICK 7 1600",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "generated",
+              "expected": [
+                {
+                  "type": "INPUT_TIMEOUT",
+                  "command_id": null
+                }
+              ],
+              "actual": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "M02",
+      "title": "ERRORの入力は入力期限の起点を更新しない",
+      "file": "testdata/golden/m02-error-does-not-refresh.jsonl",
+      "sha256": "8dd0975a03c486be7f68031fcc9fdde18a64ce336b310036671037afe566b08d",
+      "kind": "deadline",
+      "status": "failed",
+      "reason": null,
+      "steps_total": 8,
+      "steps_run": 8,
+      "steps_failed": 1,
+      "not_compared": [],
+      "adapter_exit": "exit code 0",
+      "adapter_stderr": null,
+      "steps": [
+        {
+          "seq": 1,
+          "request": "NOTIFY 1 300 REQ_MANUAL REQUEST ERROR - -",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 2,
+          "request": "NOTIFY 2 400 SAMPLE SAMPLE ERROR - -",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 3,
+          "request": "TICK 3 499",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 4,
+          "request": "TICK 4 500",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 5,
+          "request": "NOTIFY 5 500 INPUT_TIMEOUT OTHER SAFE_SIDE - -",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 6,
+          "request": "NOTIFY 6 600 REQ_AUTO REQUEST REJECTED - -",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 7,
+          "request": "TICK 7 1099",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 8,
+          "request": "TICK 8 1100",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "generated",
+              "expected": [
+                {
+                  "type": "INPUT_TIMEOUT",
+                  "command_id": null
+                }
+              ],
+              "actual": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "M03",
+      "title": "応答期限の境界（200 ms）と応答による停止",
+      "file": "testdata/golden/m03-ack-deadline-boundary.jsonl",
+      "sha256": "1d173ff22ff6494605d52f4d37848d11ae285d62ff4a3427b0d89276370269f4",
+      "kind": "deadline",
+      "status": "failed",
+      "reason": null,
+      "steps_total": 20,
+      "steps_run": 20,
+      "steps_failed": 5,
+      "not_compared": [],
+      "adapter_exit": "exit code 0",
+      "adapter_stderr": null,
+      "steps": [
+        {
+          "seq": 1,
+          "request": "NOTIFY 1 0 REQ_MANUAL REQUEST ACCEPTED 1 -",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 2,
+          "request": "TICK 2 199",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 3,
+          "request": "NOTIFY 3 200 ACK_OK OTHER ACCEPTED - 1",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 4,
+          "request": "TICK 4 200",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 5,
+          "request": "NOTIFY 5 450 REQ_MANUAL REQUEST ACCEPTED 2 -",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 6,
+          "request": "TICK 6 649",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "generated",
+              "expected": [],
+              "actual": [
+                {
+                  "type": "INPUT_TIMEOUT",
+                  "command_id": null
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "seq": 7,
+          "request": "TICK 7 650",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "generated",
+              "expected": [
+                {
+                  "type": "ACK_TIMEOUT",
+                  "command_id": 2
+                }
+              ],
+              "actual": []
+            }
+          ]
+        },
+        {
+          "seq": 8,
+          "request": "NOTIFY 8 650 ACK_TIMEOUT OTHER SAFE_SIDE 3 2",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 9,
+          "request": "TICK 9 849",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 10,
+          "request": "TICK 10 850",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "generated",
+              "expected": [
+                {
+                  "type": "ACK_TIMEOUT",
+                  "command_id": 3
+                }
+              ],
+              "actual": []
+            }
+          ]
+        },
+        {
+          "seq": 11,
+          "request": "NOTIFY 11 850 ACK_TIMEOUT OTHER SAFE_SIDE - 3",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 12,
+          "request": "TICK 12 949",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 13,
+          "request": "TICK 13 950",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "generated",
+              "expected": [
+                {
+                  "type": "INPUT_TIMEOUT",
+                  "command_id": null
+                }
+              ],
+              "actual": []
+            }
+          ]
+        },
+        {
+          "seq": 14,
+          "request": "NOTIFY 14 950 INPUT_TIMEOUT OTHER SAFE_SIDE - -",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 15,
+          "request": "NOTIFY 15 1000 REQ_OFF REQUEST ACCEPTED 4 -",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 16,
+          "request": "NOTIFY 16 1050 ACK_FAIL OTHER SAFE_SIDE - 4",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 17,
+          "request": "TICK 17 1200",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 18,
+          "request": "NOTIFY 18 1300 ACK_OK OTHER IGNORED - 4",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 19,
+          "request": "TICK 19 1499",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 20,
+          "request": "TICK 20 1500",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "generated",
+              "expected": [
+                {
+                  "type": "INPUT_TIMEOUT",
+                  "command_id": null
+                }
+              ],
+              "actual": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "S01",
+      "title": "MANUAL の点灯・確認・重複要求・消灯の正常系",
+      "file": "testdata/golden/s01-manual-basic.jsonl",
+      "sha256": "7b384f8aaa78dac8e7b531289412ba0aa8cee61baf4f1fd010a798e6c2c4cbd7",
+      "kind": "decision",
+      "status": "failed",
+      "reason": null,
+      "steps_total": 8,
+      "steps_run": 8,
+      "steps_failed": 6,
+      "not_compared": [],
+      "adapter_exit": "exit code 0",
+      "adapter_stderr": null,
+      "steps": [
+        {
+          "seq": 1,
+          "request": "EVENT 1 REQ_MANUAL 50",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 2,
+          "request": "EVENT 2 ACK_OK 1",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 3,
+          "request": "EVENT 3 REQ_MANUAL 50",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "command.kind",
+              "expected": "NO_CHANGE",
+              "actual": "SET"
+            },
+            {
+              "field": "command.command_id",
+              "expected": null,
+              "actual": 2
+            },
+            {
+              "field": "command.brightness",
+              "expected": null,
+              "actual": 50
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": null,
+              "actual": 2
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": null,
+              "actual": 50
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 2,
+              "actual": 3
+            }
+          ]
+        },
+        {
+          "seq": 4,
+          "request": "EVENT 4 REQ_MANUAL 80",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "command.command_id",
+              "expected": 2,
+              "actual": 3
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 2,
+              "actual": 3
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 4
+            }
+          ]
+        },
+        {
+          "seq": 5,
+          "request": "EVENT 5 ACK_OK 2",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACK_CONFIRMED",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 80,
+              "actual": 50
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": null,
+              "actual": 3
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": null,
+              "actual": 80
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 4
+            }
+          ]
+        },
+        {
+          "seq": 6,
+          "request": "EVENT 6 REQ_OFF -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "OK",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "command.kind",
+              "expected": "OFF",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 3,
+              "actual": null
+            },
+            {
+              "field": "state.mode",
+              "expected": "OFF",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": null,
+              "actual": 80
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 80,
+              "actual": 50
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 0,
+              "actual": 80
+            }
+          ]
+        },
+        {
+          "seq": 7,
+          "request": "EVENT 7 ACK_OK 3",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "state.mode",
+              "expected": "OFF",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": null,
+              "actual": 80
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": 80
+            }
+          ]
+        },
+        {
+          "seq": 8,
+          "request": "EVENT 8 REQ_OFF -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "OK",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.mode",
+              "expected": "OFF",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": null,
+              "actual": 80
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": 80
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "S02",
+      "title": "要求輝度の境界値（0・100・101・255）",
+      "file": "testdata/golden/s02-brightness-boundaries.jsonl",
+      "sha256": "9a9a4c2cbfaf75ad9217f00513998c0a500cfcf6c9970fea54eb1b5b15feef18",
+      "kind": "decision",
+      "status": "failed",
+      "reason": null,
+      "steps_total": 8,
+      "steps_run": 8,
+      "steps_failed": 8,
+      "not_compared": [],
+      "adapter_exit": "exit code 0",
+      "adapter_stderr": null,
+      "steps": [
+        {
+          "seq": 1,
+          "request": "EVENT 1 REQ_MANUAL 101",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ERROR",
+              "actual": "ACCEPTED"
+            },
+            {
+              "field": "reason",
+              "expected": "INVALID_BRIGHTNESS",
+              "actual": "OK"
+            },
+            {
+              "field": "command.kind",
+              "expected": "NO_CHANGE",
+              "actual": "SET"
+            },
+            {
+              "field": "command.command_id",
+              "expected": null,
+              "actual": 1
+            },
+            {
+              "field": "command.brightness",
+              "expected": null,
+              "actual": 101
+            },
+            {
+              "field": "state.mode",
+              "expected": "OFF",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": null,
+              "actual": 101
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": null,
+              "actual": 1
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": null,
+              "actual": 101
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 1,
+              "actual": 2
+            }
+          ]
+        },
+        {
+          "seq": 2,
+          "request": "EVENT 2 REQ_MANUAL 255",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ERROR",
+              "actual": "ACCEPTED"
+            },
+            {
+              "field": "reason",
+              "expected": "INVALID_BRIGHTNESS",
+              "actual": "OK"
+            },
+            {
+              "field": "command.kind",
+              "expected": "NO_CHANGE",
+              "actual": "SET"
+            },
+            {
+              "field": "command.command_id",
+              "expected": null,
+              "actual": 2
+            },
+            {
+              "field": "command.brightness",
+              "expected": null,
+              "actual": 255
+            },
+            {
+              "field": "state.mode",
+              "expected": "OFF",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": null,
+              "actual": 255
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": null,
+              "actual": 2
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": null,
+              "actual": 255
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 1,
+              "actual": 3
+            }
+          ]
+        },
+        {
+          "seq": 3,
+          "request": "EVENT 3 REQ_MANUAL 0",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "command.kind",
+              "expected": "OFF",
+              "actual": "SET"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 1,
+              "actual": 3
+            },
+            {
+              "field": "command.brightness",
+              "expected": null,
+              "actual": 0
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 1,
+              "actual": 3
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 2,
+              "actual": 4
+            }
+          ]
+        },
+        {
+          "seq": 4,
+          "request": "EVENT 4 ACK_OK 1",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACK_CONFIRMED",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": null,
+              "actual": 3
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": null,
+              "actual": 0
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 2,
+              "actual": 4
+            }
+          ]
+        },
+        {
+          "seq": 5,
+          "request": "EVENT 5 REQ_MANUAL 100",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "command.command_id",
+              "expected": 2,
+              "actual": 4
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 2,
+              "actual": 4
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 5
+            }
+          ]
+        },
+        {
+          "seq": 6,
+          "request": "EVENT 6 REQ_MANUAL 101",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ERROR",
+              "actual": "ACCEPTED"
+            },
+            {
+              "field": "reason",
+              "expected": "INVALID_BRIGHTNESS",
+              "actual": "OK"
+            },
+            {
+              "field": "command.kind",
+              "expected": "NO_CHANGE",
+              "actual": "SET"
+            },
+            {
+              "field": "command.command_id",
+              "expected": null,
+              "actual": 5
+            },
+            {
+              "field": "command.brightness",
+              "expected": null,
+              "actual": 101
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 100,
+              "actual": 101
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 2,
+              "actual": 5
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 100,
+              "actual": 101
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 6
+            }
+          ]
+        },
+        {
+          "seq": 7,
+          "request": "EVENT 7 REQ_MANUAL 255",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ERROR",
+              "actual": "ACCEPTED"
+            },
+            {
+              "field": "reason",
+              "expected": "INVALID_BRIGHTNESS",
+              "actual": "OK"
+            },
+            {
+              "field": "command.kind",
+              "expected": "NO_CHANGE",
+              "actual": "SET"
+            },
+            {
+              "field": "command.command_id",
+              "expected": null,
+              "actual": 6
+            },
+            {
+              "field": "command.brightness",
+              "expected": null,
+              "actual": 255
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 100,
+              "actual": 255
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 2,
+              "actual": 6
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 100,
+              "actual": 255
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 7
+            }
+          ]
+        },
+        {
+          "seq": 8,
+          "request": "EVENT 8 ACK_OK 2",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACK_CONFIRMED",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 100,
+              "actual": 255
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 100,
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": null,
+              "actual": 6
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": null,
+              "actual": 255
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "S03",
+      "title": "自動輝度の換算境界と照度の範囲",
+      "file": "testdata/golden/s03-auto-conversion-boundaries.jsonl",
+      "sha256": "1b9ff52c02baadb32c8f39dcf4aad6a99188619c543164d7e4f20d994da610a9",
+      "kind": "decision",
+      "status": "failed",
+      "reason": null,
+      "steps_total": 14,
+      "steps_run": 14,
+      "steps_failed": 14,
+      "not_compared": [],
+      "adapter_exit": "exit code 0",
+      "adapter_stderr": null,
+      "steps": [
+        {
+          "seq": 1,
+          "request": "EVENT 1 REQ_AUTO -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "OK",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "command.kind",
+              "expected": "SET",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 1,
+              "actual": null
+            },
+            {
+              "field": "command.brightness",
+              "expected": 20,
+              "actual": null
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "OFF"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 20,
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 1,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 20,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 2,
+              "actual": 1
+            }
+          ]
+        },
+        {
+          "seq": 2,
+          "request": "EVENT 2 ACK_OK 1",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACK_CONFIRMED",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "OFF"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 20,
+              "actual": null
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 20,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 2,
+              "actual": 1
+            }
+          ]
+        },
+        {
+          "seq": 3,
+          "request": "EVENT 3 SAMPLE 0",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "OFF"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 20,
+              "actual": null
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 20,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 2,
+              "actual": 1
+            }
+          ]
+        },
+        {
+          "seq": 4,
+          "request": "EVENT 4 SAMPLE 16",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "OFF"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 20,
+              "actual": null
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 20,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 2,
+              "actual": 1
+            }
+          ]
+        },
+        {
+          "seq": 5,
+          "request": "EVENT 5 SAMPLE 17",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "command.kind",
+              "expected": "SET",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 2,
+              "actual": null
+            },
+            {
+              "field": "command.brightness",
+              "expected": 21,
+              "actual": null
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "OFF"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 21,
+              "actual": null
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 20,
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 2,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 21,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 1
+            }
+          ]
+        },
+        {
+          "seq": 6,
+          "request": "EVENT 6 ACK_OK 2",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACK_CONFIRMED",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "OFF"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 21,
+              "actual": null
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 21,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 1
+            }
+          ]
+        },
+        {
+          "seq": 7,
+          "request": "EVENT 7 SAMPLE 999",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "command.kind",
+              "expected": "SET",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 3,
+              "actual": null
+            },
+            {
+              "field": "command.brightness",
+              "expected": 79,
+              "actual": null
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "OFF"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 79,
+              "actual": null
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 21,
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 3,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 79,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 4,
+              "actual": 1
+            }
+          ]
+        },
+        {
+          "seq": 8,
+          "request": "EVENT 8 ACK_OK 3",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACK_CONFIRMED",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "OFF"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 79,
+              "actual": null
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 79,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 4,
+              "actual": 1
+            }
+          ]
+        },
+        {
+          "seq": 9,
+          "request": "EVENT 9 SAMPLE 1000",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "command.kind",
+              "expected": "SET",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 4,
+              "actual": null
+            },
+            {
+              "field": "command.brightness",
+              "expected": 80,
+              "actual": null
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "OFF"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 80,
+              "actual": null
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 79,
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 4,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 80,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 5,
+              "actual": 1
+            }
+          ]
+        },
+        {
+          "seq": 10,
+          "request": "EVENT 10 ACK_OK 4",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACK_CONFIRMED",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "OFF"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 80,
+              "actual": null
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 80,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 5,
+              "actual": 1
+            }
+          ]
+        },
+        {
+          "seq": 11,
+          "request": "EVENT 11 SAMPLE 100000",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "OFF"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 80,
+              "actual": null
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 80,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 5,
+              "actual": 1
+            }
+          ]
+        },
+        {
+          "seq": 12,
+          "request": "EVENT 12 SAMPLE 100001",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ERROR",
+              "actual": "ACCEPTED"
+            },
+            {
+              "field": "reason",
+              "expected": "INVALID_SAMPLE",
+              "actual": "OK"
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "OFF"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 80,
+              "actual": null
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 80,
+              "actual": null
+            },
+            {
+              "field": "state.last_lux",
+              "expected": 100000,
+              "actual": 100001
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 5,
+              "actual": 1
+            }
+          ]
+        },
+        {
+          "seq": 13,
+          "request": "EVENT 13 SAMPLE 500",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "command.kind",
+              "expected": "SET",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 5,
+              "actual": null
+            },
+            {
+              "field": "command.brightness",
+              "expected": 50,
+              "actual": null
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "OFF"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 50,
+              "actual": null
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 80,
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 5,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 50,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 6,
+              "actual": 1
+            }
+          ]
+        },
+        {
+          "seq": 14,
+          "request": "EVENT 14 ACK_OK 5",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACK_CONFIRMED",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "OFF"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 50,
+              "actual": null
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 50,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 6,
+              "actual": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "S04",
+      "title": "OFF・MANUAL・AUTO間の切替と最終環境光の保持",
+      "file": "testdata/golden/s04-mode-switching.jsonl",
+      "sha256": "ac0d827fcf2ade136fa9077bf84d5df4f4ae3ea380eecc595f693bd377a1061e",
+      "kind": "decision",
+      "status": "failed",
+      "reason": null,
+      "steps_total": 16,
+      "steps_run": 16,
+      "steps_failed": 11,
+      "not_compared": [],
+      "adapter_exit": "exit code 0",
+      "adapter_stderr": null,
+      "steps": [
+        {
+          "seq": 1,
+          "request": "EVENT 1 SAMPLE 100001",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ERROR",
+              "actual": "ACCEPTED"
+            },
+            {
+              "field": "reason",
+              "expected": "INVALID_SAMPLE",
+              "actual": "OK"
+            },
+            {
+              "field": "state.last_lux",
+              "expected": null,
+              "actual": 100001
+            }
+          ]
+        },
+        {
+          "seq": 2,
+          "request": "EVENT 2 SAMPLE 250",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 3,
+          "request": "EVENT 3 REQ_MANUAL 30",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 4,
+          "request": "EVENT 4 SAMPLE 100001",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ERROR",
+              "actual": "ACCEPTED"
+            },
+            {
+              "field": "reason",
+              "expected": "INVALID_SAMPLE",
+              "actual": "OK"
+            },
+            {
+              "field": "state.last_lux",
+              "expected": 250,
+              "actual": 100001
+            }
+          ]
+        },
+        {
+          "seq": 5,
+          "request": "EVENT 5 SAMPLE 400",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 6,
+          "request": "EVENT 6 ACK_OK 1",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 7,
+          "request": "EVENT 7 REQ_AUTO -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "OK",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "command.kind",
+              "expected": "SET",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 2,
+              "actual": null
+            },
+            {
+              "field": "command.brightness",
+              "expected": 44,
+              "actual": null
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 44,
+              "actual": 30
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 2,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 44,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 2
+            }
+          ]
+        },
+        {
+          "seq": 8,
+          "request": "EVENT 8 ACK_OK 2",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACK_CONFIRMED",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 44,
+              "actual": 30
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 44,
+              "actual": 30
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 2
+            }
+          ]
+        },
+        {
+          "seq": 9,
+          "request": "EVENT 9 REQ_AUTO -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "OK",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 44,
+              "actual": 30
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 44,
+              "actual": 30
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 2
+            }
+          ]
+        },
+        {
+          "seq": 10,
+          "request": "EVENT 10 REQ_MANUAL 101",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ERROR",
+              "actual": "ACCEPTED"
+            },
+            {
+              "field": "reason",
+              "expected": "INVALID_BRIGHTNESS",
+              "actual": "OK"
+            },
+            {
+              "field": "command.kind",
+              "expected": "NO_CHANGE",
+              "actual": "SET"
+            },
+            {
+              "field": "command.command_id",
+              "expected": null,
+              "actual": 2
+            },
+            {
+              "field": "command.brightness",
+              "expected": null,
+              "actual": 101
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 44,
+              "actual": 101
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 44,
+              "actual": 30
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": null,
+              "actual": 2
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": null,
+              "actual": 101
+            }
+          ]
+        },
+        {
+          "seq": 11,
+          "request": "EVENT 11 REQ_MANUAL 10",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "state.confirmed_output",
+              "expected": 44,
+              "actual": 30
+            }
+          ]
+        },
+        {
+          "seq": 12,
+          "request": "EVENT 12 ACK_OK 3",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 13,
+          "request": "EVENT 13 REQ_AUTO -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "OK",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "command.kind",
+              "expected": "SET",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 4,
+              "actual": null
+            },
+            {
+              "field": "command.brightness",
+              "expected": 44,
+              "actual": null
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 44,
+              "actual": 10
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 4,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 44,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 5,
+              "actual": 4
+            }
+          ]
+        },
+        {
+          "seq": 14,
+          "request": "EVENT 14 ACK_OK 4",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACK_CONFIRMED",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 44,
+              "actual": 10
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 44,
+              "actual": 10
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 5,
+              "actual": 4
+            }
+          ]
+        },
+        {
+          "seq": 15,
+          "request": "EVENT 15 REQ_OFF -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "OK",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "command.kind",
+              "expected": "OFF",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 5,
+              "actual": null
+            },
+            {
+              "field": "state.mode",
+              "expected": "OFF",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": null,
+              "actual": 10
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 44,
+              "actual": 10
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 5,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 6,
+              "actual": 4
+            }
+          ]
+        },
+        {
+          "seq": 16,
+          "request": "EVENT 16 ACK_OK 5",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACK_CONFIRMED",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            },
+            {
+              "field": "state.mode",
+              "expected": "OFF",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": null,
+              "actual": 10
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": 10
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 6,
+              "actual": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "S05",
+      "title": "入力期限切れによる消灯と入力回復後に点灯へ戻らないこと",
+      "file": "testdata/golden/s05-input-timeout.jsonl",
+      "sha256": "310fdc014f9c760427fcd097561e0dbafc97c1640f39d07ac4fae094eb21c2cc",
+      "kind": "decision",
+      "status": "failed",
+      "reason": null,
+      "steps_total": 13,
+      "steps_run": 13,
+      "steps_failed": 10,
+      "not_compared": [],
+      "adapter_exit": "exit code 0",
+      "adapter_stderr": null,
+      "steps": [
+        {
+          "seq": 1,
+          "request": "EVENT 1 REQ_MANUAL 60",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 2,
+          "request": "EVENT 2 ACK_OK 1",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 3,
+          "request": "EVENT 3 SAMPLE 700",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 4,
+          "request": "EVENT 4 INPUT_TIMEOUT -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "SAFE_SIDE",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "INPUT_TIMEOUT_SAFE_OFF",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "command.kind",
+              "expected": "OFF",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 2,
+              "actual": null
+            },
+            {
+              "field": "state.mode",
+              "expected": "OFF",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": null,
+              "actual": 60
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 2,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.last_lux",
+              "expected": null,
+              "actual": 700
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 2
+            }
+          ]
+        },
+        {
+          "seq": 5,
+          "request": "EVENT 5 ACK_OK 2",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACK_CONFIRMED",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            },
+            {
+              "field": "state.mode",
+              "expected": "OFF",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": null,
+              "actual": 60
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": 60
+            },
+            {
+              "field": "state.last_lux",
+              "expected": null,
+              "actual": 700
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 2
+            }
+          ]
+        },
+        {
+          "seq": 6,
+          "request": "EVENT 6 SAMPLE 300",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "state.mode",
+              "expected": "OFF",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": null,
+              "actual": 60
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": 60
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 2
+            }
+          ]
+        },
+        {
+          "seq": 7,
+          "request": "EVENT 7 INPUT_TIMEOUT -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "SAFE_SIDE",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "INPUT_TIMEOUT_SAFE_OFF",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.mode",
+              "expected": "OFF",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": null,
+              "actual": 60
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": 60
+            },
+            {
+              "field": "state.last_lux",
+              "expected": null,
+              "actual": 300
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 2
+            }
+          ]
+        },
+        {
+          "seq": 8,
+          "request": "EVENT 8 REQ_AUTO -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "OK",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "command.kind",
+              "expected": "SET",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 3,
+              "actual": null
+            },
+            {
+              "field": "command.brightness",
+              "expected": 20,
+              "actual": null
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 20,
+              "actual": 60
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": 60
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 3,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 20,
+              "actual": null
+            },
+            {
+              "field": "state.last_lux",
+              "expected": null,
+              "actual": 300
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 4,
+              "actual": 2
+            }
+          ]
+        },
+        {
+          "seq": 9,
+          "request": "EVENT 9 ACK_OK 3",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACK_CONFIRMED",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 20,
+              "actual": 60
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 20,
+              "actual": 60
+            },
+            {
+              "field": "state.last_lux",
+              "expected": null,
+              "actual": 300
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 4,
+              "actual": 2
+            }
+          ]
+        },
+        {
+          "seq": 10,
+          "request": "EVENT 10 SAMPLE 1000",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "command.kind",
+              "expected": "SET",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 4,
+              "actual": null
+            },
+            {
+              "field": "command.brightness",
+              "expected": 80,
+              "actual": null
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 80,
+              "actual": 60
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 20,
+              "actual": 60
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 4,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 80,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 5,
+              "actual": 2
+            }
+          ]
+        },
+        {
+          "seq": 11,
+          "request": "EVENT 11 INPUT_TIMEOUT -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "SAFE_SIDE",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "INPUT_TIMEOUT_SAFE_OFF",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.mode",
+              "expected": "OFF",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": null,
+              "actual": 60
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 20,
+              "actual": 60
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 4,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 80,
+              "actual": null
+            },
+            {
+              "field": "state.last_lux",
+              "expected": null,
+              "actual": 1000
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 5,
+              "actual": 2
+            }
+          ]
+        },
+        {
+          "seq": 12,
+          "request": "EVENT 12 ACK_OK 4",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACK_CONFIRMED",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            },
+            {
+              "field": "command.kind",
+              "expected": "OFF",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 5,
+              "actual": null
+            },
+            {
+              "field": "state.mode",
+              "expected": "OFF",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": null,
+              "actual": 60
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 80,
+              "actual": 60
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 5,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.last_lux",
+              "expected": null,
+              "actual": 1000
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 6,
+              "actual": 2
+            }
+          ]
+        },
+        {
+          "seq": 13,
+          "request": "EVENT 13 ACK_OK 5",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACK_CONFIRMED",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            },
+            {
+              "field": "state.mode",
+              "expected": "OFF",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": null,
+              "actual": 60
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": 60
+            },
+            {
+              "field": "state.last_lux",
+              "expected": null,
+              "actual": 1000
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 6,
+              "actual": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "S06",
+      "title": "失敗応答によるFAULT，FAULT中の拒否・エラー，復帰条件付きリセット",
+      "file": "testdata/golden/s06-fault-reject-and-reset.jsonl",
+      "sha256": "10676d5c6e47c45d73a0961ded14fbbb0547f95510ae4e972483eb8564243ef6",
+      "kind": "decision",
+      "status": "failed",
+      "reason": null,
+      "steps_total": 16,
+      "steps_run": 16,
+      "steps_failed": 15,
+      "not_compared": [],
+      "adapter_exit": "exit code 0",
+      "adapter_stderr": null,
+      "steps": [
+        {
+          "seq": 1,
+          "request": "EVENT 1 REQ_MANUAL 40",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 2,
+          "request": "EVENT 2 ACK_FAIL 1",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "SAFE_SIDE",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACTUATOR_FAILED",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "command.kind",
+              "expected": "OFF",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 2,
+              "actual": null
+            },
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_FAILED",
+              "actual": 40
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 2,
+              "actual": 1
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 0,
+              "actual": 40
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 2
+            }
+          ]
+        },
+        {
+          "seq": 3,
+          "request": "EVENT 3 REQ_MANUAL 50",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "REJECTED",
+              "actual": "ACCEPTED"
+            },
+            {
+              "field": "reason",
+              "expected": "FAULT_ACTIVE",
+              "actual": "OK"
+            },
+            {
+              "field": "command.kind",
+              "expected": "NO_CHANGE",
+              "actual": "SET"
+            },
+            {
+              "field": "command.command_id",
+              "expected": null,
+              "actual": 2
+            },
+            {
+              "field": "command.brightness",
+              "expected": null,
+              "actual": 50
+            },
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_FAILED",
+              "actual": 50
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 0,
+              "actual": 50
+            }
+          ]
+        },
+        {
+          "seq": 4,
+          "request": "EVENT 4 REQ_MANUAL 101",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ERROR",
+              "actual": "ACCEPTED"
+            },
+            {
+              "field": "reason",
+              "expected": "INVALID_BRIGHTNESS",
+              "actual": "OK"
+            },
+            {
+              "field": "command.kind",
+              "expected": "NO_CHANGE",
+              "actual": "SET"
+            },
+            {
+              "field": "command.command_id",
+              "expected": null,
+              "actual": 3
+            },
+            {
+              "field": "command.brightness",
+              "expected": null,
+              "actual": 101
+            },
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_FAILED",
+              "actual": 101
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 2,
+              "actual": 3
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 0,
+              "actual": 101
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 4
+            }
+          ]
+        },
+        {
+          "seq": 5,
+          "request": "EVENT 5 REQ_AUTO -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "REJECTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "FAULT_ACTIVE",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_FAILED",
+              "actual": 101
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 2,
+              "actual": 3
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 0,
+              "actual": 101
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 4
+            }
+          ]
+        },
+        {
+          "seq": 6,
+          "request": "EVENT 6 RESET -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "REJECTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "RECOVERY_CONDITION_NOT_MET",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_FAILED",
+              "actual": 101
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 2,
+              "actual": 3
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 0,
+              "actual": 101
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 4
+            }
+          ]
+        },
+        {
+          "seq": 7,
+          "request": "EVENT 7 SAMPLE 100001",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ERROR",
+              "actual": "ACCEPTED"
+            },
+            {
+              "field": "reason",
+              "expected": "INVALID_SAMPLE",
+              "actual": "OK"
+            },
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_FAILED",
+              "actual": 101
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 2,
+              "actual": 3
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 0,
+              "actual": 101
+            },
+            {
+              "field": "state.last_lux",
+              "expected": null,
+              "actual": 100001
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 4
+            }
+          ]
+        },
+        {
+          "seq": 8,
+          "request": "EVENT 8 SAMPLE 200",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_FAILED",
+              "actual": 101
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 2,
+              "actual": 3
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 0,
+              "actual": 101
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 4
+            }
+          ]
+        },
+        {
+          "seq": 9,
+          "request": "EVENT 9 ACK_OK 2",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACK_CONFIRMED",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            },
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_FAILED",
+              "actual": 101
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": null,
+              "actual": 3
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": null,
+              "actual": 101
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 4
+            }
+          ]
+        },
+        {
+          "seq": 10,
+          "request": "EVENT 10 RESET -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "RESET_ACCEPTED",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.mode",
+              "expected": "OFF",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": null,
+              "actual": 101
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": null,
+              "actual": 3
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": null,
+              "actual": 101
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 4
+            }
+          ]
+        },
+        {
+          "seq": 11,
+          "request": "EVENT 11 RESET -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "reason",
+              "expected": "NOT_IN_FAULT",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.mode",
+              "expected": "OFF",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": null,
+              "actual": 101
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": null,
+              "actual": 3
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": null,
+              "actual": 101
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 4
+            }
+          ]
+        },
+        {
+          "seq": 12,
+          "request": "EVENT 12 REQ_AUTO -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "OK",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "command.kind",
+              "expected": "SET",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 3,
+              "actual": null
+            },
+            {
+              "field": "command.brightness",
+              "expected": 32,
+              "actual": null
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 32,
+              "actual": 101
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 32,
+              "actual": 101
+            }
+          ]
+        },
+        {
+          "seq": 13,
+          "request": "EVENT 13 ACK_OK 3",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 32,
+              "actual": 101
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 32,
+              "actual": 101
+            }
+          ]
+        },
+        {
+          "seq": 14,
+          "request": "EVENT 14 RESET -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "reason",
+              "expected": "NOT_IN_FAULT",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 32,
+              "actual": 101
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 32,
+              "actual": 101
+            }
+          ]
+        },
+        {
+          "seq": 15,
+          "request": "EVENT 15 REQ_MANUAL 32",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "command.kind",
+              "expected": "NO_CHANGE",
+              "actual": "SET"
+            },
+            {
+              "field": "command.command_id",
+              "expected": null,
+              "actual": 4
+            },
+            {
+              "field": "command.brightness",
+              "expected": null,
+              "actual": 32
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 32,
+              "actual": 101
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": null,
+              "actual": 4
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": null,
+              "actual": 32
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 4,
+              "actual": 5
+            }
+          ]
+        },
+        {
+          "seq": 16,
+          "request": "EVENT 16 RESET -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "reason",
+              "expected": "NOT_IN_FAULT",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 32,
+              "actual": 101
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": null,
+              "actual": 4
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": null,
+              "actual": 32
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 4,
+              "actual": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "S07",
+      "title": "応答期限切れによるFAULT，FAULT中の消灯失敗・無応答と明示的な再消灯",
+      "file": "testdata/golden/s07-fault-off-retry.jsonl",
+      "sha256": "3d02baf59a4cb6535183dae852085ca4692d94b71e57c4b9dc90dbde455e41dc",
+      "kind": "decision",
+      "status": "failed",
+      "reason": null,
+      "steps_total": 12,
+      "steps_run": 12,
+      "steps_failed": 11,
+      "not_compared": [],
+      "adapter_exit": "exit code 0",
+      "adapter_stderr": null,
+      "steps": [
+        {
+          "seq": 1,
+          "request": "EVENT 1 SAMPLE 1000",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 2,
+          "request": "EVENT 2 REQ_AUTO -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "OK",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "command.kind",
+              "expected": "SET",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 1,
+              "actual": null
+            },
+            {
+              "field": "command.brightness",
+              "expected": 80,
+              "actual": null
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "OFF"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 80,
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 1,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 80,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 2,
+              "actual": 1
+            }
+          ]
+        },
+        {
+          "seq": 3,
+          "request": "EVENT 3 ACK_TIMEOUT 1",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "SAFE_SIDE",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACTUATOR_NO_RESPONSE",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "command.kind",
+              "expected": "OFF",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 2,
+              "actual": null
+            },
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "OFF"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_NO_RESPONSE",
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 2,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 1
+            }
+          ]
+        },
+        {
+          "seq": 4,
+          "request": "EVENT 4 ACK_FAIL 2",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "SAFE_SIDE",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "FAULT_OFF_FAILED",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "OFF"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_NO_RESPONSE",
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 1
+            }
+          ]
+        },
+        {
+          "seq": 5,
+          "request": "EVENT 5 INPUT_TIMEOUT -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "SAFE_SIDE",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "INPUT_TIMEOUT_SAFE_OFF",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "OFF"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_NO_RESPONSE",
+              "actual": null
+            },
+            {
+              "field": "state.last_lux",
+              "expected": null,
+              "actual": 1000
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 1
+            }
+          ]
+        },
+        {
+          "seq": 6,
+          "request": "EVENT 6 RESET -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "REJECTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "RECOVERY_CONDITION_NOT_MET",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "OFF"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_NO_RESPONSE",
+              "actual": null
+            },
+            {
+              "field": "state.last_lux",
+              "expected": null,
+              "actual": 1000
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 1
+            }
+          ]
+        },
+        {
+          "seq": 7,
+          "request": "EVENT 7 REQ_OFF -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "FAULT_OFF_REQUEST",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "command.kind",
+              "expected": "OFF",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 3,
+              "actual": null
+            },
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "OFF"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_NO_RESPONSE",
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 3,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.last_lux",
+              "expected": null,
+              "actual": 1000
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 4,
+              "actual": 1
+            }
+          ]
+        },
+        {
+          "seq": 8,
+          "request": "EVENT 8 ACK_TIMEOUT 3",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "SAFE_SIDE",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "FAULT_OFF_NO_RESPONSE",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "OFF"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_NO_RESPONSE",
+              "actual": null
+            },
+            {
+              "field": "state.last_lux",
+              "expected": null,
+              "actual": 1000
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 4,
+              "actual": 1
+            }
+          ]
+        },
+        {
+          "seq": 9,
+          "request": "EVENT 9 REQ_OFF -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "FAULT_OFF_REQUEST",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "command.kind",
+              "expected": "OFF",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 4,
+              "actual": null
+            },
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "OFF"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_NO_RESPONSE",
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 4,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.last_lux",
+              "expected": null,
+              "actual": 1000
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 5,
+              "actual": 1
+            }
+          ]
+        },
+        {
+          "seq": 10,
+          "request": "EVENT 10 ACK_OK 4",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACK_CONFIRMED",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            },
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "OFF"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_NO_RESPONSE",
+              "actual": null
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.last_lux",
+              "expected": null,
+              "actual": 1000
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 5,
+              "actual": 1
+            }
+          ]
+        },
+        {
+          "seq": 11,
+          "request": "EVENT 11 REQ_OFF -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "FAULT_OFF_REQUEST",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "OFF"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_NO_RESPONSE",
+              "actual": null
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.last_lux",
+              "expected": null,
+              "actual": 1000
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 5,
+              "actual": 1
+            }
+          ]
+        },
+        {
+          "seq": 12,
+          "request": "EVENT 12 RESET -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "RESET_ACCEPTED",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.last_lux",
+              "expected": null,
+              "actual": 1000
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 5,
+              "actual": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "S08",
+      "title": "OFF・MANUAL・AUTOの各状態からのFAULT遷移（失敗応答・応答期限切れ）",
+      "file": "testdata/golden/s08-fault-entry-each-state.jsonl",
+      "sha256": "32c925a3f68810b22eaad7eba54bd37c09264406cfd18c63c38ba9d22f4b42de",
+      "kind": "decision",
+      "status": "failed",
+      "reason": null,
+      "steps_total": 20,
+      "steps_run": 20,
+      "steps_failed": 20,
+      "not_compared": [],
+      "adapter_exit": "exit code 0",
+      "adapter_stderr": null,
+      "steps": [
+        {
+          "seq": 1,
+          "request": "EVENT 1 REQ_OFF -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "OK",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "command.kind",
+              "expected": "OFF",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 1,
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 1,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 2,
+              "actual": 1
+            }
+          ]
+        },
+        {
+          "seq": 2,
+          "request": "EVENT 2 ACK_FAIL 1",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "SAFE_SIDE",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACTUATOR_FAILED",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "command.kind",
+              "expected": "OFF",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 2,
+              "actual": null
+            },
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "OFF"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_FAILED",
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 2,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 1
+            }
+          ]
+        },
+        {
+          "seq": 3,
+          "request": "EVENT 3 ACK_OK 2",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACK_CONFIRMED",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            },
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "OFF"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_FAILED",
+              "actual": null
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 1
+            }
+          ]
+        },
+        {
+          "seq": 4,
+          "request": "EVENT 4 RESET -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "RESET_ACCEPTED",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 1
+            }
+          ]
+        },
+        {
+          "seq": 5,
+          "request": "EVENT 5 REQ_OFF -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "OK",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 1
+            }
+          ]
+        },
+        {
+          "seq": 6,
+          "request": "EVENT 6 REQ_MANUAL 70",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "command.command_id",
+              "expected": 3,
+              "actual": 1
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 3,
+              "actual": 1
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 4,
+              "actual": 2
+            }
+          ]
+        },
+        {
+          "seq": 7,
+          "request": "EVENT 7 ACK_TIMEOUT 3",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "SAFE_SIDE",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACTUATOR_NO_RESPONSE",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "command.kind",
+              "expected": "OFF",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 4,
+              "actual": null
+            },
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_NO_RESPONSE",
+              "actual": 70
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 4,
+              "actual": 1
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 0,
+              "actual": 70
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 5,
+              "actual": 2
+            }
+          ]
+        },
+        {
+          "seq": 8,
+          "request": "EVENT 8 ACK_OK 4",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACK_CONFIRMED",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            },
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_NO_RESPONSE",
+              "actual": 70
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": null,
+              "actual": 1
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": null,
+              "actual": 70
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 5,
+              "actual": 2
+            }
+          ]
+        },
+        {
+          "seq": 9,
+          "request": "EVENT 9 RESET -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "RESET_ACCEPTED",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.mode",
+              "expected": "OFF",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": null,
+              "actual": 70
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": null,
+              "actual": 1
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": null,
+              "actual": 70
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 5,
+              "actual": 2
+            }
+          ]
+        },
+        {
+          "seq": 10,
+          "request": "EVENT 10 REQ_MANUAL 5",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "command.command_id",
+              "expected": 5,
+              "actual": 2
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 5,
+              "actual": 2
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 6,
+              "actual": 3
+            }
+          ]
+        },
+        {
+          "seq": 11,
+          "request": "EVENT 11 REQ_OFF -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "OK",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.mode",
+              "expected": "OFF",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": null,
+              "actual": 5
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 5,
+              "actual": 2
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 6,
+              "actual": 3
+            }
+          ]
+        },
+        {
+          "seq": 12,
+          "request": "EVENT 12 ACK_TIMEOUT 5",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "SAFE_SIDE",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACTUATOR_NO_RESPONSE",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "command.kind",
+              "expected": "OFF",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 6,
+              "actual": null
+            },
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_NO_RESPONSE",
+              "actual": 5
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 6,
+              "actual": 2
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 0,
+              "actual": 5
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 7,
+              "actual": 3
+            }
+          ]
+        },
+        {
+          "seq": 13,
+          "request": "EVENT 13 ACK_OK 6",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACK_CONFIRMED",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            },
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_NO_RESPONSE",
+              "actual": 5
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": null,
+              "actual": 2
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": null,
+              "actual": 5
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 7,
+              "actual": 3
+            }
+          ]
+        },
+        {
+          "seq": 14,
+          "request": "EVENT 14 RESET -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "RESET_ACCEPTED",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.mode",
+              "expected": "OFF",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": null,
+              "actual": 5
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": null,
+              "actual": 2
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": null,
+              "actual": 5
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 7,
+              "actual": 3
+            }
+          ]
+        },
+        {
+          "seq": 15,
+          "request": "EVENT 15 REQ_AUTO -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "OK",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "command.kind",
+              "expected": "SET",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 7,
+              "actual": null
+            },
+            {
+              "field": "command.brightness",
+              "expected": 20,
+              "actual": null
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 20,
+              "actual": 5
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 7,
+              "actual": 2
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 20,
+              "actual": 5
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 8,
+              "actual": 3
+            }
+          ]
+        },
+        {
+          "seq": 16,
+          "request": "EVENT 16 ACK_FAIL 7",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "SAFE_SIDE",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACTUATOR_FAILED",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "command.kind",
+              "expected": "OFF",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 8,
+              "actual": null
+            },
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_FAILED",
+              "actual": 5
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 8,
+              "actual": 2
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 0,
+              "actual": 5
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 9,
+              "actual": 3
+            }
+          ]
+        },
+        {
+          "seq": 17,
+          "request": "EVENT 17 ACK_FAIL 8",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "SAFE_SIDE",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "FAULT_OFF_FAILED",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_FAILED",
+              "actual": 5
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": null,
+              "actual": 2
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": null,
+              "actual": 5
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 9,
+              "actual": 3
+            }
+          ]
+        },
+        {
+          "seq": 18,
+          "request": "EVENT 18 REQ_OFF -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "FAULT_OFF_REQUEST",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "command.kind",
+              "expected": "OFF",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 9,
+              "actual": null
+            },
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_FAILED",
+              "actual": 5
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 9,
+              "actual": 2
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 0,
+              "actual": 5
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 10,
+              "actual": 3
+            }
+          ]
+        },
+        {
+          "seq": 19,
+          "request": "EVENT 19 ACK_OK 9",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACK_CONFIRMED",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            },
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_FAILED",
+              "actual": 5
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": null,
+              "actual": 2
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": null,
+              "actual": 5
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 10,
+              "actual": 3
+            }
+          ]
+        },
+        {
+          "seq": 20,
+          "request": "EVENT 20 RESET -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "RESET_ACCEPTED",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.mode",
+              "expected": "OFF",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": null,
+              "actual": 5
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": null,
+              "actual": 2
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": null,
+              "actual": 5
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 10,
+              "actual": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "S09",
+      "title": "重複・遅延・順序違いの応答と指令IDの範囲外（全状態）",
+      "file": "testdata/golden/s09-stale-duplicate-invalid-acks.jsonl",
+      "sha256": "1c199d4165f31a8a7021cf557d60fa4049b7d7a7e8b679a2fe225d90799b03eb",
+      "kind": "decision",
+      "status": "failed",
+      "reason": null,
+      "steps_total": 35,
+      "steps_run": 35,
+      "steps_failed": 29,
+      "not_compared": [],
+      "adapter_exit": "exit code 0",
+      "adapter_stderr": null,
+      "steps": [
+        {
+          "seq": 1,
+          "request": "EVENT 1 ACK_OK 0",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ERROR",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "INVALID_COMMAND_ID",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            }
+          ]
+        },
+        {
+          "seq": 2,
+          "request": "EVENT 2 ACK_FAIL 0",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ERROR",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "INVALID_COMMAND_ID",
+              "actual": "TOY_UNHANDLED"
+            }
+          ]
+        },
+        {
+          "seq": 3,
+          "request": "EVENT 3 ACK_TIMEOUT 0",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ERROR",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "INVALID_COMMAND_ID",
+              "actual": "TOY_UNHANDLED"
+            }
+          ]
+        },
+        {
+          "seq": 4,
+          "request": "EVENT 4 ACK_OK 1",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 5,
+          "request": "EVENT 5 ACK_FAIL 1",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "reason",
+              "expected": "STALE_OR_DUPLICATE_ACK",
+              "actual": "TOY_UNHANDLED"
+            }
+          ]
+        },
+        {
+          "seq": 6,
+          "request": "EVENT 6 ACK_TIMEOUT 1",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "reason",
+              "expected": "STALE_ACK_TIMEOUT",
+              "actual": "TOY_UNHANDLED"
+            }
+          ]
+        },
+        {
+          "seq": 7,
+          "request": "EVENT 7 ACK_OK 65535",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 8,
+          "request": "EVENT 8 REQ_MANUAL 20",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 9,
+          "request": "EVENT 9 ACK_OK 2",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 10,
+          "request": "EVENT 10 ACK_FAIL 2",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "reason",
+              "expected": "STALE_OR_DUPLICATE_ACK",
+              "actual": "TOY_UNHANDLED"
+            }
+          ]
+        },
+        {
+          "seq": 11,
+          "request": "EVENT 11 ACK_TIMEOUT 2",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "reason",
+              "expected": "STALE_ACK_TIMEOUT",
+              "actual": "TOY_UNHANDLED"
+            }
+          ]
+        },
+        {
+          "seq": 12,
+          "request": "EVENT 12 ACK_OK 0",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ERROR",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "INVALID_COMMAND_ID",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            }
+          ]
+        },
+        {
+          "seq": 13,
+          "request": "EVENT 13 ACK_FAIL 0",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ERROR",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "INVALID_COMMAND_ID",
+              "actual": "TOY_UNHANDLED"
+            }
+          ]
+        },
+        {
+          "seq": 14,
+          "request": "EVENT 14 ACK_TIMEOUT 0",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ERROR",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "INVALID_COMMAND_ID",
+              "actual": "TOY_UNHANDLED"
+            }
+          ]
+        },
+        {
+          "seq": 15,
+          "request": "EVENT 15 ACK_OK 1",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 16,
+          "request": "EVENT 16 ACK_OK 1",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 17,
+          "request": "EVENT 17 ACK_FAIL 1",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "reason",
+              "expected": "STALE_OR_DUPLICATE_ACK",
+              "actual": "TOY_UNHANDLED"
+            }
+          ]
+        },
+        {
+          "seq": 18,
+          "request": "EVENT 18 REQ_AUTO -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "OK",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "MANUAL"
+            }
+          ]
+        },
+        {
+          "seq": 19,
+          "request": "EVENT 19 ACK_OK 0",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ERROR",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "INVALID_COMMAND_ID",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "MANUAL"
+            }
+          ]
+        },
+        {
+          "seq": 20,
+          "request": "EVENT 20 ACK_FAIL 0",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ERROR",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "INVALID_COMMAND_ID",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "MANUAL"
+            }
+          ]
+        },
+        {
+          "seq": 21,
+          "request": "EVENT 21 ACK_TIMEOUT 0",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ERROR",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "INVALID_COMMAND_ID",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "MANUAL"
+            }
+          ]
+        },
+        {
+          "seq": 22,
+          "request": "EVENT 22 ACK_OK 1",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "MANUAL"
+            }
+          ]
+        },
+        {
+          "seq": 23,
+          "request": "EVENT 23 ACK_FAIL 1",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "reason",
+              "expected": "STALE_OR_DUPLICATE_ACK",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "MANUAL"
+            }
+          ]
+        },
+        {
+          "seq": 24,
+          "request": "EVENT 24 ACK_TIMEOUT 1",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "reason",
+              "expected": "STALE_ACK_TIMEOUT",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "MANUAL"
+            }
+          ]
+        },
+        {
+          "seq": 25,
+          "request": "EVENT 25 SAMPLE 1000",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "command.kind",
+              "expected": "SET",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 2,
+              "actual": null
+            },
+            {
+              "field": "command.brightness",
+              "expected": 80,
+              "actual": null
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 80,
+              "actual": 20
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 2,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 80,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 2
+            }
+          ]
+        },
+        {
+          "seq": 26,
+          "request": "EVENT 26 ACK_FAIL 2",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "SAFE_SIDE",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACTUATOR_FAILED",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "command.kind",
+              "expected": "OFF",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 3,
+              "actual": null
+            },
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_FAILED",
+              "actual": 20
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": null,
+              "actual": 20
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 3,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 4,
+              "actual": 2
+            }
+          ]
+        },
+        {
+          "seq": 27,
+          "request": "EVENT 27 ACK_OK 0",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ERROR",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "INVALID_COMMAND_ID",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            },
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_FAILED",
+              "actual": 20
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": null,
+              "actual": 20
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 3,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 4,
+              "actual": 2
+            }
+          ]
+        },
+        {
+          "seq": 28,
+          "request": "EVENT 28 ACK_FAIL 0",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ERROR",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "INVALID_COMMAND_ID",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_FAILED",
+              "actual": 20
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": null,
+              "actual": 20
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 3,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 4,
+              "actual": 2
+            }
+          ]
+        },
+        {
+          "seq": 29,
+          "request": "EVENT 29 ACK_TIMEOUT 0",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ERROR",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "INVALID_COMMAND_ID",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_FAILED",
+              "actual": 20
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": null,
+              "actual": 20
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 3,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 4,
+              "actual": 2
+            }
+          ]
+        },
+        {
+          "seq": 30,
+          "request": "EVENT 30 ACK_OK 2",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_FAILED",
+              "actual": 20
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": null,
+              "actual": 20
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 3,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 4,
+              "actual": 2
+            }
+          ]
+        },
+        {
+          "seq": 31,
+          "request": "EVENT 31 ACK_FAIL 2",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "reason",
+              "expected": "STALE_OR_DUPLICATE_ACK",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_FAILED",
+              "actual": 20
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": null,
+              "actual": 20
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 3,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 4,
+              "actual": 2
+            }
+          ]
+        },
+        {
+          "seq": 32,
+          "request": "EVENT 32 ACK_TIMEOUT 2",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "reason",
+              "expected": "STALE_ACK_TIMEOUT",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_FAILED",
+              "actual": 20
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": null,
+              "actual": 20
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 3,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 4,
+              "actual": 2
+            }
+          ]
+        },
+        {
+          "seq": 33,
+          "request": "EVENT 33 ACK_OK 3",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACK_CONFIRMED",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            },
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_FAILED",
+              "actual": 20
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": 20
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 4,
+              "actual": 2
+            }
+          ]
+        },
+        {
+          "seq": 34,
+          "request": "EVENT 34 ACK_TIMEOUT 3",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "reason",
+              "expected": "STALE_ACK_TIMEOUT",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_FAILED",
+              "actual": 20
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": 20
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 4,
+              "actual": 2
+            }
+          ]
+        },
+        {
+          "seq": 35,
+          "request": "EVENT 35 RESET -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "RESET_ACCEPTED",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.mode",
+              "expected": "OFF",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": null,
+              "actual": 20
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": 20
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 4,
+              "actual": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "S10",
+      "title": "保留中指令を置き換えず，入力が変わり続けても無応答でFAULTへ遷移する",
+      "file": "testdata/golden/s10-pending-not-replaced-no-response.jsonl",
+      "sha256": "1cf8b471c143e82296d8a47ef73e37949e1b215cadff424f4d7fb25524f983c0",
+      "kind": "decision",
+      "status": "failed",
+      "reason": null,
+      "steps_total": 4,
+      "steps_run": 4,
+      "steps_failed": 4,
+      "not_compared": [],
+      "adapter_exit": "exit code 0",
+      "adapter_stderr": null,
+      "steps": [
+        {
+          "seq": 1,
+          "request": "EVENT 1 REQ_AUTO -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "OK",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "command.kind",
+              "expected": "SET",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 1,
+              "actual": null
+            },
+            {
+              "field": "command.brightness",
+              "expected": 20,
+              "actual": null
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "OFF"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 20,
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 1,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 20,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 2,
+              "actual": 1
+            }
+          ]
+        },
+        {
+          "seq": 2,
+          "request": "EVENT 2 SAMPLE 100",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "OFF"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 26,
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 1,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 20,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 2,
+              "actual": 1
+            }
+          ]
+        },
+        {
+          "seq": 3,
+          "request": "EVENT 3 SAMPLE 200",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "OFF"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 32,
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 1,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 20,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 2,
+              "actual": 1
+            }
+          ]
+        },
+        {
+          "seq": 4,
+          "request": "EVENT 4 ACK_TIMEOUT 1",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "SAFE_SIDE",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACTUATOR_NO_RESPONSE",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "command.kind",
+              "expected": "OFF",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 2,
+              "actual": null
+            },
+            {
+              "field": "state.mode",
+              "expected": "FAULT",
+              "actual": "OFF"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": "ACTUATOR_NO_RESPONSE",
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 2,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "S11",
+      "title": "保留中の間の要求変化に，成功応答の後で追従する",
+      "file": "testdata/golden/s11-follow-after-ack.jsonl",
+      "sha256": "46f75158460f60854b3b3b068de2481d0808ae101f4505d62fafbb42c58bfdb1",
+      "kind": "decision",
+      "status": "failed",
+      "reason": null,
+      "steps_total": 18,
+      "steps_run": 18,
+      "steps_failed": 17,
+      "not_compared": [],
+      "adapter_exit": "exit code 0",
+      "adapter_stderr": null,
+      "steps": [
+        {
+          "seq": 1,
+          "request": "EVENT 1 REQ_MANUAL 30",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 2,
+          "request": "EVENT 2 REQ_MANUAL 60",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "command.kind",
+              "expected": "NO_CHANGE",
+              "actual": "SET"
+            },
+            {
+              "field": "command.command_id",
+              "expected": null,
+              "actual": 2
+            },
+            {
+              "field": "command.brightness",
+              "expected": null,
+              "actual": 60
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 1,
+              "actual": 2
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 30,
+              "actual": 60
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 2,
+              "actual": 3
+            }
+          ]
+        },
+        {
+          "seq": 3,
+          "request": "EVENT 3 REQ_MANUAL 90",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "command.kind",
+              "expected": "NO_CHANGE",
+              "actual": "SET"
+            },
+            {
+              "field": "command.command_id",
+              "expected": null,
+              "actual": 3
+            },
+            {
+              "field": "command.brightness",
+              "expected": null,
+              "actual": 90
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 1,
+              "actual": 3
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 30,
+              "actual": 90
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 2,
+              "actual": 4
+            }
+          ]
+        },
+        {
+          "seq": 4,
+          "request": "EVENT 4 ACK_OK 1",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACK_CONFIRMED",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            },
+            {
+              "field": "command.kind",
+              "expected": "SET",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 2,
+              "actual": null
+            },
+            {
+              "field": "command.brightness",
+              "expected": 90,
+              "actual": null
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 30,
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 2,
+              "actual": 3
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 4
+            }
+          ]
+        },
+        {
+          "seq": 5,
+          "request": "EVENT 5 REQ_MANUAL 30",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "command.kind",
+              "expected": "NO_CHANGE",
+              "actual": "SET"
+            },
+            {
+              "field": "command.command_id",
+              "expected": null,
+              "actual": 4
+            },
+            {
+              "field": "command.brightness",
+              "expected": null,
+              "actual": 30
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 30,
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 2,
+              "actual": 4
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 90,
+              "actual": 30
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 3,
+              "actual": 5
+            }
+          ]
+        },
+        {
+          "seq": 6,
+          "request": "EVENT 6 ACK_OK 2",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACK_CONFIRMED",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            },
+            {
+              "field": "command.kind",
+              "expected": "SET",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 3,
+              "actual": null
+            },
+            {
+              "field": "command.brightness",
+              "expected": 30,
+              "actual": null
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 90,
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 3,
+              "actual": 4
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 4,
+              "actual": 5
+            }
+          ]
+        },
+        {
+          "seq": 7,
+          "request": "EVENT 7 ACK_OK 3",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACK_CONFIRMED",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 30,
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": null,
+              "actual": 4
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": null,
+              "actual": 30
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 4,
+              "actual": 5
+            }
+          ]
+        },
+        {
+          "seq": 8,
+          "request": "EVENT 8 REQ_MANUAL 0",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "command.kind",
+              "expected": "OFF",
+              "actual": "SET"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 4,
+              "actual": 5
+            },
+            {
+              "field": "command.brightness",
+              "expected": null,
+              "actual": 0
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 30,
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 4,
+              "actual": 5
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 5,
+              "actual": 6
+            }
+          ]
+        },
+        {
+          "seq": 9,
+          "request": "EVENT 9 ACK_OK 4",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACK_CONFIRMED",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": null,
+              "actual": 5
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": null,
+              "actual": 0
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 5,
+              "actual": 6
+            }
+          ]
+        },
+        {
+          "seq": 10,
+          "request": "EVENT 10 REQ_AUTO -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "OK",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "command.kind",
+              "expected": "SET",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 5,
+              "actual": null
+            },
+            {
+              "field": "command.brightness",
+              "expected": 20,
+              "actual": null
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 20,
+              "actual": 0
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 20,
+              "actual": 0
+            }
+          ]
+        },
+        {
+          "seq": 11,
+          "request": "EVENT 11 REQ_OFF -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "OK",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.mode",
+              "expected": "OFF",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": null,
+              "actual": 0
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 20,
+              "actual": 0
+            }
+          ]
+        },
+        {
+          "seq": 12,
+          "request": "EVENT 12 ACK_OK 5",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "command.kind",
+              "expected": "OFF",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 6,
+              "actual": null
+            },
+            {
+              "field": "state.mode",
+              "expected": "OFF",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": null,
+              "actual": 0
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 20,
+              "actual": 0
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 6,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 0,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 7,
+              "actual": 6
+            }
+          ]
+        },
+        {
+          "seq": 13,
+          "request": "EVENT 13 ACK_OK 6",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACK_CONFIRMED",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            },
+            {
+              "field": "state.mode",
+              "expected": "OFF",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": null,
+              "actual": 0
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 7,
+              "actual": 6
+            }
+          ]
+        },
+        {
+          "seq": 14,
+          "request": "EVENT 14 SAMPLE 1000",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "state.mode",
+              "expected": "OFF",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": null,
+              "actual": 0
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 7,
+              "actual": 6
+            }
+          ]
+        },
+        {
+          "seq": 15,
+          "request": "EVENT 15 REQ_AUTO -",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "OK",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "command.kind",
+              "expected": "SET",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 7,
+              "actual": null
+            },
+            {
+              "field": "command.brightness",
+              "expected": 80,
+              "actual": null
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 80,
+              "actual": 0
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 7,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 80,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 8,
+              "actual": 6
+            }
+          ]
+        },
+        {
+          "seq": 16,
+          "request": "EVENT 16 SAMPLE 0",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 20,
+              "actual": 0
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 7,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 80,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 8,
+              "actual": 6
+            }
+          ]
+        },
+        {
+          "seq": 17,
+          "request": "EVENT 17 ACK_OK 7",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACK_CONFIRMED",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            },
+            {
+              "field": "command.kind",
+              "expected": "SET",
+              "actual": "NO_CHANGE"
+            },
+            {
+              "field": "command.command_id",
+              "expected": 8,
+              "actual": null
+            },
+            {
+              "field": "command.brightness",
+              "expected": 20,
+              "actual": null
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 20,
+              "actual": 0
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 80,
+              "actual": 0
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 8,
+              "actual": null
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 20,
+              "actual": null
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 9,
+              "actual": 6
+            }
+          ]
+        },
+        {
+          "seq": 18,
+          "request": "EVENT 18 ACK_OK 8",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACK_CONFIRMED",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            },
+            {
+              "field": "state.mode",
+              "expected": "AUTO",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 20,
+              "actual": 0
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 20,
+              "actual": 0
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 9,
+              "actual": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario_id": "S12",
+      "title": "指令IDの巡回（65535の次は1，0を使わない）",
+      "file": "testdata/golden/s12-command-id-wrap.jsonl",
+      "sha256": "fcac45d93267b2d1658d16b05a2a3ccfd645a1d3392159e369ed853cd9d87da3",
+      "kind": "decision",
+      "status": "passed",
+      "reason": null,
+      "steps_total": 4,
+      "steps_run": 4,
+      "steps_failed": 0,
+      "not_compared": [],
+      "adapter_exit": "exit code 0",
+      "adapter_stderr": null,
+      "steps": [
+        {
+          "seq": 1,
+          "request": "EVENT 1 REQ_MANUAL 10",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 2,
+          "request": "EVENT 2 ACK_OK 65535",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 3,
+          "request": "EVENT 3 REQ_MANUAL 20",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 4,
+          "request": "EVENT 4 ACK_OK 1",
+          "status": "passed",
+          "diffs": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "S13",
+      "title": "言語間境界で表現できない可能性がある範囲外値（256以上の輝度，65536以上の指令ID）",
+      "file": "testdata/golden/s13-wide-out-of-range-values.jsonl",
+      "sha256": "da748d2ce04c10ffeb6c0188121f015ed05b9cfffdaae8ec17d77e1068812f69",
+      "kind": "decision",
+      "status": "failed",
+      "reason": null,
+      "steps_total": 12,
+      "steps_run": 12,
+      "steps_failed": 12,
+      "not_compared": [],
+      "adapter_exit": "exit code 0",
+      "adapter_stderr": null,
+      "steps": [
+        {
+          "seq": 1,
+          "request": "EVENT 1 REQ_MANUAL 256",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ERROR",
+              "actual": "ACCEPTED"
+            },
+            {
+              "field": "reason",
+              "expected": "INVALID_BRIGHTNESS",
+              "actual": "OK"
+            },
+            {
+              "field": "command.kind",
+              "expected": "NO_CHANGE",
+              "actual": "SET"
+            },
+            {
+              "field": "command.command_id",
+              "expected": null,
+              "actual": 1
+            },
+            {
+              "field": "command.brightness",
+              "expected": null,
+              "actual": 256
+            },
+            {
+              "field": "state.mode",
+              "expected": "OFF",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": null,
+              "actual": 256
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": null,
+              "actual": 1
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": null,
+              "actual": 256
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 1,
+              "actual": 2
+            }
+          ]
+        },
+        {
+          "seq": 2,
+          "request": "EVENT 2 REQ_MANUAL 4294967295",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ERROR",
+              "actual": "ACCEPTED"
+            },
+            {
+              "field": "reason",
+              "expected": "INVALID_BRIGHTNESS",
+              "actual": "OK"
+            },
+            {
+              "field": "command.kind",
+              "expected": "NO_CHANGE",
+              "actual": "SET"
+            },
+            {
+              "field": "command.command_id",
+              "expected": null,
+              "actual": 2
+            },
+            {
+              "field": "command.brightness",
+              "expected": null,
+              "actual": 4294967295
+            },
+            {
+              "field": "state.mode",
+              "expected": "OFF",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": null,
+              "actual": 4294967295
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": null,
+              "actual": 2
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": null,
+              "actual": 4294967295
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 1,
+              "actual": 3
+            }
+          ]
+        },
+        {
+          "seq": 3,
+          "request": "EVENT 3 SAMPLE 4294967295",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ERROR",
+              "actual": "ACCEPTED"
+            },
+            {
+              "field": "reason",
+              "expected": "INVALID_SAMPLE",
+              "actual": "OK"
+            },
+            {
+              "field": "state.mode",
+              "expected": "OFF",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": null,
+              "actual": 4294967295
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": null,
+              "actual": 2
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": null,
+              "actual": 4294967295
+            },
+            {
+              "field": "state.last_lux",
+              "expected": null,
+              "actual": 4294967295
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 1,
+              "actual": 3
+            }
+          ]
+        },
+        {
+          "seq": 4,
+          "request": "EVENT 4 ACK_OK 65536",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ERROR",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "INVALID_COMMAND_ID",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            },
+            {
+              "field": "state.mode",
+              "expected": "OFF",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": null,
+              "actual": 4294967295
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": null,
+              "actual": 2
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": null,
+              "actual": 4294967295
+            },
+            {
+              "field": "state.last_lux",
+              "expected": null,
+              "actual": 4294967295
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 1,
+              "actual": 3
+            }
+          ]
+        },
+        {
+          "seq": 5,
+          "request": "EVENT 5 ACK_FAIL 65536",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ERROR",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "INVALID_COMMAND_ID",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.mode",
+              "expected": "OFF",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": null,
+              "actual": 4294967295
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": null,
+              "actual": 2
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": null,
+              "actual": 4294967295
+            },
+            {
+              "field": "state.last_lux",
+              "expected": null,
+              "actual": 4294967295
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 1,
+              "actual": 3
+            }
+          ]
+        },
+        {
+          "seq": 6,
+          "request": "EVENT 6 ACK_TIMEOUT 65536",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ERROR",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "INVALID_COMMAND_ID",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.mode",
+              "expected": "OFF",
+              "actual": "MANUAL"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": null,
+              "actual": 4294967295
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": null,
+              "actual": 2
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": null,
+              "actual": 4294967295
+            },
+            {
+              "field": "state.last_lux",
+              "expected": null,
+              "actual": 4294967295
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 1,
+              "actual": 3
+            }
+          ]
+        },
+        {
+          "seq": 7,
+          "request": "EVENT 7 REQ_MANUAL 10",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "command.command_id",
+              "expected": 1,
+              "actual": 3
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 1,
+              "actual": 3
+            },
+            {
+              "field": "state.last_lux",
+              "expected": null,
+              "actual": 4294967295
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 2,
+              "actual": 4
+            }
+          ]
+        },
+        {
+          "seq": 8,
+          "request": "EVENT 8 ACK_OK 65537",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ERROR",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "INVALID_COMMAND_ID",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 1,
+              "actual": 3
+            },
+            {
+              "field": "state.last_lux",
+              "expected": null,
+              "actual": 4294967295
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 2,
+              "actual": 4
+            }
+          ]
+        },
+        {
+          "seq": 9,
+          "request": "EVENT 9 ACK_FAIL 65537",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ERROR",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "INVALID_COMMAND_ID",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 1,
+              "actual": 3
+            },
+            {
+              "field": "state.last_lux",
+              "expected": null,
+              "actual": 4294967295
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 2,
+              "actual": 4
+            }
+          ]
+        },
+        {
+          "seq": 10,
+          "request": "EVENT 10 ACK_TIMEOUT 65537",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ERROR",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "INVALID_COMMAND_ID",
+              "actual": "TOY_UNHANDLED"
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 1,
+              "actual": 3
+            },
+            {
+              "field": "state.last_lux",
+              "expected": null,
+              "actual": 4294967295
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 2,
+              "actual": 4
+            }
+          ]
+        },
+        {
+          "seq": 11,
+          "request": "EVENT 11 REQ_MANUAL 357",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ERROR",
+              "actual": "ACCEPTED"
+            },
+            {
+              "field": "reason",
+              "expected": "INVALID_BRIGHTNESS",
+              "actual": "OK"
+            },
+            {
+              "field": "command.kind",
+              "expected": "NO_CHANGE",
+              "actual": "SET"
+            },
+            {
+              "field": "command.command_id",
+              "expected": null,
+              "actual": 4
+            },
+            {
+              "field": "command.brightness",
+              "expected": null,
+              "actual": 357
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 10,
+              "actual": 357
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": 1,
+              "actual": 4
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": 10,
+              "actual": 357
+            },
+            {
+              "field": "state.last_lux",
+              "expected": null,
+              "actual": 4294967295
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 2,
+              "actual": 5
+            }
+          ]
+        },
+        {
+          "seq": 12,
+          "request": "EVENT 12 ACK_OK 1",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "ACCEPTED",
+              "actual": "IGNORED"
+            },
+            {
+              "field": "reason",
+              "expected": "ACK_CONFIRMED",
+              "actual": "STALE_OR_DUPLICATE_ACK"
+            },
+            {
+              "field": "state.mode_param",
+              "expected": 10,
+              "actual": 357
+            },
+            {
+              "field": "state.confirmed_output",
+              "expected": 10,
+              "actual": null
+            },
+            {
+              "field": "state.pending.command_id",
+              "expected": null,
+              "actual": 4
+            },
+            {
+              "field": "state.pending.brightness",
+              "expected": null,
+              "actual": 357
+            },
+            {
+              "field": "state.last_lux",
+              "expected": null,
+              "actual": 4294967295
+            },
+            {
+              "field": "state.next_command_id",
+              "expected": 2,
+              "actual": 5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

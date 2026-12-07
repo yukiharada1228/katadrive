@@ -1,6 +1,6 @@
 [package]
 name = "kd-harness"
-description = "Language-independent test harness (host tool). Skeleton only (E04-05)."
+description = "Language-independent test harness and scenario runner (host tool, E05-01)."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

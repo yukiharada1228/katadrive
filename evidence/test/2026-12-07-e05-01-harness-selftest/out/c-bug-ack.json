@@ -1,0 +1,226 @@
+{
+  "format": "katadrive.harness.result",
+  "format_version": "1.0.0",
+  "harness": {
+    "name": "kd-harness",
+    "version": "0.0.0",
+    "protocol": "KDH/1"
+  },
+  "source_commit": "0c6b896910438667bcbe1b4cf4d6d8c9007d1e59",
+  "adapter": {
+    "argv": [
+      "target/c-harness/dummy_adapter",
+      "--bug",
+      "ack"
+    ],
+    "name": "dummy-c",
+    "capabilities": [
+      "decision",
+      "deadline",
+      "state",
+      "inject",
+      "wide"
+    ]
+  },
+  "timeout_ms": 10000,
+  "inputs": [
+    {
+      "path": "tools/harness/tests/fixtures/toy/toy-m1-deadline.jsonl",
+      "sha256": "e5c109b563d2fdfd68984a795b50d662d9cefdf5678f038bdfab4d26c1adf82c"
+    },
+    {
+      "path": "tools/harness/tests/fixtures/toy/toy01-basic.jsonl",
+      "sha256": "128e03788d63e115856f71887d6f1077bb4be379ac9d6855af9b26d84c6239d5"
+    },
+    {
+      "path": "tools/harness/tests/fixtures/toy/toy02-id-wrap.jsonl",
+      "sha256": "47f07f761290459aa72525aa08464d2fd98a206ec38338ca8bc3df3fbc4fc8c3"
+    },
+    {
+      "path": "tools/harness/tests/fixtures/toy/toy03-wide.jsonl",
+      "sha256": "60b5b7c0e850986df212568728638aabcc7d8dfff19a0bcbba40deabee87a462"
+    }
+  ],
+  "overall": "failed",
+  "summary": {
+    "scenarios": 4,
+    "passed": 3,
+    "failed": 1,
+    "not_run": 0,
+    "error": 0,
+    "steps_total": 15,
+    "steps_run": 15,
+    "steps_failed": 1
+  },
+  "scenarios": [
+    {
+      "scenario_id": "TOY-M1",
+      "title": "toy: one INPUT_TIMEOUT at start + input deadline",
+      "file": "tools/harness/tests/fixtures/toy/toy-m1-deadline.jsonl",
+      "sha256": "e5c109b563d2fdfd68984a795b50d662d9cefdf5678f038bdfab4d26c1adf82c",
+      "kind": "deadline",
+      "status": "passed",
+      "reason": null,
+      "steps_total": 5,
+      "steps_run": 5,
+      "steps_failed": 0,
+      "not_compared": [],
+      "adapter_exit": "exit code 0",
+      "adapter_stderr": null,
+      "steps": [
+        {
+          "seq": 1,
+          "request": "TICK 1 499",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 2,
+          "request": "NOTIFY 2 499 REQ_MANUAL REQUEST ACCEPTED 1 -",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 3,
+          "request": "TICK 3 500",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 4,
+          "request": "NOTIFY 4 600 ACK_OK OTHER ACCEPTED - 1",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 5,
+          "request": "TICK 5 1000",
+          "status": "passed",
+          "diffs": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "TOY-01",
+      "title": "toy: set, ack, duplicate ack, sample, unhandled",
+      "file": "tools/harness/tests/fixtures/toy/toy01-basic.jsonl",
+      "sha256": "128e03788d63e115856f71887d6f1077bb4be379ac9d6855af9b26d84c6239d5",
+      "kind": "decision",
+      "status": "failed",
+      "reason": null,
+      "steps_total": 5,
+      "steps_run": 5,
+      "steps_failed": 1,
+      "not_compared": [],
+      "adapter_exit": "exit code 0",
+      "adapter_stderr": null,
+      "steps": [
+        {
+          "seq": 1,
+          "request": "EVENT 1 REQ_MANUAL 50",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 2,
+          "request": "EVENT 2 ACK_OK 1",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 3,
+          "request": "EVENT 3 ACK_OK 1",
+          "status": "failed",
+          "diffs": [
+            {
+              "field": "decision",
+              "expected": "IGNORED",
+              "actual": "ACCEPTED"
+            },
+            {
+              "field": "reason",
+              "expected": "STALE_OR_DUPLICATE_ACK",
+              "actual": "ACK_CONFIRMED"
+            }
+          ]
+        },
+        {
+          "seq": 4,
+          "request": "EVENT 4 SAMPLE 1000",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 5,
+          "request": "EVENT 5 RESET -",
+          "status": "passed",
+          "diffs": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "TOY-02",
+      "title": "toy: command id wraps from 65535 to 1 (needs state injection)",
+      "file": "tools/harness/tests/fixtures/toy/toy02-id-wrap.jsonl",
+      "sha256": "47f07f761290459aa72525aa08464d2fd98a206ec38338ca8bc3df3fbc4fc8c3",
+      "kind": "decision",
+      "status": "passed",
+      "reason": null,
+      "steps_total": 3,
+      "steps_run": 3,
+      "steps_failed": 0,
+      "not_compared": [],
+      "adapter_exit": "exit code 0",
+      "adapter_stderr": null,
+      "steps": [
+        {
+          "seq": 1,
+          "request": "EVENT 1 REQ_MANUAL 10",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 2,
+          "request": "EVENT 2 REQ_MANUAL 20",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 3,
+          "request": "EVENT 3 ACK_OK 1",
+          "status": "passed",
+          "diffs": []
+        }
+      ]
+    },
+    {
+      "scenario_id": "TOY-03",
+      "title": "toy: values wider than 16 bits (needs wide)",
+      "file": "tools/harness/tests/fixtures/toy/toy03-wide.jsonl",
+      "sha256": "60b5b7c0e850986df212568728638aabcc7d8dfff19a0bcbba40deabee87a462",
+      "kind": "decision",
+      "status": "passed",
+      "reason": null,
+      "steps_total": 2,
+      "steps_run": 2,
+      "steps_failed": 0,
+      "not_compared": [],
+      "adapter_exit": "exit code 0",
+      "adapter_stderr": null,
+      "steps": [
+        {
+          "seq": 1,
+          "request": "EVENT 1 REQ_MANUAL 4294967295",
+          "status": "passed",
+          "diffs": []
+        },
+        {
+          "seq": 2,
+          "request": "EVENT 2 SAMPLE 100001",
+          "status": "passed",
+          "diffs": []
+        }
+      ]
+    }
+  ]
+}

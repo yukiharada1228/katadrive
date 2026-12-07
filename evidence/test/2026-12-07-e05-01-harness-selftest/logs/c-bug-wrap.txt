@@ -1,0 +1,15 @@
+PASS    TOY-M1 (deadline kind, 5/5 steps run, 0 failed) tools/harness/tests/fixtures/toy/toy-m1-deadline.jsonl
+PASS    TOY-01 (decision kind, 5/5 steps run, 0 failed) tools/harness/tests/fixtures/toy/toy01-basic.jsonl
+FAIL    TOY-02 (decision kind, 3/3 steps run, 3 failed) tools/harness/tests/fixtures/toy/toy02-id-wrap.jsonl
+        TOY-02 step 1 [EVENT 1 REQ_MANUAL 10] state.next_command_id: expected 1 actual 0
+        TOY-02 step 2 [EVENT 2 REQ_MANUAL 20] command.command_id: expected 1 actual 0
+        TOY-02 step 2 [EVENT 2 REQ_MANUAL 20] state.pending.command_id: expected 1 actual 0
+        TOY-02 step 2 [EVENT 2 REQ_MANUAL 20] state.next_command_id: expected 2 actual 1
+        TOY-02 step 3 [EVENT 3 ACK_OK 1] decision: expected "ACCEPTED" actual "IGNORED"
+        TOY-02 step 3 [EVENT 3 ACK_OK 1] reason: expected "ACK_CONFIRMED" actual "STALE_OR_DUPLICATE_ACK"
+        TOY-02 step 3 [EVENT 3 ACK_OK 1] state.confirmed_output: expected 20 actual 0
+        TOY-02 step 3 [EVENT 3 ACK_OK 1] state.pending.command_id: expected null actual 0
+        TOY-02 step 3 [EVENT 3 ACK_OK 1] state.pending.brightness: expected null actual 20
+        TOY-02 step 3 [EVENT 3 ACK_OK 1] state.next_command_id: expected 2 actual 1
+PASS    TOY-03 (decision kind, 2/2 steps run, 0 failed) tools/harness/tests/fixtures/toy/toy03-wide.jsonl
+summary: 4 scenarios, 3 passed, 1 failed, 0 not_run, 0 error; overall failed

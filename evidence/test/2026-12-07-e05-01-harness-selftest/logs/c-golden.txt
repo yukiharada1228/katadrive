@@ -1,0 +1,69 @@
+FAIL    M01 (deadline kind, 7/7 steps run, 1 failed) testdata/golden/m01-input-deadline-boundary.jsonl
+        M01 step 7 [TICK 7 1600] generated: expected [{"type": "INPUT_TIMEOUT", "command_id": null}] actual []
+FAIL    M02 (deadline kind, 8/8 steps run, 1 failed) testdata/golden/m02-error-does-not-refresh.jsonl
+        M02 step 8 [TICK 8 1100] generated: expected [{"type": "INPUT_TIMEOUT", "command_id": null}] actual []
+FAIL    M03 (deadline kind, 20/20 steps run, 5 failed) testdata/golden/m03-ack-deadline-boundary.jsonl
+        M03 step 6 [TICK 6 649] generated: expected [] actual [{"type": "INPUT_TIMEOUT", "command_id": null}]
+        M03 step 7 [TICK 7 650] generated: expected [{"type": "ACK_TIMEOUT", "command_id": 2}] actual []
+        M03 step 10 [TICK 10 850] generated: expected [{"type": "ACK_TIMEOUT", "command_id": 3}] actual []
+FAIL    S01 (decision kind, 8/8 steps run, 6 failed) testdata/golden/s01-manual-basic.jsonl
+        S01 step 3 [EVENT 3 REQ_MANUAL 50] command.kind: expected "NO_CHANGE" actual "SET"
+        S01 step 3 [EVENT 3 REQ_MANUAL 50] command.command_id: expected null actual 2
+        S01 step 3 [EVENT 3 REQ_MANUAL 50] command.brightness: expected null actual 50
+        ... (more differences in the JSON report)
+FAIL    S02 (decision kind, 8/8 steps run, 8 failed) testdata/golden/s02-brightness-boundaries.jsonl
+        S02 step 1 [EVENT 1 REQ_MANUAL 101] decision: expected "ERROR" actual "ACCEPTED"
+        S02 step 1 [EVENT 1 REQ_MANUAL 101] reason: expected "INVALID_BRIGHTNESS" actual "OK"
+        S02 step 1 [EVENT 1 REQ_MANUAL 101] command.kind: expected "NO_CHANGE" actual "SET"
+        ... (more differences in the JSON report)
+FAIL    S03 (decision kind, 14/14 steps run, 14 failed) testdata/golden/s03-auto-conversion-boundaries.jsonl
+        S03 step 1 [EVENT 1 REQ_AUTO -] decision: expected "ACCEPTED" actual "IGNORED"
+        S03 step 1 [EVENT 1 REQ_AUTO -] reason: expected "OK" actual "TOY_UNHANDLED"
+        S03 step 1 [EVENT 1 REQ_AUTO -] command.kind: expected "SET" actual "NO_CHANGE"
+        ... (more differences in the JSON report)
+FAIL    S04 (decision kind, 16/16 steps run, 11 failed) testdata/golden/s04-mode-switching.jsonl
+        S04 step 1 [EVENT 1 SAMPLE 100001] decision: expected "ERROR" actual "ACCEPTED"
+        S04 step 1 [EVENT 1 SAMPLE 100001] reason: expected "INVALID_SAMPLE" actual "OK"
+        S04 step 1 [EVENT 1 SAMPLE 100001] state.last_lux: expected null actual 100001
+FAIL    S05 (decision kind, 13/13 steps run, 10 failed) testdata/golden/s05-input-timeout.jsonl
+        S05 step 4 [EVENT 4 INPUT_TIMEOUT -] decision: expected "SAFE_SIDE" actual "IGNORED"
+        S05 step 4 [EVENT 4 INPUT_TIMEOUT -] reason: expected "INPUT_TIMEOUT_SAFE_OFF" actual "TOY_UNHANDLED"
+        S05 step 4 [EVENT 4 INPUT_TIMEOUT -] command.kind: expected "OFF" actual "NO_CHANGE"
+        ... (more differences in the JSON report)
+FAIL    S06 (decision kind, 16/16 steps run, 15 failed) testdata/golden/s06-fault-reject-and-reset.jsonl
+        S06 step 2 [EVENT 2 ACK_FAIL 1] decision: expected "SAFE_SIDE" actual "IGNORED"
+        S06 step 2 [EVENT 2 ACK_FAIL 1] reason: expected "ACTUATOR_FAILED" actual "TOY_UNHANDLED"
+        S06 step 2 [EVENT 2 ACK_FAIL 1] command.kind: expected "OFF" actual "NO_CHANGE"
+        ... (more differences in the JSON report)
+FAIL    S07 (decision kind, 12/12 steps run, 11 failed) testdata/golden/s07-fault-off-retry.jsonl
+        S07 step 2 [EVENT 2 REQ_AUTO -] decision: expected "ACCEPTED" actual "IGNORED"
+        S07 step 2 [EVENT 2 REQ_AUTO -] reason: expected "OK" actual "TOY_UNHANDLED"
+        S07 step 2 [EVENT 2 REQ_AUTO -] command.kind: expected "SET" actual "NO_CHANGE"
+        ... (more differences in the JSON report)
+FAIL    S08 (decision kind, 20/20 steps run, 20 failed) testdata/golden/s08-fault-entry-each-state.jsonl
+        S08 step 1 [EVENT 1 REQ_OFF -] decision: expected "ACCEPTED" actual "IGNORED"
+        S08 step 1 [EVENT 1 REQ_OFF -] reason: expected "OK" actual "TOY_UNHANDLED"
+        S08 step 1 [EVENT 1 REQ_OFF -] command.kind: expected "OFF" actual "NO_CHANGE"
+        ... (more differences in the JSON report)
+FAIL    S09 (decision kind, 35/35 steps run, 29 failed) testdata/golden/s09-stale-duplicate-invalid-acks.jsonl
+        S09 step 1 [EVENT 1 ACK_OK 0] decision: expected "ERROR" actual "IGNORED"
+        S09 step 1 [EVENT 1 ACK_OK 0] reason: expected "INVALID_COMMAND_ID" actual "STALE_OR_DUPLICATE_ACK"
+        S09 step 2 [EVENT 2 ACK_FAIL 0] decision: expected "ERROR" actual "IGNORED"
+        ... (more differences in the JSON report)
+FAIL    S10 (decision kind, 4/4 steps run, 4 failed) testdata/golden/s10-pending-not-replaced-no-response.jsonl
+        S10 step 1 [EVENT 1 REQ_AUTO -] decision: expected "ACCEPTED" actual "IGNORED"
+        S10 step 1 [EVENT 1 REQ_AUTO -] reason: expected "OK" actual "TOY_UNHANDLED"
+        S10 step 1 [EVENT 1 REQ_AUTO -] command.kind: expected "SET" actual "NO_CHANGE"
+        ... (more differences in the JSON report)
+FAIL    S11 (decision kind, 18/18 steps run, 17 failed) testdata/golden/s11-follow-after-ack.jsonl
+        S11 step 2 [EVENT 2 REQ_MANUAL 60] command.kind: expected "NO_CHANGE" actual "SET"
+        S11 step 2 [EVENT 2 REQ_MANUAL 60] command.command_id: expected null actual 2
+        S11 step 2 [EVENT 2 REQ_MANUAL 60] command.brightness: expected null actual 60
+        ... (more differences in the JSON report)
+PASS    S12 (decision kind, 4/4 steps run, 0 failed) testdata/golden/s12-command-id-wrap.jsonl
+FAIL    S13 (decision kind, 12/12 steps run, 12 failed) testdata/golden/s13-wide-out-of-range-values.jsonl
+        S13 step 1 [EVENT 1 REQ_MANUAL 256] decision: expected "ERROR" actual "ACCEPTED"
+        S13 step 1 [EVENT 1 REQ_MANUAL 256] reason: expected "INVALID_BRIGHTNESS" actual "OK"
+        S13 step 1 [EVENT 1 REQ_MANUAL 256] command.kind: expected "NO_CHANGE" actual "SET"
+        ... (more differences in the JSON report)
+summary: 16 scenarios, 1 passed, 15 failed, 0 not_run, 0 error; overall failed

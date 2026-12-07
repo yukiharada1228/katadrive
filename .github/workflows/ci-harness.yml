@@ -1,0 +1,28 @@
+# CI check: scenario runner self-test with the C and Rust dummy adapters
+# (Issue E05-01; requirement IDs EXP-01, VFY-01, LGT-006).
+# One check per workflow file (AGENTS.md §6). The jobs are defined in ci.yml;
+# the command is `scripts/ci/check.sh harness` (docs/development/reproduce.md).
+name: ci-harness
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+  workflow_dispatch:
+    inputs:
+      skip:
+        description: "Skip the check (the summary must then show 未実行 and fail)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  harness:
+    uses: ./.github/workflows/ci.yml
+    with:
+      check: harness
+      # inputs.skip is empty outside workflow_dispatch, so the check runs.
+      run: ${{ !inputs.skip }}

@@ -1,0 +1,10 @@
+== check: fmt
+== command: cargo fmt --all --check
+== commit: 0c6b896910438667bcbe1b4cf4d6d8c9007d1e59
+== date: 2026-12-07T12:54:51Z
+== os: Darwin arm64
+== tool versions:
+rustc 1.97.1 (8bab26f4f 2026-07-14)
+cargo 1.97.1 (c980f4866 2026-06-30)
+rustfmt 1.9.0-stable (8bab26f4f6 2026-07-14)
+== exit_code: 0

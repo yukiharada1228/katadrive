@@ -18,7 +18,7 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT" || exit 2
 
-ALL_CHECKS=(fmt clippy test c-harness)
+ALL_CHECKS=(fmt clippy test c-harness harness)
 LOG_DIR="target/ci-logs"
 
 # The command of each check. Keep these in one place: CI runs them via this script.
@@ -28,6 +28,8 @@ command_of() {
     clippy) echo "cargo clippy --workspace --all-targets --locked -- -D warnings" ;;
     test) echo "cargo test --workspace --locked" ;;
     c-harness) echo "make -C tools/harness/c CC=${CC:-cc} test" ;;
+    # Scenario runner self-test with the C and Rust dummy adapters (E05-01).
+    harness) echo "CC=${CC:-cc} tools/harness/selftest.sh" ;;
     *) return 1 ;;
   esac
 }
@@ -39,6 +41,7 @@ tools_of() {
     clippy) echo "cargo cargo-clippy" ;;
     test) echo "cargo rustc" ;;
     c-harness) echo "make ${CC:-cc}" ;;
+    harness) echo "cargo rustc make ${CC:-cc} python3" ;;
   esac
 }
 
@@ -48,6 +51,7 @@ versions_of() {
     clippy) rustc --version; cargo --version; cargo clippy --version ;;
     test) rustc --version; cargo --version ;;
     c-harness) make --version | head -n 1; "${CC:-cc}" --version | head -n 1 ;;
+    harness) rustc --version; cargo --version; make --version | head -n 1; "${CC:-cc}" --version | head -n 1; python3 --version ;;
   esac
 }
 
