@@ -416,6 +416,13 @@ def gen_docs(m, r, reg):
 
 
 # --------------------------------------------------------------------------- GitHub
+def operational(m, it):
+    """Labels added during execution (e.g. ci:unverified). They are not part of the plan:
+    verify ignores them and sync keeps them."""
+    allowed = set(m.get("operational_labels", []))
+    return {l["name"] for l in it["labels"]["nodes"] if l["name"] in allowed}
+
+
 def gh(args, data=None, ok_fail=False):
     for attempt in range(8):
         p = subprocess.run(["gh"] + args, input=(json.dumps(data) if data is not None else None), capture_output=True, text=True)
@@ -535,8 +542,9 @@ def sync(m, r, reg):
             patch["body"] = render_body(i, m, r, reg)
         if it["title"] != issue_title(i):
             patch["title"] = issue_title(i)
-        if sorted(l["name"] for l in it["labels"]["nodes"]) != sorted(issue_labels(i)):
-            patch["labels"] = issue_labels(i)
+        ops = operational(m, it)
+        if sorted(l["name"] for l in it["labels"]["nodes"] if l["name"] not in ops) != sorted(issue_labels(i)):
+            patch["labels"] = issue_labels(i) + sorted(ops)
         want_ms = next(x["title"] for x in m["milestones"] if x["key"] == i["milestone"])
         if (it["milestone"] or {}).get("title") != want_ms:
             patch["milestone"] = msnum[i["milestone"]]
@@ -614,7 +622,7 @@ def verify(m, r, reg):
         want_ms = next(x["title"] for x in m["milestones"] if x["key"] == i["milestone"])
         if (it["milestone"] or {}).get("title") != want_ms:
             errs.append("%s: milestone differs" % k)
-        if sorted(l["name"] for l in it["labels"]["nodes"]) != sorted(issue_labels(i)):
+        if sorted(l["name"] for l in it["labels"]["nodes"] if l["name"] not in operational(m, it)) != sorted(issue_labels(i)):
             errs.append("%s: labels differ" % k)
         parent = (it["parent"] or {}).get("number")
         if i["kind"] == "task":

@@ -1,0 +1,16 @@
+# Draft pin of the Rust toolchain (E04-03, ADR-0006: docs/adr/0006-toolchain-and-target.md).
+#
+# - channel: upstream Rust 1.97.1. Ferrocene 26.08.0 (latest released Ferrocene
+#   as of 2026-12-07) states it includes upstream changes up to Rust 1.97.x, so
+#   pinning upstream to the same line keeps code buildable by that qualified
+#   toolchain line. This is NOT a qualified toolchain; see ADR-0006.
+# - targets: thumbv7em-none-eabihf is the selected MCU target (STM32F446RE,
+#   Cortex-M4F). Build it with `-C target-cpu=cortex-m4` (set by the crate that
+#   adds the target build, E10-01 / E17-01).
+# - Update policy: change only through a PR that updates ADR-0006 (see its
+#   "Update policy" section). Do not use floating channels such as "stable".
+[toolchain]
+channel = "1.97.1"
+components = ["rustfmt", "clippy"]
+targets = ["thumbv7em-none-eabihf"]
+profile = "minimal"

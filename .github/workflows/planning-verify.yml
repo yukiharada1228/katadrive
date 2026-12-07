@@ -1,0 +1,35 @@
+# Compare the live GitHub state (parents, dependencies, milestones, labels, titles, bodies)
+# with the planning manifest (Issue E00-02, requirements PLN-01 / OPS-01).
+# Read-only: it never creates, edits or closes issues. Exit code is non-zero on any mismatch.
+name: planning-verify
+
+on:
+  schedule:
+    # Every Monday 00:00 UTC. Scheduled runs use the default branch.
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: read
+
+concurrency:
+  group: planning-verify
+  cancel-in-progress: false
+
+jobs:
+  planning-verify:
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Tool versions
+        run: |
+          python3 --version
+          gh --version
+      - name: Verify GitHub state against the manifest
+        env:
+          # Optional read-only fine-grained PAT (Issues: read) if GITHUB_TOKEN cannot read
+          # sub-issue / dependency fields; falls back to the workflow token otherwise.
+          GH_TOKEN: ${{ secrets.PLANNING_VERIFY_TOKEN || github.token }}
+        run: python3 scripts/planning/plan.py verify

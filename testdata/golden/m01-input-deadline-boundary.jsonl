@@ -1,0 +1,8 @@
+{"kind":"header","format":"katadrive.golden.lighting.deadline_monitor","format_version":"1.0.0","spec":"docs/requirements/lighting.md v1 (E06-01)","scenario_id":"M01","title":"入力期限の境界（499 ms・500 ms）と1回だけの生成","requirements":["LGT-004.2","LGT-004.1"],"note":"起動時刻0を起点とする．tickは指定時刻まで時間を進め，その間に生成されるべき期限切れイベントを列挙する．","start_t_ms":0,"input_deadline_ms":500,"ack_deadline_ms":200}
+{"kind":"tick","seq":1,"t_ms":499,"expect_generated":[],"why":"経過499 ms"}
+{"kind":"tick","seq":2,"t_ms":500,"expect_generated":[{"type":"INPUT_TIMEOUT"}],"why":"経過500 ms"}
+{"kind":"notify","seq":3,"t_ms":500,"event":"INPUT_TIMEOUT","event_kind":"OTHER","decision":"SAFE_SIDE","issued_command_id":null,"why":"期限切れの判断も通知する．種類OTHERなので起点は更新しない"}
+{"kind":"tick","seq":4,"t_ms":1000,"expect_generated":[],"why":"次の起点更新まで再生成しない"}
+{"kind":"notify","seq":5,"t_ms":1100,"event":"SAMPLE","event_kind":"SAMPLE","decision":"ACCEPTED","issued_command_id":null,"why":"起点を1100へ"}
+{"kind":"tick","seq":6,"t_ms":1599,"expect_generated":[],"why":"経過499 ms"}
+{"kind":"tick","seq":7,"t_ms":1600,"expect_generated":[{"type":"INPUT_TIMEOUT"}],"why":"経過500 ms"}
