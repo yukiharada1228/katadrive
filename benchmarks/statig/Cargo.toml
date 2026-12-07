@@ -1,0 +1,48 @@
+# Baseline D of the comparison experiment (Issue E05-04; EXP-01, LGT-001, LGT-003).
+#
+# The lighting example implemented with the existing state machine crate
+# statig (selected in E02-01: docs/research/landscape/rust-embedded.md §7).
+#
+# - Independent workspace (ADR-0005 §1): the empty [workspace] table below keeps
+#   this package and its dependencies out of the KataDrive workspace and its
+#   Cargo.lock. The root Cargo.toml excludes `benchmarks`.
+# - The library is `#![no_std]` and allocation-free; it builds for the MCU
+#   target with `cargo build --lib --target thumbv7em-none-eabihf --locked`.
+# - The KDH/1 adapter (src/bin/kdh-adapter.rs) uses std and runs on the host.
+# - Toolchain: the root rust-toolchain.toml applies here as well (ADR-0006).
+[package]
+name = "kd-baseline-statig"
+description = "Baseline D: the lighting example written with the statig state machine crate (E05-04)."
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.97"
+license = "Apache-2.0"
+publish = false
+
+[workspace]
+
+[lib]
+name = "lighting_statig"
+path = "src/lib.rs"
+
+[[bin]]
+name = "kdh-adapter"
+path = "src/bin/kdh-adapter.rs"
+
+[dependencies]
+# statig 0.4.1 (MIT). Default features = ["macro"] (statig_macro 0.4.0).
+statig = "=0.4.1"
+
+[dev-dependencies]
+# Property tests (MIT OR Apache-2.0). Test-only; not linked into the library.
+proptest = "=1.12.0"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+# The docs name the specification identifiers (REQ_OFF, ACK_TIMEOUT, ...)
+# as plain words, which this pedantic lint wants in backticks.
+doc_markdown = "allow"
