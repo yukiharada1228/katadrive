@@ -27,16 +27,16 @@
 | UL-003 | 手動輝度 | 手動輝度 | MANUALで利用者が指定した輝度．MANUALのパラメータ | BC-LC | `RequestedMode::Manual(Brightness)` | `katadrive_lighting_state_t` の `mode_param` | `mode_param`（MANUAL） |
 | UL-004 | 自動輝度 | 自動輝度 | AUTOで照度から換算式で求めた輝度．20〜80の整数．AUTOのパラメータ | BC-LC | `AutoBrightness`，`RequestedMode::Auto(AutoBrightness)` | `katadrive_lighting_state_t` の `mode_param` | `mode_param`（AUTO） |
 | UL-005 | 換算式 | 換算式 | 自動輝度 ＝ 20 ＋ ⌊60 × min(照度, 1000) ÷ 1000⌋（整数演算のみ．§5.2） | BC-LC | `auto_brightness(Lux) -> AutoBrightness` | — | — |
-| UL-006 | 切り捨て | 切り捨て | 0以上の値の小数部を除くこと．換算式で使う唯一の丸め | BC-LC | （`auto_brightness` の整数除算） | — | — |
+| UL-006 | 切り捨て | 切り捨て | 0以上の値の小数部を除くこと．換算式で使う唯一の丸め | BC-LC | `AutoBrightness::from_lux` の `checked_div`（`numeric-spec.md` NUM-06） | — | — |
 | UL-007 | 丸め | 丸め | 範囲外や小数の値を近い値へ変えること．輝度・照度・指令IDでは禁止（LGT-002.2） | BC-LC | （該当する関数を作らない） | — | — |
 | UL-008 | 飽和 | 飽和 | 範囲外の値を上限・下限へ置き換えること．禁止（LGT-002.2） | BC-LC | （`clamp`・`saturating_*` を値の構築に使わない） | — | — |
 | UL-009 | 範囲 | 範囲／範囲内／範囲外 | 値域（両端を含む）．輝度0〜100，照度0〜100000，指令ID1〜65535，自動輝度20〜80．範囲外の非負整数はERRORの判断を受ける | BC-LC | 各値型の `TryFrom`（`Brightness::try_from` 等．E07-02） | — | — |
-| UL-010 | 整数 | 整数 | 0以上の整数．負値・小数・欠損は入力受信の受信エラーとし照明制御へ渡さない（§7.1） | BC-IN | 符号なし整数型（幅はE07-03） | 固定幅の符号なし整数（幅はE16-01） | JSONの数値 |
+| UL-010 | 整数 | 整数 | 0以上の整数．負値・小数・欠損は入力受信の受信エラーとし照明制御へ渡さない（§7.1） | BC-IN | 符号なし整数型．イベントの値は `u32`（`numeric-spec.md` §3） | 固定幅の符号なし整数（幅はE16-01） | JSONの数値 |
 | UL-011 | 照度 | 照度 | 環境光の明るさ．単位はlx，0〜100000の整数 | BC-LC | `Lux` | `katadrive_lighting_event_t` の `lux` | `event.lux`，`last_lux` |
 | UL-012 | 環境光サンプル | — | 照度センサーの値1件．SAMPLEイベントとして届く | BC-IN | `LightingEvent::Sample { lux }` | `KATADRIVE_LIGHTING_EVENT_SAMPLE` | `event.type: "SAMPLE"` |
 | UL-013 | 最終環境光 | — | 最後に受理した照度，または未受信 | BC-LC | `LightingState::last_lux: Option<Lux>` | `katadrive_lighting_state_t` の `last_lux` と有無の表現（E16-01） | `last_lux` |
 | UL-014 | 未受信 | — | 最終環境光が無いこと．AUTOへの遷移では照度0とみなし自動輝度20とする | BC-LC | `None`（`last_lux`） | 有無の表現はE16-01 | `last_lux: null` |
-| UL-015 | ms | ms | 時刻・経過時間・期限の単位（ミリ秒）．0以上の整数 | BC-DL | 名前の接尾辞 `_ms`（例: `now_ms`） | 名前の接尾辞 `_ms` | `t_ms`，`input_deadline_ms`，`ack_deadline_ms` |
+| UL-015 | ms | ms | 時刻・経過時間・期限の単位（ミリ秒）．0以上の整数 | BC-DL | 名前の接尾辞 `_ms`（例: `now_ms`），型 `TimestampMs`（時刻）・`DurationMs`（経過時間・期限）（`kd-lighting-app`，`numeric-spec.md` §3） | 名前の接尾辞 `_ms` | `t_ms`，`input_deadline_ms`，`ack_deadline_ms` |
 | UL-016 | 値 | 値 | イベントが運ぶ数値（要求輝度・照度・指令ID）．LGT-006.1では「両方の経路で表現できる値」を比較対象とする | BC-LC | イベントのフィールド | イベントのフィールド | `event` のフィールド |
 
 ### 2.2 状態
@@ -164,7 +164,7 @@
 | UL-132 | 応答期限 | 応答期限 | T_ACK＝200 ms（仮値）．指令の発行からの経過時間がこれ以上で未応答ならACK_TIMEOUTを1回生成 | BC-DL | `DeadlineConfig::ack_deadline_ms` | — | `ack_deadline_ms` |
 | UL-133 | 起点 | — | 期限の経過時間を数え始める時刻．入力期限では起動時刻または最後の有効入力の時刻，応答期限では指令の発行時刻 | BC-DL | `DeadlineMonitor` の内部状態 | — | `start_t_ms` |
 | UL-134 | 時刻 | — | 単調増加の整数（ms）．時刻源アダプタが読み，期限監視へ引数で渡す．照明制御は受け取らない | BC-DL | `now_ms` 引数，`TimeSource::now_ms()` | — | `t_ms` |
-| UL-135 | 経過 | 経過 | 起点からの時刻の差．「経過時間」 | BC-DL | （`now_ms - origin_ms`．桁あふれの扱いはE07-03） | — | — |
+| UL-135 | 経過 | 経過 | 起点からの時刻の差．「経過時間」 | BC-DL | `TimestampMs::elapsed_since`（`checked_sub`．巻き戻りは `TimeError::Reversed`．`numeric-spec.md` NUM-08） | — | — |
 | UL-136 | 周期 | 周期 | 入力信号が届く間隔．100 ms（仮値）．照明制御は周期を前提にしない | BC-IN | （統合契約に記録．RT-03） | — | — |
 | UL-137 | 期限監視への通知 | — | 各イベントの判断の後に，イベントの種類・時刻・判断種別・発行した指令IDを期限監視へ渡すこと（§7.4） | BC-DL | `DeadlineNotice`，`DeadlineMonitor::notify` | — | m系の `kind: "notify"` |
 
