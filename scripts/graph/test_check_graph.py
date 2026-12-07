@@ -18,6 +18,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_graph as cg  # noqa: E402
 
 CASES_DIR = cg.REPO_ROOT / "testdata" / "graph" / "schema-cases"
+EVIDENCE_SCHEMA = cg.REPO_ROOT / "docs" / "schemas" / "evidence-v0.schema.json"
+EVIDENCE_VALID = cg.REPO_ROOT / "scripts" / "evidence" / "tests" / "fixtures" / "valid" / "v01-tool-test-run-passed.json"
 
 
 def codes(errs: list[tuple[str, str]]) -> set[str]:
@@ -86,6 +88,33 @@ class SampleTest(unittest.TestCase):
         again = cg.canonical_bytes(json.loads(self.raw))
         self.assertEqual(again, self.raw)
         self.assertEqual(cg.graph_digest(again), cg.graph_digest(self.raw))
+
+    def test_digest_matches_evidence_v0_graph_sha256(self) -> None:
+        # graph.md section 8: the content hash is referenced from evidence-v0 links[].graph_sha256,
+        # whose pattern is bare hex (docs/schemas/evidence-v0.schema.json $defs/sha256).
+        import jsonschema
+
+        evidence_schema = json.loads(EVIDENCE_SCHEMA.read_text(encoding="utf-8"))
+        record = json.loads(EVIDENCE_VALID.read_text(encoding="utf-8"))
+        validator = jsonschema.Draft202012Validator(evidence_schema)
+        digest = cg.graph_digest(self.raw)
+        record["links"] = [{"id": "test:golden/lighting/S06", "graph_sha256": digest}]
+        self.assertEqual([e.message for e in validator.iter_errors(record)], [])
+        record["links"][0]["graph_sha256"] = "sha256:" + digest
+        self.assertNotEqual(list(validator.iter_errors(record)), [])
+
+    def test_requirement_fingerprint_equals_registry_statement_sha256(self) -> None:
+        for rid, entry in self.src["reqs"].items():
+            node = next(n for n in self.doc["nodes"] if n["id"] == f"req:{rid}")
+            self.assertEqual(node["fingerprint"], "sha256:" + entry["statement_sha256"])
+
+    def test_coverage_detects_changed_requirement_statement(self) -> None:
+        src = copy.deepcopy(self.src)
+        entry = src["reqs"]["LGT-003.2"]
+        entry["statement"] += "（変更）"
+        msgs = [m for _, m in cg.coverage_errors(self.doc, src)]
+        self.assertTrue(any("req:LGT-003.2: attributes.text" in m for m in msgs), msgs)
+        self.assertTrue(any("req:LGT-003.2: fingerprint" in m for m in msgs), msgs)
 
 
 class SchemaCaseTest(unittest.TestCase):

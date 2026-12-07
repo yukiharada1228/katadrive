@@ -13,6 +13,7 @@
     "invalid-float-attribute.json": "E-PARSE",
     "invalid-id-file-path.json": "E-SCHEMA",
     "invalid-id-line-number.json": "E-SCHEMA",
+    "invalid-id-windows-path.json": "E-SCHEMA",
     "invalid-implements-inferred.json": "E-INVALID-EDGE",
     "invalid-kind-prefix-mismatch.json": "E-SCHEMA",
     "invalid-noncanonical-format.json": "E-NONCANONICAL",

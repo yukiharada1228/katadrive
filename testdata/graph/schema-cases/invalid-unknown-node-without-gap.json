@@ -26,8 +26,8 @@
       "config": "config:example-host",
       "evidence": [
         {
-          "extractor": "syntax",
-          "method": "syntax",
+          "extractor": "syn",
+          "method": "syn",
           "source": {
             "anchor": "kd_example_host::StdoutSink",
             "path": "examples/example-host/src/main.rs"
@@ -80,8 +80,8 @@
       "config": "config:example-host",
       "evidence": [
         {
-          "extractor": "syntax",
-          "method": "syntax",
+          "extractor": "syn",
+          "method": "syn",
           "source": {
             "anchor": "kd_example::depth",
             "path": "examples/example/src/lib.rs"
@@ -98,8 +98,8 @@
       "config": "config:example-host",
       "evidence": [
         {
-          "extractor": "syntax",
-          "method": "syntax",
+          "extractor": "syn",
+          "method": "syn",
           "source": {
             "anchor": "kd_example::is_even",
             "path": "examples/example/src/lib.rs"
@@ -116,8 +116,8 @@
       "config": "config:example-host",
       "evidence": [
         {
-          "extractor": "syntax",
-          "method": "syntax",
+          "extractor": "syn",
+          "method": "syn",
           "source": {
             "anchor": "kd_example::is_odd",
             "path": "examples/example/src/lib.rs"
@@ -134,8 +134,8 @@
       "config": "config:example-host",
       "evidence": [
         {
-          "extractor": "syntax",
-          "method": "syntax",
+          "extractor": "syn",
+          "method": "syn",
           "source": {
             "anchor": "kd_example::step",
             "path": "examples/example/src/lib.rs"
@@ -152,8 +152,8 @@
       "config": "config:example-host",
       "evidence": [
         {
-          "extractor": "syntax",
-          "method": "syntax",
+          "extractor": "syn",
+          "method": "syn",
           "source": {
             "anchor": "kd_example::Sink",
             "path": "examples/example/src/lib.rs"
@@ -170,8 +170,8 @@
       "config": "config:example-host",
       "evidence": [
         {
-          "extractor": "syntax",
-          "method": "syntax",
+          "extractor": "syn",
+          "method": "syn",
           "source": {
             "anchor": "kd_example::proofs::depth_bounded",
             "path": "examples/example/src/lib.rs"
@@ -188,8 +188,8 @@
       "config": "config:example-host",
       "evidence": [
         {
-          "extractor": "syntax",
-          "method": "syntax",
+          "extractor": "syn",
+          "method": "syn",
           "source": {
             "anchor": "kd_example::tests::depth_of_leaf",
             "path": "examples/example/src/lib.rs"
@@ -206,8 +206,8 @@
       "config": "config:example-host",
       "evidence": [
         {
-          "extractor": "syntax",
-          "method": "syntax",
+          "extractor": "syn",
+          "method": "syn",
           "source": {
             "anchor": "kd_example::Input",
             "path": "examples/example/src/lib.rs"
@@ -224,8 +224,8 @@
       "config": "config:example-host",
       "evidence": [
         {
-          "extractor": "syntax",
-          "method": "syntax",
+          "extractor": "syn",
+          "method": "syn",
           "source": {
             "anchor": "kd_example::Mode",
             "path": "examples/example/src/lib.rs"
@@ -242,8 +242,8 @@
       "config": "config:example-host",
       "evidence": [
         {
-          "extractor": "syntax",
-          "method": "syntax",
+          "extractor": "syn",
+          "method": "syn",
           "source": {
             "anchor": "kd_example::Tree",
             "path": "examples/example/src/lib.rs"
@@ -277,8 +277,8 @@
       "config": "config:example-host",
       "evidence": [
         {
-          "extractor": "syntax",
-          "method": "syntax",
+          "extractor": "syn",
+          "method": "syn",
           "source": {
             "anchor": "kd_example::Tree::Node::children",
             "path": "examples/example/src/lib.rs"
@@ -295,8 +295,8 @@
       "config": "config:example-host",
       "evidence": [
         {
-          "extractor": "syntax",
-          "method": "syntax",
+          "extractor": "syn",
+          "method": "syn",
           "source": {
             "anchor": "kd_example::depth",
             "path": "examples/example/src/lib.rs"
@@ -313,8 +313,8 @@
       "config": "config:example-host",
       "evidence": [
         {
-          "extractor": "syntax",
-          "method": "syntax",
+          "extractor": "syn",
+          "method": "syn",
           "source": {
             "anchor": "kd_example::depth",
             "path": "examples/example/src/lib.rs"
@@ -349,8 +349,8 @@
       "config": "config:example-host",
       "evidence": [
         {
-          "extractor": "syntax",
-          "method": "syntax",
+          "extractor": "syn",
+          "method": "syn",
           "source": {
             "anchor": "kd_example::is_even",
             "path": "examples/example/src/lib.rs"
@@ -367,8 +367,8 @@
       "config": "config:example-host",
       "evidence": [
         {
-          "extractor": "syntax",
-          "method": "syntax",
+          "extractor": "syn",
+          "method": "syn",
           "source": {
             "anchor": "kd_example::is_odd",
             "path": "examples/example/src/lib.rs"
@@ -403,8 +403,8 @@
       "config": "config:example-host",
       "evidence": [
         {
-          "extractor": "syntax",
-          "method": "syntax",
+          "extractor": "syn",
+          "method": "syn",
           "source": {
             "anchor": "kd_example::step",
             "path": "examples/example/src/lib.rs"
@@ -422,8 +422,8 @@
       "config": "config:example-host",
       "evidence": [
         {
-          "extractor": "syntax",
-          "method": "name-resolution",
+          "extractor": "syn",
+          "method": "syn-name-match",
           "source": {
             "anchor": "kd_example::step",
             "path": "examples/example/src/lib.rs"
@@ -584,8 +584,8 @@
       "config": "config:example-host",
       "evidence": [
         {
-          "extractor": "syntax",
-          "method": "syntax",
+          "extractor": "syn",
+          "method": "syn",
           "source": {
             "anchor": "kd_example::Input::Go",
             "path": "examples/example/src/lib.rs"
@@ -602,8 +602,8 @@
       "config": "config:example-host",
       "evidence": [
         {
-          "extractor": "syntax",
-          "method": "syntax",
+          "extractor": "syn",
+          "method": "syn",
           "source": {
             "anchor": "kd_example::Mode::A",
             "path": "examples/example/src/lib.rs"
@@ -620,8 +620,8 @@
       "config": "config:example-host",
       "evidence": [
         {
-          "extractor": "syntax",
-          "method": "syntax",
+          "extractor": "syn",
+          "method": "syn",
           "source": {
             "anchor": "kd_example::Mode::B",
             "path": "examples/example/src/lib.rs"
@@ -638,8 +638,8 @@
       "config": "config:example-host",
       "evidence": [
         {
-          "extractor": "syntax",
-          "method": "syntax",
+          "extractor": "syn",
+          "method": "syn",
           "source": {
             "anchor": "kd_example::Tree::Leaf",
             "path": "examples/example/src/lib.rs"
@@ -656,8 +656,8 @@
       "config": "config:example-host",
       "evidence": [
         {
-          "extractor": "syntax",
-          "method": "syntax",
+          "extractor": "syn",
+          "method": "syn",
           "source": {
             "anchor": "kd_example::Tree::Node",
             "path": "examples/example/src/lib.rs"
@@ -674,8 +674,8 @@
       "config": "config:example-host",
       "evidence": [
         {
-          "extractor": "syntax",
-          "method": "syntax",
+          "extractor": "syn",
+          "method": "syn",
           "source": {
             "anchor": "kd_example::Tree::Node::children",
             "path": "examples/example/src/lib.rs"
@@ -705,8 +705,8 @@
       "version": "0.1.0"
     },
     {
-      "id": "syntax",
-      "name": "syntax extractor",
+      "id": "syn",
+      "name": "syn-based extractor",
       "version": "0.1.0"
     }
   ],

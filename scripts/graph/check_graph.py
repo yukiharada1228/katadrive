@@ -22,11 +22,12 @@
   E-NONCANONICAL  バイト列が正規シリアライズと一致しない
   E-NFC           文字列がUnicode NFCでない
 
---lighting を付けると，照明例題の要求仕様・遷移表・ゴールデン入力列のヘッダと突き合わせ，
+--lighting を付けると，照明例題の要求レジストリ（requirements/lighting.yaml，ADR-0012）・遷移表・
+ゴールデン入力列のヘッダと突き合わせ，
 サンプルグラフが全要求・全遷移・全テストを含み，フィンガープリントと宣言の辺が一致することも検査する（E-COVERAGE）．
 
 終了コード: 0 = 合格，1 = 不合格，2 = 引数・ファイル・依存ライブラリの誤り．
-依存: jsonschema（scripts/graph/requirements.txt で版を固定）．
+依存: jsonschema，PyYAML（--lighting のみ）．scripts/graph/requirements.txt で版とハッシュを固定する．
 """
 
 from __future__ import annotations
@@ -43,7 +44,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SCHEMA_PATH = REPO_ROOT / "docs" / "schemas" / "graph-v0.schema.json"
 DEFAULT_SAMPLE = REPO_ROOT / "testdata" / "graph" / "lighting-sample.json"
-LIGHTING_DOC = REPO_ROOT / "docs" / "requirements" / "lighting.md"
+LIGHTING_REGISTRY = REPO_ROOT / "requirements" / "lighting.yaml"
 LIGHTING_CSV = REPO_ROOT / "docs" / "requirements" / "lighting-transitions.csv"
 REQUIREMENTS_JSON = REPO_ROOT / "docs" / "planning" / "requirements.json"
 GOLDEN_DIR = REPO_ROOT / "testdata" / "golden"
@@ -93,8 +94,20 @@ def sha256_tag(data: bytes) -> str:
 
 
 def graph_digest(raw: bytes) -> str:
-    """Graph document content hash referenced by impact-v0 / evidence-v0 (ADR-0007 decision 2(a))."""
-    return sha256_tag(raw)
+    """Graph document content hash referenced by impact-v0 / evidence-v0 (ADR-0007 decision 2(a)).
+
+    Bare lowercase hex (64 digits) without the "sha256:" tag, the same notation as evidence-v0
+    `$defs/sha256` (`links[].graph_sha256`, `inputs[].sha256`). graph.md section 8.
+    """
+    return hashlib.sha256(raw).hexdigest()
+
+
+def requirement_fingerprint(text: str) -> str:
+    """Requirement node fingerprint: sha256 over the NFC UTF-8 bytes of the statement (graph.md section 5.2).
+
+    Equal to "sha256:" + statement_sha256 of the requirement registry (ADR-0012 decision 2).
+    """
+    return sha256_tag(unicodedata.normalize("NFC", text).encode("utf-8"))
 
 
 def evidence_key(ev: dict) -> tuple:
@@ -361,25 +374,14 @@ def check_document(raw: bytes, schema: dict) -> list[tuple[str, str]]:
 # Lighting example coverage (acceptance: sample contains all E06-01 requirements and transitions)
 
 
-def parse_marked_table(text: str, name: str) -> list[list[str]]:
-    m = re.search(rf"<!-- {name}:begin -->(.*?)<!-- {name}:end -->", text, re.S)
-    if not m:
-        raise GraphError("E-COVERAGE", f"lighting.md に表マーカー '{name}' がない")
-    rows = []
-    for line in m.group(1).strip().splitlines():
-        line = line.strip()
-        if not line.startswith("|"):
-            continue
-        cells = [c.strip() for c in line.strip("|").split("|")]
-        if all(re.fullmatch(r":?-+:?", c) for c in cells):
-            continue
-        rows.append(cells)
-    return rows[1:]
-
-
 def lighting_sources() -> dict:
-    doc = LIGHTING_DOC.read_text(encoding="utf-8")
-    reqs = {r[0]: r[1] for r in parse_marked_table(doc, "requirements")}
+    import yaml  # imported lazily: only --lighting needs it
+
+    registry_doc = yaml.safe_load(LIGHTING_REGISTRY.read_text(encoding="utf-8"))
+    entries = registry_doc["requirements"]
+    # Deprecated entries are tombstones (ADR-0012 decision 3) and must not appear as nodes.
+    reqs = {r["id"]: r for r in entries if r["status"] != "deprecated"}
+    deprecated = {r["id"] for r in entries if r["status"] == "deprecated"}
     with LIGHTING_CSV.open(encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
     registry = json.loads(REQUIREMENTS_JSON.read_text(encoding="utf-8"))
@@ -389,7 +391,7 @@ def lighting_sources() -> dict:
         raw = path.read_bytes()
         header = json.loads(raw.decode("utf-8").splitlines()[0])
         golden[path] = (raw, header)
-    return {"reqs": reqs, "rows": rows, "parents": parents, "golden": golden}
+    return {"reqs": reqs, "deprecated": deprecated, "rows": rows, "parents": parents, "golden": golden}
 
 
 def coverage_errors(doc: dict, src: dict) -> list[tuple[str, str]]:
@@ -406,17 +408,28 @@ def coverage_errors(doc: dict, src: dict) -> list[tuple[str, str]]:
     def targets(kind: str, frm: str) -> set[str]:
         return edges.get((kind, frm), set())
 
-    # Requirements (lighting.md §8) and their parents (requirements.json)
-    for rid, text in src["reqs"].items():
+    # Requirements (registry requirements/lighting.yaml, ADR-0012) and their parents (requirements.json)
+    registry_path = LIGHTING_REGISTRY.relative_to(REPO_ROOT).as_posix()
+    for rid, entry in src["reqs"].items():
         nid = f"req:{rid}"
         n = nodes.get(nid)
         if n is None:
             err(f"要求 {rid} のノード {nid} がない")
             continue
-        if n["attributes"].get("text") != text:
-            err(f"{nid}: attributes.text が lighting.md §8 と一致しない")
-        if n["fingerprint"] != sha256_tag(compact_bytes({"text": text})):
+        a = n["attributes"]
+        if a.get("text") != entry["statement"]:
+            err(f"{nid}: attributes.text がレジストリの statement と一致しない")
+        if a.get("verification") != entry["verification"]["text"]:
+            err(f"{nid}: attributes.verification がレジストリの verification.text と一致しない")
+        if a.get("version") != entry["version"]:
+            err(f"{nid}: attributes.version がレジストリの version と一致しない")
+        fp = requirement_fingerprint(entry["statement"])
+        if n["fingerprint"] != fp:
             err(f"{nid}: fingerprint が要求文から計算した値と一致しない")
+        if fp != "sha256:" + entry["statement_sha256"]:
+            err(f"{nid}: レジストリの statement_sha256 が要求文から計算した値と一致しない")
+        if (n["location"] or {}).get("path") != registry_path:
+            err(f"{nid}: location.path が {registry_path} でない")
         parent = rid.split(".", 1)[0]
         if targets("refines", nid) != {f"req:{parent}"}:
             err(f"{nid}: refines 辺が親要求 req:{parent} だけを指していない")
@@ -425,13 +438,18 @@ def coverage_errors(doc: dict, src: dict) -> list[tuple[str, str]]:
             err(f"親要求 req:{parent} のノードがない")
         elif pnode["attributes"].get("text") != src["parents"].get(parent):
             err(f"req:{parent}: attributes.text が requirements.json と一致しない")
+        elif pnode["fingerprint"] != requirement_fingerprint(src["parents"][parent]):
+            err(f"req:{parent}: fingerprint が要求文から計算した値と一致しない")
     lighting_req_nodes = {
         nid for nid in nodes
         if re.fullmatch(r"req:(LGT-\d{3}|DDD-\d{2})\.\d+", nid)
     }
     extra = lighting_req_nodes - {f"req:{r}" for r in src["reqs"]}
     for nid in sorted(extra):
-        err(f"{nid}: lighting.md §8 にない枝番の要求ノード")
+        if nid[4:] in src["deprecated"]:
+            err(f"{nid}: レジストリで廃止（deprecated）された要求のノード")
+        else:
+            err(f"{nid}: レジストリにない枝番の要求ノード")
 
     # Transitions (lighting-transitions.csv)
     tr_nodes = {nid for nid, n in nodes.items() if n["kind"] == "Transition"}
@@ -509,14 +527,18 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("paths", nargs="*", type=Path, help="検査するgraph-v0文書（既定: 照明例題のサンプル）")
     parser.add_argument("--lighting", action="store_true",
-                        help="照明例題の要求・遷移表・ゴールデン入力列との網羅性も検査する")
+                        help="照明例題の要求レジストリ・遷移表・ゴールデン入力列との網羅性も検査する")
     parser.add_argument("--digest", action="store_true", help="合格した文書のグラフ内容ハッシュを表示する")
     args = parser.parse_args(argv)
     paths = args.paths or [DEFAULT_SAMPLE]
     try:
         import jsonschema  # noqa: F401
-    except ImportError:
-        print("jsonschema が必要: python3 -m pip install -r scripts/graph/requirements.txt", file=sys.stderr)
+
+        if args.lighting:
+            import yaml  # noqa: F401
+    except ImportError as exc:
+        print(f"依存ライブラリがない（{exc.name}）: "
+              "python3 -m pip install --require-hashes --no-deps -r scripts/graph/requirements.txt", file=sys.stderr)
         return 2
     try:
         schema = load_schema()

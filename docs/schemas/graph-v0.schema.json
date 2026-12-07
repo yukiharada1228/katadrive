@@ -104,13 +104,16 @@
         "ffi",
         "generated_code",
         "foreign_language",
+        "method_call_unresolved",
+        "path_unresolved",
+        "external_reference",
         "not_yet_defined",
         "not_analyzed",
         "extractor_error"
       ]
     },
     "nodeId": {
-      "description": "Stable ID: <kind prefix>:<key>. ASCII only. Must not contain file paths with extensions, line numbers or absolute paths.",
+      "description": "Stable ID: <kind prefix>:<key>. ASCII only. Must not contain file paths with extensions, line numbers or absolute paths (POSIX /..., Windows drive letters C:/...). The schema checks only these forms; other forbidden inputs (user names, host names, times) are the writer's responsibility (graph.md section 5.1).",
       "type": "string",
       "maxLength": 512,
       "pattern": "^(req|type|variant|field|fn|tr|inv|port|adapter|abi|test|proof|artifact|config|build):[A-Za-z0-9_][A-Za-z0-9_.:/{}<>,\\-]*$",
@@ -120,6 +123,7 @@
           { "pattern": "#L[0-9]" },
           { "pattern": "(^|[^:]):[0-9]+$" },
           { "pattern": "^[a-z]+:/" },
+          { "pattern": ":[A-Za-z]:/" },
           { "pattern": "//" }
         ]
       }

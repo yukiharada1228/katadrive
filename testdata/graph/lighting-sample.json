@@ -8,7 +8,7 @@
     },
     {
       "config": "config:lighting-host",
-      "detail": "照明例題のドメインcrateは未実装（E07-02）．このcrateに含まれるノードと辺はADR-0008・ADR-0005の設計から手で記述したもので，コードから抽出していない",
+      "detail": "照明例題のドメインcrate（examples/cabin-lighting/domain）はE04-05で作られた骨格だけで，型・関数はまだない（E07-02で実装する）．このcrateに含まれるノードと辺はADR-0008・ADR-0005の設計から手で記述したもので，コードから抽出していない",
       "reason": "not_yet_defined",
       "scope": "build:kd-lighting-domain/lib"
     }
@@ -2098,10 +2098,10 @@
       "evidence": [
         {
           "extractor": "handwritten",
-          "method": "requirements-table",
+          "method": "requirement-registry",
           "source": {
             "anchor": "DDD-01.1",
-            "path": "docs/requirements/lighting.md"
+            "path": "requirements/lighting.yaml"
           }
         }
       ],
@@ -2116,10 +2116,10 @@
       "evidence": [
         {
           "extractor": "handwritten",
-          "method": "requirements-table",
+          "method": "requirement-registry",
           "source": {
             "anchor": "LGT-001.1",
-            "path": "docs/requirements/lighting.md"
+            "path": "requirements/lighting.yaml"
           }
         }
       ],
@@ -2134,10 +2134,10 @@
       "evidence": [
         {
           "extractor": "handwritten",
-          "method": "requirements-table",
+          "method": "requirement-registry",
           "source": {
             "anchor": "LGT-001.2",
-            "path": "docs/requirements/lighting.md"
+            "path": "requirements/lighting.yaml"
           }
         }
       ],
@@ -2152,10 +2152,10 @@
       "evidence": [
         {
           "extractor": "handwritten",
-          "method": "requirements-table",
+          "method": "requirement-registry",
           "source": {
             "anchor": "LGT-002.1",
-            "path": "docs/requirements/lighting.md"
+            "path": "requirements/lighting.yaml"
           }
         }
       ],
@@ -2170,10 +2170,10 @@
       "evidence": [
         {
           "extractor": "handwritten",
-          "method": "requirements-table",
+          "method": "requirement-registry",
           "source": {
             "anchor": "LGT-002.2",
-            "path": "docs/requirements/lighting.md"
+            "path": "requirements/lighting.yaml"
           }
         }
       ],
@@ -2188,10 +2188,10 @@
       "evidence": [
         {
           "extractor": "handwritten",
-          "method": "requirements-table",
+          "method": "requirement-registry",
           "source": {
             "anchor": "LGT-002.3",
-            "path": "docs/requirements/lighting.md"
+            "path": "requirements/lighting.yaml"
           }
         }
       ],
@@ -2206,10 +2206,10 @@
       "evidence": [
         {
           "extractor": "handwritten",
-          "method": "requirements-table",
+          "method": "requirement-registry",
           "source": {
             "anchor": "LGT-002.4",
-            "path": "docs/requirements/lighting.md"
+            "path": "requirements/lighting.yaml"
           }
         }
       ],
@@ -2224,10 +2224,10 @@
       "evidence": [
         {
           "extractor": "handwritten",
-          "method": "requirements-table",
+          "method": "requirement-registry",
           "source": {
             "anchor": "LGT-003.1",
-            "path": "docs/requirements/lighting.md"
+            "path": "requirements/lighting.yaml"
           }
         }
       ],
@@ -2242,10 +2242,10 @@
       "evidence": [
         {
           "extractor": "handwritten",
-          "method": "requirements-table",
+          "method": "requirement-registry",
           "source": {
             "anchor": "LGT-003.2",
-            "path": "docs/requirements/lighting.md"
+            "path": "requirements/lighting.yaml"
           }
         }
       ],
@@ -2260,10 +2260,10 @@
       "evidence": [
         {
           "extractor": "handwritten",
-          "method": "requirements-table",
+          "method": "requirement-registry",
           "source": {
             "anchor": "LGT-003.3",
-            "path": "docs/requirements/lighting.md"
+            "path": "requirements/lighting.yaml"
           }
         }
       ],
@@ -2278,10 +2278,10 @@
       "evidence": [
         {
           "extractor": "handwritten",
-          "method": "requirements-table",
+          "method": "requirement-registry",
           "source": {
             "anchor": "LGT-003.4",
-            "path": "docs/requirements/lighting.md"
+            "path": "requirements/lighting.yaml"
           }
         }
       ],
@@ -2296,10 +2296,10 @@
       "evidence": [
         {
           "extractor": "handwritten",
-          "method": "requirements-table",
+          "method": "requirement-registry",
           "source": {
             "anchor": "LGT-004.1",
-            "path": "docs/requirements/lighting.md"
+            "path": "requirements/lighting.yaml"
           }
         }
       ],
@@ -2314,10 +2314,10 @@
       "evidence": [
         {
           "extractor": "handwritten",
-          "method": "requirements-table",
+          "method": "requirement-registry",
           "source": {
             "anchor": "LGT-004.2",
-            "path": "docs/requirements/lighting.md"
+            "path": "requirements/lighting.yaml"
           }
         }
       ],
@@ -2332,10 +2332,10 @@
       "evidence": [
         {
           "extractor": "handwritten",
-          "method": "requirements-table",
+          "method": "requirement-registry",
           "source": {
             "anchor": "LGT-004.3",
-            "path": "docs/requirements/lighting.md"
+            "path": "requirements/lighting.yaml"
           }
         }
       ],
@@ -2350,10 +2350,10 @@
       "evidence": [
         {
           "extractor": "handwritten",
-          "method": "requirements-table",
+          "method": "requirement-registry",
           "source": {
             "anchor": "LGT-004.4",
-            "path": "docs/requirements/lighting.md"
+            "path": "requirements/lighting.yaml"
           }
         }
       ],
@@ -2368,10 +2368,10 @@
       "evidence": [
         {
           "extractor": "handwritten",
-          "method": "requirements-table",
+          "method": "requirement-registry",
           "source": {
             "anchor": "LGT-005.1",
-            "path": "docs/requirements/lighting.md"
+            "path": "requirements/lighting.yaml"
           }
         }
       ],
@@ -2386,10 +2386,10 @@
       "evidence": [
         {
           "extractor": "handwritten",
-          "method": "requirements-table",
+          "method": "requirement-registry",
           "source": {
             "anchor": "LGT-005.2",
-            "path": "docs/requirements/lighting.md"
+            "path": "requirements/lighting.yaml"
           }
         }
       ],
@@ -2404,10 +2404,10 @@
       "evidence": [
         {
           "extractor": "handwritten",
-          "method": "requirements-table",
+          "method": "requirement-registry",
           "source": {
             "anchor": "LGT-005.3",
-            "path": "docs/requirements/lighting.md"
+            "path": "requirements/lighting.yaml"
           }
         }
       ],
@@ -2422,10 +2422,10 @@
       "evidence": [
         {
           "extractor": "handwritten",
-          "method": "requirements-table",
+          "method": "requirement-registry",
           "source": {
             "anchor": "LGT-005.4",
-            "path": "docs/requirements/lighting.md"
+            "path": "requirements/lighting.yaml"
           }
         }
       ],
@@ -2440,10 +2440,10 @@
       "evidence": [
         {
           "extractor": "handwritten",
-          "method": "requirements-table",
+          "method": "requirement-registry",
           "source": {
             "anchor": "LGT-005.5",
-            "path": "docs/requirements/lighting.md"
+            "path": "requirements/lighting.yaml"
           }
         }
       ],
@@ -2458,10 +2458,10 @@
       "evidence": [
         {
           "extractor": "handwritten",
-          "method": "requirements-table",
+          "method": "requirement-registry",
           "source": {
             "anchor": "LGT-005.6",
-            "path": "docs/requirements/lighting.md"
+            "path": "requirements/lighting.yaml"
           }
         }
       ],
@@ -2476,10 +2476,10 @@
       "evidence": [
         {
           "extractor": "handwritten",
-          "method": "requirements-table",
+          "method": "requirement-registry",
           "source": {
             "anchor": "LGT-006.1",
-            "path": "docs/requirements/lighting.md"
+            "path": "requirements/lighting.yaml"
           }
         }
       ],
@@ -12515,8 +12515,8 @@
       "id": "build:kd-lighting-domain/lib",
       "kind": "BuildTarget",
       "location": {
-        "anchor": "§2 C1",
-        "path": "docs/adr/0005-workspace-and-abstraction-gate.md"
+        "anchor": "package",
+        "path": "examples/cabin-lighting/domain/Cargo.toml"
       },
       "name": "kd-lighting-domain (lib)",
       "origin": "declared",
@@ -12803,7 +12803,7 @@
       "attributes": {
         "text": "ユビキタス言語・境界づけられたコンテキスト・不変条件の所有者・外部契約を例題で明示"
       },
-      "fingerprint": "sha256:987ac1a46491e46eb96c5702a11f0e28520415ba5bce22413bbe2a9c11859c9f",
+      "fingerprint": "sha256:7a4c0bff2612ef2102152316e021356cc85347d5df75147250ab59db24fa4a6d",
       "id": "req:DDD-01",
       "kind": "Requirement",
       "location": {
@@ -12817,14 +12817,15 @@
       "analysis": "resolved",
       "attributes": {
         "text": "ユビキタス言語・境界づけられたコンテキスト・不変条件の所有者・外部契約を例題で明示する",
-        "verification": "本書§2・§3・§7のレビュー．詳細はE07-01"
+        "verification": "本書§2・§3・§7のレビュー．詳細はE07-01",
+        "version": 1
       },
-      "fingerprint": "sha256:08c58ed4c450dff0e4c7a1b756baeb1ada3ac93e87bc313d870ed6a0e29760e3",
+      "fingerprint": "sha256:c452b1c9b89a600350bc14a8b7bb0179fdd532dfecbf29ea11d7ad16e450b4a8",
       "id": "req:DDD-01.1",
       "kind": "Requirement",
       "location": {
         "anchor": "DDD-01.1",
-        "path": "docs/requirements/lighting.md"
+        "path": "requirements/lighting.yaml"
       },
       "name": "DDD-01.1",
       "origin": "declared"
@@ -12834,7 +12835,7 @@
       "attributes": {
         "text": "Off/Manual/Auto/Faultを排他的な指令状態として表現"
       },
-      "fingerprint": "sha256:2a99154f43fd4ff08ac22e11892e85bb479f03aeff80c815a356f324a48df7f0",
+      "fingerprint": "sha256:35bb74f6c6a4d924bf219ea3c5846263ecbfe3a5415c0ca252217b9ff64e4ac9",
       "id": "req:LGT-001",
       "kind": "Requirement",
       "location": {
@@ -12848,14 +12849,15 @@
       "analysis": "resolved",
       "attributes": {
         "text": "要求モードはOFF・MANUAL・AUTO・FAULTのちょうど一つであり，同時に二つを取らない",
-        "verification": "型またはデータ表現のレビュー，表現できない組合せのcompile-fail（言語が対応する場合）または不正状態の構築失敗テスト"
+        "verification": "型またはデータ表現のレビュー，表現できない組合せのcompile-fail（言語が対応する場合）または不正状態の構築失敗テスト",
+        "version": 1
       },
-      "fingerprint": "sha256:18fc72e3df1b75132fe291d069e1736e73fca846cb2ceaeaff1ff381cfb4f912",
+      "fingerprint": "sha256:a52201eed6a431025586583d86cca826d1f5adca94efb9cc28d6f209c998e1f0",
       "id": "req:LGT-001.1",
       "kind": "Requirement",
       "location": {
         "anchor": "LGT-001.1",
-        "path": "docs/requirements/lighting.md"
+        "path": "requirements/lighting.yaml"
       },
       "name": "LGT-001.1",
       "origin": "declared"
@@ -12864,14 +12866,15 @@
       "analysis": "resolved",
       "attributes": {
         "text": "MANUALは手動輝度を，AUTOは自動輝度を，FAULTは故障理由を必ず持ち，OFFはパラメータを持たない",
-        "verification": "同上．遷移表の全行で次状態のパラメータが決まることを遷移表検査で確認"
+        "verification": "同上．遷移表の全行で次状態のパラメータが決まることを遷移表検査で確認",
+        "version": 1
       },
-      "fingerprint": "sha256:588e9ae5b542dd97aa24920f00cca3f64e773d3f83940f8ddf193494ead1778b",
+      "fingerprint": "sha256:a41bf0dc452858e86cefeae08201e752322b621bba92904216fafac27b11e72d",
       "id": "req:LGT-001.2",
       "kind": "Requirement",
       "location": {
         "anchor": "LGT-001.2",
-        "path": "docs/requirements/lighting.md"
+        "path": "requirements/lighting.yaml"
       },
       "name": "LGT-001.2",
       "origin": "declared"
@@ -12881,7 +12884,7 @@
       "attributes": {
         "text": "0〜100以外の輝度を受け付けない"
       },
-      "fingerprint": "sha256:c1c70c3f43785f46b38e54ad9788b85a5bc13ffa245e19553f9af6438ff7a462",
+      "fingerprint": "sha256:b4c6432166d708d79ffc081fb5d21828d0322ab1ec8cbd77f9b52226db50f213",
       "id": "req:LGT-002",
       "kind": "Requirement",
       "location": {
@@ -12895,14 +12898,15 @@
       "analysis": "resolved",
       "attributes": {
         "text": "要求輝度が0〜100の整数のときだけ受理し，101以上はERROR（INVALID_BRIGHTNESS）とし状態を変えない",
-        "verification": "境界値テスト（0，100，101）と入力全域（言語間境界では0〜255の全値）の検査"
+        "verification": "境界値テスト（0，100，101）と入力全域（言語間境界では0〜255の全値）の検査",
+        "version": 1
       },
-      "fingerprint": "sha256:3af345d05fb5728017b8bc2e9ad52ff1efdac1d266127f06121d62370ad6521f",
+      "fingerprint": "sha256:fd6575334b78b24a5a1ec7711fd9ef3cf67d72138e58d1779f04ec89e4798451",
       "id": "req:LGT-002.1",
       "kind": "Requirement",
       "location": {
         "anchor": "LGT-002.1",
-        "path": "docs/requirements/lighting.md"
+        "path": "requirements/lighting.yaml"
       },
       "name": "LGT-002.1",
       "origin": "declared"
@@ -12911,14 +12915,15 @@
       "analysis": "resolved",
       "attributes": {
         "text": "輝度を丸め・飽和で範囲内に変換しない",
-        "verification": "境界値テストで101→ERRORを確認．コードレビュー"
+        "verification": "境界値テストで101→ERRORを確認．コードレビュー",
+        "version": 1
       },
-      "fingerprint": "sha256:600bb05017cadfadb9331309c192f0e80bc706e2e65ee603e65cb559d7b99828",
+      "fingerprint": "sha256:159ebf2907ecaad26c051381ef790b2a052db9d4f48dbd991fcc31406489cca6",
       "id": "req:LGT-002.2",
       "kind": "Requirement",
       "location": {
         "anchor": "LGT-002.2",
-        "path": "docs/requirements/lighting.md"
+        "path": "requirements/lighting.yaml"
       },
       "name": "LGT-002.2",
       "origin": "declared"
@@ -12927,14 +12932,15 @@
       "analysis": "resolved",
       "attributes": {
         "text": "照度が0〜100000の整数のときだけ受理し，範囲外はERROR（INVALID_SAMPLE）とする",
-        "verification": "境界値テスト（0，100000，100001）"
+        "verification": "境界値テスト（0，100000，100001）",
+        "version": 1
       },
-      "fingerprint": "sha256:069606e2d07839304b9433c959f65c8f89ed4bd59c244790fe751da90a88b3c4",
+      "fingerprint": "sha256:3588e02a911463888f5280be9a8e3d42d227a247aa5e1bc4cf5edc71e63fadd1",
       "id": "req:LGT-002.3",
       "kind": "Requirement",
       "location": {
         "anchor": "LGT-002.3",
-        "path": "docs/requirements/lighting.md"
+        "path": "requirements/lighting.yaml"
       },
       "name": "LGT-002.3",
       "origin": "declared"
@@ -12943,14 +12949,15 @@
       "analysis": "resolved",
       "attributes": {
         "text": "自動輝度は§5.2の換算式で切り捨てにより求め，20〜80の範囲に収まる",
-        "verification": "境界値テスト（照度0，16，17，999，1000，100000）とプロパティテスト（全照度で20〜80）"
+        "verification": "境界値テスト（照度0，16，17，999，1000，100000）とプロパティテスト（全照度で20〜80）",
+        "version": 1
       },
-      "fingerprint": "sha256:adac6103981c5eb5f212a5c1fbe58fb681827edf3461680db81be1802efa42c2",
+      "fingerprint": "sha256:90b287fef51615670116469ca6ef046324bd291377b9ed9022f7b33606755232",
       "id": "req:LGT-002.4",
       "kind": "Requirement",
       "location": {
         "anchor": "LGT-002.4",
-        "path": "docs/requirements/lighting.md"
+        "path": "requirements/lighting.yaml"
       },
       "name": "LGT-002.4",
       "origin": "declared"
@@ -12960,7 +12967,7 @@
       "attributes": {
         "text": "Fault中の通常点灯要求は拒否し，復帰条件を満たしたリセットのみ許可"
       },
-      "fingerprint": "sha256:0f6fc3650aaff75fb853a8a89b776b5e1b0ce5e5ffa2b01036512e46375ce698",
+      "fingerprint": "sha256:485e2f8217327a144b639f71c4e6bb80ccf16ef21fa9faac24738c2e81d1e2ff",
       "id": "req:LGT-003",
       "kind": "Requirement",
       "location": {
@@ -12974,14 +12981,15 @@
       "analysis": "resolved",
       "attributes": {
         "text": "FAULT中のREQ_MANUAL・REQ_AUTOはREJECTED（FAULT_ACTIVE）とし，状態を変えない",
-        "verification": "遷移表の行単位テスト，モデル検査（FAULTから復帰条件を満たすRESET以外でOFF・MANUAL・AUTOへ到達しない）"
+        "verification": "遷移表の行単位テスト，モデル検査（FAULTから復帰条件を満たすRESET以外でOFF・MANUAL・AUTOへ到達しない）",
+        "version": 1
       },
-      "fingerprint": "sha256:8707c6c90d2d13d5a9b757f49eb2c30ca248795900d90a2a92ba5a4fd9f3d4c0",
+      "fingerprint": "sha256:31739c7660341648ea22cc2166264411134a7c6b68acb039241d0bb23d2f1843",
       "id": "req:LGT-003.1",
       "kind": "Requirement",
       "location": {
         "anchor": "LGT-003.1",
-        "path": "docs/requirements/lighting.md"
+        "path": "requirements/lighting.yaml"
       },
       "name": "LGT-003.1",
       "origin": "declared"
@@ -12990,14 +12998,15 @@
       "analysis": "resolved",
       "attributes": {
         "text": "FAULTからの遷移は，復帰条件（保留中指令なし，確認済み出力0）を満たすRESETのみ許可し，満たさないRESETはREJECTEDとする",
-        "verification": "遷移表の行単位テスト，モデル検査"
+        "verification": "遷移表の行単位テスト，モデル検査",
+        "version": 1
       },
-      "fingerprint": "sha256:4fd034e755f5facf830e7381aee93bdf81db142ec8b7f97b79b1f25473ebfd73",
+      "fingerprint": "sha256:d48a724c11da7f9a15b7202d2d1ba4f49ba804f6f57fc043196ecb790f543ba3",
       "id": "req:LGT-003.2",
       "kind": "Requirement",
       "location": {
         "anchor": "LGT-003.2",
-        "path": "docs/requirements/lighting.md"
+        "path": "requirements/lighting.yaml"
       },
       "name": "LGT-003.2",
       "origin": "declared"
@@ -13006,14 +13015,15 @@
       "analysis": "resolved",
       "attributes": {
         "text": "FAULTへは保留中指令の失敗応答または応答期限切れでのみ遷移し，遷移時に消灯指令を発行する",
-        "verification": "遷移表の行単位テスト"
+        "verification": "遷移表の行単位テスト",
+        "version": 1
       },
-      "fingerprint": "sha256:eca0645916a5e45dc612f885bacd7713a67afe60eb4b1837175438bc0db1a5dd",
+      "fingerprint": "sha256:dc553b158ef534ab6d7af3aeafceded25e6ca8a2c8c57d9a9836beac78ad926a",
       "id": "req:LGT-003.3",
       "kind": "Requirement",
       "location": {
         "anchor": "LGT-003.3",
-        "path": "docs/requirements/lighting.md"
+        "path": "requirements/lighting.yaml"
       },
       "name": "LGT-003.3",
       "origin": "declared"
@@ -13022,14 +13032,15 @@
       "analysis": "resolved",
       "attributes": {
         "text": "FAULT中に指令を発行するのはREQ_OFFのみとし，INPUT_TIMEOUT・応答・応答期限切れでは指令を自動で発行しない",
-        "verification": "遷移表検査（FAULT行でCMDを持つのはREQ_OFFの行のみ），シナリオテスト（FAULT中の消灯失敗→INPUT_TIMEOUTで指令が出ない）"
+        "verification": "遷移表検査（FAULT行でCMDを持つのはREQ_OFFの行のみ），シナリオテスト（FAULT中の消灯失敗→INPUT_TIMEOUTで指令が出ない）",
+        "version": 1
       },
-      "fingerprint": "sha256:2afb2ea6d80a89f2ea302dccf17a59ecf594a57a550959dbfec0a594bc47551a",
+      "fingerprint": "sha256:efc90e2dc17ba7c7b7e010621b911d2c46ab17eb577d044d1791816174a680c0",
       "id": "req:LGT-003.4",
       "kind": "Requirement",
       "location": {
         "anchor": "LGT-003.4",
-        "path": "docs/requirements/lighting.md"
+        "path": "requirements/lighting.yaml"
       },
       "name": "LGT-003.4",
       "origin": "declared"
@@ -13039,7 +13050,7 @@
       "attributes": {
         "text": "入力の期限切れ時は装飾照明の消灯指令を選ぶ"
       },
-      "fingerprint": "sha256:ad8b9506da689ec9f835891f306dbc8df684594d34a03adfcedb60ac9145fbbb",
+      "fingerprint": "sha256:ff2a4b168bbf9938a895a2dbe1e768362654636c52252028a97b52bdd06b1f7d",
       "id": "req:LGT-004",
       "kind": "Requirement",
       "location": {
@@ -13053,14 +13064,15 @@
       "analysis": "resolved",
       "attributes": {
         "text": "INPUT_TIMEOUTではどの状態でも消灯を目標とし，判断種別をSAFE_SIDEとする．OFF・MANUAL・AUTOではCMD(0)を判定し，FAULTでは指令を出さない",
-        "verification": "仮想時計を使ったシナリオテスト，障害注入（入力欠損）"
+        "verification": "仮想時計を使ったシナリオテスト，障害注入（入力欠損）",
+        "version": 1
       },
-      "fingerprint": "sha256:be1885c3482a5fddac74e8cadd38d09650afabf1f1f212efdc2eb55d1731fef3",
+      "fingerprint": "sha256:893b465316d1d490ed4f694611caec6add61d13a7672be07ec90fb3904e95af9",
       "id": "req:LGT-004.1",
       "kind": "Requirement",
       "location": {
         "anchor": "LGT-004.1",
-        "path": "docs/requirements/lighting.md"
+        "path": "requirements/lighting.yaml"
       },
       "name": "LGT-004.1",
       "origin": "declared"
@@ -13069,14 +13081,15 @@
       "analysis": "resolved",
       "attributes": {
         "text": "期限監視は最後の有効入力（判断種別がERROR以外の要求・SAMPLE．§7.4）から500 ms以上経過したときINPUT_TIMEOUTを1回生成する．499 msでは生成しない",
-        "verification": "仮想時計による境界値テスト（499 ms，500 ms），ERRORの入力で起点が更新されないことのテスト"
+        "verification": "仮想時計による境界値テスト（499 ms，500 ms），ERRORの入力で起点が更新されないことのテスト",
+        "version": 1
       },
-      "fingerprint": "sha256:1aba5338ce0c98e05d38482e7c1c469f9b5176ee89ac56f9fc27b99889856804",
+      "fingerprint": "sha256:01fa48e1b77431f9e67a4338d7d9759bc0d4a5b671ebe0c99350f9cd61da3c36",
       "id": "req:LGT-004.2",
       "kind": "Requirement",
       "location": {
         "anchor": "LGT-004.2",
-        "path": "docs/requirements/lighting.md"
+        "path": "requirements/lighting.yaml"
       },
       "name": "LGT-004.2",
       "origin": "declared"
@@ -13085,14 +13098,15 @@
       "analysis": "resolved",
       "attributes": {
         "text": "入力回復後も自動では点灯に戻らない",
-        "verification": "シナリオテスト（期限切れ→SAMPLE→OFFのまま）"
+        "verification": "シナリオテスト（期限切れ→SAMPLE→OFFのまま）",
+        "version": 1
       },
-      "fingerprint": "sha256:1af04f3019aae728419d04344deb4ad64e61839f8e659c1bc3d48608fd28c831",
+      "fingerprint": "sha256:865cd7b70480d84cb1ab830c6bef8c80cb1ce3427e84e8c96365dd5886e1a8d8",
       "id": "req:LGT-004.3",
       "kind": "Requirement",
       "location": {
         "anchor": "LGT-004.3",
-        "path": "docs/requirements/lighting.md"
+        "path": "requirements/lighting.yaml"
       },
       "name": "LGT-004.3",
       "origin": "declared"
@@ -13101,14 +13115,15 @@
       "analysis": "resolved",
       "attributes": {
         "text": "安全側判断（SAFE_SIDE）とエラー（ERROR）を別の判断種別として区別し，ERRORでは状態・指令を変えない（仕様書§5「Errorと安全側の判断を混同しない」）",
-        "verification": "遷移表検査（ERROR行の次状態が元の状態，指令がNO_CHANGE，状態更新なし）"
+        "verification": "遷移表検査（ERROR行の次状態が元の状態，指令がNO_CHANGE，状態更新なし）",
+        "version": 1
       },
-      "fingerprint": "sha256:351ebd826cff787f99870440678e1d4603cf2f47b8511811ae97abbde1831274",
+      "fingerprint": "sha256:155447f05c6bbd956565d095bd8c09bde5220305cb133e09a4814dc61fcba562",
       "id": "req:LGT-004.4",
       "kind": "Requirement",
       "location": {
         "anchor": "LGT-004.4",
-        "path": "docs/requirements/lighting.md"
+        "path": "requirements/lighting.yaml"
       },
       "name": "LGT-004.4",
       "origin": "declared"
@@ -13118,7 +13133,7 @@
       "attributes": {
         "text": "アクチュエータ応答失敗を観測し，要求状態と確認状態を区別"
       },
-      "fingerprint": "sha256:5eee6acbae7f0e89f856ff2789c8c1964b6f07ca84ceaf63fafdc6372bb7eed3",
+      "fingerprint": "sha256:adfeed664ee5685228775793843b5fb14ce933ae9f2a2e0725a74835e4e83fec",
       "id": "req:LGT-005",
       "kind": "Requirement",
       "location": {
@@ -13132,14 +13147,15 @@
       "analysis": "resolved",
       "attributes": {
         "text": "要求モードと確認済み出力を別の状態変数として保持し，確認済み出力は一致した成功応答でのみ更新する",
-        "verification": "遷移表の行単位テスト，応答のない列で確認済み出力が変わらないことのプロパティテスト"
+        "verification": "遷移表の行単位テスト，応答のない列で確認済み出力が変わらないことのプロパティテスト",
+        "version": 1
       },
-      "fingerprint": "sha256:4229dc3e52936e4ea684d01d684506634dc42b3399221000390b66a5aaf2c371",
+      "fingerprint": "sha256:efab4d32ba5e4d493ee169f1f5500caf63a19ea73abb398f5130de769dd494b3",
       "id": "req:LGT-005.1",
       "kind": "Requirement",
       "location": {
         "anchor": "LGT-005.1",
-        "path": "docs/requirements/lighting.md"
+        "path": "requirements/lighting.yaml"
       },
       "name": "LGT-005.1",
       "origin": "declared"
@@ -13148,14 +13164,15 @@
       "analysis": "resolved",
       "attributes": {
         "text": "保留中指令は最大1件とし，保留中の間は新しい指令を発行しない（置き換えない）．成功応答で解消した後に目標出力を判定する．指令IDは1〜65535を巡回し0を使わない",
-        "verification": "指令IDの巡回（65535→1）の境界値テスト，プロパティテスト（任意のイベント列で保留中指令がある間に指令が発行されない）"
+        "verification": "指令IDの巡回（65535→1）の境界値テスト，プロパティテスト（任意のイベント列で保留中指令がある間に指令が発行されない）",
+        "version": 1
       },
-      "fingerprint": "sha256:647be822d1342390fcfef8ba35b3b0de54a4429f62199ff5ac7f99b173faaa5f",
+      "fingerprint": "sha256:6a59794adeffe64a14d42e34262a3befb272ba271442390affd60e5dc1a70d6d",
       "id": "req:LGT-005.2",
       "kind": "Requirement",
       "location": {
         "anchor": "LGT-005.2",
-        "path": "docs/requirements/lighting.md"
+        "path": "requirements/lighting.yaml"
       },
       "name": "LGT-005.2",
       "origin": "declared"
@@ -13164,14 +13181,15 @@
       "analysis": "resolved",
       "attributes": {
         "text": "保留中指令と一致しない応答・応答期限切れはIGNOREDとし，状態を変えない（重複・遅延・順序違い）",
-        "verification": "障害注入（重複・遅延・順序違い）シナリオテスト"
+        "verification": "障害注入（重複・遅延・順序違い）シナリオテスト",
+        "version": 1
       },
-      "fingerprint": "sha256:b8577c553ddf243217d0621d24bf14275e3762cc206bbab56c66e803234f9612",
+      "fingerprint": "sha256:d1f36db310b1504fc8c404e5c85e465a2c834be0436e989786a9913fb16ab996",
       "id": "req:LGT-005.3",
       "kind": "Requirement",
       "location": {
         "anchor": "LGT-005.3",
-        "path": "docs/requirements/lighting.md"
+        "path": "requirements/lighting.yaml"
       },
       "name": "LGT-005.3",
       "origin": "declared"
@@ -13180,14 +13198,15 @@
       "analysis": "resolved",
       "attributes": {
         "text": "一致した失敗応答・応答期限切れを観測した場合，確認済み出力を不明にする．自動再送しない",
-        "verification": "遷移表の行単位テスト，統合テスト（失敗を返す模擬機器）"
+        "verification": "遷移表の行単位テスト，統合テスト（失敗を返す模擬機器）",
+        "version": 1
       },
-      "fingerprint": "sha256:1ff07a3f0a0274ea6e6ba9493e77e728a327b54dd1c4d8ac9d5d1378f3d4c8b7",
+      "fingerprint": "sha256:3657f25bc491fcf9bfc0be599df98fb22de3413b509c62c79268764281eb6abf",
       "id": "req:LGT-005.4",
       "kind": "Requirement",
       "location": {
         "anchor": "LGT-005.4",
-        "path": "docs/requirements/lighting.md"
+        "path": "requirements/lighting.yaml"
       },
       "name": "LGT-005.4",
       "origin": "declared"
@@ -13196,14 +13215,15 @@
       "analysis": "resolved",
       "attributes": {
         "text": "指令IDが0または65536以上の応答・応答期限切れは，呼出し経路によらずERROR（INVALID_COMMAND_ID）とする",
-        "verification": "境界値テスト（0，1，65535，65536）"
+        "verification": "境界値テスト（0，1，65535，65536）",
+        "version": 1
       },
-      "fingerprint": "sha256:ca0cfc59cad7e47a0d05972c11de55a072bb629de3625649cf0ac3c4da2e7240",
+      "fingerprint": "sha256:c75c95177de6d70d34513ff2f4287e924668068b439f0466ac32452bf983abb4",
       "id": "req:LGT-005.5",
       "kind": "Requirement",
       "location": {
         "anchor": "LGT-005.5",
-        "path": "docs/requirements/lighting.md"
+        "path": "requirements/lighting.yaml"
       },
       "name": "LGT-005.5",
       "origin": "declared"
@@ -13212,14 +13232,15 @@
       "analysis": "resolved",
       "attributes": {
         "text": "発行した全ての指令は，一致する成功応答・失敗応答・応答期限切れのいずれかで解消される．入力が応答期限より短い周期で変わり続けても，無応答・失敗の機器ではFAULTへ遷移する",
-        "verification": "シナリオテスト（AUTOで100 msごとに照度を変え，機器が応答しない→最初の指令の発行から200 msでFAULT），プロパティテスト（発行した指令IDの応答・期限切れがIGNOREDにならない）"
+        "verification": "シナリオテスト（AUTOで100 msごとに照度を変え，機器が応答しない→最初の指令の発行から200 msでFAULT），プロパティテスト（発行した指令IDの応答・期限切れがIGNOREDにならない）",
+        "version": 1
       },
-      "fingerprint": "sha256:d96ba1444b91349387e88d9930401c985983c4b991afa10077aad5c76bbd08bf",
+      "fingerprint": "sha256:2ff462f42ff896a4249d08b10162b0de405895a544e47542c66871ba85648510",
       "id": "req:LGT-005.6",
       "kind": "Requirement",
       "location": {
         "anchor": "LGT-005.6",
-        "path": "docs/requirements/lighting.md"
+        "path": "requirements/lighting.yaml"
       },
       "name": "LGT-005.6",
       "origin": "declared"
@@ -13229,7 +13250,7 @@
       "attributes": {
         "text": "HostとC ABIで同じ入力列に対して同じ判断を返す"
       },
-      "fingerprint": "sha256:aab72634e4491d24164b04959df231e0a5cddcd84c72ac3d400a9264210b36a2",
+      "fingerprint": "sha256:5df607ade0683bcfaf9e075eba4f4f1737dcbcdc702aef205f86fc35791a7b23",
       "id": "req:LGT-006",
       "kind": "Requirement",
       "location": {
@@ -13243,14 +13264,15 @@
       "analysis": "resolved",
       "attributes": {
         "text": "ホスト直接呼出しと言語間境界経由で，同じイベント列に対し全イベントの判断が一致する．比較対象は両方の経路で表現できる値のイベント列とする（§7.3）",
-        "verification": "差分テスト（E16-04）．ゴールデン入力列（E06-02）全件と，境界で表現できる範囲外値を含む入力"
+        "verification": "差分テスト（E16-04）．ゴールデン入力列（E06-02）全件と，境界で表現できる範囲外値を含む入力",
+        "version": 1
       },
-      "fingerprint": "sha256:d85ebf65e3ed8ada460b3f15f8b018ee3fb2b858b5f213f94ea961070bed07ed",
+      "fingerprint": "sha256:2bdd8c320462b7e8b40d2964f316fa3378d30495dd34139883f9700c70698801",
       "id": "req:LGT-006.1",
       "kind": "Requirement",
       "location": {
         "anchor": "LGT-006.1",
-        "path": "docs/requirements/lighting.md"
+        "path": "requirements/lighting.yaml"
       },
       "name": "LGT-006.1",
       "origin": "declared"
@@ -15828,7 +15850,7 @@
       "unknown_reason": "not_yet_defined"
     }
   ],
-  "note": "Hand-written sample graph for the cabin lighting example (E11-01). Requirement, Transition and Test nodes are transcribed from docs/requirements/lighting.md, lighting-transitions.csv and the golden headers. Code-side nodes (BuildTarget, DomainType, Variant, Field, Function) are design-time nodes written from ADR-0008/ADR-0005 because the domain crate does not exist yet; they are marked analysis=unknown and covered by analysis_gaps.",
+  "note": "Hand-written sample graph for the cabin lighting example (E11-01). Requirement nodes are transcribed from the requirement registry requirements/lighting.yaml (ADR-0012; parents from docs/planning/requirements.json), Transition nodes from docs/requirements/lighting-transitions.csv and Test nodes from the golden headers. Code-side nodes (BuildTarget, DomainType, Variant, Field, Function) are design-time nodes written from ADR-0008/ADR-0005 because the domain crate (examples/cabin-lighting/domain) is only a skeleton without types or functions yet (E04-05); they are marked analysis=unknown and covered by analysis_gaps.",
   "schema": "katadrive.graph",
   "schema_version": "0.1.0"
 }

@@ -7,9 +7,9 @@
 - 正例・負例: [`testdata/graph/schema-cases/`](../../testdata/graph/schema-cases/)（期待するエラーコードは `expected-results.json`）
 - 検査器: [`scripts/graph/check_graph.py`](../../scripts/graph/check_graph.py)，自己テスト `scripts/graph/test_check_graph.py`，CI `.github/workflows/graph-schema.yml`
 
-本書はグラフ文書の**契約**（何を・どの向きで・どの識別子で・どの根拠とともに書くか）を定める．グラフの読み書き・正規化・整合性検証の本実装はE11-03（`tools/graph/`，`kd-graph`），抽出器はE11-02・E11-04，根拠の表示と解析範囲レポートはE11-05，差分はE12-01が担当する．`scripts/graph/check_graph.py` は本書の規則を機械的に確かめるための参照実装であり，E11-03の代わりではない．
+本書はグラフ文書の**契約**（何を・どの向きで・どの識別子で・どの根拠とともに書くか）を定める．グラフの読み書き・正規化・整合性検証の本実装はE11-03（`tools/graph/`，`kd-graph`），抽出方式はE11-02（ADR-0011．決定済み），抽出器はE11-04・E11-07，根拠の表示と解析範囲レポートはE11-05，差分はE12-01が担当する．`scripts/graph/check_graph.py` は本書の規則を機械的に確かめるための参照実装であり，E11-03の代わりではない．
 
-上位の判断: [ADR-0007](../adr/0007-engineering-toolchain-architecture.md)（IR族と版管理），[ADR-0004](../adr/0004-architecture-and-dependency-rules.md)（ホストツールはターゲットのcrateをファイルとして読む），[ADR-0005](../adr/0005-workspace-and-abstraction-gate.md)（crate名），[ADR-0008](../adr/0008-state-model.md)（照明例題の状態・イベント・判断の構成）．仕様書 §16（意味的依存グラフ），§17.1（改名の扱い）．
+上位の判断: [ADR-0007](../adr/0007-engineering-toolchain-architecture.md)（IR族と版管理），[ADR-0004](../adr/0004-architecture-and-dependency-rules.md)（ホストツールはターゲットのcrateをファイルとして読む），[ADR-0005](../adr/0005-workspace-and-abstraction-gate.md)（crate名），[ADR-0008](../adr/0008-state-model.md)（照明例題の状態・イベント・判断の構成），[ADR-0011](../adr/0011-graph-extraction.md)（抽出方式．本書の `method` と `unknown_reason` の語彙を対応させる，§7.6），[ADR-0012](../adr/0012-requirements-registry.md)（要求レジストリ．要求ノードの正本，§3，§5.2）．仕様書 §16（意味的依存グラフ），§17.1（改名の扱い）．
 
 ## 0. 読み方
 
@@ -21,12 +21,12 @@
 
 | 本書で決める | 本書で決めない（担当） |
 |---|---|
-| ノード種別15種と，種別ごとのID接頭辞・キーの規則 | 抽出方式（E11-02，ADR-0011），抽出器（E11-04） |
+| ノード種別15種と，種別ごとのID接頭辞・キーの規則 | 抽出方式（E11-02で決定済み: ADR-0011．本書は語彙をそれに合わせる．§7.6），抽出器（E11-04，E11-07） |
 | 辺種別11種と，方向・意味・許容される始点/終点・許容される信頼区分 | 辺の種類ごとの影響伝播の規則（E12-02） |
 | 安定IDの規則，内容フィンガープリントの形式と既定の入力，改名・移動時の同一性 | 差分の分類と出力（E12-01） |
 | 根拠（evidence），信頼区分（origin），抽出器の版，構成ID，解析状態（resolved/unknown），解析範囲（analysis_gaps） | 根拠の表示コマンド，unknownの生成規則，限界fixture（E11-05） |
 | 正規化順序，シリアライズ，グラフ内容ハッシュ | 読み書きと正規化の本実装（E11-03） |
-| スキーマの版と互換性の方針（ADR-0007 決定5の具体化） | 遷移メタデータの宣言方式（E11-06，ADR-0009），要求レジストリの形式（E23-01） |
+| スキーマの版と互換性の方針（ADR-0007 決定5の具体化） | 遷移メタデータの宣言方式（E11-06，ADR-0009），要求レジストリの形式（E23-01で決定済み: ADR-0012．本書は要求ノードをレジストリから作る規則だけを定める） |
 | 照明例題の手書きサンプルグラフ | C ABIの契約（E16-01，ADR-0014） |
 
 Non-goals（Issueより）: 抽出器の実装，グラフデータベースの導入．グラフは1つのJSONファイルとして扱い，Gitで差分を取れる形にする（ADR-0007 決定8）．
@@ -79,7 +79,7 @@ graph-v0 の文書は1つのJSONオブジェクトである．1つの文書は**
 
 | 種別 | ID接頭辞 | 表すもの | キーの規則（§5.1） | 照明例題での例 | 主な属性 | フィンガープリントの入力（§5.2） |
 |---|---|---|---|---|---|---|
-| Requirement | `req:` | 要求（親要求と枝番） | 要求レジストリの要求ID | `req:LGT-003.2`，`req:LGT-003` | `text`（必須），`verification` | `{"text": 要求文}` の正規JSON |
+| Requirement | `req:` | 要求（親要求と枝番） | 枝番は要求レジストリ（`requirements/<文書ID>.yaml`，ADR-0012）の `id`，親要求は `docs/planning/requirements.json` の `id` | `req:LGT-003.2`，`req:LGT-003` | `text`（必須．レジストリの `statement`），`verification`（`verification.text`），`version`（レジストリの `version`） | 要求文（NFC，UTF-8）のバイト列．レジストリの `statement_sha256` と同じ値になる（§5.2） |
 | DomainType | `type:` | ドメインの型（struct・enum・値型） | 定義しているcrate名（`_` 区切り）と定義位置のRustのパス | `type:kd_lighting_domain::Mode` | － | 抽出器が定める（§5.2） |
 | Variant | `variant:` | 列挙型のバリアント | 型のキー＋`::`＋バリアント名 | `variant:kd_lighting_domain::Mode::Fault` | － | 同上 |
 | Field | `field:` | 構造体・バリアントのフィールド | 型またはバリアントのキー＋`::`＋フィールド名（タプルは位置番号） | `field:kd_lighting_domain::State::pending` | － | 同上 |
@@ -130,7 +130,9 @@ graph-v0 の文書は1つのJSONオブジェクトである．1つの文書は**
 共通（MUST）:
 
 1. 形式は `<種別の接頭辞>:<キー>`．ASCIIの英数字と `_ . : / { } < > , -` だけを使う．最大512文字．
-2. キーは**論理名**から作る．行番号，列番号，ファイルの絶対パス，ファイル名の拡張子付きのパス，ユーザー名，ホスト名，時刻，実行ごとに変わる値（ハッシュマップの反復順・一時ディレクトリ名）を含めない．スキーマは拡張子付きのパス（`.rs` 等）・`#L<数字>`・末尾の `:<数字>`・`/` で始まるキー・`//` を拒否する．
+2. キーは**論理名**から作る．行番号，列番号，ファイルの絶対パス，ファイル名の拡張子付きのパス，ユーザー名，ホスト名，時刻，実行ごとに変わる値（ハッシュマップの反復順・一時ディレクトリ名）を含めない．
+   - スキーマ（`$defs/nodeId`）が検出するのは次の形だけである: 拡張子付きのパス（`.rs`・`.md` 等），`#L<数字>`，末尾の `:<数字>`（行番号），`/` で始まるキー（POSIXの絶対パス），`:<英字1文字>:/` を含むキー（Windowsのドライブ文字付きの絶対パス．例 `fn:C:/work/lib`），`//`（UNCパス等）．バックスラッシュ・`~`・空白は使える文字（規則1）に含まれないため，それだけで拒否される．
+   - ユーザー名・ホスト名・時刻・一時ディレクトリ名・反復順は，形からは論理名と区別できないため，スキーマでは検出しない．書き手（抽出器）の責任とし，E11-03・E11-04の決定性のテスト（別の場所・2回の実行で同じ出力になること．ADR-0011 決定2）で確かめる．
 3. Rustの要素は「定義しているcrate名（Cargoのパッケージ名の `-` を `_` にしたもの）＋定義位置のモジュールのパス」を使う．再エクスポート（`pub use`）のパスは使わない．ジェネリクスの型引数はキーに含めない．
 4. 文書から作る要素は，その文書が定める安定ID（要求ID，遷移表の `row_id`，ゴールデン入力列の `scenario_id`）を使う．照明例題では，要求IDの枝番と遷移表の `row_id` は「削除しても再利用しない」と正本が定めている（`lighting.md` §6.1，§8）．
 5. 同じ要素は，どの抽出器・どの実行でも同じIDになる．IDは同一性だけを表し，内容の変化はフィンガープリントで表す．
@@ -141,8 +143,10 @@ graph-v0 の文書は1つのJSONオブジェクトである．1つの文書は**
 ### 5.2 内容フィンガープリント
 
 - 形式: `sha256:` ＋ 小文字16進64桁．入力のバイト列のSHA-256である．
+- 区別: ノードのフィンガープリントは `sha256:` 接頭辞付き，グラフ内容ハッシュ（§8）は接頭辞なしの16進である．前者はグラフ文書の中の値，後者は他のIR（`evidence-v0` 等）からグラフ文書を指す値であり，表記は参照する側の形式に合わせた．
 - 入力は種別ごとに定め（§3の表），**同一性に関わる情報（ID・位置・行番号）と表示だけの情報（名前・コメント・空白・書式）を含めない**．正規JSONは §8 の compact 形式（キー昇順，区切りに空白なし，非ASCIIはエスケープしない，UTF-8）とする．
-- コードの要素（DomainType・Variant・Field・Function・Proof・BuildTarget 等）の入力は，抽出方式（E11-02）に合わせて抽出器が定める．v0の原則は「コメント・空白・書式を除いたトークン列（属性・マクロ呼出しを含む）」であり，規則と抽出器の版を `extractors[].version` に結び付ける．異なる抽出器の版のフィンガープリントは比較しない（ADR-0007 決定5.6）．
+- Requirement の入力は要求文（Unicode NFC，UTF-8）のバイト列とする．これは要求レジストリの `statement_sha256`（ADR-0012 決定2）と同じ定義であり，枝番の要求ではフィンガープリントは `sha256:` ＋ `statement_sha256` に一致する（`--lighting` で検査する）．このため，レジストリの指紋の検査（S6）と版の検査（B4）を通った本文の変更は，グラフでも同じノードのフィンガープリントの変化として現れる．検証方法（`verification`）・版（`version`）は属性として持つが入力に含めない（レジストリで版を上げるのは本文の変更だけであり，それと揃えるため）．親要求（`docs/planning/requirements.json`）も同じ規則で `text` から計算する．
+- コードの要素（DomainType・Variant・Field・Function・Proof・BuildTarget 等）の入力は，抽出方式（ADR-0011: `syn` の構文木）に合わせて抽出器（E11-07）が定める．v0の原則は「コメント・空白・書式を除いたトークン列（属性・マクロ呼出しを含む）」であり，規則と抽出器の版を `extractors[].version` に結び付ける．異なる抽出器の版のフィンガープリントは比較しない（ADR-0007 決定5.6）．
 - `null` は「計算していない」を表す．読み手は `null` を「変化なし」として扱ってはならない（`IMP-02` の保守的な扱い．差分での扱いはE12-01）．
 - フィンガープリントが等しいことを同一性の根拠にしない（§5.3）．
 
@@ -158,7 +162,7 @@ graph-v0 の文書は1つのJSONオブジェクトである．1つの文書は**
 | ファイルを移動してモジュールのパスが変わる（例: `a/mod.rs` の型を `b.rs` へ移し `crate::b::T` になる） | 変わる | 改名と同じ（移行情報がなければ削除＋追加） | 論理名が変わる．移動元と移動先の対応は推測しない |
 | 再エクスポートの追加・削除だけ | 変わらない | 同じノード（定義位置のパスを使うため） | §5.1の3 |
 | 要求IDの付け替え（枝番の変更） | 変わる | 削除＋追加．正本の規則で枝番は再利用しない | `lighting.md` §8 |
-| 要求文の変更（IDは同じ） | 変わらない | 同じノードでフィンガープリントが変わる | §5.2 |
+| 要求文の変更（IDは同じ） | 変わらない | 同じノードでフィンガープリントが変わる．レジストリでは `version` が上がり，属性の `version` も変わる | §5.2，ADR-0012 決定3・4 |
 | 遷移表の行の内容の変更（`row_id` は同じ） | 変わらない | 同じノードでフィンガープリントが変わる | §5.2 |
 | ゴールデン入力列のファイル名の変更（`scenario_id` は同じ） | 変わらない | 同じノード．`location.path` が変わる | IDは `scenario_id` から作る |
 | 削除したIDを別の要素に再利用する | 同じIDになる | グラフは同じノードとして扱う（フィンガープリントで変化を表す）．要求ID・`row_id` は正本の規則で再利用しない．コードの名前の再利用は防げないため，差分では内容の変化として報告される | IDの規則の限界．§15に記録 |
@@ -186,13 +190,15 @@ graph-v0 の文書は1つのJSONオブジェクトである．1つの文書は**
 | `extracted` | 解析した表現（構文・`cargo metadata`・生成物の来歴）から機械的に一意に得た | `struct` のフィールド，`use` と呼出しの名前解決が一意に決まる依存，crateの依存 |
 | `inferred` | 推測（候補が複数あり得る） | 名前解決が一意でない呼出し |
 
+ADR-0011 決定1により，v0の抽出器（E11-04，E11-07）は構文だけで解けない参照から推測の辺を作らず，`unknown`（§7.2）として報告する．したがってv0の抽出器は `inferred` を出力しない．`inferred` は，ADR-0011 §3 の条件で補助の抽出（rust-analyzer等）を足す場合に備えてスキーマに残す（正例 `valid-all-kinds.json` の1辺はスキーマの検査のためのもの）．
+
 順序は `declared`・`extracted` ＞ `inferred` とする．`declared` と `extracted` の間に優劣は付けない（宣言は誤り得るし，抽出は解析範囲に依存する）．
 
 ### 7.2 解析状態（`analysis`）
 
 - 辺の `unknown`: 「`from` が `to`（またはその先）に関係することは分かるが，正確な関係を解析で確定できなかった」．例: FFI越しの呼出しを ABI ノードへの `depends_on`（`unknown`，`ffi`）として残す．未解決の辺を黙って捨てない（仕様書 §16.2）．
 - ノードの `unknown`: 「このノードから出る辺が欠けている可能性がある（中身を解析していない）」．読み手は，`unknown` のノードを経由する影響を「影響なし」としてはならない（`IMP-02`．伝播の規則はE12-02）．
-- `unknown_reason` の値: `macro_expansion`，`trait_dispatch`，`cfg_features`，`ffi`，`generated_code`，`foreign_language`（仕様書 §16.2の6種），`not_yet_defined`（契約・実装がまだない），`not_analyzed`（抽出器の範囲外），`extractor_error`（抽出器が失敗した）．
+- `unknown_reason` の値（閉じた列挙．追加は §10 のMINORの変更）: `macro_expansion`，`trait_dispatch`，`cfg_features`，`ffi`，`generated_code`，`foreign_language`（仕様書 §16.2の6種），`method_call_unresolved`（受け手の型が構文から分からないメソッド呼出し．`dyn` 経由は `trait_dispatch`），`path_unresolved`（型が見えない `Type::Variant` 形のパス等，構文から参照先を一意に決められないパス），`external_reference`（外部crate・外部traitへの参照，または解析範囲の外にあって解決しなかった呼出し），`not_yet_defined`（契約・実装がまだない），`not_analyzed`（抽出器の範囲外），`extractor_error`（抽出器が失敗した）．ADR-0011の語彙との対応は §7.6．
 
 ### 7.3 構成（`config`）と抽出器の版
 
@@ -210,8 +216,24 @@ graph-v0 の文書は1つのJSONオブジェクトである．1つの文書は**
 ### 7.5 根拠（`evidence`）
 
 - 各辺は1件以上の根拠を持つ．根拠は `extractor`（抽出器ID），`method`（抽出方法．英小文字とハイフン），`source`（`path`，安定な `anchor`，表示用の行）からなる．
-- `method` の値は抽出器が定める．本書で使う値: `requirements-table`（要求文書の表），`specification-document`（要求仕様の本文），`transition-table`（遷移表），`golden-header`（ゴールデン入力列のヘッダ），`design-document`（ADR等の設計文書），`transition-metadata`，`requirement-link`，`rename-annotation`，`syntax`，`name-resolution`，`cargo-metadata`，`artifact-provenance`．
+- `method` の値は抽出器が定める（スキーマは英小文字とハイフンの形だけを検査する）．本書で使う値: `requirement-registry`（要求レジストリ `requirements/*.yaml`．ADR-0012），`requirements-table`（要求文書の表．レジストリがない例題用），`specification-document`（要求仕様の本文），`transition-table`（遷移表），`golden-header`（ゴールデン入力列のヘッダ），`design-document`（ADR等の設計文書），`transition-metadata`，`requirement-link`，`rename-annotation`，`syn`（`syn` による構文解析），`syn-name-match`（`syn` の名前一致による参照の候補．v0の抽出器は出力しない．§7.1），`cargo-metadata`，`artifact-provenance`．ADR-0011の抽出方法との対応は §7.6．
 - 根拠の表示（「任意の辺について根拠を表示できる」）はE11-05が行う．v0の文書はそのための情報を全ての辺に持つ．
+
+### 7.6 ADR-0011（抽出方式）の語彙との対応
+
+ADR-0011「影響」は，本書に `origin` の `declared`・`extracted`，抽出方法の `manual`・`cargo-metadata`・`syn`，`unknown` の理由（マクロ未展開・生成コード・受け手不明・外部参照・cfg未評価）を表せることを求める．本書の語彙との対応を次に示す．
+
+| ADR-0011の語 | 本書の値 | 備考 |
+|---|---|---|
+| 抽出方法 `manual`（手書きメタデータ．意味の正本） | `origin: declared` と，宣言の種類ごとの `method`: `requirement-registry`，`requirement-link`，`transition-metadata`，`transition-table`，`golden-header`，`rename-annotation`，`design-document` | `manual` を1つの値にまとめず，根拠の表示（E11-05）で宣言の出所を区別できるよう細分した．`method` は自由な語彙なので，抽出器が `manual` を使ってもスキーマには違反しない |
+| 抽出方法 `cargo-metadata` | `method: cargo-metadata`，`origin: extracted` | 同じ語 |
+| 抽出方法 `syn` | `method: syn`，`origin: extracted` | 抽出器の版（`extractors[].version`）に `syn` の版を含める（ADR-0011 決定2） |
+| マクロ未展開 | `unknown_reason: macro_expansion` | |
+| 生成コード（`include!`・`build.rs`） | `unknown_reason: generated_code` | |
+| 受け手不明（メソッド呼出し） | `unknown_reason: method_call_unresolved`（`dyn` 呼出しは `trait_dispatch`） | ADR-0011 §3 が挙げる `method_call_unresolved` と同じ語 |
+| 型の見えないパス | `unknown_reason: path_unresolved` | ADR-0011 §3 が挙げる `path_unresolved` と同じ語 |
+| 外部参照（外部crate・外部trait・未解決の呼出し） | `unknown_reason: external_reference` | |
+| cfg未評価 | `unknown_reason: cfg_features` | 複数構成の扱いはE11-07 |
 
 ## 8. 正規化順序とシリアライズ
 
@@ -239,7 +261,7 @@ graph-v0 の文書は1つのJSONオブジェクトである．1つの文書は**
 - 参照実装: Python の `json.dumps(doc, ensure_ascii=False, sort_keys=True, indent=2) + "\n"`（`check_graph.canonical_bytes`）．E11-03のRust実装は，同じ入力に対してこれとバイト一致しなければならない（自己テストで比較することを推奨する）．
 - フィンガープリントの入力に使う正規JSONは compact 形式（`separators=(",", ":")`，キー昇順，非ASCIIをエスケープしない）とする．
 
-グラフ内容ハッシュ: 正規シリアライズしたファイルのバイト列のSHA-256（`sha256:<16進>`）とする．`impact-v0`・`evidence-v0`・生成物の来歴は，グラフをこのハッシュと `schema_version` で参照する（ADR-0007 決定2(a)，決定5.5）．検査器は `--digest` で表示する．
+グラフ内容ハッシュ: 正規シリアライズしたファイルのバイト列のSHA-256を，**接頭辞なしの小文字16進64桁**で表す．これは `evidence-v0` の `$defs/sha256`（`^[0-9a-f]{64}$`．`links[].graph_sha256` と `inputs[].sha256` が使う）と同じ表記であり，値をそのまま `graph_sha256` に書ける（自己テスト `test_digest_matches_evidence_v0_graph_sha256` で確かめる）．`impact-v0`・`evidence-v0`・生成物の来歴は，グラフをこのハッシュと `schema_version` で参照する（ADR-0007 決定2(a)，決定5.5）．`impact-v0`・生成物の来歴の形式はまだ定まっていないため，同じ表記を使うことを申し送る（§14）．検査器は `--digest` で表示する．
 
 ## 9. 整合性検査
 
@@ -248,7 +270,7 @@ JSON Schemaで表せる規則はスキーマに，表せない規則は検査器
 | コード | 内容 | 検査する場所 | 負例 |
 |---|---|---|---|
 | `E-PARSE` | JSONとして読めない，重複キー，浮動小数点数，BOM | 検査器（読み込み） | `invalid-duplicate-json-key.json`，`invalid-float-attribute.json` |
-| `E-SCHEMA` | 辺以外のスキーマ違反（必須キー，種別と接頭辞，IDの禁止パターン，絶対パス，版） | スキーマ | `invalid-id-line-number.json`，`invalid-id-file-path.json`，`invalid-absolute-path.json`，`invalid-kind-prefix-mismatch.json`，`invalid-unknown-node-kind.json`，`invalid-schema-version.json` |
+| `E-SCHEMA` | 辺以外のスキーマ違反（必須キー，種別と接頭辞，IDの禁止パターン，絶対パス，版） | スキーマ | `invalid-id-line-number.json`，`invalid-id-file-path.json`，`invalid-id-windows-path.json`，`invalid-absolute-path.json`，`invalid-kind-prefix-mismatch.json`，`invalid-unknown-node-kind.json`，`invalid-schema-version.json` |
 | `E-INVALID-EDGE` | 辺のスキーマ違反（未知の辺種別，許容されない始点/終点，許容されない信頼区分，根拠なし，`unknown` に理由なし） | スキーマ | `invalid-edge-endpoint.json`，`invalid-edge-kind.json`，`invalid-implements-inferred.json`，`invalid-edge-without-evidence.json`，`invalid-unknown-edge-without-reason.json` |
 | `E-DUP-NODE` | ノードIDの重複 | 検査器 | `invalid-duplicate-node-id.json` |
 | `E-DUP-EDGE` | (`kind`, `from`, `to`) の重複 | 検査器 | `invalid-duplicate-edge.json` |
@@ -288,18 +310,18 @@ ADR-0007 決定5を graph-v0 に適用する．
 
 | 内容 | 件数 | 正本（根拠のパス） | 備考 |
 |---|---|---|---|
-| Requirement（枝番） | 22 | `docs/requirements/lighting.md` §8 | E06-01の全要求．`refines` で親要求へ |
+| Requirement（枝番） | 22 | `requirements/lighting.yaml`（要求レジストリ．ADR-0012） | E06-01の全要求（レジストリで全て `active`）．`text`・`verification`・`version` はレジストリの値．`refines` で親要求へ（根拠の `method` は `requirement-registry`）．人向けの `docs/requirements/lighting.md` §8 の表とレジストリの一致はレジストリの検査（ADR-0012 決定3の6，S8）が確かめる |
 | Requirement（親） | 7 | `docs/planning/requirements.json` | LGT-001〜006，DDD-01 |
 | Transition | 69 | `docs/requirements/lighting-transitions.csv` | E06-01の全遷移．`implements` は遷移表の requirements 列と一致．`source_state`・`target_state`・`triggered_by` は `Mode`・`Event` のVariantへ |
 | Test | 16 | `testdata/golden/*.jsonl` のヘッダ | `verifies` はヘッダの `requirements` と一致（ADR-0007 決定6: ヘッダだけを読む）．判断オラクル（S01〜S13）は `decide` を，期限監視オラクル（M01〜M03）は期限監視アダプタを検証対象にも持つ（`testdata/golden/README.md` §1） |
 | Invariant | 7 | `lighting.md` §3「不変条件の所有者」 | 所有者からの `implements` |
 | Port・Adapter・ABI | 3・3・1 | `lighting.md` §3，§7 | ABIは `unknown`（`not_yet_defined`．E16-01） |
-| BuildTarget・DomainType・Variant・Field・Function | 1・11・25・7・1 | ADR-0008 §1〜§3，ADR-0005 §2 C1 | **設計時のノード**（下記） |
+| BuildTarget・DomainType・Variant・Field・Function | 1・11・25・7・1 | ADR-0008 §1〜§3，ADR-0005 §2 C1．BuildTargetの `location` は `examples/cabin-lighting/domain/Cargo.toml` | **設計時のノード**（下記） |
 | Config | 1 | `rust-toolchain.toml`（ツールチェーンの版） | `config:lighting-host`．ターゲットは仮に `x86_64-unknown-linux-gnu` とした（§15） |
 
-- 事実: 照明例題のドメインcrate（`kd-lighting-domain`）はまだ存在しない（E07-02で作る）．このため，コード側のノード（BuildTarget・DomainType・Variant・Field・Function）と，それらの辺はADR-0008・ADR-0005の設計から手で記述した．根拠の `method` は `design-document`，`source` はADRの節である．これらのノードは `analysis: unknown`（`not_yet_defined`）とし，`build:kd-lighting-domain/lib` を `analysis_gaps` に載せた．モジュールのパス（crate直下に置くこと）は仮定である．
-- 要求・遷移・テストのノードは正本の表から転記した．転記の誤りを避けるため，表から値を写す部分は使い捨てのスクリプトで行い，コード側のノードと辺は手で書いた．転記の正しさは検査器の `--lighting`（正本を独立に読み直して突き合わせる）で確かめる．
-- フィンガープリントは要求（要求文），遷移（遷移表の列），テスト（ファイルのバイト列），構成（属性）について計算した．コード側のノードは `null`（未計算）である．
+- 事実: 照明例題のドメインcrate `kd-lighting-domain` は，E04-05で骨格だけが作られている（`examples/cabin-lighting/domain/`．`Cargo.toml` の `[package.metadata.katadrive]` は `layer = "domain"`，`src/lib.rs` は `#![no_std]` と `#![forbid(unsafe_code)]` だけで，型・関数はない．2026-12-07のdevelopで確認）．型・関数はE07-02で実装する．このため，BuildTarget以外のコード側のノード（DomainType・Variant・Field・Function）と，それらの辺はADR-0008・ADR-0005の設計から手で記述した．BuildTargetのノードは実在するパッケージを指す（`layer` 属性は `Cargo.toml` と一致）が，中身を解析していないため同じく `unknown` とした．根拠の `method` は `design-document`，`source` はADRの節である．これらのノードは `analysis: unknown`（`not_yet_defined`）とし，`build:kd-lighting-domain/lib` を `analysis_gaps` に載せた．モジュールのパス（crate直下に置くこと）は仮定である．
+- 要求・遷移・テストのノードは正本（要求レジストリ・遷移表・ゴールデン入力列のヘッダ）から転記した．転記の誤りを避けるため，正本から値を写す部分は使い捨てのスクリプトで行い，コード側のノードと辺は手で書いた．転記の正しさは検査器の `--lighting`（正本を独立に読み直して突き合わせる）で確かめる．
+- フィンガープリントは要求（要求文．枝番はレジストリの `statement_sha256` と一致），遷移（遷移表の列），テスト（ファイルのバイト列），構成（属性）について計算した．コード側のノードは `null`（未計算）である．
 - E11-04（抽出器）は，抽出した要求・遷移・テストのノードと辺をこのサンプルと比べる．コード側のノードはE11-04の比較対象外であり，実装後に抽出したノードで置き換わる（IDの規則が同じなら同じIDになる見込み．推測）．
 - 実装上の循環はこのサンプルには含まれない（照明例題の設計に再帰がないため）．循環は `valid-all-kinds.json` で扱う．
 
@@ -332,7 +354,8 @@ Issueのリスク「スキーマが照明例題に過適合する」に対し，
 
 | Issue | 申し送り |
 |---|---|
-| E11-02（抽出方式） | コード要素のフィンガープリントの入力（§5.2）と `method` の値を方式に合わせて決める．`inferred` を使うか（§7.1）．トレイト実装のメソッドのキーの書き方（§3）が方式で得られるか |
+| E11-02（抽出方式．ADR-0011で決定済み） | 本PRで語彙を対応させた（§7.6）: `method` の `syn`・`cargo-metadata`，`unknown_reason` の `method_call_unresolved`・`path_unresolved`・`external_reference`．v0の抽出器は `inferred` を出さない（§7.1）．残り（コード要素のフィンガープリントの入力，トレイト実装のメソッドのキー）はE11-07へ |
+| E11-07（Cargo metadataと構文解析による構造の抽出） | コード要素のフィンガープリントの入力（§5.2．`syn` のトークン列から作る規則）と，トレイト実装のメソッドのキー（`型のキー::{トレイトのパス}::名前`，§3）を `syn` で得られるか．抽出器の版に `syn` の版を含める |
 | E11-03（グラフコア） | §8の正規化・シリアライズとバイト一致，§9の各コードを別のエラーとして返す，逆向き索引，訪問集合を使う探索（§6）．`testdata/graph/schema-cases/` を負例fixtureとして使える |
 | E11-04（抽出器） | 要求・遷移・テストのノードと辺をサンプルと比較する．コード側のノードはサンプルの設計時ノードを置き換える |
 | E11-05（根拠・解析範囲） | `evidence` の表示，`unknown_reason` の付与規則，`analysis_gaps` からの範囲レポート，改名で同一視しないことのテスト（§5.3） |
@@ -341,13 +364,14 @@ Issueのリスク「スキーマが照明例題に過適合する」に対し，
 | E12-02（影響伝播） | 辺の向きの規則（§4）．`unknown` のノード・辺の保守的な扱い（§7.2） |
 | E13-01（生成物の来歴） | Artifact のキー（論理名）と `generated_from`．グラフ内容ハッシュ（§8）での参照 |
 | E16-01（C ABI契約） | ABIノードのキー（公開シンボル名）と，ABI → Function・DomainType の `binds` を契約から作れるか．決まるまでサンプルのABIは `unknown` |
-| E23-01・E23-03 | 要求IDのパターン（§3），`evidence-v0` がグラフ内容ハッシュとコミット・入力ハッシュを記録すること（§7.3） |
+| E23-01（ADR-0012で決定済み）・E23-03 | 要求ノードはレジストリから作り，フィンガープリントは `statement_sha256` と一致させた（§3，§5.2）．`evidence-v0` の `links[].graph_sha256` にはグラフ内容ハッシュ（§8．接頭辞なしの16進）をそのまま書く．コミット・入力ハッシュは `evidence-v0` が記録する（§7.3） |
+| `impact-v0`・生成物の来歴（E12系，E13-01） | グラフ内容ハッシュを参照するときは `evidence-v0` と同じ接頭辞なしの16進にする（§8） |
 
 ## 15. 仮定・未確認事項
 
 | 仮定・未確認 | 確認方法 | 担当 |
 |---|---|---|
-| Rustのパス（crate名＋モジュールのパス）を抽出方式で一意に得られる．トレイト実装のメソッドのキーの書き方（`{トレイトのパス}`）が実用になる | 抽出方式のスパイク | E11-02 |
+| Rustのパス（crate名＋モジュールのパス）を `syn` で一意に得られる．トレイト実装のメソッドのキーの書き方（`{トレイトのパス}`）が実用になる．ADR-0011のスパイクでは，`syn` でモジュール・impl（trait名つき）を取得できた（`graph-extraction-spike.md` §4.2．推測: キーを組み立てられる見込み）が，本書のキーの形で出力したことはない（未確認） | 本番の抽出器のテスト | E11-07 |
 | 遷移メタデータが遷移表の `row_id` を参照する | 宣言方式の設計 | E11-06 |
 | 照明例題のサンプルのコード側ノード（モジュールのパス，型・関数の名前）はADR-0008の設計どおりになる | 実装後の抽出結果との比較 | E07-02，E11-04 |
 | Configの `target`（`x86_64-unknown-linux-gnu`）はサンプル用の仮の値である．CIのランナーのホストトリプルと一致するかは確認していない | `katadrive.toml` の構成の決定 | E14-01 |
@@ -359,7 +383,7 @@ Issueのリスク「スキーマが照明例題に過適合する」に対し，
 ## 16. 検査の実行
 
 ```sh
-python3 -m pip install --no-deps -r scripts/graph/requirements.txt   # jsonschema と依存（版を固定）
+python3 -m pip install --require-hashes --no-deps -r scripts/graph/requirements.txt   # jsonschema・PyYAMLと依存（版とハッシュを固定）
 python3 scripts/graph/check_graph.py --lighting --digest              # サンプルの検査（スキーマ・整合性・網羅性）
 python3 scripts/graph/check_graph.py testdata/graph/schema-cases/valid-all-kinds.json
 python3 -m unittest discover -s scripts/graph -p 'test_*.py' -v       # 正例・負例の自己テスト
@@ -372,6 +396,7 @@ python3 -m unittest discover -s scripts/graph -p 'test_*.py' -v       # 正例�
 | 日付 | 版 | 内容 |
 |---|---|---|
 | 2026-12-07 | 0.1.0 | 初版（E11-01） |
+| 2026-12-07 | 0.1.0 | PR #227 のレビュー対応（マージ前のため版は上げない）．グラフ内容ハッシュを接頭辞なしの16進にした（`evidence-v0` と一致）．ADR-0011の語彙に合わせ `unknown_reason` に3値を追加し，`method` を `syn` 等にした（§7.6）．要求ノードを要求レジストリ（ADR-0012）から作り，フィンガープリントを `statement_sha256` と一致させた．IDのWindows形式の絶対パスを拒否した．照明例題のドメインcrateが骨格として存在することを反映した |
 
 ## 参考
 
