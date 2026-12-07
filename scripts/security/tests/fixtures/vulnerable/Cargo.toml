@@ -1,0 +1,19 @@
+# Negative fixture for the advisory check (Issue E26-02; SEC-01, OPS-01).
+#
+# Pins a crate version with a known RustSec advisory so that
+# `scripts/security/audit.py --lockfile <this dir>/Cargo.lock` must fail:
+#   smallvec 1.6.0 -> RUSTSEC-2021-0003 (patched in >= 1.6.1)
+#   https://rustsec.org/advisories/RUSTSEC-2021-0003.html
+#
+# This is NOT a member of the KataDrive workspace (the empty [workspace] table
+# makes it its own root) and is never built; only its Cargo.lock is audited.
+[package]
+name = "audit-negative-fixture"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+smallvec = "=1.6.0"
+
+[workspace]

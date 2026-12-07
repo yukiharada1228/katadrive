@@ -1,0 +1,27 @@
+# Check that every external GitHub Action is pinned to a full commit SHA with
+# the version in a comment (Issue E26-02; SEC-01, OPS-01; AGENTS.md §6).
+name: security-action-pins
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  action-pins:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      # actions/checkout v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Unit tests (negative and positive cases)
+        run: python3 -m unittest discover -s scripts/security/tests -p 'test_check_action_pins.py' -v
+      - name: Check .github/workflows and .github/actions
+        run: python3 scripts/security/check_action_pins.py

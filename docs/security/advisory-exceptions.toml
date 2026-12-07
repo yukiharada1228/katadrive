@@ -1,0 +1,19 @@
+# Accepted RustSec advisories (Issue E26-02; SEC-01, OPS-01).
+#
+# Read by scripts/security/audit.py, which passes each `id` to cargo-audit as
+# `--ignore <id>`. Add a record only after the evaluation in
+# docs/security/dependency-management.md §5 and through a reviewed PR.
+#
+# Every record needs all fields below. The check fails when a record is
+# invalid, has expired, or is valid for more than 90 days.
+#
+# [[exception]]
+# id = "RUSTSEC-YYYY-NNNN"        # advisory ID
+# crate = "name@version"          # affected crate and locked version
+# reason = "why the advisory does not apply or cannot be fixed yet, and the mitigation"
+# decided_by = "GitHub account of the approver (not the PR author)"
+# recorded = 2026-12-07           # TOML date
+# expires = 2027-03-07            # TOML date, at most 90 days after `recorded`
+# tracking = "#<issue or PR number> or URL"
+#
+# No exceptions are recorded (2026-12-07).

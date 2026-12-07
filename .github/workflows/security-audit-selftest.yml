@@ -1,0 +1,63 @@
+# Self-test of the advisory check (Issue E26-02; SEC-01, OPS-01).
+# A lockfile that pins a crate with a known advisory (smallvec 1.6.0,
+# RUSTSEC-2021-0003) must make scripts/security/audit.py fail, and an
+# exception record for that advisory must make it pass.
+name: security-audit-selftest
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+  schedule:
+    # Weekly together with security-audit.yml (Monday 03:17 UTC).
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit-selftest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CARGO_TERM_COLOR: never
+      FIXTURE: scripts/security/tests/fixtures/vulnerable/Cargo.lock
+    steps:
+      # actions/checkout v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Unit tests (exception records, report parsing)
+        run: python3 -m unittest discover -s scripts/security/tests -p 'test_audit.py' -v
+      - name: Install the pinned Rust toolchain (rust-toolchain.toml)
+        run: scripts/ci/setup-rust.sh
+      - name: Install the pinned cargo-audit
+        run: scripts/security/install-cargo-audit.sh
+      - name: Negative case must fail with exit code 1 and report RUSTSEC-2021-0003
+        run: |
+          set +e
+          python3 scripts/security/audit.py --lockfile "$FIXTURE" --log target/ci-logs/selftest-negative.log
+          code=$?
+          set -e
+          if [ "$code" -ne 1 ]; then
+            echo "expected exit code 1 for the vulnerable fixture, got $code"
+            exit 1
+          fi
+          grep -q 'RUSTSEC-2021-0003' target/ci-logs/selftest-negative.log
+      - name: The same case passes with a valid exception record
+        run: |
+          ex="$RUNNER_TEMP/exceptions.toml"
+          cat >"$ex" <<EOF
+          [[exception]]
+          id = "RUSTSEC-2021-0003"
+          crate = "smallvec@1.6.0"
+          reason = "self-test of the exception record"
+          decided_by = "selftest"
+          recorded = $(date -u +%F)
+          expires = $(date -u -d '+30 days' +%F)
+          tracking = "#87"
+          EOF
+          python3 scripts/security/audit.py --lockfile "$FIXTURE" --exceptions "$ex" --no-fetch \
+            --log target/ci-logs/selftest-exception.log
