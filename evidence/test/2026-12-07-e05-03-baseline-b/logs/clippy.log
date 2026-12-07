@@ -1,0 +1,11 @@
+== check: clippy
+== command: cargo clippy --workspace --all-targets --locked -- -D warnings
+== commit: 1c0bf608eaebedbf1442db8a1d422346d8db765c
+== date: 2026-12-07T13:16:35Z
+== os: Darwin arm64
+== tool versions:
+rustc 1.97.1 (8bab26f4f 2026-07-14)
+cargo 1.97.1 (c980f4866 2026-06-30)
+clippy 0.1.97 (8bab26f4f6 2026-07-14)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.09s
+== exit_code: 0

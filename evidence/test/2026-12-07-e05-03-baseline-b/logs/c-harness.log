@@ -1,0 +1,11 @@
+== check: c-harness
+== command: make -C tools/harness/c CC=gcc test
+== commit: 1c0bf608eaebedbf1442db8a1d422346d8db765c
+== date: 2026-12-07T13:16:38Z
+== os: Darwin arm64
+== tool versions:
+GNU Make 3.81
+Apple clang version 21.0.0 (clang-2100.0.123.102)
+../../../target/c-harness/harness_selftest
+harness_selftest: ok (C 201112)
+== exit_code: 0
