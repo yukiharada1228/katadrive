@@ -1,0 +1,24 @@
+   Compiling kd-lighting-domain v0.0.0 (<repo>/examples/cabin-lighting/domain)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.29s
+     Running tests/numeric_golden.rs (target/debug/deps/numeric_golden-0956cc027327c7cc)
+
+running 1 test
+test numeric_golden_matches_baseline_a ... FAILED
+
+failures:
+
+---- numeric_golden_matches_baseline_a stdout ----
+
+thread 'numeric_golden_matches_baseline_a' (418682788) panicked at examples/cabin-lighting/domain/tests/numeric_golden.rs:55:17:
+assertion `left == right` failed: auto	33	21
+  left: "22"
+ right: "21"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    numeric_golden_matches_baseline_a
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p kd-lighting-domain --test numeric_golden`

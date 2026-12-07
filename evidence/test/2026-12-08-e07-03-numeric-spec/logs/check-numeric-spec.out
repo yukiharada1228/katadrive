@@ -1,0 +1,3 @@
+rows: 10 (checked=9, saturating=0, range-proof=0, comparison=1)
+sites in src/: 11 (checked=11)
+numeric spec: passed

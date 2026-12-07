@@ -1,0 +1,18 @@
+test_empty_table (test_check_numeric_spec.CheckNumericSpecTest.test_empty_table) ... ok
+test_fixture_passes (test_check_numeric_spec.CheckNumericSpecTest.test_fixture_passes) ... ok
+test_missing_boundary_test (test_check_numeric_spec.CheckNumericSpecTest.test_missing_boundary_test) ... ok
+test_policy_mismatch (test_check_numeric_spec.CheckNumericSpecTest.test_policy_mismatch) ... ok
+test_repository_passes (test_check_numeric_spec.CheckNumericSpecTest.test_repository_passes) ... ok
+test_row_without_code_tag (test_check_numeric_spec.CheckNumericSpecTest.test_row_without_code_tag) ... ok
+test_unknown_policy (test_check_numeric_spec.CheckNumericSpecTest.test_unknown_policy) ... ok
+test_unknown_tag (test_check_numeric_spec.CheckNumericSpecTest.test_unknown_tag) ... ok
+test_untagged_checked_call (test_check_numeric_spec.CheckNumericSpecTest.test_untagged_checked_call) ... ok
+test_untagged_expect (test_check_numeric_spec.CheckNumericSpecTest.test_untagged_expect) ... ok
+test_untagged_narrowing (test_check_numeric_spec.CheckNumericSpecTest.test_untagged_narrowing) ... ok
+test_wrapping_is_forbidden_even_when_tagged (test_check_numeric_spec.CheckNumericSpecTest.test_wrapping_is_forbidden_even_when_tagged) ... ok
+test_wrapping_type_is_forbidden (test_check_numeric_spec.CheckNumericSpecTest.test_wrapping_type_is_forbidden) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.028s
+
+OK
