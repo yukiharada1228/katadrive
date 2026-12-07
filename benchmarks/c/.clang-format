@@ -1,0 +1,6 @@
+# Formatting of baseline A (Issue E05-02). Check: make -C benchmarks/c format-check
+BasedOnStyle: LLVM
+IndentWidth: 4
+ColumnLimit: 120
+AllowShortFunctionsOnASingleLine: Empty
+AlignConsecutiveMacros: true

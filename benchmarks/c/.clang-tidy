@@ -1,0 +1,22 @@
+# clang-tidy configuration of baseline A (Issue E05-02).
+# Every enabled check is an error. Each disabled check is listed with its
+# reason in benchmarks/c/README.md section 4.2.
+Checks: >
+  -*,
+  bugprone-*,
+  cert-*,
+  clang-analyzer-*,
+  misc-*,
+  performance-*,
+  portability-*,
+  readability-*,
+  -bugprone-easily-swappable-parameters,
+  -readability-identifier-length,
+  -readability-magic-numbers,
+  -readability-function-cognitive-complexity,
+  -readability-implicit-bool-conversion,
+  -misc-include-cleaner,
+  -cert-err33-c,
+  -clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling
+WarningsAsErrors: '*'
+HeaderFilterRegex: '.*/(include|tests)/kd_[a-z_]+\.h$'
