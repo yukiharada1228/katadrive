@@ -1,0 +1,45 @@
+rm -rf ../../target/baseline-c-gcc
+mkdir -p ../../target/baseline-c-gcc
+gcc-16 -Iinclude -std=c11 -O2 -g -fno-common -Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion -Wshadow -Wswitch-enum -Wswitch-default -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wold-style-definition -Wundef -Wwrite-strings -Wpointer-arith -Wformat=2 -Wnull-dereference -Wvla -Wdouble-promotion -Wfloat-equal -c -o ../../target/baseline-c-gcc/test_lighting.o tests/test_lighting.c
+gcc-16 -Iinclude -std=c11 -O2 -g -fno-common -Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion -Wshadow -Wswitch-enum -Wswitch-default -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wold-style-definition -Wundef -Wwrite-strings -Wpointer-arith -Wformat=2 -Wnull-dereference -Wvla -Wdouble-promotion -Wfloat-equal -c -o ../../target/baseline-c-gcc/kd_lighting.o src/kd_lighting.c
+gcc-16 -Iinclude -std=c11 -O2 -g -fno-common -Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion -Wshadow -Wswitch-enum -Wswitch-default -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wold-style-definition -Wundef -Wwrite-strings -Wpointer-arith -Wformat=2 -Wnull-dereference -Wvla -Wdouble-promotion -Wfloat-equal -c -o ../../target/baseline-c-gcc/kd_deadline.o src/kd_deadline.c
+gcc-16 -std=c11 -O2 -g -fno-common -Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion -Wshadow -Wswitch-enum -Wswitch-default -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wold-style-definition -Wundef -Wwrite-strings -Wpointer-arith -Wformat=2 -Wnull-dereference -Wvla -Wdouble-promotion -Wfloat-equal -o ../../target/baseline-c-gcc/test_lighting ../../target/baseline-c-gcc/test_lighting.o ../../target/baseline-c-gcc/kd_lighting.o ../../target/baseline-c-gcc/kd_deadline.o
+gcc-16 -Iinclude -std=c11 -O2 -g -fno-common -Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion -Wshadow -Wswitch-enum -Wswitch-default -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wold-style-definition -Wundef -Wwrite-strings -Wpointer-arith -Wformat=2 -Wnull-dereference -Wvla -Wdouble-promotion -Wfloat-equal -c -o ../../target/baseline-c-gcc/kdh_adapter.o adapter/kdh_adapter.c
+gcc-16 -std=c11 -O2 -g -fno-common -Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion -Wshadow -Wswitch-enum -Wswitch-default -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wold-style-definition -Wundef -Wwrite-strings -Wpointer-arith -Wformat=2 -Wnull-dereference -Wvla -Wdouble-promotion -Wfloat-equal -o ../../target/baseline-c-gcc/kdh_adapter ../../target/baseline-c-gcc/kdh_adapter.o ../../target/baseline-c-gcc/kd_lighting.o ../../target/baseline-c-gcc/kd_deadline.o
+../../target/baseline-c-gcc/test_lighting
+baseline-a-c tests (property seed 20204881154)
+ok   unit      transition_rows_T001_T069                     484 checks  [LGT-001.1,LGT-001.2,LGT-002.1,LGT-002.3,LGT-002.4,LGT-003.1,LGT-003.2,LGT-003.3,LGT-003.4,LGT-004.1,LGT-004.4,LGT-005.1,LGT-005.2,LGT-005.3,LGT-005.4,LGT-005.5,LGT-005.6]
+ok   unit      mode_tagged_union_and_validity                 12 checks  [LGT-001.1,LGT-001.2]
+ok   unit      invalid_event_tag_is_error                      4 checks  [LGT-004.4]
+ok   unit      no_auto_relight_after_timeout                   8 checks  [LGT-004.3,LGT-004.1]
+ok   unit      pending_not_replaced_until_timeout             32 checks  [LGT-005.2,LGT-005.6]
+ok   unit      fault_off_retry_only_on_request                15 checks  [LGT-003.2,LGT-003.4,LGT-005.4]
+ok   unit      fault_rows_issue_nothing_for_any_pending       64 checks  [LGT-003.4]
+ok   boundary  brightness_0_100_101_255_u32max               288 checks  [LGT-002.1,LGT-002.2]
+ok   boundary  lux_0_100000_100001                            21 checks  [LGT-002.3]
+ok   boundary  auto_conversion_0_16_17_999_1000_100000         7 checks  [LGT-002.4]
+ok   boundary  command_id_0_1_65535_65536                     36 checks  [LGT-005.5]
+ok   boundary  command_id_wrap_65535_to_1                      8 checks  [LGT-005.2]
+ok   boundary  recovery_condition_boundaries                   4 checks  [LGT-003.2]
+ok   boundary  input_deadline_499_500                         19 checks  [LGT-004.2]
+ok   boundary  ack_deadline_199_200                           21 checks  [LGT-005.6,LGT-004.2]
+ok   boundary  deadline_time_reversal_and_capacity            14 checks  [LGT-004.2]
+ok   property  invariants_random_sequences                366330 checks  [LGT-001.1,LGT-001.2,LGT-002.1,LGT-003.1,LGT-003.2,LGT-003.3,LGT-003.4,LGT-004.1,LGT-004.4,LGT-005.1,LGT-005.2,LGT-005.3,LGT-005.4,LGT-005.6]
+ok   property  auto_brightness_all_lux                         1 checks  [LGT-002.4]
+ok   property  deadline_monitor_random_sequences          209113 checks  [LGT-004.2,LGT-005.6]
+summary: 19 tests, 0 failed, 576481 checks
+ok   rejected: tests/compile_fail/decide_mutates_input.c (assignment of member 'known' in read-only object)
+ok   rejected: tests/compile_fail/lux_as_brightness.c (invalid initializer)
+ok   rejected: tests/compile_fail/raw_int_as_brightness.c (incompatible type for argument 1 of 'kd_mode_manual')
+ok   rejected: tests/compile_fail/raw_int_as_command_id.c (incompatible types when assigning to type 'kd_command_id_t' from type 'unsigned int')
+gcc-16 -std=c11 -O0 -fno-common -c -o ../../target/baseline-c-gcc/negative_global_and_heap.o tests/object_check_negative/global_and_heap.c
+python3 scripts/check_objects.py --nm "nm" ../../target/baseline-c-gcc/kd_lighting.o ../../target/baseline-c-gcc/kd_deadline.o ../../target/baseline-c-gcc/kdh_adapter.o
+ok   3 object(s): no malloc family, no writable data symbols (Mach-O)
+python3 scripts/check_objects.py --nm "nm" --expect-fail ../../target/baseline-c-gcc/negative_global_and_heap.o
+../../target/baseline-c-gcc/negative_global_and_heap.o: writable data symbol calls.0 in (__DATA,__bss)
+../../target/baseline-c-gcc/negative_global_and_heap.o: references dynamic memory function free
+../../target/baseline-c-gcc/negative_global_and_heap.o: references dynamic memory function malloc
+../../target/baseline-c-gcc/negative_global_and_heap.o: writable data symbol negative_counter in (__DATA,__common)
+../../target/baseline-c-gcc/negative_global_and_heap.o: writable data symbol ltmp1 in (__DATA,__common)
+../../target/baseline-c-gcc/negative_global_and_heap.o: writable data symbol ltmp2 in (__DATA,__bss)
+ok   negative case detected (6 problem(s))

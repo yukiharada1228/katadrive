@@ -1,0 +1,9 @@
+OK   evidence/test/2026-12-07-e05-02-baseline-c/raw/effort-record.json
+  actor_type=ai unit=AI wall-clock hours (AI壁時計時間．人時ではない) data_status=reference
+    documentation        0.035
+    evidence_collection  0.053
+    implementation       0.102
+    setup                0.013
+    test_authoring       0.172
+    total                0.374
+    tokens input=None output=None source=unavailable; interventions=0 human_minutes=0
