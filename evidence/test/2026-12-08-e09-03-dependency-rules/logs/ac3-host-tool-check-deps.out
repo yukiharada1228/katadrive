@@ -2,10 +2,13 @@
 check_deps: root=<tmp>/ac3-host-tool locked=True today=2026-12-07
 ERROR DR-01 kd-lighting-domain: depends on `kd-graph` (normal); allowed: domain crates and the allow-list
 ERROR HS-1 kd-lighting-domain: depends on `kd-graph` (normal); host tools must not be dependencies of non-host-tool crates (DR-08(a))
+ERROR HS-3 kd-lighting-app: host tool `kd-graph` in the thumbv7em-none-eabihf dependency tree
 ERROR HS-3 kd-lighting-domain: host tool `kd-graph` in the thumbv7em-none-eabihf dependency tree
+ERROR HS-4 kd-lighting-app: `tinyvec feature "alloc"` enabled in the thumbv7em-none-eabihf dependency tree
+ERROR HS-4 kd-lighting-app: `unicode-normalization feature "std"` enabled in the thumbv7em-none-eabihf dependency tree
 ERROR HS-4 kd-lighting-domain: `tinyvec feature "alloc"` enabled in the thumbv7em-none-eabihf dependency tree
 ERROR HS-4 kd-lighting-domain: `unicode-normalization feature "std"` enabled in the thumbv7em-none-eabihf dependency tree
-check_deps: errors=5 config_errors=0 excepted=0 warnings=0 rules=DR-01,HS-1,HS-3,HS-4
+check_deps: errors=8 config_errors=0 excepted=0 warnings=0 rules=DR-01,HS-1,HS-3,HS-4
 check_deps: failed
 
 | check | result | log |
