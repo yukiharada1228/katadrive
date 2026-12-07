@@ -1,0 +1,29 @@
+# CI check: baseline B (ordinary Rust): fmt, clippy, tests, no_std build,
+# no-alloc check and every golden scenario through kd-harness
+# (Issue E05-03; requirement IDs EXP-01, LGT-001..LGT-005).
+# One check per workflow file (AGENTS.md §6). The jobs are defined in ci.yml;
+# the command is `scripts/ci/check.sh baseline-rust` (docs/development/reproduce.md).
+name: ci-baseline-rust
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+  workflow_dispatch:
+    inputs:
+      skip:
+        description: "Skip the check (the summary must then show 未実行 and fail)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  baseline-rust:
+    uses: ./.github/workflows/ci.yml
+    with:
+      check: baseline-rust
+      # inputs.skip is empty outside workflow_dispatch, so the check runs.
+      run: ${{ !inputs.skip }}
