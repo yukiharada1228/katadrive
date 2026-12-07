@@ -1,0 +1,48 @@
+# Determinism of the graph core: kd-graph output generated from two different
+# working directories and in two run orders must be byte-identical
+# (Issue E11-03, requirement ID GRF-01). One purpose per workflow file
+# (AGENTS.md §6). The command is the same as a local run:
+# scripts/graph/determinism.sh (tools/graph/README.md). Unit and fixture tests
+# of kd-graph run in ci-test.yml (cargo test --workspace).
+name: graph-determinism
+
+on:
+  pull_request:
+    paths:
+      - "tools/graph/**"
+      - "testdata/graph/**"
+      - "scripts/graph/determinism.sh"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "rust-toolchain.toml"
+      - ".github/workflows/graph-determinism.yml"
+  push:
+    branches: [develop, main]
+    paths:
+      - "tools/graph/**"
+      - "testdata/graph/**"
+      - "scripts/graph/determinism.sh"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "rust-toolchain.toml"
+      - ".github/workflows/graph-determinism.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  graph-determinism:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CARGO_TERM_COLOR: never
+    steps:
+      # actions/checkout v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install the pinned Rust toolchain (rust-toolchain.toml)
+        run: scripts/ci/setup-rust.sh
+      - name: Generate in two working directories and compare bytes
+        run: scripts/graph/determinism.sh

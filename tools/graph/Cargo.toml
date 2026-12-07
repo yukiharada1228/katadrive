@@ -1,6 +1,6 @@
 [package]
 name = "kd-graph"
-description = "Semantic dependency graph core (host tool). Skeleton only (E04-05)."
+description = "Semantic dependency graph core (host tool): graph-v0 read/write, normalization, deterministic serialization, integrity checks, reverse index and traversal (E11-03)."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -11,3 +11,12 @@ publish.workspace = true
 [package.metadata.katadrive]
 layer = "host-tool"
 target = "host"
+
+[dependencies]
+# Unicode NFC check for E-NFC (docs/architecture/graph.md §8, §9). The only
+# external dependency; review notes are in tools/graph/README.md §7.
+unicode-normalization = "0.1.26"
+
+[[bin]]
+name = "kd-graph"
+path = "src/main.rs"

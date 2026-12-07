@@ -1,0 +1,16 @@
+{
+  "invalid": {
+    "invalid-config-features-duplicate.json": "E-ORDER",
+    "invalid-contains-reversed.json": "E-INVALID-EDGE",
+    "invalid-dangling-gap-scope.json": "E-DANGLING",
+    "invalid-duplicate-extractor.json": "E-EXTRACTOR",
+    "invalid-edge-origin.json": "E-INVALID-EDGE",
+    "invalid-unsorted-edges.json": "E-ORDER"
+  },
+  "normalize": {
+    "unnormalized-all-kinds.json": "../schema-cases/valid-all-kinds.json"
+  },
+  "valid": [
+    "valid-cycles.json"
+  ]
+}
