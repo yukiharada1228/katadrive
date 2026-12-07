@@ -14,7 +14,7 @@
 | Cコンパイラ | CIはUbuntu 24.04の `gcc`．ローカルは環境変数 `CC`（既定は `cc`） | フラグはADR-0006 §4のホスト用（`-std=c11 -O2 -g -Wall -Wextra -Wpedantic -Werror`） |
 
 - 外部のcrateには依存していない（2026-12-07時点．`Cargo.lock` はワークスペースの6パッケージだけを含む）．依存を追加した場合も，`--locked` により `Cargo.lock` と食い違うビルドは失敗する．
-- MCUターゲット（`thumbv7em-none-eabihf`）のビルドとArm GNU Toolchainによるビルドは本書の検査に含まない．E10-01（ターゲットビルド）・E16-03（ABI検査）で追加する．
+- MCUターゲット（`thumbv7em-none-eabihf`）向けのRustのビルドは検査 `no-std`（E10-01で追加．§2の表）で行う．Arm GNU Toolchainによるビルドは本書の検査に含まない．E16-03（ABI検査）で追加する．
 
 ## 2. 1コマンド列での実行
 
@@ -27,7 +27,7 @@ git checkout develop        # 検証したいブランチまたはコミット
 scripts/ci/check.sh all
 ```
 
-- `scripts/ci/check.sh all` は `fmt`，`clippy`，`test`，`c-harness`，`harness`，`baseline-rust` の順にすべて実行し，最後に検査ごとの結果（`passed`／`failed`／`not_run`）の表を出す．終了コードは，要求した検査がすべて `passed` の場合だけ0である．
+- `scripts/ci/check.sh all` は `fmt`，`clippy`，`test`，`c-harness`，`harness`，`baseline-rust`，`no-std`，`no-std-selftest` の順にすべて実行し，最後に検査ごとの結果（`passed`／`failed`／`not_run`）の表を出す．終了コードは，要求した検査がすべて `passed` の場合だけ0である．
 - 個別に実行する場合は `scripts/ci/check.sh fmt clippy` のように検査名を並べる．`scripts/ci/check.sh --list` は実行せずにコマンドを表示する．
 - ログは `target/ci-logs/<検査名>.log` に保存される（gitの追跡対象外）．先頭にコマンド，コミットSHA，日時（UTC），OS，ツールの版を書き，末尾に終了コードを書く．
 - 必要な道具（`cargo`，`rustfmt`，`cargo-clippy`，`make`，`$CC`）が見つからない検査は実行せず `not_run` と報告し，全体の終了コードを1にする．未実行を成功と表示しないためである．
@@ -41,18 +41,20 @@ scripts/ci/check.sh all
 | `c-harness` | `make -C tools/harness/c CC=$CC test` | `.github/workflows/ci-c-harness.yml` |
 | `harness` | `CC=$CC tools/harness/selftest.sh`（E05-01で追加．シナリオ実行器の自己テスト．[`harness.md`](harness.md) §8） | `.github/workflows/ci-harness.yml` |
 | `baseline-rust` | `benchmarks/rust/check.sh`（E05-03で追加．ベースラインBの書式・clippy・テスト・no_stdビルド・alloc不使用の検査・ゴールデン全シナリオ．[`benchmarks/rust/README.md`](../../benchmarks/rust/README.md)） | `.github/workflows/ci-baseline-rust.yml` |
+| `no-std` | `python3 scripts/no-std/check.py --out target/ci-logs/no-std`（E10-01で追加．ターゲット側のcrateの `thumbv7em-none-eabihf` 向けビルド，グローバルアロケータなしのリンク，依存のfeature，featureの組合せ．依存グラフを `target/ci-logs/no-std/` に出力．[`scripts/no-std/README.md`](../../scripts/no-std/README.md)） | `.github/workflows/ci-no-std.yml` |
+| `no-std-selftest` | `python3 scripts/no-std/selftest.py`（E10-01で追加．`no-std` 検査の負例） | `.github/workflows/ci-no-std-selftest.yml` |
 
 コマンドの正は `scripts/ci/check.sh` の `command_of` であり，上の表はその写しである．
 
 ## 3. CIの構成
 
-- **1ファイル1検査．** `ci-fmt.yml`，`ci-clippy.yml`，`ci-test.yml`，`ci-c-harness.yml`，`ci-harness.yml`（E05-01で追加），`ci-baseline-rust.yml`（E05-03で追加）がそれぞれ1つの検査を受け持つ（`AGENTS.md` §6）．どれも `develop`・`main` へのpushとpull request，手動実行（`workflow_dispatch`）で起動する．パスによる起動の絞り込みはしない（検査が起動しなかったことと成功を取り違えないため）．
+- **1ファイル1検査．** `ci-fmt.yml`，`ci-clippy.yml`，`ci-test.yml`，`ci-c-harness.yml`，`ci-harness.yml`（E05-01で追加），`ci-baseline-rust.yml`（E05-03で追加），`ci-no-std.yml`・`ci-no-std-selftest.yml`（E10-01で追加）がそれぞれ1つの検査を受け持つ（`AGENTS.md` §6）．どれも `develop`・`main` へのpushとpull request，手動実行（`workflow_dispatch`）で起動する．パスによる起動の絞り込みはしない（検査が起動しなかったことと成功を取り違えないため）．
 - **共通の手順は `ci.yml`．** `ci.yml` は `workflow_call` だけで起動する再利用可能なワークフローで，各検査ファイルから呼ばれる．2つのジョブを持つ．
   - `run`: `ubuntu-24.04` で，`scripts/ci/setup-rust.sh`（`rust-toolchain.toml` の版を導入）と `scripts/ci/check.sh <検査名>` を実行し，`target/ci-logs/` をartifact `ci-log-<検査名>` として保存する（保存期間90日．失敗時も保存する）．
   - `summary`: `run` の結果によらず必ず実行し，`scripts/ci/summary.sh` が実行サマリ（`GITHUB_STEP_SUMMARY`）に結果を書く．`success` は「成功」，`failure` は「失敗」，`skipped` は「未実行（スキップ）」，`cancelled` は「未実行（取消）」，それ以外は「未実行（結果不明）」と表示する．`success` 以外では `summary` ジョブ自体が失敗して終わる．
 - **スキップの確認方法．** 各検査ファイルの手動実行には入力 `skip` がある．`skip: true` で実行すると `run` がスキップされ，`summary` が「未実行（スキップ）」を表示して失敗する．GitHub Actionsは，`if` でスキップされたジョブを失敗として扱わない．このため，結果を見る場合と必須チェックに指定する場合は `summary` ジョブ（表示名は `<検査名> / summary`）を使う（ブランチ保護の設定はプロジェクトオーナーが行う．本Issueでは変更していない）．
 - **外部アクションの固定．** 外部アクションはコミットSHAで固定し，版をコメントで併記する（`actions/checkout` v4.2.2 = `11bd71901bbe5b1630ceea73d27597364c9af683`，`actions/upload-artifact` v7.0.2 = `cf430e030ddbb5b0abf93d22962f4752f3646cd9`．2026-12-07にGitHub APIのタグ参照で確認）．
-- **ターゲットビルドの規則．** MCUターゲット向けのコマンドは `-p` でターゲット側のcrateを指定し，`--workspace` とMCUターゲットを同じコマンドに書かない（ADR-0005 §5のHS-5）．本書の検査はホストだけであり，`--workspace` はホスト向けのコマンドにだけ使っている．
+- **ターゲットビルドの規則．** MCUターゲット向けのコマンドは `-p` でターゲット側のcrateを指定し，`--workspace` とMCUターゲットを同じコマンドに書かない（ADR-0005 §5のHS-5）．`--workspace` はホスト向けのコマンドにだけ使っている．MCUターゲット向けの検査 `no-std` は `-p` でcrateを指定し，リンク検査用のprobeは独立したワークスペースとしてビルドする（[`scripts/no-std/README.md`](../../scripts/no-std/README.md)）．
 
 ## 4. ワークスペースと固定の対象
 

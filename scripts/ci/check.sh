@@ -18,7 +18,7 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT" || exit 2
 
-ALL_CHECKS=(fmt clippy test c-harness harness baseline-rust)
+ALL_CHECKS=(fmt clippy test c-harness harness baseline-rust no-std no-std-selftest)
 LOG_DIR="target/ci-logs"
 
 # The command of each check. Keep these in one place: CI runs them via this script.
@@ -32,6 +32,11 @@ command_of() {
     harness) echo "CC=${CC:-cc} tools/harness/selftest.sh" ;;
     # Baseline B (ordinary Rust, independent workspace; E05-03).
     baseline-rust) echo "benchmarks/rust/check.sh" ;;
+    # no_std / no-allocator build of the target-side crates for the MCU
+    # target, dependency lists, feature combinations (E10-01, CORE-01).
+    no-std) echo "python3 scripts/no-std/check.py --out target/ci-logs/no-std" ;;
+    # Negative examples of the no-std check must fail (E10-01).
+    no-std-selftest) echo "python3 scripts/no-std/selftest.py" ;;
     *) return 1 ;;
   esac
 }
@@ -45,6 +50,7 @@ tools_of() {
     c-harness) echo "make ${CC:-cc}" ;;
     harness) echo "cargo rustc make ${CC:-cc} python3" ;;
     baseline-rust) echo "cargo rustc rustup" ;;
+    no-std | no-std-selftest) echo "cargo rustc rustup python3 git" ;;
   esac
 }
 
@@ -56,6 +62,7 @@ versions_of() {
     c-harness) make --version | head -n 1; "${CC:-cc}" --version | head -n 1 ;;
     harness) rustc --version; cargo --version; make --version | head -n 1; "${CC:-cc}" --version | head -n 1; python3 --version ;;
     baseline-rust) rustc --version; cargo --version; rustup --version 2>/dev/null | head -n 1 ;;
+    no-std | no-std-selftest) rustc --version; cargo --version; rustup --version 2>/dev/null | head -n 1; python3 --version ;;
   esac
 }
 
