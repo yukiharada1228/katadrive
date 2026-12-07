@@ -1,0 +1,72 @@
+{
+ "absolute_paths_in_raw": 7,
+ "metadata_version": 1,
+ "method": "cargo metadata --format-version 1 --no-deps",
+ "nodes": [
+  {
+   "id": "config:lighting-standin/feature=default",
+   "kind": "Config"
+  },
+  {
+   "id": "config:lighting-standin/feature=welcome",
+   "kind": "Config"
+  },
+  {
+   "id": "crate:lighting-standin",
+   "kind": "Crate"
+  },
+  {
+   "id": "target:lighting-standin/custom-build:build-script-build",
+   "kind": "BuildTarget",
+   "src_path": "build.rs"
+  },
+  {
+   "id": "target:lighting-standin/lib:lighting_standin",
+   "kind": "BuildTarget",
+   "src_path": "src/lib.rs"
+  },
+  {
+   "id": "target:lighting-standin/test:fault_reset",
+   "kind": "BuildTarget",
+   "src_path": "tests/fault_reset.rs"
+  }
+ ],
+ "packages": [
+  {
+   "dependencies": [],
+   "edition": "2024",
+   "features": {
+    "default": [],
+    "welcome": []
+   },
+   "name": "lighting-standin",
+   "targets": [
+    {
+     "kind": [
+      "custom-build"
+     ],
+     "name": "build-script-build",
+     "required_features": [],
+     "src_path": "build.rs"
+    },
+    {
+     "kind": [
+      "lib"
+     ],
+     "name": "lighting_standin",
+     "required_features": [],
+     "src_path": "src/lib.rs"
+    },
+    {
+     "kind": [
+      "test"
+     ],
+     "name": "fault_reset",
+     "required_features": [],
+     "src_path": "tests/fault_reset.rs"
+    }
+   ],
+   "version": "0.0.0"
+  }
+ ]
+}

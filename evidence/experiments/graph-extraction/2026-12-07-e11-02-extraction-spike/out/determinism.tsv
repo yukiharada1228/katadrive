@@ -1,0 +1,16 @@
+artifact	same_dir_runs_equal	all_four_equal	a1	a2	b1	b2
+cargo-metadata.json	True	True	29eea35ffdfbf458	29eea35ffdfbf458	29eea35ffdfbf458	29eea35ffdfbf458
+cargo-metadata.raw.json	True	False	8946ea20b72c566f	8946ea20b72c566f	aaae4169509ed78f	aaae4169509ed78f
+index-default.scip(raw)	True	False	664f70ec0a1cbdde	664f70ec0a1cbdde	cc305fb4a1fb3ccc	cc305fb4a1fb3ccc
+index-welcome.scip(raw)	True	False	7a0e25a221f47546	7a0e25a221f47546	4751c4e98991fa02	4751c4e98991fa02
+manual-negative.json	True	True	d0f5d570e38d0a97	d0f5d570e38d0a97	d0f5d570e38d0a97	d0f5d570e38d0a97
+manual.json	True	True	67f4be994dc794e3	67f4be994dc794e3	67f4be994dc794e3	67f4be994dc794e3
+rustdoc-default.json	True	True	b867f4bf8fe0b688	b867f4bf8fe0b688	b867f4bf8fe0b688	b867f4bf8fe0b688
+rustdoc-default.raw.json	True	False	917f5a8953daf632	917f5a8953daf632	7bcb6e3abe56270c	7bcb6e3abe56270c
+rustdoc-welcome.json	True	True	4ddcf83440007e6e	4ddcf83440007e6e	4ddcf83440007e6e	4ddcf83440007e6e
+rustdoc-welcome.raw.json	True	False	501323c7091469b3	501323c7091469b3	028e894e9f58ae76	028e894e9f58ae76
+scip-default.dump.json	True	True	d9783a222989ac0c	d9783a222989ac0c	d9783a222989ac0c	d9783a222989ac0c
+scip-default.json	True	True	a5108e2a92ed783e	a5108e2a92ed783e	a5108e2a92ed783e	a5108e2a92ed783e
+scip-welcome.dump.json	True	True	c2be2730def42a71	c2be2730def42a71	c2be2730def42a71	c2be2730def42a71
+scip-welcome.json	True	True	d4b5f8707ccec893	d4b5f8707ccec893	d4b5f8707ccec893	d4b5f8707ccec893
+syn.json	True	True	1409b1c6d68ffa39	1409b1c6d68ffa39	1409b1c6d68ffa39	1409b1c6d68ffa39

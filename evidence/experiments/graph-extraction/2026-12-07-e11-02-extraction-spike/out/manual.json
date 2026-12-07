@@ -1,0 +1,154 @@
+{
+ "edges": [
+  {
+   "from": "fn:domain::decide",
+   "kind": "declares_transition",
+   "method": "manual-metadata",
+   "origin": "declared",
+   "to": "tr:fault-reject-manual"
+  },
+  {
+   "from": "fn:domain::decide",
+   "kind": "declares_transition",
+   "method": "manual-metadata",
+   "origin": "declared",
+   "to": "tr:fault-reset"
+  },
+  {
+   "from": "fn:domain::decide",
+   "kind": "declares_transition",
+   "method": "manual-metadata",
+   "origin": "declared",
+   "to": "tr:off-welcome"
+  },
+  {
+   "from": "fn:domain::decide",
+   "kind": "implements",
+   "method": "manual-metadata",
+   "origin": "declared",
+   "to": "req:LGT-003"
+  },
+  {
+   "from": "test:tests/fault_reset::fault_rejects_manual_request",
+   "kind": "verifies",
+   "method": "manual-metadata",
+   "origin": "declared",
+   "to": "req:LGT-003"
+  },
+  {
+   "from": "test:tests/fault_reset::fault_reset_returns_off",
+   "kind": "verifies",
+   "method": "manual-metadata",
+   "origin": "declared",
+   "to": "req:LGT-003"
+  },
+  {
+   "from": "tr:fault-reject-manual",
+   "kind": "from_state",
+   "method": "manual-metadata",
+   "origin": "declared",
+   "to": "variant:domain::Mode::Fault"
+  },
+  {
+   "from": "tr:fault-reject-manual",
+   "kind": "implements",
+   "method": "manual-metadata",
+   "origin": "declared",
+   "to": "req:LGT-003"
+  },
+  {
+   "from": "tr:fault-reject-manual",
+   "kind": "on_event",
+   "method": "manual-metadata",
+   "origin": "declared",
+   "to": "variant:domain::Event::RequestManual"
+  },
+  {
+   "from": "tr:fault-reject-manual",
+   "kind": "to_state",
+   "method": "manual-metadata",
+   "origin": "declared",
+   "to": "variant:domain::Mode::Fault"
+  },
+  {
+   "from": "tr:fault-reset",
+   "kind": "from_state",
+   "method": "manual-metadata",
+   "origin": "declared",
+   "to": "variant:domain::Mode::Fault"
+  },
+  {
+   "from": "tr:fault-reset",
+   "kind": "implements",
+   "method": "manual-metadata",
+   "origin": "declared",
+   "to": "req:LGT-003"
+  },
+  {
+   "from": "tr:fault-reset",
+   "kind": "on_event",
+   "method": "manual-metadata",
+   "origin": "declared",
+   "to": "variant:domain::Event::Reset"
+  },
+  {
+   "from": "tr:fault-reset",
+   "kind": "to_state",
+   "method": "manual-metadata",
+   "origin": "declared",
+   "to": "variant:domain::Mode::Off"
+  },
+  {
+   "from": "tr:off-welcome",
+   "kind": "from_state",
+   "method": "manual-metadata",
+   "origin": "declared",
+   "to": "variant:domain::Mode::Off"
+  },
+  {
+   "from": "tr:off-welcome",
+   "kind": "on_event",
+   "method": "manual-metadata",
+   "origin": "declared",
+   "to": "variant:domain::Event::RequestWelcome"
+  },
+  {
+   "from": "tr:off-welcome",
+   "kind": "to_state",
+   "method": "manual-metadata",
+   "origin": "declared",
+   "to": "variant:domain::Mode::Welcome"
+  }
+ ],
+ "errors": [],
+ "method": "manual metadata + syn cross-check",
+ "nodes": [
+  {
+   "id": "req:LGT-003",
+   "kind": "Requirement"
+  },
+  {
+   "cfg_declared": null,
+   "cfg_on_arm": [],
+   "id": "tr:fault-reject-manual",
+   "kind": "Transition",
+   "syntactic_arm_found": true
+  },
+  {
+   "cfg_declared": null,
+   "cfg_on_arm": [],
+   "id": "tr:fault-reset",
+   "kind": "Transition",
+   "syntactic_arm_found": true
+  },
+  {
+   "cfg_declared": "feature = \"welcome\"",
+   "cfg_on_arm": [
+    "cfg (feature = \"welcome\")"
+   ],
+   "id": "tr:off-welcome",
+   "kind": "Transition",
+   "syntactic_arm_found": true
+  }
+ ]
+}

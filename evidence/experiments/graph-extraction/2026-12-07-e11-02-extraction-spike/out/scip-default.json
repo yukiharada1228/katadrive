@@ -1,0 +1,424 @@
+{
+ "documents": [
+  "build.rs",
+  "src/domain.rs",
+  "src/ffi.rs",
+  "src/lib.rs",
+  "src/shell.rs",
+  "tests/fault_reset.rs"
+ ],
+ "duplicate_symbols": [
+  "rust-analyzer cargo lighting-standin 0.0.0 crate/"
+ ],
+ "method": "rust-analyzer scip",
+ "reference_occurrences": 232,
+ "reference_occurrences_with_enclosing_range": 98,
+ "referenced_symbols_without_document_definition": [
+  "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core clone/Clone:",
+  "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core cmp/Eq:",
+  "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core cmp/PartialEq:",
+  "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core cmp/impls/impl#[u8][`PartialOrd<Self>`]le().",
+  "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core convert/TryFrom#",
+  "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core convert/TryFrom#Error#",
+  "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core fmt/macros/Debug:",
+  "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core macros/assert_eq!",
+  "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core macros/builtin/concat!",
+  "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core macros/builtin/derive:",
+  "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core macros/builtin/env!",
+  "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core macros/builtin/include!",
+  "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core macros/builtin/test:",
+  "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core marker/Copy:",
+  "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core option/Option#",
+  "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core option/Option#Some#",
+  "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core result/Result#",
+  "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core result/Result#Err#",
+  "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core result/Result#Ok#",
+  "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core result/impl#[`Result<T, E>`]expect().",
+  "rust-analyzer cargo core https://github.com/rust-lang/rust/library/core result/impl#[`Result<T, E>`]is_ok().",
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/Brightness#0.",
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/FaultReason#",
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/impl#[Brightness][`TryFrom<u8>`]",
+  "rust-analyzer cargo lighting-standin 0.0.0 generated/REASON_CODES.",
+  "rust-analyzer cargo std https://github.com/rust-lang/rust/library/std crate/",
+  "rust-analyzer cargo std https://github.com/rust-lang/rust/library/std env/",
+  "rust-analyzer cargo std https://github.com/rust-lang/rust/library/std env/var().",
+  "rust-analyzer cargo std https://github.com/rust-lang/rust/library/std fs/",
+  "rust-analyzer cargo std https://github.com/rust-lang/rust/library/std fs/write().",
+  "rust-analyzer cargo std https://github.com/rust-lang/rust/library/std macros/println!",
+  "rust-analyzer cargo std https://github.com/rust-lang/rust/library/std path/",
+  "rust-analyzer cargo std https://github.com/rust-lang/rust/library/std path/Path#",
+  "rust-analyzer cargo std https://github.com/rust-lang/rust/library/std path/impl#[Path]join().",
+  "rust-analyzer cargo std https://github.com/rust-lang/rust/library/std path/impl#[Path]new()."
+ ],
+ "relationships_total": 0,
+ "symbols": {
+  "rust-analyzer cargo lighting-standin 0.0.0 crate/": [
+   {
+    "file": "build.rs",
+    "kind": "Module",
+    "relationships": 0
+   },
+   {
+    "file": "src/lib.rs",
+    "kind": "Module",
+    "relationships": 0
+   },
+   {
+    "file": "tests/fault_reset.rs",
+    "kind": "Module",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/": [
+   {
+    "file": "src/domain.rs",
+    "kind": "Module",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/Brightness#": [
+   {
+    "file": "src/domain.rs",
+    "kind": "Struct",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/Brightness#0.": [
+   {
+    "file": "src/domain.rs",
+    "kind": "Field",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/Command#": [
+   {
+    "file": "src/domain.rs",
+    "kind": "Enum",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/Command#NoChange#": [
+   {
+    "file": "src/domain.rs",
+    "kind": "EnumMember",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/Command#Off#": [
+   {
+    "file": "src/domain.rs",
+    "kind": "EnumMember",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/Command#Set#": [
+   {
+    "file": "src/domain.rs",
+    "kind": "EnumMember",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/Decision#": [
+   {
+    "file": "src/domain.rs",
+    "kind": "Struct",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/Decision#command.": [
+   {
+    "file": "src/domain.rs",
+    "kind": "Field",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/Decision#next.": [
+   {
+    "file": "src/domain.rs",
+    "kind": "Field",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/Event#": [
+   {
+    "file": "src/domain.rs",
+    "kind": "Enum",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/Event#AckFail#": [
+   {
+    "file": "src/domain.rs",
+    "kind": "EnumMember",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/Event#InputTimeout#": [
+   {
+    "file": "src/domain.rs",
+    "kind": "EnumMember",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/Event#RequestManual#": [
+   {
+    "file": "src/domain.rs",
+    "kind": "EnumMember",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/Event#RequestOff#": [
+   {
+    "file": "src/domain.rs",
+    "kind": "EnumMember",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/Event#Reset#": [
+   {
+    "file": "src/domain.rs",
+    "kind": "EnumMember",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/FaultReason#": [
+   {
+    "file": "src/domain.rs",
+    "kind": "Enum",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/FaultReason#ActuatorFailed#": [
+   {
+    "file": "src/domain.rs",
+    "kind": "EnumMember",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/FaultReason#ActuatorNoResponse#": [
+   {
+    "file": "src/domain.rs",
+    "kind": "EnumMember",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/InvalidBrightness#": [
+   {
+    "file": "src/domain.rs",
+    "kind": "Struct",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/Mode#": [
+   {
+    "file": "src/domain.rs",
+    "kind": "Enum",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/Mode#Auto#": [
+   {
+    "file": "src/domain.rs",
+    "kind": "EnumMember",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/Mode#Fault#": [
+   {
+    "file": "src/domain.rs",
+    "kind": "EnumMember",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/Mode#Manual#": [
+   {
+    "file": "src/domain.rs",
+    "kind": "EnumMember",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/Mode#Off#": [
+   {
+    "file": "src/domain.rs",
+    "kind": "EnumMember",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/decide().": [
+   {
+    "file": "src/domain.rs",
+    "kind": "Function",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/fault_reasons!": [
+   {
+    "file": "src/domain.rs",
+    "kind": "Macro",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/impl#[Brightness][`TryFrom<u8>`]": [
+   {
+    "file": "src/domain.rs",
+    "kind": "TypeAlias",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/impl#[Brightness][`TryFrom<u8>`]Error#": [
+   {
+    "file": "src/domain.rs",
+    "kind": "AssociatedType",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/impl#[Brightness][`TryFrom<u8>`]try_from().": [
+   {
+    "file": "src/domain.rs",
+    "kind": "StaticMethod",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/impl#[Brightness]get().": [
+   {
+    "file": "src/domain.rs",
+    "kind": "Method",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/keep().": [
+   {
+    "file": "src/domain.rs",
+    "kind": "Function",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 domain/to_off().": [
+   {
+    "file": "src/domain.rs",
+    "kind": "Function",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 fault_rejects_manual_request().": [
+   {
+    "file": "tests/fault_reset.rs",
+    "kind": "Function",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 fault_reset_returns_off().": [
+   {
+    "file": "tests/fault_reset.rs",
+    "kind": "Function",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 ffi/": [
+   {
+    "file": "src/ffi.rs",
+    "kind": "Module",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 ffi/kd_brightness_is_valid().": [
+   {
+    "file": "src/ffi.rs",
+    "kind": "Function",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 ffi/now_ms().": [
+   {
+    "file": "src/ffi.rs",
+    "kind": "Function",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 generated/": [
+   {
+    "file": "src/lib.rs",
+    "kind": "Module",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 kd_platform_now_ms().": [
+   {
+    "file": "src/ffi.rs",
+    "kind": "Function",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 main().": [
+   {
+    "file": "build.rs",
+    "kind": "Function",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 shell/": [
+   {
+    "file": "src/shell.rs",
+    "kind": "Module",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 shell/NullPort#": [
+   {
+    "file": "src/shell.rs",
+    "kind": "Struct",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 shell/OutputPort#": [
+   {
+    "file": "src/shell.rs",
+    "kind": "Trait",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 shell/OutputPort#apply().": [
+   {
+    "file": "src/shell.rs",
+    "kind": "TraitMethod",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 shell/RecordingPort#": [
+   {
+    "file": "src/shell.rs",
+    "kind": "Struct",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 shell/RecordingPort#last.": [
+   {
+    "file": "src/shell.rs",
+    "kind": "Field",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 shell/impl#[NullPort][OutputPort]apply().": [
+   {
+    "file": "src/shell.rs",
+    "kind": "Method",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 shell/impl#[RecordingPort][OutputPort]apply().": [
+   {
+    "file": "src/shell.rs",
+    "kind": "Method",
+    "relationships": 0
+   }
+  ],
+  "rust-analyzer cargo lighting-standin 0.0.0 shell/step().": [
+   {
+    "file": "src/shell.rs",
+    "kind": "Function",
+    "relationships": 0
+   }
+  ]
+ },
+ "tool": "rust-analyzer 1.97.1 (8bab26f4 2026-07-14)"
+}
