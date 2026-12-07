@@ -1,0 +1,27 @@
+# CI check: C harness build frame (host C compiler) (Issue E04-05; requirement IDs OPS-01, VFY-01).
+# One check per workflow file (AGENTS.md §6). The jobs are defined in ci.yml;
+# the command is `scripts/ci/check.sh c-harness` (docs/development/reproduce.md).
+name: ci-c-harness
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+  workflow_dispatch:
+    inputs:
+      skip:
+        description: "Skip the check (the summary must then show 未実行 and fail)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  c-harness:
+    uses: ./.github/workflows/ci.yml
+    with:
+      check: c-harness
+      # inputs.skip is empty outside workflow_dispatch, so the check runs.
+      run: ${{ !inputs.skip }}
