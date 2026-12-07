@@ -20,7 +20,11 @@
 - 事実（本ADRで確認．§確認の記録 C-1，C-3）: Cargo 1.97.1・1.98.0は `--offline`・`--locked` を組み込みのサブコマンドの前に受け付ける．テストの失敗，コンパイルの失敗，`--locked` でlockfileを作れない場合のいずれでも終了コード101を返し，終了コードだけでは区別できない．
 - 事実（本ADRで確認．C-3）: 外部サブコマンド（`cargo-<名前>`）には，サブコマンド名の前の `--offline`・`--locked` が引数としても環境変数としても渡らない．環境変数 `CARGO_NET_OFFLINE=true` は外部サブコマンドに引き継がれ，組み込みのサブコマンドはそれでオフラインになる．`cargo --offline --locked +<toolchain> …` は `no such command: +<toolchain>`（101）になり，`cargo +<toolchain> --offline --locked …` は受け付けられる．Cargo 1.97.1のツールチェーンでは `cargo clippy`・`cargo fmt` も外部サブコマンド（`cargo-clippy`・`cargo-fmt`）である．
 - 推測: CLIの終了コードと出力形式はCIや他のツールのスクリプトから読まれるため，後から変えると利用者のスクリプトを壊す（Issueの背景）．したがって，終了コードと機械可読出力は少数の値に固定し，変更を版で管理するのがよい．
-- 未確認: 引数解析・TOML・JSONのcrateの選定（E14-02），base/headの取り出し方式（E14-03），各IR族のスキーマの項目（E11-01，E12-03，E23-03），要求文書の形式（E23-01），生成物の来歴ヘッダ（E13-01）は未決である．本ADRはそれらを前提にせず，外形と規則だけを決める．
+- 事実: [ADR-0012](0012-requirements-registry.md)（E23-01．ステータス: 提案）は，要求レジストリの正本を `requirements/<文書ID>.yaml` に置くYAML形式 `requirements-v0` とし，文書の先頭に `schema: katadrive.requirements` と `schema_version` を持たせた（決定1）．StrictDocは正本ではなく，レポート・ReqIFの経路として再利用する（E23-05）．照明例題のレジストリは `requirements/lighting.yaml` にある．
+- 事実: [ADR-0011](0011-graph-extraction.md)（E11-02．ステータス: 提案）は，v0の抽出器を手書きメタデータ，`cargo metadata --format-version 1 --no-deps`，`syn` による構文解析の組み合わせとした（決定1）．いずれもビルドを伴わない．
+- 事実: E23-03の [`docs/architecture/evidence.md`](../architecture/evidence.md) と [`docs/schemas/evidence-v0.schema.json`](../schemas/evidence-v0.schema.json) は，証跡レコードの必須項目に `started_at`・`finished_at`・`environment`・`site` を含め，全オブジェクトを `additionalProperties: false` とした．ツールが書く証跡のファイル名を `<run_id>.evidence.json` とし，置き場所（例: `target/katadrive/evidence/`）とCIのアーティファクトの保存期間をE14-01に委ねた（同書§7）．`network_allowed` やビルドに影響する環境変数の欄はない．
+- 事実: E04-05でルートの `.gitignore` に `/target/` が入った（`git check-ignore -v target/katadrive/evidence/x.evidence.json` が `.gitignore:4:/target/` を返す．C-5）．
+- 未確認: 引数解析・TOML・JSONのcrateの選定（E14-02），base/headの取り出し方式（E14-03），`graph-v0`・`impact-v0` の項目（E11-01，E12-03），生成物の来歴ヘッダ（E13-01）は未決である．本ADRはそれらを前提にせず，外形と規則だけを決める．
 
 ## 決定
 
@@ -41,6 +45,7 @@
 - 版は先頭の `config_version`（`MAJOR.MINOR.PATCH`．初版 `0.1.0`）で持ち，ADR-0007 決定5の規則（版0では `0.y` を互換性のない変更とし，読み手は知らない版を拒否）を適用する．
 - 節は `workspace`（対象クレート），`[[configurations]]`（構成），`requirements`（要求ファイル），`graph`，`output`（出力先），`generate`，`test`，`verify`，`simulate`，`export`，`bench`，`tools`（ツール版）．全項目の型・既定値・必須/任意は契約書§4.2．
 - 未知のキーは入力エラー（終了コード2）．環境変数や `Cargo.toml` の `[package.metadata]` から設定を足さない．設定ファイルの探索はカレントディレクトリから親へ，Gitの作業ツリーのルートで止める．
+- 要求ファイルは `requirements.files` で場所だけを指定し，形式を選ぶキー（初版の案の `requirements.format`）は設けない．ADR-0012の `requirements-v0` は文書自身が `schema`・`schema_version` を持ち，読み手はそれで判別し，知らない形式・版を入力エラーにできる．設定と文書の2か所に形式を書くと食い違いうる．別の形式を足す場合も `schema` の値で判別する．
 
 ### 4. 終了コード
 
@@ -65,10 +70,12 @@
 
 ### 5. 機械可読出力とログの分離
 
-- `--format json` のとき，stdoutには1つのJSON文書だけを書く．既定はenvelope（`schema = "katadrive.cli-envelope"`，`schema_version = "0.1.0"`）で，`status`・`exit_code`・設定のハッシュ・コミット・使ったツールの版・`result`（IR族の文書をそのまま）・書いたファイル・証跡の場所・診断を持つ．JSON Schemaは契約書§6.3．
+- `--format json` のとき，stdoutには1つのJSON文書だけを書く．既定はenvelope（`schema = "katadrive.cli-envelope"`，`schema_version = "0.1.0"`）で，`status`・`exit_code`・設定のハッシュ・コミット・使ったツールの版・`result`（IR族の文書はそのまま）・書いた成果物・証跡の場所・診断を持つ．JSON Schemaは契約書§6.3．
 - `--emit result` では結果の文書（例: `graph-v0`）だけをstdoutに書く．E14-02の受入条件（`katadrive graph` の出力がE11-04の直接実行とバイト一致）をenvelopeの外形と独立に確かめられるようにする．
 - ログ・進捗・人向けの診断・子プロセスの出力はすべてstderr（または `[output].dir/logs/`）へ書く．`--log-format json` のログはADR-0007 決定5(1)に従い先頭のヘッダ行に `schema = "katadrive.cli-log"`・`schema_version` を持つ．版が守るのはヘッダとレコードのキーと型だけで，文言と `fields` の中身は互換性の対象外とする．`--version --format json` の出力も `schema = "katadrive.cli-version"`・`schema_version` を持つ（契約書§6.6）．
-- envelopeは時刻・実行時間・絶対パス・ホスト名を含めず，同じ入力・版・構成で同じバイト列にする．時刻と実行時間は証跡（`evidence-v0`）にだけ記録する．
+- envelopeは時刻・実行時間・絶対パス・ホスト名を `result` を含むどの項目にも入れず，同じ入力・版・構成と同じ検査・子プロセスの結果で，`evidence` の値を除いて同じバイト列にする（契約書O-4）．時刻と実行時間は証跡（`evidence-v0`）にだけ記録する．
+- 証跡（`evidence-v0`）は時刻・環境を必須項目に持つため，`result` に入れない．`test`・`verify`・`bench` の `result` は時刻を含まない要約 `katadrive.cli-run-result`（契約書§6.7）とし，証跡はファイルに書いてenvelopeの `evidence` でパスを指す．`evidence` の値は日付を含む実行IDを名前に持つため，バイト一致の対象から外す．書いた成果物の一覧（`outputs`）にも証跡とログを含めない．
+- 証跡の置き場所と命名は，evidence.md §7の案をそのまま採る: `[output].evidence_dir`（既定 `target/katadrive/evidence`）または `--evidence-out <dir>` の下の `<run_id>.evidence.json`．`run_id` は `<日付>-<コマンド名>-<構成名>` とし，同名があれば `-r2` 等を付けて上書きしない．CIでの保存は，ワークフローが保存期間を明記することだけを本ADRで決め，日数と `site: ci` の書き方はE14-03に委ねる（契約書§6.7 EV-1〜EV-5）．
 - envelopeは失敗時（終了コード1〜5）にも書く．101（panic）だけは保証しない．
 
 ### 6. 禁止事項
@@ -82,7 +89,7 @@
 
 ### 7. 既存Cargoコマンドとの併用
 
-契約書§8のCG-1〜CG-9を採る．要点: 別名の実行ファイルでCargoのコマンド名を上書きしない．Cargoの設定・lockfile・ツールチェーン指定を変えない．起動するCargoには `--offline --locked` と `CARGO_NET_OFFLINE=true` 以外を足さず，`CARGO_TARGET_DIR` を変えないためビルドキャッシュを共有する．KataDriveのファイルは `target/katadrive/` に置く．`CARGO` があればそれを使い，`+toolchain` を付けない（利用者が `argv` に書いたものは残す）．起動したコマンド行を記録・表示し，利用者が同じコマンドを直接実行して比べられるようにする．Cargoはライブラリとして組み込まず `cargo metadata` を使う．
+契約書§8のCG-1〜CG-9を採る．要点: 別名の実行ファイルでCargoのコマンド名を上書きしない．Cargoの設定・lockfile・ツールチェーン指定を変えない．起動するCargoには `--offline --locked` と `CARGO_NET_OFFLINE=true` 以外を足さず，`CARGO_TARGET_DIR` を変えないためビルドキャッシュを共有する．KataDriveのファイルは `target/katadrive/` に置く．`CARGO` があればそれを使い，`+toolchain` を付けない（利用者が `argv` に書いたものは残す）．起動したコマンド行を記録・表示し，利用者が同じコマンドを直接実行して比べられるようにする．Cargoはライブラリとして組み込まず `cargo metadata` を使う．グラフ抽出（ADR-0011）・`workspace.members` の照合・`init` は `--no-deps` を付け，`test` 等の事前確認は依存の解決を確かめるため付けない（契約書CG-7）．
 
 ### 8. 契約の版管理
 
@@ -102,6 +109,10 @@
 | JSON出力をJSON Lines（イベントの列）にする | 却下 | 1回の実行の結果は1つの文書で表せ，スキーマ検証・バイト一致の比較が簡単である．進捗はstderrのログ（`--log-format json`）で得られる |
 | 機械可読出力をファイルにだけ書き，stdoutを人向けにする | 却下 | 書き込みの場所が増え，検査系コマンドの「書き込みなし」と両立しない．パイプで扱えない |
 | 設定ファイルでネットワークの利用を許可できるようにする | 却下 | リポジトリにコミットした設定でCIが黙ってネットワークを使う（仕様書§19.1の「暗黙」に当たる） |
+| `test`・`verify`・`bench` の `result` に `evidence-v0` の文書をそのまま入れる（初版の案） | 却下 | `evidence-v0` は `started_at`・`finished_at`・`environment` を必須とするため，envelopeのバイト一致（契約書O-4）と両立しない（2回目の独立レビューの指摘） |
+| `evidence-v0` から時刻・環境の項目を落とした写像を `result` に入れる | 却下 | 必須項目を欠く文書は `evidence-v0` として妥当でなく，別の形式を名乗る必要がある．それなら必要な項目だけを持つ別形式（`katadrive.cli-run-result`）を定義した方が，検証も意味も明確である |
+| `result` をO-4（バイト一致）の対象外にする | 却下 | `--emit result` のバイト一致による比較（E14-02の受入条件）と，スクリプトが結果を比べる用途を損なう．例外は実行IDを含む `evidence` の1項目に限る |
+| 要求文書の形式を設定の `requirements.format` で指定する（初版の案） | 却下 | ADR-0012の `requirements-v0` は文書自身が `schema`・`schema_version` を持つ．設定にも書くと二重になり食い違いうる |
 | 検査系コマンドも既定で証跡を書く | 却下 | 仕様書§19.1「`--check` は書き込みをしない」．証跡が必要な場合は利用者が `--evidence-out` で明示する |
 | 外部サブコマンドについても `--offline --locked` で足りるとみなす | 却下 | フラグは外部サブコマンドに届かず，黙って捨てられる（C-3）．保証できない範囲を契約書N-2aに明記した |
 | 外部サブコマンドごとの引数（例: ツール独自の `--offline`）をKataDriveが足す | 却下 | ツールごとの引数の知識を `cli` が持つことになり，版の変化に追従する負担が大きい．CG-3（足すものを最小にする）とも合わない．必要なら利用者が `argv` に書く |
@@ -112,23 +123,24 @@
 
 - 良い影響: CIのスクリプトは0〜5の6値とenvelopeの `status` だけを扱えばよい．未対応・未完了を成功と取り違えない．stdoutが1つのJSON文書に限られるため，`jq` 等でそのまま読め，ログの変更がスクリプトを壊さない．Cargoの設定・lockfile・ビルドキャッシュを変えないため，KataDriveの導入・撤去が既存のCargoの作業に影響しない．
 - 悪い影響・リスク: 契約が早期に固定され，実装で不都合が出る（版管理で対処．版0の間は `MINOR` で互換性のない変更を許す）．`--offline --locked` の既定は，lockfileを持たないリポジトリや依存を取得していない環境で `test` を入力エラーにする（利用者は `cargo fetch` を自分で実行するか `--allow-network` を付ける）．検査系コマンドが証跡を書かないため，CIで証跡が必要なら `--evidence-out` を明示する手間がある．終了コード5を足したことで，既存の一般的な0/1の扱いのスクリプトでは5も「失敗」として扱われ，区別は利用者がする必要がある．
-- 後続Issueへの影響: E14-02（契約書§10の範囲の実装と，envelopeのスキーマ検証・ログ分離の統合テスト．envelopeのスキーマを `docs/schemas/` に切り出す場合は契約書§6.3と同じ内容にする），E14-03（`impact`・`generate`・`test`，Gitの状態を変えない取り出し，`target/katadrive` の無視の確認），E14-04（`verify`・`simulate`，Kani未導入で3），E16-05・E17-03・E21-03・E18-06（各コマンド．実装までは4），E23-03（`evidence-v0` に `argv`・終了コード・`timeout`／`error`／`not_run`・ツール版・`network_allowed`・環境変数の欄），E13-01（手書きファイルと区別できる来歴ヘッダ），E04-05（ルートの `.gitignore` に `/target` を含める），E19-05（導入・撤去工数の測定で決定1・CG-2を確かめる）．
-- 見直しの条件: (a) E14-02〜E14-04の実装で，終了コードの区分（特に4と5）が利用者のスクリプトで使われない・区別できないと分かった場合，(b) `--offline --locked` の既定が導入の障害になると評価（E19-05，E21系）で分かった場合，(c) Cargoサブコマンド形の要望が記録された場合（決定1の保留の解消），(d) ADR-0007の責務分担が変わった場合，(e) グラフ抽出の方式（E11-02）が `target/` 等への書き込みを要し，検査系コマンドの「書き込みなし」（契約書W-2）と両立しないと分かった場合．見直しは新しいADRで行い，本ADRを置換にする．
+- 後続Issueへの影響: E14-02（契約書§10の範囲の実装と，envelopeのスキーマ検証・ログ分離の統合テスト．envelopeのスキーマを `docs/schemas/` に切り出す場合は契約書§6.3と同じ内容にする），E14-03（`impact`・`generate`・`test`，Gitの状態を変えない取り出し，`target/katadrive` の無視の確認），E14-04（`verify`・`simulate`，Kani未導入で3），E16-05・E17-03・E21-03・E18-06（各コマンド．実装までは4），E14-03（証跡の写像（契約書§6.7）．`evidence-v0` 0.1に欄のない `network_allowed`・環境変数・`config_version` を足す版上げの提案．それまでは `notes` で代替．CIのアーティファクトの保存期間と `site: ci` の書き方），E13-01（手書きファイルと区別できる来歴ヘッダ），E19-05（導入・撤去工数の測定で決定1・CG-2を確かめる）．
+- 見直しの条件: (a) E14-02〜E14-04の実装で，終了コードの区分（特に4と5）が利用者のスクリプトで使われない・区別できないと分かった場合，(b) `--offline --locked` の既定が導入の障害になると評価（E19-05，E21系）で分かった場合，(c) Cargoサブコマンド形の要望が記録された場合（決定1の保留の解消），(d) ADR-0007の責務分担が変わった場合，(e) グラフ抽出の実装（ADR-0011の方式．E11-04，E11-07）が `target/` 等への書き込みを要し，検査系コマンドの「書き込みなし」（契約書W-2）と両立しないと分かった場合．見直しは新しいADRで行い，本ADRを置換にする．
 
 ## 仮定
 
 | 仮定 | 確認方法 | 担当Issue |
 |---|---|---|
 | 引数解析に使うcrate（候補: clap）で，使い方の誤りを終了コード2，`--help`・`--version` を0にでき，契約書§2の共通オプションを表せる | crate選定と実装 | E14-02 |
-| `target/` はルートの `.gitignore` で無視される（`target/katadrive` に書いても作業ツリーに未追跡の変更が残らない） | ルートの `.gitignore` の作成と，E14-03の作業ツリーの清浄性テスト | E04-05，E14-03 |
+| `target/` はGitで無視される（`target/katadrive` に書いても作業ツリーに未追跡の変更が残らない）．本リポジトリでは成立を確認した（ルートの `.gitignore` の `/target/`，E04-05．C-5）．利用者のリポジトリでは成り立たない場合があり，契約書W-7の警告で知らせる | E14-03の作業ツリーの清浄性テスト | E14-03 |
 | base/headの取り出しを，Gitの状態（HEAD・インデックス・作業ツリー・ref・stash）を変えずに行える（候補: `git archive` の展開，一時的な別作業ツリー） | 方式の比較と実装 | E14-03 |
 | Cargoの子プロセスに `--offline --locked` を足しても，lockfileと取得済みの依存があれば直接実行と同じ結果になる | `cargo test` の直接実行と `katadrive test` の結果の比較 | E14-03 |
 | 同じ `target/` を共有しても，`katadrive test` と `cargo test` の交互の実行で再ビルドが強制されない | 実装後に2回目のビルド時間・Cargoの `Fresh` 表示で確かめる | E14-03 |
 | 生成物の来歴ヘッダで，手書きファイルと生成物を区別できる（W-5） | 来歴ヘッダの設計 | E13-01 |
-| `requirements.format` の値は再利用する要求形式（StrictDoc等）で決まる | 要求レジストリ形式のADR | E23-01（ADR-0012） |
-| グラフ抽出（`check` が呼ぶ）を，`target/`・`[output].dir` に書かずに行える（中間生成物を作らない，またはOSの一時ディレクトリに置いて終了時に消す）．契約書W-2はこの仮定の上に立ち，抽出方式の選択肢を制約する（例: `cargo check` 相当のビルドで `target/` にメタデータを書く方式は，検査系コマンドからは使えない） | 抽出方式の比較とスパイクで書き込み先を確かめる．成り立たない場合は見直しの条件(e) | E11-02 |
+| `result` に入るIR族の文書（`graph-v0`・`impact-v0`）は時刻・実行時間・絶対パスを含まない（契約書O-4の前提．ADR-0007は，実行時刻・結果でグラフ文書のバイト一致が崩れることを理由に，影響結果・証跡をグラフと別の文書にした（却下した選択肢の表）） | 各形式の項目の決定．含む場合は契約書O-4の対象の見直しを契約の版を上げて行う | E11-01，E12-03 |
+| グラフ抽出（`check` が呼ぶ）を，`target/`・`[output].dir` に書かずに行える（中間生成物を作らない，またはOSの一時ディレクトリに置いて終了時に消す）．契約書W-2はこの仮定の上に立つ．状況: ADR-0011（E11-02）が採った方式（手書きメタデータ，`cargo metadata --no-deps`，`syn`）はビルドを伴わず，`cargo metadata --no-deps --offline --locked` が `target/` も `Cargo.lock` も作らないことを確かめた（C-5）．このため成り立つ見込みが高い（推測．ADR-0011は提案のステータスで，抽出器は未実装） | 抽出器の実装で，`check` の前後に作業ツリーと `target/` が変わらないことを確かめる．成り立たない場合は見直しの条件(e) | E11-04，E11-07 |
 | 外部サブコマンド（`cargo-nextest`，Kani）がCargoを呼び戻すとき，KataDriveが設定した `CARGO_NET_OFFLINE` が引き継がれる（契約書N-2a(1)） | 各ツールを固定版で導入し，取得していない依存を持つプロジェクトで通信なしに失敗することを確かめる | E14-03（`cargo-nextest`），E14-04（Kani） |
 | `kd-cli` の実行ファイルは `panic = "unwind"` でビルドされる（101の予約の前提） | ワークスペースのプロファイル設定の確認と，panicを起こす試験 | E14-02 |
+| `evidence-v0` に欄のない値（`network_allowed`，ビルドに影響する環境変数，`config_version`）を `notes` の `key=value` 行で代替しても，証跡の利用（レビュー・E19系の比較）に足りる | 欄を足す版上げの提案と，その採否 | E14-03 |
 
 ## 確認の記録
 
@@ -196,9 +208,28 @@
 
 負例は作業領域のコピーを変更して実行し，リポジトリの文書は変更していない．
 
-レビュー後の再確認（2026-12-07）: 指摘の反映後に，別のスクリプト（SHA-256 `8ccb461c9e2005970d167f1a42bb0680ade2bc14914ccd0bb22cb2745198adcc`．リポジトリに含めない）で次を確かめ，違反0件・終了コード0だった: 表ごとの列数の一致，§6.3・§6.6の3つのJSON SchemaのDraft 2020-12としての妥当性，§6.4の2例と§2の `--version` の例の検証通過，`schema` を欠く版の文書と項目を欠くログのレコードの拒否，§4.2の37キーの型・既定値・必須/任意，`workspace.members`・`requirements.files`・`requirements.format` が条件付き必須であること，§3.1〜§3.5の終了コードの行に4があること，§4.3のTOMLの読込み，規則ID（N-2a・T-1aを含む）の存在．負例として§3.3の終了コードの行から4を消した入力では違反1件・終了コード1だった．
+レビュー後の再確認（2026-12-07）: 指摘の反映後に，別のスクリプト（SHA-256 `8ccb461c9e2005970d167f1a42bb0680ade2bc14914ccd0bb22cb2745198adcc`．リポジトリに含めない）で次を確かめ，違反0件・終了コード0だった: 表ごとの列数の一致，§6.3・§6.6の3つのJSON SchemaのDraft 2020-12としての妥当性，§6.4の2例と§2の `--version` の例の検証通過，`schema` を欠く版の文書と項目を欠くログのレコードの拒否，§4.2の37キー（当時．2回目のレビューで `requirements.format` を削除し36キー．C-6）の型・既定値・必須/任意，`workspace.members`・`requirements.files`・`requirements.format` が条件付き必須であること，§3.1〜§3.5の終了コードの行に4があること，§4.3のTOMLの読込み，規則ID（N-2a・T-1aを含む）の存在．負例として§3.3の終了コードの行から4を消した入力では違反1件・終了コード1だった．
 
 制限: 表があることと形式を確かめたものであり，内容の妥当性（例えば終了コードの区分が利用者に役立つか）は独立レビューとE14-02〜E14-04の実装で確かめる．契約が実装で守られるかは確かめていない（実装は後続Issue）．
+
+### C-5: `cargo metadata` の書き込みと `target/` の無視（2026-12-07．2回目の独立レビューの指摘への対応）
+
+| コマンド（場所） | 終了コード | 書き込み |
+|---|---|---|
+| `cargo --offline --locked metadata --format-version 1 --no-deps`（`cargo new --lib` の一時プロジェクト，lockfileなし．`cargo 1.98.0`） | 0 | `Cargo.lock` も `target/` も作られなかった |
+| `cargo --offline metadata --format-version 1 --no-deps`（同上） | 0 | 作られなかった |
+| `cargo --offline metadata --format-version 1`（同上．`--locked` なし，`--no-deps` なし） | 0 | `Cargo.lock` が作られた（`--locked` を付ける理由．C-1のとおり `--locked` 付きでは101） |
+| `cargo --offline --locked metadata --format-version 1 --no-deps`（本リポジトリ，`cargo 1.97.1`） | 0 | `git status --short` は空のまま，`target/` は作られなかった |
+| `cargo --offline --locked metadata --format-version 1`（本リポジトリ，`cargo 1.97.1`） | 0 | 同上 |
+| `git check-ignore -v target/katadrive/evidence/x.evidence.json`（本リポジトリ） | 0 | `.gitignore:4:/target/` が該当 |
+
+結論: ADR-0011の `cargo metadata --no-deps` は書き込みを伴わず，検査系コマンドの「書き込みなし」（契約書W-2）と両立する．`--no-deps` なしでも `--locked` を付ければ `Cargo.lock` を書かない．`target/katadrive` は本リポジトリではGitに無視される．`syn` による解析はファイルを読むだけと見込むが，抽出器は未実装であり確かめていない（仮定の表）．
+
+### C-6: 証跡と実行結果の要約の机上確認（2026-12-07．2回目の独立レビューの指摘への対応）
+
+スクリプト（SHA-256 `491a545db1db9eb34cf83e70619d5a17e1911ec92c0d24dede086cb52cd40abf`．リポジトリに含めない．`jsonschema` 4.26.0）で次を確かめ，違反0件・終了コード0だった: 契約書の4つのJSON Schema（envelope，版の文書，ログ，`katadrive.cli-run-result`）がDraft 2020-12として妥当．envelopeの3例（§6.4の2例と§6.7の `test` の例）がスキーマを通り，キーの順序が `properties` の順で，`evidence` を除く部分に時刻の値・時刻の項目名がない．`test` の例の `result` が `katadrive.cli-run-result` のスキーマを通る．§3.5・§3.6・§3.10の出力が `evidence-v0` を `result` に置いていない．§4.2の36キーの型・既定値・必須/任意が空でなく，`requirements.format` がない．§4.3の例のTOMLのキーがすべて表にある．§6.7の写像に従って作った `test` の証跡（`notes` に `network_allowed=false` 等を書いたもの）が `docs/schemas/evidence-v0.schema.json` を通り，`python3 scripts/evidence/check_evidence.py` でも `ok`（終了コード0）．`network_allowed` を最上位のキーにした証跡はスキーマが拒否した（欄の追加に版上げが要ることの確認）．
+
+負例: §3.5の出力を `evidence-v0` に戻した入力では違反1件・終了コード1，§4.3の例に `format = "strictdoc"` を戻した入力では違反2件・終了コード1だった．
 
 ## 参考
 
@@ -207,6 +238,7 @@
 - [ADR-0007](0007-engineering-toolchain-architecture.md)，[`toolchain-dataflow.md`](../architecture/toolchain-dataflow.md) §3，§4，§7
 - [ADR-0005](0005-workspace-and-abstraction-gate.md) §2，§6，[ADR-0006](0006-toolchain-and-target.md)，[ADR-0004](0004-architecture-and-dependency-rules.md)
 - [`evidence/README.md`](../../evidence/README.md) §1
+- [ADR-0011](0011-graph-extraction.md) 決定1，[ADR-0012](0012-requirements-registry.md) 決定1，[`docs/architecture/evidence.md`](../architecture/evidence.md) §3，§4，§7，§8，[`docs/schemas/evidence-v0.schema.json`](../schemas/evidence-v0.schema.json)
 - The Cargo Book「External tools」 — https://doc.rust-lang.org/cargo/reference/external-tools.html （確認日: 2026-12-07）
 - clap `Error` — https://docs.rs/clap/latest/clap/error/struct.Error.html （確認日: 2026-12-07）
 - Rust `std::panic!` — https://doc.rust-lang.org/std/macro.panic.html （確認日: 2026-12-07．検索結果の要約による）
