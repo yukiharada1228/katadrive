@@ -1,7 +1,8 @@
 # Reusable CI check (Issue E04-05; requirement IDs OPS-01, VFY-01).
 #
 # Not triggered on its own: each check has its own caller workflow file
-# (ci-fmt.yml, ci-clippy.yml, ci-test.yml, ci-c-harness.yml; AGENTS.md §6).
+# (ci-fmt.yml, ci-clippy.yml, ci-test.yml, ci-c-harness.yml, ci-harness.yml;
+# AGENTS.md §6).
 # Every caller gets the same two jobs:
 #   run     - runs `scripts/ci/check.sh <check>` (the same command as a local
 #             run, see docs/development/reproduce.md) and uploads the log.
@@ -14,7 +15,7 @@ on:
   workflow_call:
     inputs:
       check:
-        description: "Check name passed to scripts/ci/check.sh (fmt, clippy, test, c-harness)"
+        description: "Check name passed to scripts/ci/check.sh (fmt, clippy, test, c-harness, harness)"
         type: string
         required: true
       run:
