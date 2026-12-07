@@ -1,0 +1,166 @@
+== check: baseline-rust
+== command: benchmarks/rust/check.sh
+== commit: 1c0bf608eaebedbf1442db8a1d422346d8db765c
+== date: 2026-12-07T13:16:39Z
+== os: Darwin arm64
+== tool versions:
+rustc 1.97.1 (8bab26f4f 2026-07-14)
+cargo 1.97.1 (c980f4866 2026-06-30)
+rustup 1.29.3 (edbc831ce 2026-11-02)
+
+== baseline-rust: 1 fmt
+
+== baseline-rust: 2 clippy
+    Checking rand_core v0.10.1
+   Compiling libc v0.2.191
+    Checking cfg-if v1.0.5
+   Compiling autocfg v1.5.1
+   Compiling getrandom v0.4.4
+    Checking regex-syntax v0.8.12
+    Checking unarray v0.1.4
+    Checking bitflags v2.13.2
+    Checking core_detect v1.0.0
+    Checking baseline-b v0.1.0 (<repo>/benchmarks/rust)
+    Checking chacha20 v0.10.2
+    Checking rand_xorshift v0.5.0
+   Compiling num-traits v0.2.19
+    Checking rand v0.10.4
+    Checking proptest v1.12.0
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.93s
+
+== baseline-rust: 3 test
+   Compiling rand_core v0.10.1
+   Compiling cfg-if v1.0.5
+   Compiling core_detect v1.0.0
+   Compiling unarray v0.1.4
+   Compiling regex-syntax v0.8.12
+   Compiling bitflags v2.13.2
+   Compiling baseline-b v0.1.0 (<repo>/benchmarks/rust)
+   Compiling libc v0.2.191
+   Compiling num-traits v0.2.19
+   Compiling rand_xorshift v0.5.0
+   Compiling chacha20 v0.10.2
+   Compiling getrandom v0.4.4
+   Compiling rand v0.10.4
+   Compiling proptest v1.12.0
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.35s
+     Running unittests src/lib.rs (benchmarks/rust/target/debug/deps/baseline_b-f53e777da40fa183)
+
+running 2 tests
+test values::tests::brightness_range ... ok
+test values::tests::command_id_wraps_to_one ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/boundary.rs (benchmarks/rust/target/debug/deps/boundary-add810f7b1279c3c)
+
+running 7 tests
+test lgt_002_1_brightness_boundaries ... ok
+test lgt_002_3_lux_boundaries ... ok
+test lgt_002_1_brightness_all_octet_values ... ok
+test lgt_002_4_auto_conversion_boundaries ... ok
+test lgt_003_2_recovery_condition_boundaries ... ok
+test lgt_005_2_command_id_wraps ... ok
+test lgt_005_5_command_id_boundaries ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/deadline.rs (benchmarks/rust/target/debug/deps/deadline-26b9de2a031bbc28)
+
+running 7 tests
+test generated_in_deadline_order ... ok
+test lgt_004_2_error_does_not_restart_input_deadline ... ok
+test lgt_004_2_other_events_do_not_restart_input_deadline ... ok
+test lgt_004_2_input_deadline_boundary_and_once ... ok
+test lgt_005_4_ack_fail_stops_deadline ... ok
+test time_going_backwards_is_rejected ... ok
+test lgt_005_6_ack_deadline_boundary ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/properties.rs (benchmarks/rust/target/debug/deps/properties-2dc53a25bcff7815)
+
+running 5 tests
+test lgt_002_4_auto_brightness_range_and_monotone ... ok
+test single_decision_invariants ... ok
+test lgt_002_1_manual_accepted_iff_in_range ... ok
+test lgt_003_1_fault_rejects_lighting ... ok
+test reachable_sequences_keep_invariants ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
+
+     Running tests/scenarios.rs (benchmarks/rust/target/debug/deps/scenarios-a07cfe10b2925834)
+
+running 3 tests
+test lgt_003_4_fault_off_failure_then_input_timeout_issues_nothing ... ok
+test lgt_005_6_no_response_reaches_fault_despite_changing_input ... ok
+test lgt_004_3_no_relighting_after_input_timeout ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/transitions.rs (benchmarks/rust/target/debug/deps/transitions-73a43a4ce8323034)
+
+running 20 tests
+test lgt_001_1_exactly_one_mode ... ok
+test lgt_002_1_brightness_accepted_only_in_range ... ok
+test every_table_row_has_exactly_one_case_with_the_table_kind_and_reason ... ok
+test lgt_001_2_mode_parameters ... ok
+test lgt_003_1_fault_rejects_lighting_requests ... ok
+test lgt_002_2_no_rounding_or_saturation ... ok
+test lgt_003_3_fault_entered_by_matching_failure_or_timeout ... ok
+test lgt_002_3_lux_accepted_only_in_range ... ok
+test lgt_003_2_fault_left_only_by_valid_reset ... ok
+test lgt_002_4_auto_brightness_conversion ... ok
+test lgt_003_4_fault_issues_commands_only_on_req_off ... ok
+test lgt_005_1_confirmed_output_separate_from_mode ... ok
+test lgt_005_2_one_pending_command ... ok
+test lgt_004_1_input_timeout_targets_off ... ok
+test lgt_004_4_error_is_not_safe_side ... ok
+test lgt_005_3_unmatched_acks_ignored ... ok
+test lgt_005_4_failure_makes_output_unknown ... ok
+test lgt_005_5_command_id_range ... ok
+test lgt_004_3_no_automatic_relighting ... ok
+test lgt_005_6_every_command_is_resolved ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests baseline_b
+
+running 3 tests
+test src/lib.rs - (line 39) - compile fail ... ok
+test src/lib.rs - (line 24) - compile fail ... ok
+test src/lib.rs - (line 31) - compile fail ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+
+== baseline-rust: 4 no-std build (thumbv7em-none-eabihf)
+   Compiling baseline-b v0.1.0 (<repo>/benchmarks/rust)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.21s
+
+== baseline-rust: 5 no-alloc and no dependencies
+baseline-b v0.1.0 (<repo>/benchmarks/rust)
+
+== baseline-rust: 6 golden scenarios (kd-harness)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.00s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.00s
+PASS    M01 (deadline kind, 7/7 steps run, 0 failed) testdata/golden/m01-input-deadline-boundary.jsonl
+PASS    M02 (deadline kind, 8/8 steps run, 0 failed) testdata/golden/m02-error-does-not-refresh.jsonl
+PASS    M03 (deadline kind, 20/20 steps run, 0 failed) testdata/golden/m03-ack-deadline-boundary.jsonl
+PASS    S01 (decision kind, 8/8 steps run, 0 failed) testdata/golden/s01-manual-basic.jsonl
+PASS    S02 (decision kind, 8/8 steps run, 0 failed) testdata/golden/s02-brightness-boundaries.jsonl
+PASS    S03 (decision kind, 14/14 steps run, 0 failed) testdata/golden/s03-auto-conversion-boundaries.jsonl
+PASS    S04 (decision kind, 16/16 steps run, 0 failed) testdata/golden/s04-mode-switching.jsonl
+PASS    S05 (decision kind, 13/13 steps run, 0 failed) testdata/golden/s05-input-timeout.jsonl
+PASS    S06 (decision kind, 16/16 steps run, 0 failed) testdata/golden/s06-fault-reject-and-reset.jsonl
+PASS    S07 (decision kind, 12/12 steps run, 0 failed) testdata/golden/s07-fault-off-retry.jsonl
+PASS    S08 (decision kind, 20/20 steps run, 0 failed) testdata/golden/s08-fault-entry-each-state.jsonl
+PASS    S09 (decision kind, 35/35 steps run, 0 failed) testdata/golden/s09-stale-duplicate-invalid-acks.jsonl
+PASS    S10 (decision kind, 4/4 steps run, 0 failed) testdata/golden/s10-pending-not-replaced-no-response.jsonl
+PASS    S11 (decision kind, 18/18 steps run, 0 failed) testdata/golden/s11-follow-after-ack.jsonl
+PASS    S12 (decision kind, 4/4 steps run, 0 failed) testdata/golden/s12-command-id-wrap.jsonl
+PASS    S13 (decision kind, 12/12 steps run, 0 failed) testdata/golden/s13-wide-out-of-range-values.jsonl
+summary: 16 scenarios, 16 passed, 0 failed, 0 not_run, 0 error; overall passed
+
+baseline-rust: all steps passed
+== exit_code: 0

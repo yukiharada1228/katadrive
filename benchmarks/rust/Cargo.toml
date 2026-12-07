@@ -1,0 +1,40 @@
+# Baseline B: the cabin-lighting example in ordinary Rust (Issue E05-03;
+# requirement IDs EXP-01, LGT-001..LGT-005).
+#
+# - Independent workspace (ADR-0005 §1): the empty [workspace] table keeps this
+#   package out of the KataDrive workspace, whose root lists `benchmarks` in
+#   `workspace.exclude`. The toolchain is still the one pinned by the root
+#   rust-toolchain.toml.
+# - No dependencies. The library is `no_std` and does not use `alloc`.
+#   `proptest` is a dev-dependency only (property tests).
+# - The adapter binary (src/bin) uses std. It is not part of the no_std
+#   library and is not built for the MCU target.
+[package]
+name = "baseline-b"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+license = "Apache-2.0"
+publish = false
+description = "Baseline B (ordinary Rust) of the KataDrive cabin-lighting example"
+
+[workspace]
+
+[lib]
+name = "baseline_b"
+path = "src/lib.rs"
+
+[[bin]]
+name = "baseline-b-adapter"
+path = "src/bin/baseline-b-adapter.rs"
+test = false
+
+[dependencies]
+
+[dev-dependencies]
+# Property tests only. `std` without the default `fork`/`timeout` features.
+proptest = { version = "=1.12.0", default-features = false, features = ["std"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
