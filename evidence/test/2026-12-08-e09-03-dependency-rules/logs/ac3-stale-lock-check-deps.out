@@ -1,0 +1,10 @@
+[deps] python3 scripts/deps/check_deps.py
+check_deps: not_run: `cargo tree -p kd-lighting-app --target all -e normal,build --prefix none --format {p} --manifest-path <tmp>/ac3-host-tool-stale-lock/Cargo.toml --locked` failed (101):
+error: cannot update the lock file <tmp>/ac3-host-tool-stale-lock/Cargo.lock because --locked was passed to prevent this
+help: to generate the lock file without accessing the network, remove the --locked flag and use --offline instead.
+check_deps: root=<tmp>/ac3-host-tool-stale-lock locked=True today=2026-12-07
+
+| check | result | log |
+|---|---|---|
+| deps | failed | target/ci-logs/deps.log |
+exit_code: 1

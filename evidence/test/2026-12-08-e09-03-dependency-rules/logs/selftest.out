@@ -1,0 +1,37 @@
+[deps-selftest] python3 -m unittest discover -s scripts/deps/tests -v
+test_dr08_cannot_be_waived (test_check_deps.ExceptionRecords.test_dr08_cannot_be_waived) ... ok
+test_expired (test_check_deps.ExceptionRecords.test_expired) ... ok
+test_hs_rules_cannot_be_waived (test_check_deps.ExceptionRecords.test_hs_rules_cannot_be_waived) ... ok
+test_missing_match (test_check_deps.ExceptionRecords.test_missing_match) ... ok
+test_too_long (test_check_deps.ExceptionRecords.test_too_long) ... ok
+test_valid (test_check_deps.ExceptionRecords.test_valid) ... ok
+test_n1a_domain_uses_std_time (test_check_deps.NegativeCases.test_n1a_domain_uses_std_time) ... ok
+test_n1b_domain_conditional_no_std_with_std_feature (test_check_deps.NegativeCases.test_n1b_domain_conditional_no_std_with_std_feature) ... ok
+test_n1c_domain_depends_on_crate_with_std_feature (test_check_deps.NegativeCases.test_n1c_domain_depends_on_crate_with_std_feature) ... ok
+test_n2a_domain_depends_on_platform_crate (test_check_deps.NegativeCases.test_n2a_domain_depends_on_platform_crate) ... ok
+test_n2b_application_depends_on_platform_crate (test_check_deps.NegativeCases.test_n2b_application_depends_on_platform_crate) ... ok
+test_n2c_domain_dev_depends_on_platform_crate (test_check_deps.NegativeCases.test_n2c_domain_dev_depends_on_platform_crate) ... ok
+test_n2d_domain_depends_on_hal_crate_name (test_check_deps.NegativeCases.test_n2d_domain_depends_on_hal_crate_name) ... ok
+test_n3a_domain_depends_on_host_tool (test_check_deps.NegativeCases.test_n3a_domain_depends_on_host_tool) ... ok
+test_n3b_application_dev_depends_on_host_tool (test_check_deps.NegativeCases.test_n3b_application_dev_depends_on_host_tool) ... ok
+test_n3c_composition_build_depends_on_host_tool (test_check_deps.NegativeCases.test_n3c_composition_build_depends_on_host_tool) ... ok
+test_n3d_host_tool_depends_on_domain (test_check_deps.NegativeCases.test_n3d_host_tool_depends_on_domain) ... ok
+test_n3e_workspace_build_for_mcu_target (test_check_deps.NegativeCases.test_n3e_workspace_build_for_mcu_target) ... ok
+test_n4_missing_layer_declaration (test_check_deps.NegativeCases.test_n4_missing_layer_declaration) ... ok
+test_n5_exception_waives_only_the_matching_finding (test_check_deps.NegativeCases.test_n5_exception_waives_only_the_matching_finding) ... ok
+test_n6_rte_call_outside_shim (test_check_deps.NegativeCases.test_n6_rte_call_outside_shim) ... ok
+test_p0_unchanged_workspace_passes (test_check_deps.NegativeCases.test_p0_unchanged_workspace_passes) ... ok
+test_comments_are_removed (test_check_deps.TextHelpers.test_comments_are_removed) ... ok
+test_gate_patterns (test_check_deps.TextHelpers.test_gate_patterns) ... ok
+test_string_with_slashes_and_char_literal (test_check_deps.TextHelpers.test_string_with_slashes_and_char_literal) ... ok
+test_unsafe_code_lint_name_is_not_unsafe (test_check_deps.TextHelpers.test_unsafe_code_lint_name_is_not_unsafe) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 11.158s
+
+OK
+
+| check | result | log |
+|---|---|---|
+| deps-selftest | passed | target/ci-logs/deps-selftest.log |
+exit_code: 0

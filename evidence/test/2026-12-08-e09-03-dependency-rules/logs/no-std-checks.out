@@ -1,0 +1,78 @@
+[no-std] python3 scripts/no-std/check.py --out target/ci-logs/no-std
+$ cargo metadata --format-version 1 --no-deps --locked
+$ cargo build -p kd-lighting-domain -p kd-lighting-app --target thumbv7em-none-eabihf --locked
+$ cargo build -p kd-lighting-domain -p kd-lighting-app --target thumbv7em-none-eabihf --locked --release
+$ cargo build --manifest-path <repo>/scripts/no-std/link-probe/Cargo.toml --target thumbv7em-none-eabihf --target-dir <repo>/target/no-std-probe
+$ cargo build --manifest-path <repo>/scripts/no-std/link-probe/Cargo.toml --target thumbv7em-none-eabihf --target-dir <repo>/target/no-std-probe --release
+$ rustfmt --check --edition 2024 <repo>/scripts/no-std/link-probe/src/main.rs
+$ cargo clippy --manifest-path <repo>/scripts/no-std/link-probe/Cargo.toml --target thumbv7em-none-eabihf --target-dir <repo>/target/no-std-probe -- -D warnings
+$ cargo tree --target thumbv7em-none-eabihf -p kd-lighting-domain --locked -e normal,build
+$ cargo tree --target thumbv7em-none-eabihf -p kd-lighting-domain --locked -e normal,build,features --prefix none
+$ cargo tree --target thumbv7em-none-eabihf -p kd-lighting-domain --locked -e normal,build --prefix none --format {p}
+$ cargo tree --target thumbv7em-none-eabihf -p kd-lighting-domain --locked -e normal,build,dev
+$ cargo tree --target thumbv7em-none-eabihf -p kd-lighting-app --locked -e normal,build
+$ cargo tree --target thumbv7em-none-eabihf -p kd-lighting-app --locked -e normal,build,features --prefix none
+$ cargo tree --target thumbv7em-none-eabihf -p kd-lighting-app --locked -e normal,build --prefix none --format {p}
+$ cargo tree --target thumbv7em-none-eabihf -p kd-lighting-app --locked -e normal,build,dev
+$ cargo tree --target thumbv7em-none-eabihf --manifest-path <repo>/scripts/no-std/link-probe/Cargo.toml -e normal,build
+$ cargo tree --target thumbv7em-none-eabihf --manifest-path <repo>/scripts/no-std/link-probe/Cargo.toml -e normal,build,features --prefix none
+$ cargo tree --target thumbv7em-none-eabihf --manifest-path <repo>/scripts/no-std/link-probe/Cargo.toml -e normal,build --prefix none --format {p}
+$ cargo build -p kd-lighting-domain --target thumbv7em-none-eabihf --locked --no-default-features
+$ cargo build -p kd-lighting-app --target thumbv7em-none-eabihf --locked --no-default-features
+$ cargo check -p kd-lighting-host --locked --no-default-features
+$ cargo check -p kd-graph --locked --no-default-features
+$ cargo check -p kd-impact --locked --no-default-features
+$ cargo check -p kd-generate --locked --no-default-features
+$ cargo check -p kd-harness --locked --no-default-features
+
+| step | result |
+|---|---|
+| NS-1 | passed |
+| NS-2 | passed |
+| NS-3 | passed |
+| NS-4 | passed |
+| NS-5 | passed |
+
+outputs: target/ci-logs/no-std
+[no-std-selftest] python3 scripts/no-std/selftest.py
+[positive] exit=0 failed_steps=[] expected_failed=[] expected_passed=['NS-1', 'NS-2', 'NS-3', 'NS-4', 'NS-5'] -> ok
+[domain-alloc] exit=1 failed_steps=['NS-2', 'NS-3'] expected_failed=['NS-2', 'NS-3'] expected_passed=[] -> ok
+    NS-2 FAIL: link kd-no-std-link-probe without #[global_allocator]: the graph links the alloc crate
+    NS-2 FAIL: link kd-no-std-link-probe without #[global_allocator] --release: the graph links the alloc crate
+    NS-2 FAIL: cargo clippy -D warnings of the link probe
+    NS-3 FAIL: kd-lighting-domain: alloc/std in src/
+[app-alloc] exit=1 failed_steps=['NS-2', 'NS-3'] expected_failed=['NS-2', 'NS-3'] expected_passed=[] -> ok
+    NS-2 FAIL: link kd-no-std-link-probe without #[global_allocator]: the graph links the alloc crate
+    NS-2 FAIL: link kd-no-std-link-probe without #[global_allocator] --release: the graph links the alloc crate
+    NS-2 FAIL: cargo clippy -D warnings of the link probe
+    NS-3 FAIL: kd-lighting-app: alloc/std in src/
+[dep-alloc] exit=1 failed_steps=['NS-2'] expected_failed=['NS-2'] expected_passed=['NS-3', 'NS-4'] -> ok
+    NS-2 FAIL: link kd-no-std-link-probe without #[global_allocator]: the graph links the alloc crate
+    NS-2 FAIL: link kd-no-std-link-probe without #[global_allocator] --release: the graph links the alloc crate
+    NS-2 FAIL: cargo clippy -D warnings of the link probe
+[dep-std-feature] exit=1 failed_steps=['NS-1', 'NS-2', 'NS-4', 'NS-5'] expected_failed=['NS-4'] expected_passed=[] -> ok
+    NS-4 FAIL: kd-lighting-domain: std/alloc features in the target tree
+    NS-4 FAIL: kd-lighting-app: std/alloc features in the target tree
+    NS-4 FAIL: kd-no-std-link-probe: std/alloc features in the target tree
+[domain-feature] exit=1 failed_steps=['NS-5'] expected_failed=['NS-5'] expected_passed=[] -> ok
+    NS-5 FAIL: kd-lighting-domain (layer domain) declares features ['negative-extra'] (ADR-0005 §7 allows none)
+[domain-extern-std] exit=1 failed_steps=['NS-1', 'NS-2', 'NS-3', 'NS-5'] expected_failed=['NS-1', 'NS-3'] expected_passed=[] -> ok
+    NS-1 FAIL: cargo build -p kd-lighting-domain -p kd-lighting-app --target thumbv7em-none-eabihf --locked
+    NS-1 FAIL: cargo build -p kd-lighting-domain -p kd-lighting-app --target thumbv7em-none-eabihf --locked --release
+    NS-3 FAIL: kd-lighting-domain: alloc/std in src/
+
+| case | result |
+|---|---|
+| positive | as expected |
+| domain-alloc | as expected |
+| app-alloc | as expected |
+| dep-alloc | as expected |
+| dep-std-feature | as expected |
+| domain-feature | as expected |
+| domain-extern-std | as expected |
+
+| check | result | log |
+|---|---|---|
+| no-std | passed | target/ci-logs/no-std.log |
+| no-std-selftest | passed | target/ci-logs/no-std-selftest.log |
+exit_code: 0

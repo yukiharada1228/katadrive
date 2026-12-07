@@ -1,0 +1,11 @@
+[deps] python3 scripts/deps/check_deps.py
+check_deps: root=<tmp>/ac2-platform locked=True today=2026-12-07
+ERROR DR-01 kd-lighting-domain: depends on `kd-lighting-host` (normal); allowed: domain crates and the allow-list
+ERROR DR-07 kd-lighting-domain: depends on `kd-lighting-host` (normal); composition crates must not be depended on
+check_deps: errors=2 config_errors=0 excepted=0 warnings=0 rules=DR-01,DR-07
+check_deps: failed
+
+| check | result | log |
+|---|---|---|
+| deps | failed | target/ci-logs/deps.log |
+exit_code: 1

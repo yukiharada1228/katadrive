@@ -18,7 +18,7 @@ set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT" || exit 2
 
-ALL_CHECKS=(fmt clippy test c-harness harness baseline-rust no-std no-std-selftest)
+ALL_CHECKS=(fmt clippy test c-harness harness baseline-rust no-std no-std-selftest deps deps-selftest)
 LOG_DIR="target/ci-logs"
 
 # The command of each check. Keep these in one place: CI runs them via this script.
@@ -37,6 +37,10 @@ command_of() {
     no-std) echo "python3 scripts/no-std/check.py --out target/ci-logs/no-std" ;;
     # Negative examples of the no-std check must fail (E10-01).
     no-std-selftest) echo "python3 scripts/no-std/selftest.py" ;;
+    # Forbidden dependency check (ADR-0004 DR-*, ADR-0005 HS-*; E09-03).
+    deps) echo "python3 scripts/deps/check_deps.py" ;;
+    # Negative cases of the dependency check on a copy of the workspace (E09-03).
+    deps-selftest) echo "python3 -m unittest discover -s scripts/deps/tests -v" ;;
     *) return 1 ;;
   esac
 }
@@ -51,6 +55,7 @@ tools_of() {
     harness) echo "cargo rustc make ${CC:-cc} python3" ;;
     baseline-rust) echo "cargo rustc rustup" ;;
     no-std | no-std-selftest) echo "cargo rustc rustup python3 git" ;;
+    deps | deps-selftest) echo "cargo rustc python3" ;;
   esac
 }
 
@@ -63,6 +68,7 @@ versions_of() {
     harness) rustc --version; cargo --version; make --version | head -n 1; "${CC:-cc}" --version | head -n 1; python3 --version ;;
     baseline-rust) rustc --version; cargo --version; rustup --version 2>/dev/null | head -n 1 ;;
     no-std | no-std-selftest) rustc --version; cargo --version; rustup --version 2>/dev/null | head -n 1; python3 --version ;;
+    deps | deps-selftest) rustc --version; cargo --version; python3 --version ;;
   esac
 }
 

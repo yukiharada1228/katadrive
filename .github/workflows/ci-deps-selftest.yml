@@ -1,0 +1,31 @@
+# CI check: self-test of the dependency check. Applies the negative cases of
+# E09-03 (std in the domain, domain -> platform crate, host tool in a target
+# crate's dependencies, ...) to a temporary copy of the workspace and expects
+# scripts/deps/check_deps.py to fail on each and to pass on the unchanged copy
+# (Issue E09-03; requirement IDs ARCH-01, CORE-04, CORE-01).
+# One check per workflow file (AGENTS.md §6). The jobs are defined in ci.yml;
+# the command is `scripts/ci/check.sh deps-selftest` (docs/development/reproduce.md).
+name: ci-deps-selftest
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+  workflow_dispatch:
+    inputs:
+      skip:
+        description: "Skip the check (the summary must then show 未実行 and fail)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  deps-selftest:
+    uses: ./.github/workflows/ci.yml
+    with:
+      check: deps-selftest
+      # inputs.skip is empty outside workflow_dispatch, so the check runs.
+      run: ${{ !inputs.skip }}

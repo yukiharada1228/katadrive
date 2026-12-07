@@ -1,0 +1,23 @@
+# Exceptions to the dependency rules (Issue E09-03; ARCH-01, CORE-04, CORE-01).
+#
+# Read by scripts/deps/check_deps.py. The procedure is in
+# docs/development/dependency-rules.md §7. A record waives only the findings
+# of one rule for one crate whose text contains `match`; a whole rule is never
+# disabled. DR-00, DR-08 and HS-1 to HS-5 cannot be waived (ADR-0005 §5;
+# DR-08 is reported as HS-1/HS-3).
+#
+# Every record needs all fields below. The check fails when a record is
+# invalid, has expired, or is valid for more than 90 days. A record that
+# matches no finding is reported as a warning and should be removed.
+#
+# [[exception]]
+# crate = "kd-lighting-domain"    # package name; "(C sources)" for DR-10
+# rule = "DR-05"                  # one of DR-01..DR-07, DR-09, DR-10, HO-1, HO-5
+# match = "src/kani.rs:"          # substring of the finding text or path (required)
+# reason = "why the rule cannot be met yet, and the mitigation"
+# decided_by = "account of the approver (not the PR author)"
+# recorded = 2026-12-07           # TOML date
+# expires = 2027-03-07            # TOML date, at most 90 days after `recorded`
+# tracking = "#<issue or PR number>"
+#
+# No exceptions are recorded (2026-12-07).
