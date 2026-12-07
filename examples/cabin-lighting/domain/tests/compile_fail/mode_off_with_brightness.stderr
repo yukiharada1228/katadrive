@@ -1,0 +1,7 @@
+error[E0618]: expected function, found `RequestedMode`
+ --> tests/compile_fail/mode_off_with_brightness.rs:6:13
+  |
+6 |     let _ = RequestedMode::Off(Brightness::OFF);
+  |             ^^^^^^^^^^^^^^^^^^-----------------
+  |             |
+  |             call expression requires function

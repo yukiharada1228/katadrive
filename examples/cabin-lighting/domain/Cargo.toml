@@ -1,6 +1,6 @@
 [package]
 name = "kd-lighting-domain"
-description = "Cabin lighting example: domain (decision function, states, events). Skeleton only (E04-05)."
+description = "Cabin lighting example: domain (checked values, requested mode, events, commands, state)."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -11,3 +11,16 @@ publish.workspace = true
 [package.metadata.katadrive]
 layer = "domain"
 target = "any"
+
+# No normal or build dependencies: the DR-01 allow-list is empty (ADR-0004).
+[dependencies]
+
+[dev-dependencies]
+# Compile-fail tests only (E07-02). A host test crate, allowed by ADR-0004
+# DR-09. Pinned with `=`. License: MIT OR Apache-2.0 (`cargo info trybuild`,
+# checked 2026-12-07).
+trybuild = "=1.0.126"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"

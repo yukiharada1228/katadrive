@@ -1,0 +1,835 @@
+--- brightness-pub-field exit=101 compile_fail-only exit=101
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+
+test tests/compile_fail/brightness_literal_out_of_range.rs [should fail to compile] ... error
+Expected test case to fail to compile, but it succeeded.
+
+test tests/compile_fail/command_id_literal_zero.rs [should fail to compile] ... ok
+test tests/compile_fail/command_set_with_zero_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/lux_literal_out_of_range.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_auto_with_unchecked_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_fault_with_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_fault_without_reason.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_manual_with_raw_integer.rs [should fail to compile] ... mismatch
+
+EXPECTED:
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+error[E0308]: mismatched types
+ --> tests/compile_fail/mode_manual_with_raw_integer.rs:6:35
+  |
+6 |     let _ = RequestedMode::Manual(101);
+  |             --------------------- ^^^ expected `Brightness`, found integer
+  |             |
+  |             arguments to this enum variant are incorrect
+  |
+note: tuple variant defined here
+ --> src/mode.rs
+  |
+  |     Manual(Brightness),
+  |     ^^^^^^
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+
+ACTUAL OUTPUT:
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+error[E0308]: mismatched types
+ --> tests/compile_fail/mode_manual_with_raw_integer.rs:6:35
+  |
+6 |     let _ = RequestedMode::Manual(101);
+  |             --------------------- ^^^ expected `Brightness`, found integer
+  |             |
+  |             arguments to this enum variant are incorrect
+  |
+note: tuple variant defined here
+ --> src/mode.rs
+  |
+  |     Manual(Brightness),
+  |     ^^^^^^
+help: try wrapping the expression in `kd_lighting_domain::Brightness`
+  |
+6 |     let _ = RequestedMode::Manual(kd_lighting_domain::Brightness(101));
+  |                                   +++++++++++++++++++++++++++++++   +
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+note: If the actual output is the correct output you can bless it by rerunning
+      your test with the environment variable TRYBUILD=overwrite
+
+test tests/compile_fail/mode_manual_without_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_off_with_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/state_field_write.rs [should fail to compile] ... ok
+test tests/compile_fail/state_struct_literal.rs [should fail to compile] ... ok
+test tests/compile_fail/pass/valid_construction.rs [should pass] ... ok
+
+
+error: test failed, to rerun pass `-p kd-lighting-domain --test compile_fail`
+     Running tests/types.rs (target/debug/deps/types-71f2f3bda4f76ac2)
+     Running tests/values.rs (target/debug/deps/values-3ef893e795d5717d)
+   Doc-tests kd_lighting_domain
+error: 1 target failed:
+    `-p kd-lighting-domain --test compile_fail`
+
+|     b.0 = 101;
+  |     ^^^^^^^^^
+  |
+  = help: maybe it is overwritten before being read?
+  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+
+test tests/compile_fail/brightness_literal_out_of_range.rs [should fail to compile] ... error
+Expected test case to fail to compile, but it succeeded.
+
+test tests/compile_fail/command_id_literal_zero.rs [should fail to compile] ... ok
+test tests/compile_fail/command_set_with_zero_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/lux_literal_out_of_range.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_auto_with_unchecked_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_fault_with_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_fault_without_reason.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_manual_with_raw_integer.rs [should fail to compile] ... mismatch
+
+EXPECTED:
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+error[E0308]: mismatched types
+ --> tests/compile_fail/mode_manual_with_raw_integer.rs:6:35
+  |
+6 |     let _ = RequestedMode::Manual(101);
+  |             --------------------- ^^^ expected `Brightness`, found integer
+  |             |
+  |             arguments to this enum variant are incorrect
+  |
+note: tuple variant defined here
+ --> src/mode.rs
+  |
+  |     Manual(Brightness),
+  |     ^^^^^^
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+
+ACTUAL OUTPUT:
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+error[E0308]: mismatched types
+ --> tests/compile_fail/mode_manual_with_raw_integer.rs:6:35
+  |
+6 |     let _ = RequestedMode::Manual(101);
+  |             --------------------- ^^^ expected `Brightness`, found integer
+  |             |
+  |             arguments to this enum variant are incorrect
+  |
+note: tuple variant defined here
+ --> src/mode.rs
+  |
+  |     Manual(Brightness),
+  |     ^^^^^^
+help: try wrapping the expression in `kd_lighting_domain::Brightness`
+  |
+6 |     let _ = RequestedMode::Manual(kd_lighting_domain::Brightness(101));
+  |                                   +++++++++++++++++++++++++++++++   +
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+note: If the actual output is the correct output you can bless it by rerunning
+      your test with the environment variable TRYBUILD=overwrite
+
+test tests/compile_fail/mode_manual_without_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_off_with_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/state_field_write.rs [should fail to compile] ... ok
+test tests/compile_fail/state_struct_literal.rs [should fail to compile] ... ok
+test tests/compile_fail/pass/valid_construction.rs [should pass] ... ok
+
+
+error: test failed, to rerun pass `-p kd-lighting-domain --test compile_fail`
+error: 1 target failed:
+    `-p kd-lighting-domain --test compile_fail`
+
+--- brightness-accepts-101 exit=101 compile_fail-only exit=0
+
+test set_brightness_all_u8 ... ok
+test lgt_002_brightness_all_u8 ... FAILED
+test lgt_005_command_id_boundaries ... ok
+
+failures:
+
+---- lgt_002_brightness_all_u8 stdout ----
+
+thread 'lgt_002_brightness_all_u8' (418104326) panicked at examples/cabin-lighting/domain/tests/values.rs:18:17:
+101 was accepted
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    lgt_002_brightness_all_u8
+
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Compiling kd-lighting-domain v0.0.0 (<repo>/examples/cabin-lighting/domain)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.23s
+     Running unittests src/lib.rs (target/debug/deps/kd_lighting_domain-e2dadfa41eee10d7)
+     Running tests/compile_fail.rs (target/debug/deps/compile_fail-2183b1e780495002)
+   Compiling kd-lighting-domain v0.0.0 (<repo>/examples/cabin-lighting/domain)
+   Compiling kd-lighting-domain-tests v0.0.0 (<repo>/target/tests/trybuild/kd-lighting-domain)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.16s
+
+
+test tests/compile_fail/auto_brightness_literal_out_of_range.rs [should fail to compile] ... ok
+test tests/compile_fail/brightness_field_write.rs [should fail to compile] ... ok
+test tests/compile_fail/brightness_literal_out_of_range.rs [should fail to compile] ... ok
+test tests/compile_fail/command_id_literal_zero.rs [should fail to compile] ... ok
+test tests/compile_fail/command_set_with_zero_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/lux_literal_out_of_range.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_auto_with_unchecked_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_fault_with_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_fault_without_reason.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_manual_with_raw_integer.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_manual_without_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_off_with_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/state_field_write.rs [should fail to compile] ... ok
+test tests/compile_fail/state_struct_literal.rs [should fail to compile] ... ok
+test tests/compile_fail/pass/valid_construction.rs [should pass] ... ok
+
+
+     Running tests/types.rs (target/debug/deps/types-71f2f3bda4f76ac2)
+     Running tests/values.rs (target/debug/deps/values-3ef893e795d5717d)
+error: test failed, to rerun pass `-p kd-lighting-domain --test values`
+   Doc-tests kd_lighting_domain
+error: 1 target failed:
+    `-p kd-lighting-domain --test values`
+
+
+running 1 test
+test compile_fail ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.87s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s
+     Running tests/compile_fail.rs (target/debug/deps/compile_fail-2183b1e780495002)
+   Compiling kd-lighting-domain-tests v0.0.0 (<repo>/target/tests/trybuild/kd-lighting-domain)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.05s
+
+
+test tests/compile_fail/auto_brightness_literal_out_of_range.rs [should fail to compile] ... ok
+test tests/compile_fail/brightness_field_write.rs [should fail to compile] ... ok
+test tests/compile_fail/brightness_literal_out_of_range.rs [should fail to compile] ... ok
+test tests/compile_fail/command_id_literal_zero.rs [should fail to compile] ... ok
+test tests/compile_fail/command_set_with_zero_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/lux_literal_out_of_range.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_auto_with_unchecked_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_fault_with_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_fault_without_reason.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_manual_with_raw_integer.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_manual_without_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_off_with_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/state_field_write.rs [should fail to compile] ... ok
+test tests/compile_fail/state_struct_literal.rs [should fail to compile] ... ok
+test tests/compile_fail/pass/valid_construction.rs [should pass] ... ok
+
+
+
+--- brightness-u32-truncates exit=101 compile_fail-only exit=0
+and_id_boundaries ... ok
+
+failures:
+
+---- lgt_002_brightness_u32_boundaries stdout ----
+
+thread 'lgt_002_brightness_u32_boundaries' (418106515) panicked at examples/cabin-lighting/domain/tests/values.rs:44:9:
+assertion `left == right` failed: 256
+  left: Ok(Brightness(0))
+ right: Err(OutOfRange)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    lgt_002_brightness_u32_boundaries
+
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Compiling kd-lighting-domain v0.0.0 (<repo>/examples/cabin-lighting/domain)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.24s
+     Running unittests src/lib.rs (target/debug/deps/kd_lighting_domain-e2dadfa41eee10d7)
+     Running tests/compile_fail.rs (target/debug/deps/compile_fail-2183b1e780495002)
+   Compiling kd-lighting-domain v0.0.0 (<repo>/examples/cabin-lighting/domain)
+   Compiling kd-lighting-domain-tests v0.0.0 (<repo>/target/tests/trybuild/kd-lighting-domain)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.11s
+
+
+test tests/compile_fail/auto_brightness_literal_out_of_range.rs [should fail to compile] ... ok
+test tests/compile_fail/brightness_field_write.rs [should fail to compile] ... ok
+test tests/compile_fail/brightness_literal_out_of_range.rs [should fail to compile] ... ok
+test tests/compile_fail/command_id_literal_zero.rs [should fail to compile] ... ok
+test tests/compile_fail/command_set_with_zero_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/lux_literal_out_of_range.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_auto_with_unchecked_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_fault_with_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_fault_without_reason.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_manual_with_raw_integer.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_manual_without_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_off_with_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/state_field_write.rs [should fail to compile] ... ok
+test tests/compile_fail/state_struct_literal.rs [should fail to compile] ... ok
+test tests/compile_fail/pass/valid_construction.rs [should pass] ... ok
+
+
+     Running tests/types.rs (target/debug/deps/types-71f2f3bda4f76ac2)
+     Running tests/values.rs (target/debug/deps/values-3ef893e795d5717d)
+error: test failed, to rerun pass `-p kd-lighting-domain --test values`
+   Doc-tests kd_lighting_domain
+error: 1 target failed:
+    `-p kd-lighting-domain --test values`
+
+
+running 1 test
+test compile_fail ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.87s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s
+     Running tests/compile_fail.rs (target/debug/deps/compile_fail-2183b1e780495002)
+   Compiling kd-lighting-domain-tests v0.0.0 (<repo>/target/tests/trybuild/kd-lighting-domain)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.06s
+
+
+test tests/compile_fail/auto_brightness_literal_out_of_range.rs [should fail to compile] ... ok
+test tests/compile_fail/brightness_field_write.rs [should fail to compile] ... ok
+test tests/compile_fail/brightness_literal_out_of_range.rs [should fail to compile] ... ok
+test tests/compile_fail/command_id_literal_zero.rs [should fail to compile] ... ok
+test tests/compile_fail/command_set_with_zero_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/lux_literal_out_of_range.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_auto_with_unchecked_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_fault_with_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_fault_without_reason.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_manual_with_raw_integer.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_manual_without_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_off_with_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/state_field_write.rs [should fail to compile] ... ok
+test tests/compile_fail/state_struct_literal.rs [should fail to compile] ... ok
+test tests/compile_fail/pass/valid_construction.rs [should pass] ... ok
+
+
+
+--- auto-range-widened exit=101 compile_fail-only exit=0
+l_u8 ... FAILED
+test lgt_005_command_id_boundaries ... ok
+
+failures:
+
+---- lgt_001_auto_brightness_all_u8 stdout ----
+
+thread 'lgt_001_auto_brightness_all_u8' (418107924) panicked at examples/cabin-lighting/domain/tests/values.rs:58:9:
+assertion `left == right` failed: 81
+  left: true
+ right: false
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    lgt_001_auto_brightness_all_u8
+
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Compiling kd-lighting-domain v0.0.0 (<repo>/examples/cabin-lighting/domain)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.22s
+     Running unittests src/lib.rs (target/debug/deps/kd_lighting_domain-e2dadfa41eee10d7)
+     Running tests/compile_fail.rs (target/debug/deps/compile_fail-2183b1e780495002)
+   Compiling kd-lighting-domain v0.0.0 (<repo>/examples/cabin-lighting/domain)
+   Compiling kd-lighting-domain-tests v0.0.0 (<repo>/target/tests/trybuild/kd-lighting-domain)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.10s
+
+
+test tests/compile_fail/auto_brightness_literal_out_of_range.rs [should fail to compile] ... ok
+test tests/compile_fail/brightness_field_write.rs [should fail to compile] ... ok
+test tests/compile_fail/brightness_literal_out_of_range.rs [should fail to compile] ... ok
+test tests/compile_fail/command_id_literal_zero.rs [should fail to compile] ... ok
+test tests/compile_fail/command_set_with_zero_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/lux_literal_out_of_range.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_auto_with_unchecked_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_fault_with_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_fault_without_reason.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_manual_with_raw_integer.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_manual_without_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_off_with_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/state_field_write.rs [should fail to compile] ... ok
+test tests/compile_fail/state_struct_literal.rs [should fail to compile] ... ok
+test tests/compile_fail/pass/valid_construction.rs [should pass] ... ok
+
+
+     Running tests/types.rs (target/debug/deps/types-71f2f3bda4f76ac2)
+     Running tests/values.rs (target/debug/deps/values-3ef893e795d5717d)
+error: test failed, to rerun pass `-p kd-lighting-domain --test values`
+   Doc-tests kd_lighting_domain
+error: 1 target failed:
+    `-p kd-lighting-domain --test values`
+
+
+running 1 test
+test compile_fail ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.96s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s
+     Running tests/compile_fail.rs (target/debug/deps/compile_fail-2183b1e780495002)
+   Compiling kd-lighting-domain-tests v0.0.0 (<repo>/target/tests/trybuild/kd-lighting-domain)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s
+
+
+test tests/compile_fail/auto_brightness_literal_out_of_range.rs [should fail to compile] ... ok
+test tests/compile_fail/brightness_field_write.rs [should fail to compile] ... ok
+test tests/compile_fail/brightness_literal_out_of_range.rs [should fail to compile] ... ok
+test tests/compile_fail/command_id_literal_zero.rs [should fail to compile] ... ok
+test tests/compile_fail/command_set_with_zero_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/lux_literal_out_of_range.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_auto_with_unchecked_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_fault_with_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_fault_without_reason.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_manual_with_raw_integer.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_manual_without_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_off_with_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/state_field_write.rs [should fail to compile] ... ok
+test tests/compile_fail/state_struct_literal.rs [should fail to compile] ... ok
+test tests/compile_fail/pass/valid_construction.rs [should pass] ... ok
+
+
+
+--- command-id-u32-truncates exit=101 compile_fail-only exit=0
+5_command_id_boundaries ... FAILED
+
+failures:
+
+---- lgt_005_command_id_boundaries stdout ----
+
+thread 'lgt_005_command_id_boundaries' (418109139) panicked at examples/cabin-lighting/domain/tests/values.rs:107:9:
+assertion `left == right` failed: 65537
+  left: Ok(CommandId(1))
+ right: Err(OutOfRange)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    lgt_005_command_id_boundaries
+
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Compiling kd-lighting-domain v0.0.0 (<repo>/examples/cabin-lighting/domain)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.20s
+     Running unittests src/lib.rs (target/debug/deps/kd_lighting_domain-e2dadfa41eee10d7)
+     Running tests/compile_fail.rs (target/debug/deps/compile_fail-2183b1e780495002)
+   Compiling kd-lighting-domain v0.0.0 (<repo>/examples/cabin-lighting/domain)
+   Compiling kd-lighting-domain-tests v0.0.0 (<repo>/target/tests/trybuild/kd-lighting-domain)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.10s
+
+
+test tests/compile_fail/auto_brightness_literal_out_of_range.rs [should fail to compile] ... ok
+test tests/compile_fail/brightness_field_write.rs [should fail to compile] ... ok
+test tests/compile_fail/brightness_literal_out_of_range.rs [should fail to compile] ... ok
+test tests/compile_fail/command_id_literal_zero.rs [should fail to compile] ... ok
+test tests/compile_fail/command_set_with_zero_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/lux_literal_out_of_range.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_auto_with_unchecked_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_fault_with_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_fault_without_reason.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_manual_with_raw_integer.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_manual_without_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_off_with_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/state_field_write.rs [should fail to compile] ... ok
+test tests/compile_fail/state_struct_literal.rs [should fail to compile] ... ok
+test tests/compile_fail/pass/valid_construction.rs [should pass] ... ok
+
+
+     Running tests/types.rs (target/debug/deps/types-71f2f3bda4f76ac2)
+     Running tests/values.rs (target/debug/deps/values-3ef893e795d5717d)
+error: test failed, to rerun pass `-p kd-lighting-domain --test values`
+   Doc-tests kd_lighting_domain
+error: 1 target failed:
+    `-p kd-lighting-domain --test values`
+
+
+running 1 test
+test compile_fail ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.88s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running tests/compile_fail.rs (target/debug/deps/compile_fail-2183b1e780495002)
+   Compiling kd-lighting-domain-tests v0.0.0 (<repo>/target/tests/trybuild/kd-lighting-domain)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.06s
+
+
+test tests/compile_fail/auto_brightness_literal_out_of_range.rs [should fail to compile] ... ok
+test tests/compile_fail/brightness_field_write.rs [should fail to compile] ... ok
+test tests/compile_fail/brightness_literal_out_of_range.rs [should fail to compile] ... ok
+test tests/compile_fail/command_id_literal_zero.rs [should fail to compile] ... ok
+test tests/compile_fail/command_set_with_zero_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/lux_literal_out_of_range.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_auto_with_unchecked_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_fault_with_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_fault_without_reason.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_manual_with_raw_integer.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_manual_without_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_off_with_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/state_field_write.rs [should fail to compile] ... ok
+test tests/compile_fail/state_struct_literal.rs [should fail to compile] ... ok
+test tests/compile_fail/pass/valid_construction.rs [should pass] ... ok
+
+
+
+--- auto-takes-brightness exit=101 compile_fail-only exit=101
+   Compiling kd-lighting-domain v0.0.0 (<repo>/examples/cabin-lighting/domain)
+warning: unused import: `AutoBrightness`
+ --> examples/cabin-lighting/domain/src/mode.rs:3:20
+  |
+3 | use crate::value::{AutoBrightness, Brightness};
+  |                    ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `kd-lighting-domain` (lib) generated 1 warning (1 duplicate)
+warning: `kd-lighting-domain` (lib test) generated 1 warning (run `cargo fix --lib -p kd-lighting-domain --tests` to apply 1 suggestion)
+error[E0308]: mismatched types
+  --> examples/cabin-lighting/domain/tests/types.rs:41:40
+   |
+41 |         assert_eq!(RequestedMode::Auto(a).target_output(), b(raw));
+   |                    ------------------- ^ expected `Brightness`, found `AutoBrightness`
+   |                    |
+   |                    arguments to this enum variant are incorrect
+   |
+note: tuple variant defined here
+  --> examples/cabin-lighting/domain/src/mode.rs:28:5
+   |
+28 |     Auto(Brightness),
+   |     ^^^^
+help: call `Into::into` on this expression to convert `AutoBrightness` into `Brightness`
+   |
+41 |         assert_eq!(RequestedMode::Auto(a.into()).target_output(), b(raw));
+   |                                         +++++++
+
+error[E0308]: mismatched types
+  --> examples/cabin-lighting/domain/tests/types.rs:52:29
+   |
+52 |         RequestedMode::Auto(a),
+   |         ------------------- ^ expected `Brightness`, found `AutoBrightness`
+   |         |
+   |         arguments to this enum variant are incorrect
+   |
+note: tuple variant defined here
+  --> examples/cabin-lighting/domain/src/mode.rs:28:5
+   |
+28 |     Auto(Brightness),
+   |     ^^^^
+help: call `Into::into` on this expression to convert `AutoBrightness` into `Brightness`
+   |
+52 |         RequestedMode::Auto(a.into()),
+   |                              +++++++
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `kd-lighting-domain` (test "types") due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+
+main v0.0.0 (<repo>/examples/cabin-lighting/domain)
+warning: unused import: `AutoBrightness`
+ --> <repo>/examples/cabin-lighting/domain/src/mode.rs:3:20
+  |
+3 | use crate::value::{AutoBrightness, Brightness};
+  |                    ^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `kd-lighting-domain` (lib) generated 1 warning (run `cargo fix --lib -p kd-lighting-domain` to apply 1 suggestion)
+   Compiling kd-lighting-domain-tests v0.0.0 (<repo>/target/tests/trybuild/kd-lighting-domain)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.10s
+
+
+test tests/compile_fail/auto_brightness_literal_out_of_range.rs [should fail to compile] ... ok
+test tests/compile_fail/brightness_field_write.rs [should fail to compile] ... ok
+test tests/compile_fail/brightness_literal_out_of_range.rs [should fail to compile] ... ok
+test tests/compile_fail/command_id_literal_zero.rs [should fail to compile] ... ok
+test tests/compile_fail/command_set_with_zero_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/lux_literal_out_of_range.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_auto_with_unchecked_brightness.rs [should fail to compile] ... error
+Expected test case to fail to compile, but it succeeded.
+
+test tests/compile_fail/mode_fault_with_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_fault_without_reason.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_manual_with_raw_integer.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_manual_without_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_off_with_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/state_field_write.rs [should fail to compile] ... ok
+test tests/compile_fail/state_struct_literal.rs [should fail to compile] ... ok
+test tests/compile_fail/pass/valid_construction.rs [should pass] ... error
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+error[E0308]: mismatched types
+  --> tests/compile_fail/pass/valid_construction.rs:17:29
+   |
+17 |         RequestedMode::Auto(a),
+   |         ------------------- ^ expected `Brightness`, found `AutoBrightness`
+   |         |
+   |         arguments to this enum variant are incorrect
+   |
+note: tuple variant defined here
+  --> src/mode.rs
+   |
+   |     Auto(Brightness),
+   |     ^^^^
+help: call `Into::into` on this expression to convert `AutoBrightness` into `Brightness`
+   |
+17 |         RequestedMode::Auto(a.into()),
+   |                              +++++++
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+
+
+
+error: test failed, to rerun pass `-p kd-lighting-domain --test compile_fail`
+error: 1 target failed:
+    `-p kd-lighting-domain --test compile_fail`
+
+--- set-takes-brightness exit=101 compile_fail-only exit=101
+   Compiling kd-lighting-domain v0.0.0 (<repo>/examples/cabin-lighting/domain)
+warning: unused import: `OnBrightness`
+ --> examples/cabin-lighting/domain/src/command.rs:3:43
+  |
+3 | use crate::value::{Brightness, CommandId, OnBrightness};
+  |                                           ^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `kd-lighting-domain` (lib) generated 1 warning (1 duplicate)
+warning: `kd-lighting-domain` (lib test) generated 1 warning (run `cargo fix --lib -p kd-lighting-domain --tests` to apply 1 suggestion)
+error[E0308]: mismatched types
+  --> examples/cabin-lighting/domain/tests/types.rs:77:46
+   |
+77 |     let set = Command::Set { id, brightness: on };
+   |                                              ^^ expected `Brightness`, found `OnBrightness`
+   |
+help: call `Into::into` on this expression to convert `OnBrightness` into `Brightness`
+   |
+77 |     let set = Command::Set { id, brightness: on.into() };
+   |                                                +++++++
+
+error[E0599]: no method named `brightness` found for struct `Brightness` in the current scope
+  --> examples/cabin-lighting/domain/tests/types.rs:81:29
+   |
+81 |         assert!(!brightness.brightness().is_off());
+   |                             ^^^^^^^^^^ method not found in `Brightness`
+
+Some errors have detailed explanations: E0308, E0599.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `kd-lighting-domain` (test "types") due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+
+compile_fail.rs (target/debug/deps/compile_fail-2183b1e780495002)
+   Compiling kd-lighting-domain v0.0.0 (<repo>/examples/cabin-lighting/domain)
+warning: unused import: `OnBrightness`
+ --> <repo>/examples/cabin-lighting/domain/src/command.rs:3:43
+  |
+3 | use crate::value::{Brightness, CommandId, OnBrightness};
+  |                                           ^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `kd-lighting-domain` (lib) generated 1 warning (run `cargo fix --lib -p kd-lighting-domain` to apply 1 suggestion)
+   Compiling kd-lighting-domain-tests v0.0.0 (<repo>/target/tests/trybuild/kd-lighting-domain)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.12s
+
+
+test tests/compile_fail/auto_brightness_literal_out_of_range.rs [should fail to compile] ... ok
+test tests/compile_fail/brightness_field_write.rs [should fail to compile] ... ok
+test tests/compile_fail/brightness_literal_out_of_range.rs [should fail to compile] ... ok
+test tests/compile_fail/command_id_literal_zero.rs [should fail to compile] ... ok
+test tests/compile_fail/command_set_with_zero_brightness.rs [should fail to compile] ... error
+Expected test case to fail to compile, but it succeeded.
+
+test tests/compile_fail/lux_literal_out_of_range.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_auto_with_unchecked_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_fault_with_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_fault_without_reason.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_manual_with_raw_integer.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_manual_without_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/mode_off_with_brightness.rs [should fail to compile] ... ok
+test tests/compile_fail/state_field_write.rs [should fail to compile] ... ok
+test tests/compile_fail/state_struct_literal.rs [should fail to compile] ... ok
+test tests/compile_fail/pass/valid_construction.rs [should pass] ... error
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+error[E0308]: mismatched types
+  --> tests/compile_fail/pass/valid_construction.rs:23:40
+   |
+23 |         Command::Set { id, brightness: on },
+   |                                        ^^ expected `Brightness`, found `OnBrightness`
+   |
+help: call `Into::into` on this expression to convert `OnBrightness` into `Brightness`
+   |
+23 |         Command::Set { id, brightness: on.into() },
+   |                                          +++++++
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+
+
+
+error: test failed, to rerun pass `-p kd-lighting-domain --test compile_fail`
+error: 1 target failed:
+    `-p kd-lighting-domain --test compile_fail`
+
+--- state-pub-mode exit=101 compile_fail-only exit=101
+` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `s` is never read
+ --> tests/compile_fail/state_field_write.rs:7:5
+  |
+7 |     s.mode = RequestedMode::Off;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: maybe it is overwritten before being read?
+  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+
+test tests/compile_fail/state_struct_literal.rs [should fail to compile] ... mismatch
+
+EXPECTED:
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+error[E0451]: fields `mode`, `confirmed_output`, `pending`, `last_lux` and `next_command_id` of struct `LightingState` are private
+  --> tests/compile_fail/state_struct_literal.rs:7:9
+   |
+ 6 |     let _ = LightingState {
+   |             ------------- in this type
+ 7 |         mode: RequestedMode::Off,
+   |         ^^^^ private field
+ 8 |         confirmed_output: None,
+   |         ^^^^^^^^^^^^^^^^ private field
+ 9 |         pending: None,
+   |         ^^^^^^^ private field
+10 |         last_lux: None,
+   |         ^^^^^^^^ private field
+11 |         next_command_id: CommandId::FIRST,
+   |         ^^^^^^^^^^^^^^^ private field
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+
+ACTUAL OUTPUT:
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+error[E0451]: fields `confirmed_output`, `pending`, `last_lux` and `next_command_id` of struct `LightingState` are private
+  --> tests/compile_fail/state_struct_literal.rs:8:9
+   |
+ 6 |     let _ = LightingState {
+   |             ------------- in this type
+ 7 |         mode: RequestedMode::Off,
+ 8 |         confirmed_output: None,
+   |         ^^^^^^^^^^^^^^^^ private field
+ 9 |         pending: None,
+   |         ^^^^^^^ private field
+10 |         last_lux: None,
+   |         ^^^^^^^^ private field
+11 |         next_command_id: CommandId::FIRST,
+   |         ^^^^^^^^^^^^^^^ private field
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+note: If the actual output is the correct output you can bless it by rerunning
+      your test with the environment variable TRYBUILD=overwrite
+
+test tests/compile_fail/pass/valid_construction.rs [should pass] ... ok
+
+STDERR:
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+warning: missing documentation for a struct field
+  --> <repo>/examples/cabin-lighting/domain/src/state.rs:17:5
+   |
+17 |     pub mode: RequestedMode,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: requested on the command line with `-W missing-docs`
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+
+
+
+error: test failed, to rerun pass `-p kd-lighting-domain --test compile_fail`
+     Running tests/types.rs (target/debug/deps/types-71f2f3bda4f76ac2)
+     Running tests/values.rs (target/debug/deps/values-3ef893e795d5717d)
+   Doc-tests kd_lighting_domain
+error: 1 target failed:
+    `-p kd-lighting-domain --test compile_fail`
+
+fail/state_field_write.rs:6:9
+  |
+6 |     let mut s = LightingState::initial();
+  |         ^^^^^
+  |
+  = note: consider using `_s` instead
+  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `s` is never read
+ --> tests/compile_fail/state_field_write.rs:7:5
+  |
+7 |     s.mode = RequestedMode::Off;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = help: maybe it is overwritten before being read?
+  = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+
+test tests/compile_fail/state_struct_literal.rs [should fail to compile] ... mismatch
+
+EXPECTED:
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+error[E0451]: fields `mode`, `confirmed_output`, `pending`, `last_lux` and `next_command_id` of struct `LightingState` are private
+  --> tests/compile_fail/state_struct_literal.rs:7:9
+   |
+ 6 |     let _ = LightingState {
+   |             ------------- in this type
+ 7 |         mode: RequestedMode::Off,
+   |         ^^^^ private field
+ 8 |         confirmed_output: None,
+   |         ^^^^^^^^^^^^^^^^ private field
+ 9 |         pending: None,
+   |         ^^^^^^^ private field
+10 |         last_lux: None,
+   |         ^^^^^^^^ private field
+11 |         next_command_id: CommandId::FIRST,
+   |         ^^^^^^^^^^^^^^^ private field
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+
+ACTUAL OUTPUT:
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+error[E0451]: fields `confirmed_output`, `pending`, `last_lux` and `next_command_id` of struct `LightingState` are private
+  --> tests/compile_fail/state_struct_literal.rs:8:9
+   |
+ 6 |     let _ = LightingState {
+   |             ------------- in this type
+ 7 |         mode: RequestedMode::Off,
+ 8 |         confirmed_output: None,
+   |         ^^^^^^^^^^^^^^^^ private field
+ 9 |         pending: None,
+   |         ^^^^^^^ private field
+10 |         last_lux: None,
+   |         ^^^^^^^^ private field
+11 |         next_command_id: CommandId::FIRST,
+   |         ^^^^^^^^^^^^^^^ private field
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+note: If the actual output is the correct output you can bless it by rerunning
+      your test with the environment variable TRYBUILD=overwrite
+
+test tests/compile_fail/pass/valid_construction.rs [should pass] ... ok
+
+STDERR:
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+warning: missing documentation for a struct field
+  --> <repo>/examples/cabin-lighting/domain/src/state.rs:17:5
+   |
+17 |     pub mode: RequestedMode,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: requested on the command line with `-W missing-docs`
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+
+
+
+error: test failed, to rerun pass `-p kd-lighting-domain --test compile_fail`
+error: 1 target failed:
+    `-p kd-lighting-domain --test compile_fail`
+

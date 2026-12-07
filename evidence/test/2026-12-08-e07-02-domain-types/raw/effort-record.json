@@ -1,0 +1,102 @@
+{
+  "format": "katadrive.effort-record",
+  "format_version": "1.0.0",
+  "data_status": "reference",
+  "record_id": "2026-12-08-e07-02-domain-types",
+  "issue": "E07-02",
+  "requirement_ids": ["CORE-02", "LGT-001", "LGT-002"],
+  "protocol": { "document": "docs/evaluation/measurement-protocol.md", "version": "1" },
+  "prereg_tag": "eval-prereg-v3",
+  "context": {
+    "comparison_target": "C",
+    "task": "initial_implementation",
+    "series": "none",
+    "order_position": null,
+    "base_ref": "develop",
+    "base_commit": "0ade78745810761ee33891a9c6a957563de77424",
+    "head_commit": "none",
+    "first_attempt": true
+  },
+  "actor": {
+    "actor_type": "ai",
+    "pseudonym": "AI-E0702",
+    "role": "performer",
+    "project_involvement": "not_applicable",
+    "ai_profile": {
+      "model_id": "claude-opus-5-5",
+      "harness": "Claude Agent SDK workflow subagent",
+      "harness_version": "unknown",
+      "settings": { "effort": "unknown", "tool_permissions": "bypass permissions mode (as stated by the session)" },
+      "new_session": true,
+      "operator_pseudonym": "P01"
+    }
+  },
+  "isolation": {
+    "applicable": false,
+    "before": null,
+    "after": null,
+    "reason": "Initial implementation of the KataDrive domain types (reference record, comparison target C), not a change task of the experiment. The actor read baseline B, ADR-0008 and the glossary while implementing."
+  },
+  "clock": { "source": "reconstructed", "resolution_seconds": 1 },
+  "intervals": [
+    {
+      "id": "I001", "session": "s1", "category": "implementation",
+      "start": "2026-12-08T02:41:44+09:00", "end": "2026-12-08T02:44:56+09:00",
+      "start_rule": "S-IMPL-1", "end_rule": "E-COM-2",
+      "recorded": "reconstructed", "tags": [],
+      "note": "Start: modification time of the files in the new worktree (checkout). Includes reading the issue, ADR-0004/0005/0008, the glossary, baseline B and the effort-record format, then writing src/ (last file time 02:44:56)."
+    },
+    {
+      "id": "I002", "session": "s1", "category": "test_authoring",
+      "start": "2026-12-08T02:44:56+09:00", "end": "2026-12-08T02:46:21+09:00",
+      "start_rule": "S-COM-2", "end_rule": "E-COM-2",
+      "recorded": "reconstructed", "tags": [],
+      "note": "tests/values.rs, tests/types.rs, tests/compile_fail.rs, 14 compile-fail cases and the pass control; .stderr files generated with TRYBUILD=overwrite (file time 02:46:21)."
+    },
+    {
+      "id": "I003", "session": "s1", "category": "documentation",
+      "start": "2026-12-08T02:46:21+09:00", "end": "2026-12-08T02:48:28+09:00",
+      "start_rule": "S-COM-2", "end_rule": "E-COM-2",
+      "recorded": "reconstructed", "tags": [],
+      "note": "fmt/clippy/no_std build check, glossary rows (02:47:00), README with the differences from baseline B (02:48:25) and the commit (02:48:28)."
+    },
+    {
+      "id": "I004", "session": "s1", "category": "evidence_collection",
+      "start": "2026-12-08T02:48:28+09:00", "end": "2026-12-08T02:52:31+09:00",
+      "start_rule": "S-COM-2", "end_rule": "E-EVC-1",
+      "recorded": "reconstructed", "tags": [],
+      "note": "commands.sh, mutants.py, two evidence runs (the second after adding the compile_fail-only run and the HS-4 tree), record.md. Writing this record, SHA256SUMS and the PR after 02:52:31 are not included."
+    }
+  ],
+  "events": [
+    { "id": "V001", "type": "task_start", "at": "2026-12-08T02:41:44+09:00", "interval_id": "I001", "note": "Worktree checkout time. The task instruction was read just before; that time is not measured (see unmeasured)." },
+    { "id": "V002", "type": "tests_all_passed", "at": "2026-12-08T02:46:21+09:00", "interval_id": "I002", "note": "First cargo test -p kd-lighting-domain pass (all targets, compile-fail cases generated in the same run)." },
+    { "id": "V003", "type": "check_run", "at": "2026-12-08T02:47:00+09:00", "interval_id": "I003", "check": "build", "result": "passed", "note": "cargo build -p kd-lighting-domain --target thumbv7em-none-eabihf (no_std)." },
+    { "id": "V004", "type": "check_run", "at": "2026-12-08T02:51:20+09:00", "interval_id": "I004", "check": "test", "result": "passed", "note": "Evidence run: scripts/ci/check.sh fmt clippy test and the deliberate defects (8/8 detected)." },
+    { "id": "V005", "type": "handoff_ready", "at": "2026-12-08T02:52:31+09:00", "interval_id": "I004", "note": "record.md, logs and reports in place." }
+  ],
+  "ai_usage": {
+    "sessions": 1,
+    "tokens": {
+      "input": null,
+      "output": null,
+      "cache_read": null,
+      "cache_write": null,
+      "source": "unavailable",
+      "unavailable_reason": "The subagent has no access to its token usage."
+    },
+    "tool_calls": null,
+    "intervention_count": 0,
+    "intervention_human_minutes": 0
+  },
+  "unmeasured": [
+    { "item": "ai_usage.tokens", "reason": "Not reported to the subagent." },
+    { "item": "ai_usage.tool_calls", "reason": "Not counted by a tool; a hand count from memory would not be reliable." },
+    { "item": "time before 2026-12-08T02:41:44+09:00", "reason": "No timestamp was taken while reading the task instruction; that time is not in the intervals." }
+  ],
+  "evidence": {
+    "record_md": "evidence/test/2026-12-08-e07-02-domain-types/record.md",
+    "session_log": "none"
+  },
+  "notes": "Reference record (initial implementation of the KataDrive domain types, comparison target C; input to metrics MET-01, MET-09 and MET-10 as requested by the issue). AI wall-clock time, not person-hours; do not convert to person-hours. Intervals were reconstructed from `date` outputs taken during the session and from file modification times, at one-second resolution; boundaries between categories are approximate. Changed files are listed in record.md. The session log is held by the orchestration and is not stored in the repository. operator_pseudonym P01 stands for the person who started the workflow; it was not checked against pseudonyms in other records."
+}

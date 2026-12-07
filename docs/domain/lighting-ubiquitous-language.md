@@ -30,7 +30,7 @@
 | UL-006 | 切り捨て | 切り捨て | 0以上の値の小数部を除くこと．換算式で使う唯一の丸め | BC-LC | （`auto_brightness` の整数除算） | — | — |
 | UL-007 | 丸め | 丸め | 範囲外や小数の値を近い値へ変えること．輝度・照度・指令IDでは禁止（LGT-002.2） | BC-LC | （該当する関数を作らない） | — | — |
 | UL-008 | 飽和 | 飽和 | 範囲外の値を上限・下限へ置き換えること．禁止（LGT-002.2） | BC-LC | （`clamp`・`saturating_*` を値の構築に使わない） | — | — |
-| UL-009 | 範囲 | 範囲／範囲内／範囲外 | 値域（両端を含む）．輝度0〜100，照度0〜100000，指令ID1〜65535，自動輝度20〜80．範囲外の非負整数はERRORの判断を受ける | BC-LC | 各値型の構築関数（`Brightness::new` 等） | — | — |
+| UL-009 | 範囲 | 範囲／範囲内／範囲外 | 値域（両端を含む）．輝度0〜100，照度0〜100000，指令ID1〜65535，自動輝度20〜80．範囲外の非負整数はERRORの判断を受ける | BC-LC | 各値型の `TryFrom`（`Brightness::try_from` 等．E07-02） | — | — |
 | UL-010 | 整数 | 整数 | 0以上の整数．負値・小数・欠損は入力受信の受信エラーとし照明制御へ渡さない（§7.1） | BC-IN | 符号なし整数型（幅はE07-03） | 固定幅の符号なし整数（幅はE16-01） | JSONの数値 |
 | UL-011 | 照度 | 照度 | 環境光の明るさ．単位はlx，0〜100000の整数 | BC-LC | `Lux` | `katadrive_lighting_event_t` の `lux` | `event.lux`，`last_lux` |
 | UL-012 | 環境光サンプル | — | 照度センサーの値1件．SAMPLEイベントとして届く | BC-IN | `LightingEvent::Sample { lux }` | `KATADRIVE_LIGHTING_EVENT_SAMPLE` | `event.type: "SAMPLE"` |
@@ -62,7 +62,7 @@
 | UL-036 | 目標出力 | 目標出力 | 要求モードから決まる輝度．OFF・FAULTでは0，MANUALでは手動輝度，AUTOでは自動輝度 | BC-LC | `RequestedMode::target_output() -> Brightness`（0を含む） | — | — |
 | UL-037 | 目標 | 目標 | 要求モードが目指す出力．「消灯を目標とする」は目標出力を0にすること | BC-LC | （`target_output` の値） | — | — |
 | UL-038 | 消灯 | 消灯 | 輝度0の出力，またはそれを目標とすること | BC-LC | 輝度0 | — | — |
-| UL-039 | 点灯 | 点灯 | 輝度1以上の出力，またはそれを目標とすること | BC-LC | 輝度1〜100 | — | — |
+| UL-039 | 点灯 | 点灯 | 輝度1以上の出力，またはそれを目標とすること | BC-LC | 輝度1〜100．SETの輝度は `OnBrightness`（1〜100．E07-02） | — | — |
 | UL-040 | 復帰条件 | 復帰条件 | 保留中指令がなく，確認済み出力が0（消灯を確認済み）であること．遷移表の条件 RECOVERY_CONDITION | BC-LC | `LightingState::recovery_condition_met() -> bool` | — | — |
 
 ### 2.3 イベント
@@ -147,7 +147,7 @@
 |---|---|---|---|---|---|---|---|
 | UL-120 | 指令 | 指令 | 照明制御がアクチュエータへ送る出力要求．NO_CHANGE・SET・OFFの3種 | BC-LC | `Command` | `katadrive_lighting_command_t`，種別は `katadrive_lighting_command_kind_t` | `expect.command` |
 | UL-121 | NO_CHANGE | — | 指令を出さないこと．直前の指令による出力を維持する．アダプタは何も送らない | BC-LC | `Command::NoChange` | `KATADRIVE_LIGHTING_COMMAND_NO_CHANGE` | `{"kind":"NO_CHANGE"}` |
-| UL-122 | SET | — | 輝度1〜100で点灯する指令．指令IDと輝度を運ぶ．0のSETは存在しない | BC-LC | `Command::Set { id, brightness }` | `KATADRIVE_LIGHTING_COMMAND_SET` | `{"kind":"SET",...}` |
+| UL-122 | SET | — | 輝度1〜100で点灯する指令．指令IDと輝度を運ぶ．0のSETは存在しない | BC-LC | `Command::Set { id, brightness }`（`brightness` は `OnBrightness`．E07-02） | `KATADRIVE_LIGHTING_COMMAND_SET` | `{"kind":"SET",...}` |
 | UL-123 | OFF（指令） | — | 消灯する指令．指令IDを運ぶ．要求モードのOFF（UL-023）と区別する | BC-LC | `Command::Off { id }` | `KATADRIVE_LIGHTING_COMMAND_OFF` | `{"kind":"OFF",...}` |
 | UL-124 | 消灯指令 | 消灯指令 | OFFの指令 | BC-LC | `Command::Off` | `KATADRIVE_LIGHTING_COMMAND_OFF` | `"kind":"OFF"` |
 | UL-125 | 発行された指令 | — | SETまたはOFF（NO_CHANGE以外）．機器へ送る対象であり，指令IDを持つ | BC-LC | `IssuedCommand`（`Command` からNO_CHANGEを除いた型．出力Portの引数） | — | — |
@@ -208,7 +208,7 @@
 | UL-174 | 変える | 変え | 状態または指令を前と異なるものにすること | BC-LC | `decide` |
 | UL-175 | 取る | 取ら | 要求モードがある値になること | BC-LC | — |
 | UL-176 | 持つ | 持ち／持た | 要求モードがパラメータを伴うこと | BC-LC | 列挙子のフィールド |
-| UL-177 | 変換する | 変換し | 値を別の値・表現へ写すこと．輝度の丸め・飽和による変換は禁止．外部表現⇄ドメインの型の変換はアダプタが行う | BC-LC | `Brightness::new` 等（変換しないことを保証） |
+| UL-177 | 変換する | 変換し | 値を別の値・表現へ写すこと．輝度の丸め・飽和による変換は禁止．外部表現⇄ドメインの型の変換はアダプタが行う | BC-LC | `Brightness::try_from` 等（変換しないことを保証） |
 | UL-178 | 求める | 求め | 換算式で自動輝度を計算すること | BC-LC | `auto_brightness` |
 | UL-179 | 収まる | 収まる | 値が範囲の中にあること | BC-LC | — |
 | UL-180 | 満たす | 満たす／満たさ | 条件が成立すること | BC-LC | `recovery_condition_met` |

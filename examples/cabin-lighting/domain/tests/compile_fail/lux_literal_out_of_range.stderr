@@ -1,0 +1,11 @@
+error[E0423]: cannot initialize a tuple struct which contains private fields
+ --> tests/compile_fail/lux_literal_out_of_range.rs:6:13
+  |
+6 |     let _ = Lux(100_001);
+  |             ^^^
+  |
+note: constructor is not visible here due to private fields
+ --> src/value.rs
+  |
+  | pub struct Lux(u32);
+  |                ^^^ private field
