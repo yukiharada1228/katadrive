@@ -1,0 +1,58 @@
+# Advisory check of Cargo.lock against the RustSec advisory database
+# (Issue E26-02; requirement IDs SEC-01, OPS-01).
+# One purpose per workflow file (AGENTS.md §6). The command is the same as a
+# local run: `scripts/security/audit.py` (docs/security/dependency-management.md).
+#
+# Runs on every push/PR and weekly, because a new advisory can affect an
+# unchanged lockfile. Scheduled runs use the default branch (develop).
+name: security-audit
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+  schedule:
+    # Every Monday 03:17 UTC (12:17 JST).
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CARGO_TERM_COLOR: never
+    steps:
+      # actions/checkout v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install the pinned Rust toolchain (rust-toolchain.toml)
+        run: scripts/ci/setup-rust.sh
+      - name: Install the pinned cargo-audit
+        run: scripts/security/install-cargo-audit.sh
+      - name: Audit Cargo.lock (fails on vulnerabilities and unsound advisories)
+        run: python3 scripts/security/audit.py
+      - name: Write the result to the run summary
+        if: ${{ always() }}
+        run: |
+          {
+            echo "## security-audit"
+            echo
+            echo '```'
+            cat target/ci-logs/security-audit.log 2>/dev/null || echo "未実行（ログなし）"
+            echo '```'
+          } >>"$GITHUB_STEP_SUMMARY"
+      # actions/upload-artifact v7.0.2
+      - name: Save the audit log
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: security-audit-log
+          path: target/ci-logs/security-audit.log
+          if-no-files-found: warn
+          retention-days: 90
