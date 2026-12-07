@@ -1,0 +1,55 @@
+# Staleness check of the generated lighting state diagrams (Issue E13-02,
+# requirement ID GEN-01): `kd-generate check` must find generated/lighting up
+# to date with the lighting graph, and the diagrams must contain exactly the
+# transitions of the E06-01 transition table. One purpose per workflow file
+# (AGENTS.md §6). The command is the same as a local run:
+# scripts/generate/check_lighting_diagrams.sh. Generator unit and golden tests
+# run in ci-test.yml.
+name: generated-lighting
+
+on:
+  pull_request:
+    paths:
+      - "generated/**"
+      - "testdata/graph/lighting-sample.json"
+      - "docs/requirements/lighting-transitions.csv"
+      - "tools/generate/**"
+      - "tools/graph/**"
+      - "scripts/generate/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "rust-toolchain.toml"
+      - ".github/workflows/generated-lighting.yml"
+  push:
+    branches: [develop, main]
+    paths:
+      - "generated/**"
+      - "testdata/graph/lighting-sample.json"
+      - "docs/requirements/lighting-transitions.csv"
+      - "tools/generate/**"
+      - "tools/graph/**"
+      - "scripts/generate/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "rust-toolchain.toml"
+      - ".github/workflows/generated-lighting.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generated-lighting:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CARGO_TERM_COLOR: never
+    steps:
+      # actions/checkout v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install the pinned Rust toolchain (rust-toolchain.toml)
+        run: scripts/ci/setup-rust.sh
+      - name: Staleness of generated/lighting and transition table coverage
+        run: scripts/generate/check_lighting_diagrams.sh
