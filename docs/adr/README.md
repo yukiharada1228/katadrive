@@ -54,6 +54,7 @@
 | [0002](0002-differentiation-and-reuse.md) | 差別化とbuild/reuse/integrate判断 | 提案 | E02-05 |
 | [0004](0004-architecture-and-dependency-rules.md) | アーキテクチャ概要と依存規則 | 提案 | E04-01 |
 | [0005](0005-workspace-and-abstraction-gate.md) | ワークスペース構成と抽象化導入ゲート | 提案 | E04-02 |
+| [0007](0007-engineering-toolchain-architecture.md) | 開発支援ツールの統合アーキテクチャ | 提案 | E04-06 |
 
 予約済みの番号（参照用．正本はマニフェスト，2026-12-07時点）:
 
