@@ -1,0 +1,1100 @@
+{
+  "analysis_gaps": [
+    {
+      "config": "config:example-host",
+      "detail": "The C side of the boundary is not analyzed.",
+      "reason": "ffi",
+      "scope": "abi:kd_example_ffi::kd_example_step"
+    }
+  ],
+  "configuration": "config:example-host",
+  "edges": [
+    {
+      "analysis": "unknown",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "metadata",
+          "method": "specification-document",
+          "source": {
+            "anchor": "kd_example_step",
+            "path": "examples/example/include/kd_example.h"
+          }
+        }
+      ],
+      "from": "abi:kd_example_ffi::kd_example_step",
+      "kind": "binds",
+      "origin": "declared",
+      "to": "fn:kd_example::step",
+      "unknown_reason": "ffi"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "syntax",
+          "method": "syntax",
+          "source": {
+            "anchor": "kd_example_host::StdoutSink",
+            "path": "examples/example-host/src/main.rs"
+          }
+        }
+      ],
+      "from": "adapter:kd_example_host::StdoutSink",
+      "kind": "binds",
+      "origin": "extracted",
+      "to": "port:kd_example::Sink"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "provenance",
+          "method": "artifact-provenance",
+          "source": {
+            "anchor": "header",
+            "path": "generated/example/state-diagram.mmd"
+          }
+        }
+      ],
+      "from": "artifact:state-diagram/example",
+      "kind": "generated_from",
+      "origin": "extracted",
+      "to": "tr:example/T-001"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "provenance",
+          "method": "artifact-provenance",
+          "source": {
+            "anchor": "header",
+            "path": "generated/example/state-diagram.mmd"
+          }
+        }
+      ],
+      "from": "artifact:state-diagram/example",
+      "kind": "generated_from",
+      "origin": "extracted",
+      "to": "type:kd_example::Mode"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "syntax",
+          "method": "syntax",
+          "source": {
+            "anchor": "kd_example::depth",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "build:kd-example/lib",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "fn:kd_example::depth"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "syntax",
+          "method": "syntax",
+          "source": {
+            "anchor": "kd_example::is_even",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "build:kd-example/lib",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "fn:kd_example::is_even"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "syntax",
+          "method": "syntax",
+          "source": {
+            "anchor": "kd_example::is_odd",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "build:kd-example/lib",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "fn:kd_example::is_odd"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "syntax",
+          "method": "syntax",
+          "source": {
+            "anchor": "kd_example::step",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "build:kd-example/lib",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "fn:kd_example::step"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "syntax",
+          "method": "syntax",
+          "source": {
+            "anchor": "kd_example::Sink",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "build:kd-example/lib",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "port:kd_example::Sink"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "syntax",
+          "method": "syntax",
+          "source": {
+            "anchor": "kd_example::proofs::depth_bounded",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "build:kd-example/lib",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "proof:kd_example::proofs::depth_bounded"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "syntax",
+          "method": "syntax",
+          "source": {
+            "anchor": "kd_example::tests::depth_of_leaf",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "build:kd-example/lib",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "test:kd_example::tests::depth_of_leaf"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "syntax",
+          "method": "syntax",
+          "source": {
+            "anchor": "kd_example::Input",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "build:kd-example/lib",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "type:kd_example::Input"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "syntax",
+          "method": "syntax",
+          "source": {
+            "anchor": "kd_example::Mode",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "build:kd-example/lib",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "type:kd_example::Mode"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "syntax",
+          "method": "syntax",
+          "source": {
+            "anchor": "kd_example::Tree",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "build:kd-example/lib",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "type:kd_example::Tree"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "cargo",
+          "method": "cargo-metadata",
+          "source": {
+            "path": "examples/example/Cargo.toml"
+          }
+        }
+      ],
+      "from": "build:kd-example/lib",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "config:example-host"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "syntax",
+          "method": "syntax",
+          "source": {
+            "anchor": "kd_example::Tree::Node::children",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "field:kd_example::Tree::Node::children",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "type:kd_example::Tree"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "syntax",
+          "method": "syntax",
+          "source": {
+            "anchor": "kd_example::depth",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "fn:kd_example::depth",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "fn:kd_example::depth"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "syntax",
+          "method": "syntax",
+          "source": {
+            "anchor": "kd_example::depth",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "fn:kd_example::depth",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "type:kd_example::Tree"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "metadata",
+          "method": "requirement-link",
+          "source": {
+            "anchor": "kd_example::depth",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "fn:kd_example::depth",
+      "kind": "implements",
+      "origin": "declared",
+      "to": "inv:example/depth-bounded"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "syntax",
+          "method": "syntax",
+          "source": {
+            "anchor": "kd_example::is_even",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "fn:kd_example::is_even",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "fn:kd_example::is_odd"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "syntax",
+          "method": "syntax",
+          "source": {
+            "anchor": "kd_example::is_odd",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "fn:kd_example::is_odd",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "fn:kd_example::is_even"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "metadata",
+          "method": "transition-metadata",
+          "source": {
+            "anchor": "kd_example::step",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "fn:kd_example::step",
+      "kind": "declares_transition",
+      "origin": "declared",
+      "to": "tr:example/T-001"
+    },
+    {
+      "analysis": "unknown",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "syntax",
+          "method": "syntax",
+          "source": {
+            "anchor": "kd_example::step",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "fn:kd_example::step",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "abi:kd_example_ffi::kd_example_step",
+      "unknown_reason": "ffi"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "syntax",
+          "method": "name-resolution",
+          "source": {
+            "anchor": "kd_example::step",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "fn:kd_example::step",
+      "kind": "depends_on",
+      "origin": "inferred",
+      "to": "port:kd_example::Sink"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "metadata",
+          "method": "requirement-link",
+          "source": {
+            "anchor": "invariants",
+            "path": "docs/requirements/example.md"
+          }
+        }
+      ],
+      "from": "inv:example/depth-bounded",
+      "kind": "implements",
+      "origin": "declared",
+      "to": "req:EX-001.1"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "metadata",
+          "method": "requirement-link",
+          "source": {
+            "anchor": "kd_example::proofs::depth_bounded",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "proof:kd_example::proofs::depth_bounded",
+      "kind": "verifies",
+      "origin": "declared",
+      "to": "inv:example/depth-bounded"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "metadata",
+          "method": "requirements-table",
+          "source": {
+            "anchor": "EX-001.1",
+            "path": "docs/requirements/example.md"
+          }
+        }
+      ],
+      "from": "req:EX-001.1",
+      "kind": "refines",
+      "origin": "declared",
+      "to": "req:EX-001"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "metadata",
+          "method": "requirement-link",
+          "source": {
+            "anchor": "kd_example::tests::depth_of_leaf",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "test:kd_example::tests::depth_of_leaf",
+      "kind": "verifies",
+      "origin": "declared",
+      "to": "req:EX-001.1"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "metadata",
+          "method": "transition-metadata",
+          "source": {
+            "anchor": "T-001",
+            "path": "docs/requirements/example-transitions.csv"
+          }
+        }
+      ],
+      "from": "tr:example/T-001",
+      "kind": "implements",
+      "origin": "declared",
+      "to": "req:EX-001"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "metadata",
+          "method": "transition-metadata",
+          "source": {
+            "anchor": "kd_example::step",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "tr:example/T-001",
+      "kind": "source_state",
+      "origin": "extracted",
+      "to": "variant:kd_example::Mode::A"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "metadata",
+          "method": "transition-metadata",
+          "source": {
+            "anchor": "kd_example::step",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "tr:example/T-001",
+      "kind": "target_state",
+      "origin": "extracted",
+      "to": "variant:kd_example::Mode::B"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "metadata",
+          "method": "transition-metadata",
+          "source": {
+            "anchor": "kd_example::step",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "tr:example/T-001",
+      "kind": "triggered_by",
+      "origin": "extracted",
+      "to": "variant:kd_example::Input::Go"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "syntax",
+          "method": "syntax",
+          "source": {
+            "anchor": "kd_example::Input::Go",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_example::Input",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "variant:kd_example::Input::Go"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "syntax",
+          "method": "syntax",
+          "source": {
+            "anchor": "kd_example::Mode::A",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_example::Mode",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "variant:kd_example::Mode::A"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "syntax",
+          "method": "syntax",
+          "source": {
+            "anchor": "kd_example::Mode::B",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_example::Mode",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "variant:kd_example::Mode::B"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "syntax",
+          "method": "syntax",
+          "source": {
+            "anchor": "kd_example::Tree::Leaf",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_example::Tree",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "variant:kd_example::Tree::Leaf"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "syntax",
+          "method": "syntax",
+          "source": {
+            "anchor": "kd_example::Tree::Node",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_example::Tree",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "variant:kd_example::Tree::Node"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "syntax",
+          "method": "syntax",
+          "source": {
+            "anchor": "kd_example::Tree::Node::children",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "variant:kd_example::Tree::Node",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_example::Tree::Node::children"
+    }
+  ],
+  "extractors": [
+    {
+      "id": "cargo",
+      "name": "cargo metadata reader",
+      "version": "0.1.0"
+    },
+    {
+      "id": "metadata",
+      "name": "declared metadata reader",
+      "version": "0.1.0"
+    },
+    {
+      "id": "provenance",
+      "name": "artifact provenance reader",
+      "version": "0.1.0"
+    },
+    {
+      "id": "syntax",
+      "name": "syntax extractor",
+      "version": "0.1.0"
+    }
+  ],
+  "nodes": [
+    {
+      "analysis": "unknown",
+      "attributes": {},
+      "fingerprint": null,
+      "id": "abi:kd_example_ffi::kd_example_step",
+      "kind": "ABI",
+      "location": {
+        "anchor": "kd_example_step",
+        "path": "examples/example/include/kd_example.h"
+      },
+      "name": "kd_example_step",
+      "origin": "declared",
+      "unknown_reason": "ffi"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": null,
+      "id": "adapter:kd_example_host::StdoutSink",
+      "kind": "Adapter",
+      "location": {
+        "anchor": "kd_example_host::StdoutSink",
+        "path": "examples/example-host/src/main.rs"
+      },
+      "name": "StdoutSink",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "generator": "kd-generate",
+        "generator_version": "0.1.0"
+      },
+      "fingerprint": null,
+      "id": "artifact:state-diagram/example",
+      "kind": "Artifact",
+      "location": {
+        "path": "generated/example/state-diagram.mmd"
+      },
+      "name": "example state diagram",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "package": "kd-example",
+        "target_kind": "lib"
+      },
+      "fingerprint": null,
+      "id": "build:kd-example/lib",
+      "kind": "BuildTarget",
+      "location": {
+        "path": "examples/example/Cargo.toml"
+      },
+      "name": "kd-example (lib)",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "cfg": [],
+        "features": [
+          "std"
+        ],
+        "target": "x86_64-unknown-linux-gnu"
+      },
+      "fingerprint": "sha256:a3642d040c18b53820afc1bccd7d1d4914b33aae69568b14089419a0d0361feb",
+      "id": "config:example-host",
+      "kind": "Config",
+      "location": {
+        "anchor": "configurations.example-host",
+        "path": "katadrive.toml"
+      },
+      "name": "example host",
+      "origin": "declared"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": null,
+      "id": "field:kd_example::Tree::Node::children",
+      "kind": "Field",
+      "location": {
+        "anchor": "kd_example::Tree::Node::children",
+        "path": "examples/example/src/lib.rs"
+      },
+      "name": "Tree::Node::children",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": "sha256:0000000000000000000000000000000000000000000000000000000000000001",
+      "id": "fn:kd_example::depth",
+      "kind": "Function",
+      "location": {
+        "anchor": "kd_example::depth",
+        "line_end": 16,
+        "line_start": 10,
+        "path": "examples/example/src/lib.rs"
+      },
+      "name": "depth",
+      "origin": "extracted",
+      "supersedes": [
+        {
+          "evidence": {
+            "extractor": "metadata",
+            "method": "rename-annotation",
+            "source": {
+              "anchor": "kd_example::depth",
+              "path": "examples/example/src/lib.rs"
+            }
+          },
+          "previous_id": "fn:kd_example::height"
+        }
+      ]
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": null,
+      "id": "fn:kd_example::height",
+      "kind": "Function",
+      "location": {
+        "anchor": "kd_example::height",
+        "path": "examples/example/src/lib.rs"
+      },
+      "name": "height",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": null,
+      "id": "fn:kd_example::is_even",
+      "kind": "Function",
+      "location": {
+        "anchor": "kd_example::is_even",
+        "path": "examples/example/src/lib.rs"
+      },
+      "name": "is_even",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": null,
+      "id": "fn:kd_example::is_odd",
+      "kind": "Function",
+      "location": {
+        "anchor": "kd_example::is_odd",
+        "path": "examples/example/src/lib.rs"
+      },
+      "name": "is_odd",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": null,
+      "id": "fn:kd_example::step",
+      "kind": "Function",
+      "location": {
+        "anchor": "kd_example::step",
+        "path": "examples/example/src/lib.rs"
+      },
+      "name": "step",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": null,
+      "id": "inv:example/depth-bounded",
+      "kind": "Invariant",
+      "location": {
+        "anchor": "invariants",
+        "path": "docs/requirements/example.md"
+      },
+      "name": "depth is at most 8",
+      "origin": "declared"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": null,
+      "id": "port:kd_example::Sink",
+      "kind": "Port",
+      "location": {
+        "anchor": "kd_example::Sink",
+        "path": "examples/example/src/lib.rs"
+      },
+      "name": "Sink",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": null,
+      "id": "proof:kd_example::proofs::depth_bounded",
+      "kind": "Proof",
+      "location": {
+        "anchor": "kd_example::proofs::depth_bounded",
+        "path": "examples/example/src/lib.rs"
+      },
+      "name": "depth_bounded",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "text": "Depth is bounded"
+      },
+      "fingerprint": null,
+      "id": "req:EX-001",
+      "kind": "Requirement",
+      "location": {
+        "anchor": "EX-001",
+        "path": "docs/requirements/example.md"
+      },
+      "name": "EX-001",
+      "origin": "declared"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "text": "Tree depth never exceeds 8"
+      },
+      "fingerprint": null,
+      "id": "req:EX-001.1",
+      "kind": "Requirement",
+      "location": {
+        "anchor": "EX-001.1",
+        "path": "docs/requirements/example.md"
+      },
+      "name": "EX-001.1",
+      "origin": "declared"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": null,
+      "id": "test:kd_example::tests::depth_of_leaf",
+      "kind": "Test",
+      "location": {
+        "anchor": "kd_example::tests::depth_of_leaf",
+        "path": "examples/example/src/lib.rs"
+      },
+      "name": "depth_of_leaf",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "event": "GO",
+        "machine": "example",
+        "next_state": "B",
+        "state": "A"
+      },
+      "fingerprint": null,
+      "id": "tr:example/T-001",
+      "kind": "Transition",
+      "location": {
+        "anchor": "T-001",
+        "path": "docs/requirements/example-transitions.csv"
+      },
+      "name": "A --Go--> B",
+      "origin": "declared"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": null,
+      "id": "type:kd_example::Input",
+      "kind": "DomainType",
+      "location": {
+        "anchor": "kd_example::Input",
+        "path": "examples/example/src/lib.rs"
+      },
+      "name": "Input",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": null,
+      "id": "type:kd_example::Mode",
+      "kind": "DomainType",
+      "location": {
+        "anchor": "kd_example::Mode",
+        "path": "examples/example/src/lib.rs"
+      },
+      "name": "Mode",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": "sha256:0000000000000000000000000000000000000000000000000000000000000001",
+      "id": "type:kd_example::Tree",
+      "kind": "DomainType",
+      "location": {
+        "anchor": "kd_example::Tree",
+        "line_end": 6,
+        "line_start": 3,
+        "path": "examples/example/src/lib.rs"
+      },
+      "name": "Tree",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": null,
+      "id": "variant:kd_example::Input::Go",
+      "kind": "Variant",
+      "location": {
+        "anchor": "kd_example::Input::Go",
+        "path": "examples/example/src/lib.rs"
+      },
+      "name": "Input::Go",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": null,
+      "id": "variant:kd_example::Mode::A",
+      "kind": "Variant",
+      "location": {
+        "anchor": "kd_example::Mode::A",
+        "path": "examples/example/src/lib.rs"
+      },
+      "name": "Mode::A",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": null,
+      "id": "variant:kd_example::Mode::B",
+      "kind": "Variant",
+      "location": {
+        "anchor": "kd_example::Mode::B",
+        "path": "examples/example/src/lib.rs"
+      },
+      "name": "Mode::B",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": null,
+      "id": "variant:kd_example::Tree::Leaf",
+      "kind": "Variant",
+      "location": {
+        "anchor": "kd_example::Tree::Leaf",
+        "path": "examples/example/src/lib.rs"
+      },
+      "name": "Tree::Leaf",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": null,
+      "id": "variant:kd_example::Tree::Node",
+      "kind": "Variant",
+      "location": {
+        "anchor": "kd_example::Tree::Node",
+        "path": "examples/example/src/lib.rs"
+      },
+      "name": "Tree::Node",
+      "origin": "extracted"
+    }
+  ],
+  "note": "Synthetic fixture (E11-01): every node kind and edge kind, extracted/inferred origins, an unknown FFI edge, recursion cycles and declared migration information. Paths refer to a hypothetical crate.",
+  "schema": "katadrive.graph",
+  "schema_version": "0.1.0"
+}

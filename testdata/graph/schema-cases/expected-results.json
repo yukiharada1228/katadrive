@@ -1,0 +1,33 @@
+{
+  "invalid": {
+    "invalid-absolute-path.json": "E-SCHEMA",
+    "invalid-config-mismatch.json": "E-CONFIG",
+    "invalid-contains-two-parents.json": "E-STRUCTURE",
+    "invalid-dangling-edge.json": "E-DANGLING",
+    "invalid-duplicate-edge.json": "E-DUP-EDGE",
+    "invalid-duplicate-json-key.json": "E-PARSE",
+    "invalid-duplicate-node-id.json": "E-DUP-NODE",
+    "invalid-edge-endpoint.json": "E-INVALID-EDGE",
+    "invalid-edge-kind.json": "E-INVALID-EDGE",
+    "invalid-edge-without-evidence.json": "E-INVALID-EDGE",
+    "invalid-float-attribute.json": "E-PARSE",
+    "invalid-id-file-path.json": "E-SCHEMA",
+    "invalid-id-line-number.json": "E-SCHEMA",
+    "invalid-implements-inferred.json": "E-INVALID-EDGE",
+    "invalid-kind-prefix-mismatch.json": "E-SCHEMA",
+    "invalid-noncanonical-format.json": "E-NONCANONICAL",
+    "invalid-not-nfc.json": "E-NFC",
+    "invalid-refines-cycle.json": "E-STRUCTURE",
+    "invalid-schema-version.json": "E-SCHEMA",
+    "invalid-self-loop-refines.json": "E-SELF-LOOP",
+    "invalid-supersedes-still-present.json": "E-SUPERSEDES",
+    "invalid-undeclared-extractor.json": "E-EXTRACTOR",
+    "invalid-unknown-edge-without-reason.json": "E-INVALID-EDGE",
+    "invalid-unknown-node-kind.json": "E-SCHEMA",
+    "invalid-unknown-node-without-gap.json": "E-GAP",
+    "invalid-unsorted-nodes.json": "E-ORDER"
+  },
+  "valid": [
+    "valid-all-kinds.json"
+  ]
+}
