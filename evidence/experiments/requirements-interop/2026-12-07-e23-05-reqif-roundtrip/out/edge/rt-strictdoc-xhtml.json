@@ -1,0 +1,107 @@
+{
+  "document": {
+    "title": "E23-05 相互運用スパイクの境界例（架空）"
+  },
+  "requirements": [
+    {
+      "deprecated": {
+        "issue": "E23-05",
+        "reason": "分割のため廃止 <理由> & \"引用\"",
+        "superseded_by": [
+          "ZZZ-01.2",
+          "ZZZ-01.3"
+        ]
+      },
+      "id": "ZZZ-01.1",
+      "parent": "ZZZ-01",
+      "source": {
+        "path": "docs/requirements/lighting.md",
+        "section": "8"
+      },
+      "statement": "廃止済みの要求．後継は ZZZ-01.2 と ZZZ-01.3 である",
+      "statement_sha256": "e2ca6e6034839fcd0229e3e1bab4b96290e9a3c067b70d4512ae2b25b21c7547",
+      "status": "deprecated",
+      "verification": {
+        "methods": [
+          "review"
+        ],
+        "text": "レビュー"
+      },
+      "version": 2
+    },
+    {
+      "id": "ZZZ-01.2",
+      "parent": "ZZZ-01",
+      "source": {
+        "path": "docs/requirements/lighting.md",
+        "section": "8",
+        "table": "requirements"
+      },
+      "statement": "特殊文字 <tag> & \"引用\" 'single' バックスラッシュ \\ と \\u0041 を含む本文",
+      "statement_sha256": "3c006fa1e33cb3c809a018eb553466a963f9d0499836918a34f4107b211b1223",
+      "status": "active",
+      "verification": {
+        "methods": [
+          "boundary-test",
+          "exhaustive-test"
+        ],
+        "text": "境界値テスト（0，100，101）"
+      },
+      "version": 1
+    },
+    {
+      "id": "ZZZ-01.3",
+      "parent": "ZZZ-01",
+      "source": {
+        "path": "docs/requirements/lighting.md",
+        "section": "8"
+      },
+      "statement": "複数行の本文．\n二行目．\n\n空行のあとの三行目",
+      "statement_sha256": "d67109d9ab206dd19bff2b2875cdecb5e7e131735bfe6a9022fc50ab80cead17",
+      "status": "draft",
+      "verification": {
+        "methods": [
+          "scenario-test"
+        ],
+        "text": "シナリオテスト"
+      },
+      "version": 1
+    },
+    {
+      "id": "ZZZ-01.4",
+      "parent": "ZZZ-01",
+      "source": {
+        "path": "docs/requirements/lighting.md",
+        "section": "8"
+      },
+      "statement": "末尾に空白がある本文",
+      "statement_sha256": "b6c0b0cd2ab7faa679b77160dc1bd89d2aa10a99a865838ec948b58f063bf60b",
+      "status": "draft",
+      "verification": {
+        "methods": [
+          "review"
+        ],
+        "text": "レビュー"
+      },
+      "version": 1
+    },
+    {
+      "id": "ZZZ-01.5",
+      "parent": "ZZZ-01",
+      "source": {
+        "path": "docs/requirements/lighting.md",
+        "section": "8"
+      },
+      "statement": "ASCII only: a < b && c > d",
+      "statement_sha256": "47f6c562860d451cc9ccdc2fb5b159eceb83ef425887bd01883faaae9f6ca2f3",
+      "status": "draft",
+      "verification": {
+        "methods": [
+          "unit-test"
+        ],
+        "text": "unit test"
+      },
+      "version": 1
+    }
+  ]
+}

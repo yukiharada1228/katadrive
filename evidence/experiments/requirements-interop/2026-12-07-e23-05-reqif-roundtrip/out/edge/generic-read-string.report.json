@@ -1,0 +1,140 @@
+{
+  "document": {
+    "document.id": "lost",
+    "document.issue": "lost",
+    "document.source": "lost",
+    "document.source_version": "lost",
+    "document.title": "equal",
+    "schema": "lost",
+    "schema_version": "lost"
+  },
+  "entries": {
+    "extra_ids": [],
+    "missing_ids": [],
+    "order_preserved": true,
+    "original": 5,
+    "recovered": 5
+  },
+  "label": "edge: StrictDoc ReqIF (string) -> generic reader",
+  "requirements": {
+    "deprecated.issue": {
+      "counts": {
+        "absent": 4,
+        "equal": 1
+      },
+      "examples": []
+    },
+    "deprecated.reason": {
+      "counts": {
+        "absent": 4,
+        "changed": 1
+      },
+      "examples": [
+        {
+          "id": "ZZZ-01.1",
+          "original": "分割のため廃止 <理由> & \"引用\"",
+          "recovered": "\\u5206\\u5272\\u306e\\u305f\\u3081\\u5ec3\\u6b62 <\\u7406\\u7531> & \"\\u5f15\\u7528\""
+        }
+      ]
+    },
+    "deprecated.superseded_by": {
+      "counts": {
+        "absent": 4,
+        "equal": 1
+      },
+      "examples": []
+    },
+    "id": {
+      "counts": {
+        "equal": 5
+      },
+      "examples": []
+    },
+    "parent": {
+      "counts": {
+        "equal": 5
+      },
+      "examples": []
+    },
+    "source.path": {
+      "counts": {
+        "equal": 5
+      },
+      "examples": []
+    },
+    "source.section": {
+      "counts": {
+        "equal": 5
+      },
+      "examples": []
+    },
+    "source.table": {
+      "counts": {
+        "absent": 4,
+        "equal": 1
+      },
+      "examples": []
+    },
+    "statement": {
+      "counts": {
+        "changed": 4,
+        "equal": 1
+      },
+      "examples": [
+        {
+          "id": "ZZZ-01.1",
+          "original": "廃止済みの要求．後継は ZZZ-01.2 と ZZZ-01.3 である",
+          "recovered": "\\u5ec3\\u6b62\\u6e08\\u307f\\u306e\\u8981\\u6c42\\uff0e\\u5f8c\\u7d99\\u306f ZZZ-01.2 \\u3068 ZZZ-01.3 \\u3067\\u3042\\u308b"
+        },
+        {
+          "id": "ZZZ-01.2",
+          "original": "特殊文字 <tag> & \"引用\" 'single' バックスラッシュ \\ と \\u0041 を含む本文",
+          "recovered": "\\u7279\\u6b8a\\u6587\\u5b57 <tag> & \"\\u5f15\\u7528\" 'single' \\u30d0\\u30c3\\u30af\\u30b9\\u30e9\\u30c3\\u30b7\\u30e5 \\\\ \\u3068 \\\\u0041 \\u3092\\u542b\\u3080\\u672c\\u6587"
+        }
+      ]
+    },
+    "statement_sha256": {
+      "counts": {
+        "equal": 5
+      },
+      "examples": []
+    },
+    "status": {
+      "counts": {
+        "equal": 5
+      },
+      "examples": []
+    },
+    "verification.methods": {
+      "counts": {
+        "equal": 5
+      },
+      "examples": []
+    },
+    "verification.text": {
+      "counts": {
+        "changed": 4,
+        "equal": 1
+      },
+      "examples": [
+        {
+          "id": "ZZZ-01.1",
+          "original": "レビュー",
+          "recovered": "\\u30ec\\u30d3\\u30e5\\u30fc"
+        },
+        {
+          "id": "ZZZ-01.2",
+          "original": "境界値テスト（0，100，101）",
+          "recovered": "\\u5883\\u754c\\u5024\\u30c6\\u30b9\\u30c8\\uff080\\uff0c100\\uff0c101\\uff09"
+        }
+      ]
+    },
+    "version": {
+      "counts": {
+        "equal": 5
+      },
+      "examples": []
+    }
+  },
+  "statement_fingerprint_matches": "1/5"
+}

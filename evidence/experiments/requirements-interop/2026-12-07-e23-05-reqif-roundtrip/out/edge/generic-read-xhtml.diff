@@ -1,0 +1,39 @@
+--- evidence/experiments/requirements-interop/2026-12-07-e23-05-reqif-roundtrip/out/edge/original.json
++++ evidence/experiments/requirements-interop/2026-12-07-e23-05-reqif-roundtrip/out/edge/generic-read-xhtml.json
+@@ -1,9 +1,5 @@
+ {
+   "document": {
+-    "id": "edge",
+-    "issue": "E23-05",
+-    "source": "docs/requirements/lighting.md",
+-    "source_version": "spike",
+     "title": "E23-05 相互運用スパイクの境界例（架空）"
+   },
+   "requirements": [
+@@ -60,7 +56,7 @@
+         "path": "docs/requirements/lighting.md",
+         "section": "8"
+       },
+-      "statement": "複数行の本文．\n二行目．\n\n空行のあとの三行目",
++      "statement": "複数行の本文．\n                二行目．\n\n空行のあとの三行目",
+       "statement_sha256": "d67109d9ab206dd19bff2b2875cdecb5e7e131735bfe6a9022fc50ab80cead17",
+       "status": "draft",
+       "verification": {
+@@ -78,7 +74,7 @@
+         "path": "docs/requirements/lighting.md",
+         "section": "8"
+       },
+-      "statement": "末尾に空白がある本文 ",
++      "statement": "末尾に空白がある本文",
+       "statement_sha256": "b6c0b0cd2ab7faa679b77160dc1bd89d2aa10a99a865838ec948b58f063bf60b",
+       "status": "draft",
+       "verification": {
+@@ -107,7 +103,5 @@
+       },
+       "version": 1
+     }
+-  ],
+-  "schema": "katadrive.requirements",
+-  "schema_version": "0.1.0"
++  ]
+ }

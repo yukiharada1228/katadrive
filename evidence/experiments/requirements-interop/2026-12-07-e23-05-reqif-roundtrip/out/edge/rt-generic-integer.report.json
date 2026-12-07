@@ -1,0 +1,140 @@
+{
+  "document": {
+    "document.id": "lost",
+    "document.issue": "lost",
+    "document.source": "lost",
+    "document.source_version": "lost",
+    "document.title": "equal",
+    "schema": "lost",
+    "schema_version": "lost"
+  },
+  "entries": {
+    "extra_ids": [],
+    "missing_ids": [],
+    "order_preserved": true,
+    "original": 5,
+    "recovered": 5
+  },
+  "label": "edge: generic ReqIF (integer version) -> StrictDoc import",
+  "requirements": {
+    "deprecated.issue": {
+      "counts": {
+        "absent": 4,
+        "equal": 1
+      },
+      "examples": []
+    },
+    "deprecated.reason": {
+      "counts": {
+        "absent": 4,
+        "changed": 1
+      },
+      "examples": [
+        {
+          "id": "ZZZ-01.1",
+          "original": "分割のため廃止 <理由> & \"引用\"",
+          "recovered": "åå²ã®ããå»æ­¢ <çç±> & \"å¼ç¨\""
+        }
+      ]
+    },
+    "deprecated.superseded_by": {
+      "counts": {
+        "absent": 4,
+        "equal": 1
+      },
+      "examples": []
+    },
+    "id": {
+      "counts": {
+        "equal": 5
+      },
+      "examples": []
+    },
+    "parent": {
+      "counts": {
+        "equal": 5
+      },
+      "examples": []
+    },
+    "source.path": {
+      "counts": {
+        "equal": 5
+      },
+      "examples": []
+    },
+    "source.section": {
+      "counts": {
+        "equal": 5
+      },
+      "examples": []
+    },
+    "source.table": {
+      "counts": {
+        "absent": 4,
+        "equal": 1
+      },
+      "examples": []
+    },
+    "statement": {
+      "counts": {
+        "changed": 4,
+        "equal": 1
+      },
+      "examples": [
+        {
+          "id": "ZZZ-01.1",
+          "original": "廃止済みの要求．後継は ZZZ-01.2 と ZZZ-01.3 である",
+          "recovered": "å»æ­¢æ¸ã¿ã®è¦æ±ï¼å¾ç¶ã¯ ZZZ-01.2 ã¨ ZZZ-01.3 ã§ãã"
+        },
+        {
+          "id": "ZZZ-01.2",
+          "original": "特殊文字 <tag> & \"引用\" 'single' バックスラッシュ \\ と \\u0041 を含む本文",
+          "recovered": "ç¹æ®æå­ <tag> & \"å¼ç¨\" 'single' ããã¯ã¹ã©ãã·ã¥ \\ ã¨ A ãå«ãæ¬æ"
+        }
+      ]
+    },
+    "statement_sha256": {
+      "counts": {
+        "equal": 5
+      },
+      "examples": []
+    },
+    "status": {
+      "counts": {
+        "equal": 5
+      },
+      "examples": []
+    },
+    "verification.methods": {
+      "counts": {
+        "equal": 5
+      },
+      "examples": []
+    },
+    "verification.text": {
+      "counts": {
+        "changed": 4,
+        "equal": 1
+      },
+      "examples": [
+        {
+          "id": "ZZZ-01.1",
+          "original": "レビュー",
+          "recovered": "ã¬ãã¥ã¼"
+        },
+        {
+          "id": "ZZZ-01.2",
+          "original": "境界値テスト（0，100，101）",
+          "recovered": "å¢çå¤ãã¹ãï¼0ï¼100ï¼101ï¼"
+        }
+      ]
+    },
+    "version": {
+      "counts": {
+        "equal": 5
+      },
+      "examples": []
+    }
+  },
+  "statement_fingerprint_matches": "1/5"
+}

@@ -1,0 +1,138 @@
+[DOCUMENT]
+TITLE: E23-05 相互運用スパイクの境界例（架空）
+
+[GRAMMAR]
+ELEMENTS:
+- TAG: REQUIREMENT
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: False
+  - TITLE: PARENT_ID
+    TYPE: String
+    REQUIRED: False
+  - TITLE: VERSION
+    TYPE: String
+    REQUIRED: False
+  - TITLE: STATUS
+    TYPE: String
+    REQUIRED: False
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: False
+  - TITLE: STATEMENT_SHA256
+    TYPE: String
+    REQUIRED: False
+  - TITLE: VERIFICATION
+    TYPE: String
+    REQUIRED: False
+  - TITLE: VERIFICATION_METHODS
+    TYPE: String
+    REQUIRED: False
+  - TITLE: SOURCE_PATH
+    TYPE: String
+    REQUIRED: False
+  - TITLE: SOURCE_SECTION
+    TYPE: String
+    REQUIRED: False
+  - TITLE: SOURCE_TABLE
+    TYPE: String
+    REQUIRED: False
+  - TITLE: DEPRECATED_REASON
+    TYPE: String
+    REQUIRED: False
+  - TITLE: DEPRECATED_ISSUE
+    TYPE: String
+    REQUIRED: False
+  - TITLE: SUPERSEDED_BY
+    TYPE: String
+    REQUIRED: False
+
+[REQUIREMENT]
+UID: ZZZ-01.1
+PARENT_ID: ZZZ-01
+VERSION: 2
+STATUS: deprecated
+STATEMENT: >>>
+廃止済みの要求．後継は ZZZ-01.2 と ZZZ-01.3 である
+<<<
+STATEMENT_SHA256: e2ca6e6034839fcd0229e3e1bab4b96290e9a3c067b70d4512ae2b25b21c7547
+VERIFICATION: >>>
+レビュー
+<<<
+VERIFICATION_METHODS: review
+SOURCE_PATH: docs/requirements/lighting.md
+SOURCE_SECTION: 8
+DEPRECATED_REASON: >>>
+分割のため廃止 <理由> & "引用"
+<<<
+DEPRECATED_ISSUE: E23-05
+SUPERSEDED_BY: ZZZ-01.2, ZZZ-01.3
+
+[REQUIREMENT]
+UID: ZZZ-01.2
+PARENT_ID: ZZZ-01
+VERSION: 1
+STATUS: active
+STATEMENT: >>>
+特殊文字 <tag> & "引用" 'single' バックスラッシュ \ と \u0041 を含む本文
+<<<
+STATEMENT_SHA256: 3c006fa1e33cb3c809a018eb553466a963f9d0499836918a34f4107b211b1223
+VERIFICATION: >>>
+境界値テスト（0，100，101）
+<<<
+VERIFICATION_METHODS: boundary-test, exhaustive-test
+SOURCE_PATH: docs/requirements/lighting.md
+SOURCE_SECTION: 8
+SOURCE_TABLE: requirements
+
+[REQUIREMENT]
+UID: ZZZ-01.3
+PARENT_ID: ZZZ-01
+VERSION: 1
+STATUS: draft
+STATEMENT: >>>
+複数行の本文．
+二行目．
+
+空行のあとの三行目
+<<<
+STATEMENT_SHA256: d67109d9ab206dd19bff2b2875cdecb5e7e131735bfe6a9022fc50ab80cead17
+VERIFICATION: >>>
+シナリオテスト
+<<<
+VERIFICATION_METHODS: scenario-test
+SOURCE_PATH: docs/requirements/lighting.md
+SOURCE_SECTION: 8
+
+[REQUIREMENT]
+UID: ZZZ-01.4
+PARENT_ID: ZZZ-01
+VERSION: 1
+STATUS: draft
+STATEMENT: >>>
+末尾に空白がある本文
+<<<
+STATEMENT_SHA256: b6c0b0cd2ab7faa679b77160dc1bd89d2aa10a99a865838ec948b58f063bf60b
+VERIFICATION: >>>
+レビュー
+<<<
+VERIFICATION_METHODS: review
+SOURCE_PATH: docs/requirements/lighting.md
+SOURCE_SECTION: 8
+
+[REQUIREMENT]
+UID: ZZZ-01.5
+PARENT_ID: ZZZ-01
+VERSION: 1
+STATUS: draft
+STATEMENT: >>>
+ASCII only: a < b && c > d
+<<<
+STATEMENT_SHA256: 47f6c562860d451cc9ccdc2fb5b159eceb83ef425887bd01883faaae9f6ca2f3
+VERIFICATION: >>>
+unit test
+<<<
+VERIFICATION_METHODS: unit-test
+SOURCE_PATH: docs/requirements/lighting.md
+SOURCE_SECTION: 8

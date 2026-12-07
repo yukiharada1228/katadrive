@@ -1,0 +1,21 @@
+--- evidence/experiments/requirements-interop/2026-12-07-e23-05-reqif-roundtrip/out/edge/original.json
++++ evidence/experiments/requirements-interop/2026-12-07-e23-05-reqif-roundtrip/out/edge/generic-self.json
+@@ -1,9 +1,5 @@
+ {
+   "document": {
+-    "id": "edge",
+-    "issue": "E23-05",
+-    "source": "docs/requirements/lighting.md",
+-    "source_version": "spike",
+     "title": "E23-05 相互運用スパイクの境界例（架空）"
+   },
+   "requirements": [
+@@ -107,7 +103,5 @@
+       },
+       "version": 1
+     }
+-  ],
+-  "schema": "katadrive.requirements",
+-  "schema_version": "0.1.0"
++  ]
+ }

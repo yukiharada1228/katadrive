@@ -1,0 +1,110 @@
+{
+  "document": {
+    "document.id": "lost",
+    "document.issue": "lost",
+    "document.source": "lost",
+    "document.source_version": "lost",
+    "document.title": "equal",
+    "schema": "lost",
+    "schema_version": "lost"
+  },
+  "entries": {
+    "extra_ids": [],
+    "missing_ids": [],
+    "order_preserved": true,
+    "original": 5,
+    "recovered": 5
+  },
+  "label": "edge: registry -> SDoc -> StrictDoc JSON -> registry",
+  "requirements": {
+    "deprecated.issue": {
+      "counts": {
+        "absent": 4,
+        "equal": 1
+      },
+      "examples": []
+    },
+    "deprecated.reason": {
+      "counts": {
+        "absent": 4,
+        "equal": 1
+      },
+      "examples": []
+    },
+    "deprecated.superseded_by": {
+      "counts": {
+        "absent": 4,
+        "equal": 1
+      },
+      "examples": []
+    },
+    "id": {
+      "counts": {
+        "equal": 5
+      },
+      "examples": []
+    },
+    "parent": {
+      "counts": {
+        "equal": 5
+      },
+      "examples": []
+    },
+    "source.path": {
+      "counts": {
+        "equal": 5
+      },
+      "examples": []
+    },
+    "source.section": {
+      "counts": {
+        "equal": 5
+      },
+      "examples": []
+    },
+    "source.table": {
+      "counts": {
+        "absent": 4,
+        "equal": 1
+      },
+      "examples": []
+    },
+    "statement": {
+      "counts": {
+        "equal": 5
+      },
+      "examples": []
+    },
+    "statement_sha256": {
+      "counts": {
+        "equal": 5
+      },
+      "examples": []
+    },
+    "status": {
+      "counts": {
+        "equal": 5
+      },
+      "examples": []
+    },
+    "verification.methods": {
+      "counts": {
+        "equal": 5
+      },
+      "examples": []
+    },
+    "verification.text": {
+      "counts": {
+        "equal": 5
+      },
+      "examples": []
+    },
+    "version": {
+      "counts": {
+        "equal": 5
+      },
+      "examples": []
+    }
+  },
+  "statement_fingerprint_matches": "5/5"
+}

@@ -1,0 +1,107 @@
+{
+  "document": {
+    "title": "E23-05 相互運用スパイクの境界例（架空）"
+  },
+  "requirements": [
+    {
+      "deprecated": {
+        "issue": "E23-05",
+        "reason": "\\u5206\\u5272\\u306e\\u305f\\u3081\\u5ec3\\u6b62 <\\u7406\\u7531> & \"\\u5f15\\u7528\"",
+        "superseded_by": [
+          "ZZZ-01.2",
+          "ZZZ-01.3"
+        ]
+      },
+      "id": "ZZZ-01.1",
+      "parent": "ZZZ-01",
+      "source": {
+        "path": "docs/requirements/lighting.md",
+        "section": "8"
+      },
+      "statement": "\\u5ec3\\u6b62\\u6e08\\u307f\\u306e\\u8981\\u6c42\\uff0e\\u5f8c\\u7d99\\u306f ZZZ-01.2 \\u3068 ZZZ-01.3 \\u3067\\u3042\\u308b",
+      "statement_sha256": "e2ca6e6034839fcd0229e3e1bab4b96290e9a3c067b70d4512ae2b25b21c7547",
+      "status": "deprecated",
+      "verification": {
+        "methods": [
+          "review"
+        ],
+        "text": "\\u30ec\\u30d3\\u30e5\\u30fc"
+      },
+      "version": 2
+    },
+    {
+      "id": "ZZZ-01.2",
+      "parent": "ZZZ-01",
+      "source": {
+        "path": "docs/requirements/lighting.md",
+        "section": "8",
+        "table": "requirements"
+      },
+      "statement": "\\u7279\\u6b8a\\u6587\\u5b57 <tag> & \"\\u5f15\\u7528\" 'single' \\u30d0\\u30c3\\u30af\\u30b9\\u30e9\\u30c3\\u30b7\\u30e5 \\\\ \\u3068 \\\\u0041 \\u3092\\u542b\\u3080\\u672c\\u6587",
+      "statement_sha256": "3c006fa1e33cb3c809a018eb553466a963f9d0499836918a34f4107b211b1223",
+      "status": "active",
+      "verification": {
+        "methods": [
+          "boundary-test",
+          "exhaustive-test"
+        ],
+        "text": "\\u5883\\u754c\\u5024\\u30c6\\u30b9\\u30c8\\uff080\\uff0c100\\uff0c101\\uff09"
+      },
+      "version": 1
+    },
+    {
+      "id": "ZZZ-01.3",
+      "parent": "ZZZ-01",
+      "source": {
+        "path": "docs/requirements/lighting.md",
+        "section": "8"
+      },
+      "statement": "\\u8907\\u6570\\u884c\\u306e\\u672c\\u6587\\uff0e\\n\\u4e8c\\u884c\\u76ee\\uff0e\\n\\n\\u7a7a\\u884c\\u306e\\u3042\\u3068\\u306e\\u4e09\\u884c\\u76ee",
+      "statement_sha256": "d67109d9ab206dd19bff2b2875cdecb5e7e131735bfe6a9022fc50ab80cead17",
+      "status": "draft",
+      "verification": {
+        "methods": [
+          "scenario-test"
+        ],
+        "text": "\\u30b7\\u30ca\\u30ea\\u30aa\\u30c6\\u30b9\\u30c8"
+      },
+      "version": 1
+    },
+    {
+      "id": "ZZZ-01.4",
+      "parent": "ZZZ-01",
+      "source": {
+        "path": "docs/requirements/lighting.md",
+        "section": "8"
+      },
+      "statement": "\\u672b\\u5c3e\\u306b\\u7a7a\\u767d\\u304c\\u3042\\u308b\\u672c\\u6587",
+      "statement_sha256": "b6c0b0cd2ab7faa679b77160dc1bd89d2aa10a99a865838ec948b58f063bf60b",
+      "status": "draft",
+      "verification": {
+        "methods": [
+          "review"
+        ],
+        "text": "\\u30ec\\u30d3\\u30e5\\u30fc"
+      },
+      "version": 1
+    },
+    {
+      "id": "ZZZ-01.5",
+      "parent": "ZZZ-01",
+      "source": {
+        "path": "docs/requirements/lighting.md",
+        "section": "8"
+      },
+      "statement": "ASCII only: a < b && c > d",
+      "statement_sha256": "47f6c562860d451cc9ccdc2fb5b159eceb83ef425887bd01883faaae9f6ca2f3",
+      "status": "draft",
+      "verification": {
+        "methods": [
+          "unit-test"
+        ],
+        "text": "unit test"
+      },
+      "version": 1
+    }
+  ]
+}

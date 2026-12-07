@@ -1,0 +1,128 @@
+{
+  "document": {
+    "document.id": "lost",
+    "document.issue": "lost",
+    "document.source": "lost",
+    "document.source_version": "lost",
+    "document.title": "equal",
+    "schema": "lost",
+    "schema_version": "lost"
+  },
+  "entries": {
+    "extra_ids": [],
+    "missing_ids": [],
+    "order_preserved": true,
+    "original": 22,
+    "recovered": 22
+  },
+  "label": "lighting: generic ReqIF (integer version) -> StrictDoc import",
+  "requirements": {
+    "deprecated.issue": {
+      "counts": {
+        "absent": 22
+      },
+      "examples": []
+    },
+    "deprecated.reason": {
+      "counts": {
+        "absent": 22
+      },
+      "examples": []
+    },
+    "deprecated.superseded_by": {
+      "counts": {
+        "absent": 22
+      },
+      "examples": []
+    },
+    "id": {
+      "counts": {
+        "equal": 22
+      },
+      "examples": []
+    },
+    "parent": {
+      "counts": {
+        "equal": 22
+      },
+      "examples": []
+    },
+    "source.path": {
+      "counts": {
+        "equal": 22
+      },
+      "examples": []
+    },
+    "source.section": {
+      "counts": {
+        "equal": 22
+      },
+      "examples": []
+    },
+    "source.table": {
+      "counts": {
+        "equal": 22
+      },
+      "examples": []
+    },
+    "statement": {
+      "counts": {
+        "changed": 22
+      },
+      "examples": [
+        {
+          "id": "LGT-001.1",
+          "original": "要求モードはOFF・MANUAL・AUTO・FAULTのちょうど一つであり，同時に二つを取らない",
+          "recovered": "è¦æ±ã¢ã¼ãã¯OFFã»MANUALã»AUTOã»FAULTã®ã¡ããã©ä¸ã¤ã§ããï¼åæã«äºã¤ãåããªã"
+        },
+        {
+          "id": "LGT-001.2",
+          "original": "MANUALは手動輝度を，AUTOは自動輝度を，FAULTは故障理由を必ず持ち，OFFはパラメータを持たない",
+          "recovered": "MANUALã¯æåè¼åº¦ãï¼AUTOã¯èªåè¼åº¦ãï¼FAULTã¯æéçç±ãå¿ãæã¡ï¼OFFã¯ãã©ã¡ã¼ã¿ãæããªã"
+        }
+      ]
+    },
+    "statement_sha256": {
+      "counts": {
+        "equal": 22
+      },
+      "examples": []
+    },
+    "status": {
+      "counts": {
+        "equal": 22
+      },
+      "examples": []
+    },
+    "verification.methods": {
+      "counts": {
+        "equal": 22
+      },
+      "examples": []
+    },
+    "verification.text": {
+      "counts": {
+        "changed": 22
+      },
+      "examples": [
+        {
+          "id": "LGT-001.1",
+          "original": "型またはデータ表現のレビュー，表現できない組合せのcompile-fail（言語が対応する場合）または不正状態の構築失敗テスト",
+          "recovered": "åã¾ãã¯ãã¼ã¿è¡¨ç¾ã®ã¬ãã¥ã¼ï¼è¡¨ç¾ã§ããªãçµåãã®compile-failï¼è¨èªãå¯¾å¿ããå ´åï¼ã¾ãã¯ä¸æ­£ç¶æã®æ§ç¯å¤±æãã¹ã"
+        },
+        {
+          "id": "LGT-001.2",
+          "original": "同上．遷移表の全行で次状態のパラメータが決まることを遷移表検査で確認",
+          "recovered": "åä¸ï¼é·ç§»è¡¨ã®å¨è¡ã§æ¬¡ç¶æã®ãã©ã¡ã¼ã¿ãæ±ºã¾ããã¨ãé·ç§»è¡¨æ¤æ»ã§ç¢ºèª"
+        }
+      ]
+    },
+    "version": {
+      "counts": {
+        "equal": 22
+      },
+      "examples": []
+    }
+  },
+  "statement_fingerprint_matches": "0/22"
+}

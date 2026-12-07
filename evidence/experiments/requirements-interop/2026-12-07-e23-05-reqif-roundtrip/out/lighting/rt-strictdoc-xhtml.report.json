@@ -1,0 +1,106 @@
+{
+  "document": {
+    "document.id": "lost",
+    "document.issue": "lost",
+    "document.source": "lost",
+    "document.source_version": "lost",
+    "document.title": "equal",
+    "schema": "lost",
+    "schema_version": "lost"
+  },
+  "entries": {
+    "extra_ids": [],
+    "missing_ids": [],
+    "order_preserved": true,
+    "original": 22,
+    "recovered": 22
+  },
+  "label": "lighting: StrictDoc ReqIF (xhtml) -> StrictDoc import",
+  "requirements": {
+    "deprecated.issue": {
+      "counts": {
+        "absent": 22
+      },
+      "examples": []
+    },
+    "deprecated.reason": {
+      "counts": {
+        "absent": 22
+      },
+      "examples": []
+    },
+    "deprecated.superseded_by": {
+      "counts": {
+        "absent": 22
+      },
+      "examples": []
+    },
+    "id": {
+      "counts": {
+        "equal": 22
+      },
+      "examples": []
+    },
+    "parent": {
+      "counts": {
+        "equal": 22
+      },
+      "examples": []
+    },
+    "source.path": {
+      "counts": {
+        "equal": 22
+      },
+      "examples": []
+    },
+    "source.section": {
+      "counts": {
+        "equal": 22
+      },
+      "examples": []
+    },
+    "source.table": {
+      "counts": {
+        "equal": 22
+      },
+      "examples": []
+    },
+    "statement": {
+      "counts": {
+        "equal": 22
+      },
+      "examples": []
+    },
+    "statement_sha256": {
+      "counts": {
+        "equal": 22
+      },
+      "examples": []
+    },
+    "status": {
+      "counts": {
+        "equal": 22
+      },
+      "examples": []
+    },
+    "verification.methods": {
+      "counts": {
+        "equal": 22
+      },
+      "examples": []
+    },
+    "verification.text": {
+      "counts": {
+        "equal": 22
+      },
+      "examples": []
+    },
+    "version": {
+      "counts": {
+        "equal": 22
+      },
+      "examples": []
+    }
+  },
+  "statement_fingerprint_matches": "22/22"
+}

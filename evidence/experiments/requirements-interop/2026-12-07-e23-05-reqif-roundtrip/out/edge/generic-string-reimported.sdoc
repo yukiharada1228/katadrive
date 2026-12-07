@@ -1,0 +1,126 @@
+[DOCUMENT]
+TITLE: E23-05 相互運用スパイクの境界例（架空）
+
+[GRAMMAR]
+ELEMENTS:
+- TAG: REQUIREMENT
+  FIELDS:
+  - TITLE: UID
+    TYPE: String
+    REQUIRED: False
+  - TITLE: PARENT_ID
+    TYPE: String
+    REQUIRED: False
+  - TITLE: VERSION
+    TYPE: String
+    REQUIRED: False
+  - TITLE: STATUS
+    TYPE: String
+    REQUIRED: False
+  - TITLE: STATEMENT
+    TYPE: String
+    REQUIRED: False
+  - TITLE: STATEMENT_SHA256
+    TYPE: String
+    REQUIRED: False
+  - TITLE: VERIFICATION
+    TYPE: String
+    REQUIRED: False
+  - TITLE: VERIFICATION_METHODS
+    TYPE: String
+    REQUIRED: False
+  - TITLE: SOURCE_PATH
+    TYPE: String
+    REQUIRED: False
+  - TITLE: SOURCE_SECTION
+    TYPE: String
+    REQUIRED: False
+  - TITLE: SOURCE_TABLE
+    TYPE: String
+    REQUIRED: False
+  - TITLE: DEPRECATED_REASON
+    TYPE: String
+    REQUIRED: False
+  - TITLE: DEPRECATED_ISSUE
+    TYPE: String
+    REQUIRED: False
+  - TITLE: SUPERSEDED_BY
+    TYPE: String
+    REQUIRED: False
+
+[REQUIREMENT]
+UID: ZZZ-01.1
+PARENT_ID: ZZZ-01
+VERSION: 2
+STATUS: deprecated
+STATEMENT: >>>
+å»æ­¢æ¸ã¿ã®è¦æ±ï¼å¾ç¶ã¯ ZZZ-01.2 ã¨ ZZZ-01.3 ã§ãã
+<<<
+STATEMENT_SHA256: e2ca6e6034839fcd0229e3e1bab4b96290e9a3c067b70d4512ae2b25b21c7547
+VERIFICATION: ã¬ãã¥ã¼
+VERIFICATION_METHODS: review
+SOURCE_PATH: docs/requirements/lighting.md
+SOURCE_SECTION: 8
+DEPRECATED_REASON: åå²ã®ããå»æ­¢ <çç±> & "å¼ç¨"
+DEPRECATED_ISSUE: E23-05
+SUPERSEDED_BY: ZZZ-01.2, ZZZ-01.3
+
+[REQUIREMENT]
+UID: ZZZ-01.2
+PARENT_ID: ZZZ-01
+VERSION: 1
+STATUS: active
+STATEMENT: >>>
+ç¹æ®æå­ <tag> & "å¼ç¨" 'single' ããã¯ã¹ã©ãã·ã¥ \ ã¨ A ãå«ãæ¬æ
+<<<
+STATEMENT_SHA256: 3c006fa1e33cb3c809a018eb553466a963f9d0499836918a34f4107b211b1223
+VERIFICATION: å¢çå¤ãã¹ãï¼0ï¼100ï¼101ï¼
+VERIFICATION_METHODS: boundary-test, exhaustive-test
+SOURCE_PATH: docs/requirements/lighting.md
+SOURCE_SECTION: 8
+SOURCE_TABLE: requirements
+
+[REQUIREMENT]
+UID: ZZZ-01.3
+PARENT_ID: ZZZ-01
+VERSION: 1
+STATUS: draft
+STATEMENT: >>>
+è¤æ°è¡ã®æ¬æï¼
+äºè¡ç®ï¼
+
+ç©ºè¡ã®ãã¨ã®ä¸è¡ç®
+<<<
+STATEMENT_SHA256: d67109d9ab206dd19bff2b2875cdecb5e7e131735bfe6a9022fc50ab80cead17
+VERIFICATION: ã·ããªãªãã¹ã
+VERIFICATION_METHODS: scenario-test
+SOURCE_PATH: docs/requirements/lighting.md
+SOURCE_SECTION: 8
+
+[REQUIREMENT]
+UID: ZZZ-01.4
+PARENT_ID: ZZZ-01
+VERSION: 1
+STATUS: draft
+STATEMENT: >>>
+æ«å°¾ã«ç©ºç½ãããæ¬æ
+<<<
+STATEMENT_SHA256: b6c0b0cd2ab7faa679b77160dc1bd89d2aa10a99a865838ec948b58f063bf60b
+VERIFICATION: ã¬ãã¥ã¼
+VERIFICATION_METHODS: review
+SOURCE_PATH: docs/requirements/lighting.md
+SOURCE_SECTION: 8
+
+[REQUIREMENT]
+UID: ZZZ-01.5
+PARENT_ID: ZZZ-01
+VERSION: 1
+STATUS: draft
+STATEMENT: >>>
+ASCII only: a < b && c > d
+<<<
+STATEMENT_SHA256: 47f6c562860d451cc9ccdc2fb5b159eceb83ef425887bd01883faaae9f6ca2f3
+VERIFICATION: unit test
+VERIFICATION_METHODS: unit-test
+SOURCE_PATH: docs/requirements/lighting.md
+SOURCE_SECTION: 8
