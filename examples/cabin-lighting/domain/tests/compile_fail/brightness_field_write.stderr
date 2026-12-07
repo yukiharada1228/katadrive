@@ -1,0 +1,5 @@
+error[E0616]: field `0` of struct `Brightness` is private
+ --> tests/compile_fail/brightness_field_write.rs:7:7
+  |
+7 |     b.0 = 101;
+  |       ^ private field

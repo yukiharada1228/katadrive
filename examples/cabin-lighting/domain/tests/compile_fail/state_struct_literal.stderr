@@ -1,0 +1,15 @@
+error[E0451]: fields `mode`, `confirmed_output`, `pending`, `last_lux` and `next_command_id` of struct `LightingState` are private
+  --> tests/compile_fail/state_struct_literal.rs:7:9
+   |
+ 6 |     let _ = LightingState {
+   |             ------------- in this type
+ 7 |         mode: RequestedMode::Off,
+   |         ^^^^ private field
+ 8 |         confirmed_output: None,
+   |         ^^^^^^^^^^^^^^^^ private field
+ 9 |         pending: None,
+   |         ^^^^^^^ private field
+10 |         last_lux: None,
+   |         ^^^^^^^^ private field
+11 |         next_command_id: CommandId::FIRST,
+   |         ^^^^^^^^^^^^^^^ private field

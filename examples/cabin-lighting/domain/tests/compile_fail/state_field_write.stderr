@@ -1,0 +1,5 @@
+error[E0616]: field `mode` of struct `LightingState` is private
+ --> tests/compile_fail/state_field_write.rs:7:7
+  |
+7 |     s.mode = RequestedMode::Off;
+  |       ^^^^ private field
