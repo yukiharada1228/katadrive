@@ -1,6 +1,6 @@
 # KataDrive 評価計画
 
-状態: 計画．実験は未実施であり，本書に実測値はない．詳細な事前登録文書は `docs/evaluation/preregistration.md`（Issue E06-03，凍結タグ `eval-prereg-v1`）であり，各評価項目の定義・単位・収集方法と仮説の判定規則は同書を正とする．本書はその骨格と，各評価項目を担当するIssueを示す．
+状態: 計画．実験は未実施であり，本書に実測値はない．詳細な事前登録文書は `docs/evaluation/preregistration.md`（Issue E06-03，凍結タグ `eval-prereg-v2`．初版は `eval-prereg-v1`）であり，各評価項目の定義・単位・収集方法と仮説の判定規則は同書を正とする．本書はその骨格と，各評価項目を担当するIssueを示す．
 
 ## 1. 目的
 
