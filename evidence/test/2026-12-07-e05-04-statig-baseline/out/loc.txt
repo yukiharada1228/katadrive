@@ -1,0 +1,15 @@
+file	total	blank	comment	code
+benchmarks/statig/src/bin/kdh-adapter.rs	279	19	14	246
+benchmarks/statig/src/controller.rs	140	11	38	91
+benchmarks/statig/src/deadline.rs	196	18	49	129
+benchmarks/statig/src/lib.rs	49	2	36	11
+benchmarks/statig/src/machine.rs	309	16	69	224
+benchmarks/statig/src/model.rs	235	14	76	145
+benchmarks/statig/src/values.rs	128	20	31	77
+benchmarks/statig/tests/boundaries.rs	147	8	6	133
+benchmarks/statig/tests/common/mod.rs	86	12	8	66
+benchmarks/statig/tests/deadline.rs	122	12	4	106
+benchmarks/statig/tests/properties.rs	131	9	20	102
+benchmarks/statig/tests/requirements.rs	414	20	10	384
+benchmarks/statig/tests/transition_table.rs	287	15	17	255
+total code lines: src 923, tests 1046

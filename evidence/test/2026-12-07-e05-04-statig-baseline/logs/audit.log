@@ -1,0 +1,18 @@
+== check: security-audit
+== commit: f8e591329ae425e5a7d1e922227267597e1496f9
+== date: 2026-12-07T13:19:21Z
+== exceptions: <worktree>/docs/security/advisory-exceptions.toml
+== accepted advisories: none
+== lockfile: <worktree>/benchmarks/statig/Cargo.lock (sha256 6a54c77dabeb5c6250e88ee0cc4a4565e7d66e7d1bb51d1caf15519b609efafd)
+== tool: cargo-audit-audit 0.22.2
+== command: cargo audit --json --file <worktree>/benchmarks/statig/Cargo.lock --deny unsound
+== advisory-db commit: c3bc49d6e15567a54597cb9be2abb292001b7f6e
+== advisories in DB: 1626, dependencies scanned: 56
+
+| kind | advisory | crate | version | fails | title |
+|---|---|---|---|---|---|
+| unmaintained | RUSTSEC-2026-0173 | proc-macro-error2 | 2.0.1 | no | proc-macro-error2 is unmaintained |
+
+== result: passed
+== exit_code: 0
+exit_code=0

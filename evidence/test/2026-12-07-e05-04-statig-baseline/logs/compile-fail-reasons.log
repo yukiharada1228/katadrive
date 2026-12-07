@@ -1,0 +1,6 @@
+ok   LGT-001.2 FAULT without reason: exit 101, errors ['E0063'], expected E0063
+ok   LGT-005.5 CommandId without check: exit 101, errors ['E0423'], expected E0423
+ok   LGT-002.1 SET with raw integer: exit 101, errors ['E0308'], expected E0308
+ok   LGT-002 Brightness without check: exit 101, errors ['E0423'], expected E0423
+ok   control: valid construction compiles: exit 0, errors none, expected compiles
+exit_code=0

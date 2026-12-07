@@ -1,0 +1,54 @@
+# Baseline D (statig) build, lint, tests, no_std target build and golden
+# scenarios (Issue E05-04; requirement IDs EXP-01, LGT-001, LGT-003).
+# One purpose per workflow file (AGENTS.md §6). The command is
+# `benchmarks/statig/ci.sh`; a local run executes the same steps.
+name: baseline-statig
+
+on:
+  pull_request:
+    branches: [develop, main]
+    paths:
+      - "benchmarks/statig/**"
+      - "testdata/golden/**"
+      - "tools/harness/**"
+      - "docs/requirements/lighting-transitions.csv"
+      - "rust-toolchain.toml"
+      - ".github/workflows/baseline-statig.yml"
+  push:
+    branches: [develop, main]
+    paths:
+      - "benchmarks/statig/**"
+      - "testdata/golden/**"
+      - "tools/harness/**"
+      - "docs/requirements/lighting-transitions.csv"
+      - "rust-toolchain.toml"
+      - ".github/workflows/baseline-statig.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  baseline-statig:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CARGO_TERM_COLOR: never
+    steps:
+      # actions/checkout v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install the pinned Rust toolchain (rust-toolchain.toml)
+        run: scripts/ci/setup-rust.sh
+      - name: Build, lint, test, no_std build and golden scenarios
+        run: benchmarks/statig/ci.sh target/harness-statig-golden.json
+      # actions/upload-artifact v7.0.2
+      - name: Save the harness report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: baseline-statig-harness-report
+          path: target/harness-statig-golden.json
+          if-no-files-found: warn
+          retention-days: 90

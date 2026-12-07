@@ -1,0 +1,25 @@
+m1: recovery condition ignores the pending command (T-068/T-069)
+  cargo test exit 101, failed tests ['every_row_of_the_transition_table_matches', 'lgt_003_2_reset_leaves_fault_only_with_recovery_condition']
+  golden: exit 0, failed scenarios none
+  detected_by_tests: True
+m2: FAULT + INPUT_TIMEOUT issues a command (T-058, LGT-003.4)
+  cargo test exit 101, failed tests ['every_row_of_the_transition_table_matches', 'invariants_hold_for_every_step', 'lgt_004_1_input_timeout_targets_off_in_every_state']
+  golden: exit 1, failed scenarios ['S07']
+  detected_by_tests: True
+m3: automatic brightness rounds up instead of down (LGT-002.4)
+  cargo test exit 101, failed tests ['lgt_002_4_auto_brightness_conversion_boundaries']
+  golden: exit 1, failed scenarios ['S03']
+  detected_by_tests: True
+m4: CMD rule 1 removed: a pending command is replaced (LGT-005.2)
+  cargo test exit 101, failed tests ['every_row_of_the_transition_table_matches', 'invariants_hold_for_every_step', 'lgt_005_2_one_pending_command_and_follow_after_ack', 'lgt_005_6_unanswered_command_leads_to_fault_while_inputs_change']
+  golden: exit 1, failed scenarios ['S05', 'S10', 'S11']
+  detected_by_tests: True
+m5: command id wraps from 65535 to 2 (LGT-005.2)
+  cargo test exit 101, failed tests ['lgt_005_2_command_id_wraps_from_65535_to_1']
+  golden: exit 1, failed scenarios ['S12']
+  detected_by_tests: True
+m6: input deadline fires 1 ms late (LGT-004.2)
+  cargo test exit 101, failed tests ['lgt_004_2_error_inputs_do_not_refresh_the_origin', 'lgt_004_2_input_deadline_499_no_500_yes_once']
+  golden: exit 1, failed scenarios ['M01', 'M02', 'M03']
+  detected_by_tests: True
+exit_code=0

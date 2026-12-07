@@ -1,0 +1,240 @@
+{
+  "format": "katadrive.effort-record",
+  "format_version": "1.0.0",
+  "data_status": "reference",
+  "record_id": "2026-12-07-e05-04-statig-baseline",
+  "issue": "E05-04",
+  "requirement_ids": [
+    "EXP-01",
+    "EXP-03",
+    "LGT-001",
+    "LGT-003"
+  ],
+  "protocol": {
+    "document": "docs/evaluation/measurement-protocol.md",
+    "version": "1"
+  },
+  "prereg_tag": "eval-prereg-v3",
+  "context": {
+    "comparison_target": "D",
+    "task": "initial_implementation",
+    "series": "none",
+    "order_position": 1,
+    "base_ref": "develop",
+    "base_commit": "af6af746ebe77e206fd515c2f9f19b25207682c3",
+    "head_commit": "f8e591329ae425e5a7d1e922227267597e1496f9",
+    "first_attempt": true
+  },
+  "actor": {
+    "actor_type": "ai",
+    "pseudonym": "AI-E0504",
+    "role": "performer",
+    "project_involvement": "core_developer",
+    "ai_profile": {
+      "model_id": "claude-opus-5-5",
+      "harness": "Claude Code (subagent started by a workflow orchestration script)",
+      "harness_version": "unknown",
+      "settings": {
+        "tool_permissions": "bypass permissions mode, isolated git worktree",
+        "instructions": "workflow task text for Issue #62 plus AGENTS.md"
+      },
+      "new_session": true,
+      "operator_pseudonym": "P01"
+    }
+  },
+  "isolation": {
+    "applicable": false,
+    "before": null,
+    "after": null,
+    "reason": "Reference record of the initial implementation (BEQ-09), not a comparison experiment. The implementer read the golden oracle (testdata/golden) and the KataDrive planning documents on purpose; no other baseline implementation (A, B, C) existed on develop."
+  },
+  "clock": {
+    "source": "harness_log",
+    "resolution_seconds": 1
+  },
+  "intervals": [
+    {
+      "id": "I001",
+      "session": "s1",
+      "category": "implementation",
+      "start": "2026-12-07T22:00:33+09:00",
+      "end": "2026-12-07T22:01:31+09:00",
+      "start_rule": "S-IMPL-1",
+      "end_rule": "E-COM-2",
+      "recorded": "reconstructed",
+      "tags": [],
+      "note": "Read the Issue, lighting.md, the transition table, the golden README, the harness and measurement documents. Reconstructed from the session log timestamps (session_summary.py)."
+    },
+    {
+      "id": "I002",
+      "session": "s1",
+      "category": "learning",
+      "start": "2026-12-07T22:01:31+09:00",
+      "end": "2026-12-07T22:02:59+09:00",
+      "start_rule": "S-COM-2",
+      "end_rule": "E-COM-2",
+      "recorded": "reconstructed",
+      "learning_subject": "c_or_baseline_tool",
+      "tags": [],
+      "note": "statig 0.4.1 README, crate source and repository examples."
+    },
+    {
+      "id": "I003",
+      "session": "s1",
+      "category": "implementation",
+      "start": "2026-12-07T22:02:59+09:00",
+      "end": "2026-12-07T22:09:06+09:00",
+      "start_rule": "S-COM-2",
+      "end_rule": "E-COM-2",
+      "recorded": "reconstructed",
+      "tags": [],
+      "note": "Design, library (values, model, machine, controller, deadline), KDH/1 adapter, first golden run."
+    },
+    {
+      "id": "I004",
+      "session": "s1",
+      "category": "test_authoring",
+      "start": "2026-12-07T22:09:06+09:00",
+      "end": "2026-12-07T22:13:03+09:00",
+      "start_rule": "S-COM-2",
+      "end_rule": "E-COM-2",
+      "recorded": "reconstructed",
+      "tags": [],
+      "note": "Table-driven, requirement, boundary, deadline, property and compile-fail tests; one mutant tried by hand."
+    },
+    {
+      "id": "I005",
+      "session": "s1",
+      "category": "setup",
+      "start": "2026-12-07T22:13:03+09:00",
+      "end": "2026-12-07T22:14:03+09:00",
+      "start_rule": "S-COM-2",
+      "end_rule": "E-COM-2",
+      "recorded": "reconstructed",
+      "tags": [],
+      "note": "Advisory check, ci.sh and the workflow file. Includes under 2 minutes of clippy fixes in the tests (protocol 4.2.2)."
+    },
+    {
+      "id": "I006",
+      "session": "s1",
+      "category": "evidence_collection",
+      "start": "2026-12-07T22:14:03+09:00",
+      "end": "2026-12-07T22:15:53+09:00",
+      "start_rule": "S-COM-2",
+      "end_rule": "E-COM-2",
+      "recorded": "reconstructed",
+      "tags": [],
+      "note": "Mutant script, line counts, hook-order check, dependency licenses."
+    },
+    {
+      "id": "I007",
+      "session": "s1",
+      "category": "documentation",
+      "start": "2026-12-07T22:15:53+09:00",
+      "end": "2026-12-07T22:17:51+09:00",
+      "start_rule": "S-COM-2",
+      "end_rule": "E-COM-2",
+      "recorded": "reconstructed",
+      "tags": [],
+      "note": "benchmarks/statig/README.md; includes under 2 minutes of checks for statements in it."
+    },
+    {
+      "id": "I008",
+      "session": "s1",
+      "category": "evidence_collection",
+      "start": "2026-12-07T22:17:51+09:00",
+      "end": "2026-12-07T22:21:15+09:00",
+      "start_rule": "S-COM-2",
+      "end_rule": "E-EVC-1",
+      "recorded": "reconstructed",
+      "tags": [],
+      "note": "commands.sh run at the implementation commit, record.md, this record."
+    }
+  ],
+  "events": [
+    {
+      "id": "V001",
+      "type": "task_start",
+      "at": "2026-12-07T22:00:33+09:00",
+      "interval_id": "none",
+      "note": "Task text received by the subagent (first entry of the session log)."
+    },
+    {
+      "id": "V002",
+      "type": "check_run",
+      "at": "2026-12-07T22:07:19+09:00",
+      "interval_id": "I003",
+      "check": "build",
+      "result": "failed",
+      "note": "E0624: generated state constructors are private (README L-05)."
+    },
+    {
+      "id": "V003",
+      "type": "check_run",
+      "at": "2026-12-07T22:08:45+09:00",
+      "interval_id": "I003",
+      "check": "golden",
+      "result": "passed",
+      "note": "First kd-harness run: 16 of 16 scenarios passed."
+    },
+    {
+      "id": "V004",
+      "type": "check_run",
+      "at": "2026-12-07T22:11:54+09:00",
+      "interval_id": "I004",
+      "check": "test",
+      "result": "failed",
+      "note": "Property test failed because of a wrong property in the test, not the implementation."
+    },
+    {
+      "id": "V005",
+      "type": "tests_all_passed",
+      "at": "2026-12-07T22:12:03+09:00",
+      "interval_id": "I004",
+      "note": "First run of cargo test with every test passing."
+    },
+    {
+      "id": "V006",
+      "type": "oracle_matched",
+      "at": "2026-12-07T22:13:34+09:00",
+      "interval_id": "I005",
+      "note": "ci.sh: all tests and the 16 golden scenarios passed."
+    },
+    {
+      "id": "V007",
+      "type": "handoff_ready",
+      "at": "2026-12-07T22:21:15+09:00",
+      "interval_id": "I008",
+      "note": ""
+    }
+  ],
+  "ai_usage": {
+    "sessions": 1,
+    "tokens": {
+      "input": 216,
+      "output": 126019,
+      "cache_read": 24780759,
+      "cache_write": 337632,
+      "source": "session_log",
+      "unavailable_reason": ""
+    },
+    "tool_calls": 134,
+    "intervention_count": 0,
+    "intervention_human_minutes": 0
+  },
+  "unmeasured": [
+    {
+      "item": "ai_profile.harness_version",
+      "reason": "The harness version was not shown in the session."
+    },
+    {
+      "item": "work after handoff_ready",
+      "reason": "Commit, push and pull request after 22:21:15+09:00 are not included."
+    }
+  ],
+  "evidence": {
+    "record_md": "evidence/test/2026-12-07-e05-04-statig-baseline/record.md",
+    "session_log": "none"
+  },
+  "notes": "AI wall-clock time, not person-hours (protocol 6.1). Intervals reconstructed by hand from the tool-call timestamps of the session log (protocol 6.4) using session_summary.py; the log itself is not stored in the repository because it contains local absolute paths. Token counts are summed over unique assistant messages up to 2026-12-07T13:21:15Z. The implementer used the golden oracle while implementing (isolation not applicable)."
+}
