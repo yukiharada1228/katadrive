@@ -1,0 +1,476 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:katadrive:schema:graph-v0",
+  "title": "KataDrive semantic dependency graph (graph-v0)",
+  "description": "Issue E11-01 (GRF-01, GRF-02). Design and rationale: docs/architecture/graph.md. This file accepts schema_version 0.1.z only. Checks that JSON Schema cannot express (duplicate IDs, dangling references, canonical order, self-loops, structural cycles, gap coverage) are defined in graph.md section 8 and implemented by scripts/graph/check_graph.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "schema_version",
+    "configuration",
+    "extractors",
+    "nodes",
+    "edges",
+    "analysis_gaps"
+  ],
+  "properties": {
+    "schema": {
+      "description": "Format identifier (ADR-0007 decision 5).",
+      "const": "katadrive.graph"
+    },
+    "schema_version": {
+      "description": "MAJOR.MINOR.PATCH. While MAJOR is 0, a MINOR change is incompatible; this schema file accepts 0.1.z only.",
+      "type": "string",
+      "pattern": "^0\\.1\\.(0|[1-9][0-9]*)$"
+    },
+    "note": {
+      "description": "Optional human-readable note. Not part of any identity or fingerprint.",
+      "type": "string"
+    },
+    "configuration": {
+      "description": "ID of the Config node describing the single analysis configuration of this document.",
+      "$ref": "#/$defs/configId"
+    },
+    "extractors": {
+      "description": "Extractors (and their versions) that produced the nodes and edges. Sorted by id.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/extractor" }
+    },
+    "nodes": {
+      "description": "Sorted by id (code point order). IDs are unique (checked outside JSON Schema).",
+      "type": "array",
+      "items": { "$ref": "#/$defs/node" }
+    },
+    "edges": {
+      "description": "Sorted by (from, kind, to). (kind, from, to) is unique (checked outside JSON Schema).",
+      "type": "array",
+      "items": { "$ref": "#/$defs/edge" }
+    },
+    "analysis_gaps": {
+      "description": "Explicitly unanalyzed scopes for this configuration. Sorted by (scope, reason).",
+      "type": "array",
+      "items": { "$ref": "#/$defs/gap" }
+    }
+  },
+  "$defs": {
+    "nodeKind": {
+      "enum": [
+        "Requirement",
+        "DomainType",
+        "Variant",
+        "Field",
+        "Function",
+        "Transition",
+        "Invariant",
+        "Port",
+        "Adapter",
+        "ABI",
+        "Test",
+        "Proof",
+        "Artifact",
+        "Config",
+        "BuildTarget"
+      ]
+    },
+    "edgeKind": {
+      "enum": [
+        "contains",
+        "depends_on",
+        "refines",
+        "implements",
+        "verifies",
+        "declares_transition",
+        "source_state",
+        "target_state",
+        "triggered_by",
+        "binds",
+        "generated_from"
+      ]
+    },
+    "origin": {
+      "description": "Trust class. declared: written by a person (metadata, links, tables). extracted: mechanically derived from an analyzed representation. inferred: heuristic.",
+      "enum": ["declared", "extracted", "inferred"]
+    },
+    "analysisStatus": {
+      "enum": ["resolved", "unknown"]
+    },
+    "unknownReason": {
+      "enum": [
+        "macro_expansion",
+        "trait_dispatch",
+        "cfg_features",
+        "ffi",
+        "generated_code",
+        "foreign_language",
+        "not_yet_defined",
+        "not_analyzed",
+        "extractor_error"
+      ]
+    },
+    "nodeId": {
+      "description": "Stable ID: <kind prefix>:<key>. ASCII only. Must not contain file paths with extensions, line numbers or absolute paths.",
+      "type": "string",
+      "maxLength": 512,
+      "pattern": "^(req|type|variant|field|fn|tr|inv|port|adapter|abi|test|proof|artifact|config|build):[A-Za-z0-9_][A-Za-z0-9_.:/{}<>,\\-]*$",
+      "not": {
+        "anyOf": [
+          { "pattern": "\\.(rs|c|h|hpp|md|csv|json|jsonl|toml|mmd|dot|yml|yaml|txt)($|[/:#{},<>])" },
+          { "pattern": "#L[0-9]" },
+          { "pattern": "(^|[^:]):[0-9]+$" },
+          { "pattern": "^[a-z]+:/" },
+          { "pattern": "//" }
+        ]
+      }
+    },
+    "configId": {
+      "allOf": [
+        { "$ref": "#/$defs/nodeId" },
+        { "pattern": "^config:" }
+      ]
+    },
+    "repoPath": {
+      "description": "Repository-relative POSIX path. No leading slash, drive letter, backslash, '.' or '..' segment.",
+      "type": "string",
+      "maxLength": 1024,
+      "pattern": "^\\.?[A-Za-z0-9_][A-Za-z0-9_.\\-]*(/\\.?[A-Za-z0-9_][A-Za-z0-9_.\\-]*)*$"
+    },
+    "location": {
+      "description": "Where the element is written. path/anchor are stable locators; line_start/line_end are for display only and never part of identity or fingerprint.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path"],
+      "properties": {
+        "path": { "$ref": "#/$defs/repoPath" },
+        "anchor": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "line_start": { "type": "integer", "minimum": 1 },
+        "line_end": { "type": "integer", "minimum": 1 }
+      },
+      "dependentRequired": { "line_end": ["line_start"] }
+    },
+    "fingerprint": {
+      "description": "sha256 over the kind-specific fingerprint input (graph.md section 5). null = not computed; consumers must not treat null as unchanged.",
+      "oneOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+      ]
+    },
+    "attributes": {
+      "description": "Kind-specific attributes. Values are strings, integers, booleans or arrays of strings. No floating point numbers.",
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z][a-z0-9_]*$" },
+      "additionalProperties": {
+        "oneOf": [
+          { "type": "string" },
+          { "type": "integer" },
+          { "type": "boolean" },
+          { "type": "array", "items": { "type": "string" } }
+        ]
+      }
+    },
+    "extractor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "version"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9\\-]*$" },
+        "name": { "type": "string", "minLength": 1 },
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.\\-]+)?$"
+        }
+      }
+    },
+    "evidence": {
+      "description": "Why a node or edge exists: which extractor, by which method, from where.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["extractor", "method", "source"],
+      "properties": {
+        "extractor": { "type": "string", "pattern": "^[a-z][a-z0-9\\-]*$" },
+        "method": { "type": "string", "pattern": "^[a-z][a-z0-9\\-]*$" },
+        "source": { "$ref": "#/$defs/location" }
+      }
+    },
+    "supersedes": {
+      "description": "Explicit migration information: this node replaces previous_id (rename/move). Only declared information is allowed.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["previous_id", "evidence"],
+      "properties": {
+        "previous_id": { "$ref": "#/$defs/nodeId" },
+        "evidence": { "$ref": "#/$defs/evidence" }
+      }
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "name",
+        "origin",
+        "analysis",
+        "fingerprint",
+        "location",
+        "attributes"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/nodeId" },
+        "kind": { "$ref": "#/$defs/nodeKind" },
+        "name": { "type": "string", "minLength": 1 },
+        "origin": {
+          "description": "Nodes are never inferred.",
+          "enum": ["declared", "extracted"]
+        },
+        "analysis": { "$ref": "#/$defs/analysisStatus" },
+        "unknown_reason": { "$ref": "#/$defs/unknownReason" },
+        "fingerprint": { "$ref": "#/$defs/fingerprint" },
+        "location": {
+          "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/location" }]
+        },
+        "attributes": { "$ref": "#/$defs/attributes" },
+        "supersedes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/supersedes" }
+        }
+      },
+      "allOf": [
+        { "$ref": "#/$defs/unknownReasonRule" },
+        {
+          "if": { "properties": { "kind": { "const": "Requirement" } } },
+          "then": {
+            "properties": {
+              "id": { "pattern": "^req:[A-Z][A-Z0-9]*(-[A-Z0-9]+)*(\\.[0-9]+)*$" },
+              "attributes": { "required": ["text"] }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "DomainType" } } },
+          "then": { "properties": { "id": { "pattern": "^type:" } } }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "Variant" } } },
+          "then": { "properties": { "id": { "pattern": "^variant:" } } }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "Field" } } },
+          "then": { "properties": { "id": { "pattern": "^field:" } } }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "Function" } } },
+          "then": { "properties": { "id": { "pattern": "^fn:" } } }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "Transition" } } },
+          "then": {
+            "properties": {
+              "id": { "pattern": "^tr:" },
+              "attributes": { "required": ["machine", "state", "event", "next_state"] }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "Invariant" } } },
+          "then": { "properties": { "id": { "pattern": "^inv:" } } }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "Port" } } },
+          "then": { "properties": { "id": { "pattern": "^port:" } } }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "Adapter" } } },
+          "then": { "properties": { "id": { "pattern": "^adapter:" } } }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "ABI" } } },
+          "then": { "properties": { "id": { "pattern": "^abi:" } } }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "Test" } } },
+          "then": { "properties": { "id": { "pattern": "^test:" } } }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "Proof" } } },
+          "then": { "properties": { "id": { "pattern": "^proof:" } } }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "Artifact" } } },
+          "then": { "properties": { "id": { "pattern": "^artifact:" } } }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "Config" } } },
+          "then": {
+            "properties": {
+              "id": { "pattern": "^config:" },
+              "attributes": { "required": ["target", "features", "cfg"] }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "BuildTarget" } } },
+          "then": { "properties": { "id": { "pattern": "^build:" } } }
+        }
+      ]
+    },
+    "unknownReasonRule": {
+      "description": "unknown_reason is required exactly when analysis is unknown.",
+      "if": {
+        "required": ["analysis"],
+        "properties": { "analysis": { "const": "unknown" } }
+      },
+      "then": { "required": ["unknown_reason"] },
+      "else": { "not": { "required": ["unknown_reason"] } }
+    },
+    "edge": {
+      "description": "Edges always point from the referring element (from) to the referred element (to).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "from",
+        "to",
+        "origin",
+        "analysis",
+        "config",
+        "evidence"
+      ],
+      "properties": {
+        "kind": { "$ref": "#/$defs/edgeKind" },
+        "from": { "$ref": "#/$defs/nodeId" },
+        "to": { "$ref": "#/$defs/nodeId" },
+        "origin": { "$ref": "#/$defs/origin" },
+        "analysis": { "$ref": "#/$defs/analysisStatus" },
+        "unknown_reason": { "$ref": "#/$defs/unknownReason" },
+        "config": { "$ref": "#/$defs/configId" },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/evidence" }
+        }
+      },
+      "allOf": [
+        { "$ref": "#/$defs/unknownReasonRule" },
+        {
+          "if": { "properties": { "kind": { "const": "contains" } } },
+          "then": {
+            "properties": { "origin": { "enum": ["declared", "extracted"] } },
+            "anyOf": [
+              {
+                "properties": {
+                  "from": { "pattern": "^build:" },
+                  "to": { "pattern": "^(type|fn|port|adapter|abi|test|proof):" }
+                }
+              },
+              {
+                "properties": {
+                  "from": { "pattern": "^type:" },
+                  "to": { "pattern": "^(variant|field|fn):" }
+                }
+              },
+              {
+                "properties": {
+                  "from": { "pattern": "^variant:" },
+                  "to": { "pattern": "^field:" }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "depends_on" } } },
+          "then": {
+            "properties": {
+              "from": { "pattern": "^(type|variant|field|fn|tr|port|adapter|abi|test|proof|build):" },
+              "to": { "pattern": "^(type|variant|field|fn|inv|port|adapter|abi|config|build):" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "refines" } } },
+          "then": {
+            "properties": {
+              "origin": { "const": "declared" },
+              "from": { "pattern": "^req:" },
+              "to": { "pattern": "^req:" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "implements" } } },
+          "then": {
+            "properties": {
+              "origin": { "const": "declared" },
+              "from": { "pattern": "^(type|variant|field|fn|tr|inv|port|adapter|abi):" },
+              "to": { "pattern": "^(req|inv):" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "verifies" } } },
+          "then": {
+            "properties": {
+              "origin": { "const": "declared" },
+              "from": { "pattern": "^(test|proof):" },
+              "to": { "pattern": "^(req|tr|inv|type|variant|field|fn|port|adapter|abi):" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "declares_transition" } } },
+          "then": {
+            "properties": {
+              "origin": { "const": "declared" },
+              "from": { "pattern": "^fn:" },
+              "to": { "pattern": "^tr:" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "enum": ["source_state", "target_state", "triggered_by"] } } },
+          "then": {
+            "properties": {
+              "origin": { "enum": ["declared", "extracted"] },
+              "from": { "pattern": "^tr:" },
+              "to": { "pattern": "^variant:" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "binds" } } },
+          "then": {
+            "properties": {
+              "origin": { "enum": ["declared", "extracted"] },
+              "from": { "pattern": "^(adapter|abi):" },
+              "to": { "pattern": "^(port|fn|type):" }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "kind": { "const": "generated_from" } } },
+          "then": {
+            "properties": {
+              "origin": { "enum": ["declared", "extracted"] },
+              "from": { "pattern": "^artifact:" }
+            }
+          }
+        }
+      ]
+    },
+    "gap": {
+      "description": "An explicitly unanalyzed scope. Every node with analysis=unknown must be covered by a gap on itself or on a contains-ancestor.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "reason", "config", "detail"],
+      "properties": {
+        "scope": { "$ref": "#/$defs/nodeId" },
+        "reason": { "$ref": "#/$defs/unknownReason" },
+        "config": { "$ref": "#/$defs/configId" },
+        "detail": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}
