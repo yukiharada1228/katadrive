@@ -109,6 +109,7 @@ statig 0.4.1 を使ったことで生じた制約と回避策．「確認」は�
 | L-09 | `before_transition` フックの引数が（遷移先，遷移元）の順で渡される（`after_transition` は（遷移元，遷移先）） | 確認（`src/blocking/inner.rs` の読解と，最小の例で `before_transition source=B target=A` を出力．証跡 `raw/hook-order-check.rs`） | 本実装はフックを使わないため影響なし．フックで遷移を記録する場合は注意が要る．上流に既知の問題として報告されているかは未確認（第三者への連絡はしていない） |
 | L-10 | 最終リリースが 2025-07-05（0.4.1）で，以後のリリースがない | 確認（crates.io API） | 保守状況の判断は E05-05・E07-05 に委ねる |
 | L-11 | 状態のどのハンドラも処理しないイベントは暗黙の `Top` で「処理済み」になり，エラーにならない | 確認（README「Implementation」節） | 葉状態は `_ => Super` とし，`normal` と `fault` で `Event` を網羅的に `match` した．網羅性はコンパイラが確かめる |
+| L-12 | statig 0.4.1 の内部に `unsafe` ブロックがある（`src/blocking/superstate.rs` の2箇所．superstate の判別子（`Discriminant`）を寿命の異なる型へ `transmute` して比較する）．公開APIの `unsafe fn` は `inner_mut`・`state_mut`（blocking で4つ） | 確認（ソースを `grep` で読んだ．2026-12-07） | 本crateは `unsafe_code = "forbid"` だが，依存の `unsafe` は禁止されない．superstate を持つ状態間の遷移でこの経路を通る（推測．呼出し関係はソースの読解による）．健全性は評価していない（未確認）．比較の際，ベースラインBとの差（依存に `unsafe` を含むか）として記録する |
 
 statig を使わない場合と比べた記述量の差は，ベースラインB（E05-03）の実装が揃った時点で比べる（本Issueでは比べていない）．
 
