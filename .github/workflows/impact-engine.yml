@@ -1,0 +1,67 @@
+# Impact engine fixtures (Issue E12-03, requirement IDs IMP-01, EVD-01).
+# One purpose per workflow file (AGENTS.md §6): every engine case gives its
+# stored expected impact-v0 output, byte-identical across two working
+# directories and two run orders, and every output passes the impact-v0 schema
+# and path checks. The command is the same as a local run:
+# tools/impact/check.sh (tools/impact/README.md). Unit, fixture and property
+# tests of kd-impact run in ci-test.yml (cargo test --workspace).
+name: impact-engine
+
+on:
+  pull_request:
+    paths:
+      - "tools/impact/**"
+      - "tools/graph/**"
+      - "testdata/impact/**"
+      - "testdata/graph/lighting-sample.json"
+      - "docs/schemas/impact-v0.schema.json"
+      - "scripts/impact/make_diff_cases.py"
+      - "scripts/graph/check_graph.py"
+      - "scripts/graph/requirements.txt"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "rust-toolchain.toml"
+      - ".github/workflows/impact-engine.yml"
+  push:
+    branches: [develop, main]
+    paths:
+      - "tools/impact/**"
+      - "tools/graph/**"
+      - "testdata/impact/**"
+      - "testdata/graph/lighting-sample.json"
+      - "docs/schemas/impact-v0.schema.json"
+      - "scripts/impact/make_diff_cases.py"
+      - "scripts/graph/check_graph.py"
+      - "scripts/graph/requirements.txt"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "rust-toolchain.toml"
+      - ".github/workflows/impact-engine.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  impact-engine:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CARGO_TERM_COLOR: never
+    steps:
+      # actions/checkout v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      # actions/setup-python v5.6.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Install pinned checker dependencies (versions and hashes)
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install --require-hashes --no-deps -r scripts/graph/requirements.txt
+      - name: Install the pinned Rust toolchain (rust-toolchain.toml)
+        run: scripts/ci/setup-rust.sh
+      - name: Compare every engine case with its expected output (two directories, two orders, schema)
+        run: PYTHON=.venv/bin/python tools/impact/check.sh

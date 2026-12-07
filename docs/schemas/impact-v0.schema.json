@@ -1,0 +1,580 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:katadrive:schema:impact-v0",
+  "title": "KataDrive change impact result (impact-v0)",
+  "description": "Issue E12-03 (IMP-01, EVD-01). Produced by tools/impact (kd-impact). Field meanings: tools/impact/README.md. The embedded diff is katadrive.semantic-diff 0.1.0 (docs/architecture/semantic-diff.md section 8); the propagation rules, classifications and rule IDs are those of docs/architecture/impact-propagation.md 0.1.1. This file accepts schema_version 0.1.z only. Rules that JSON Schema cannot express (ordering, every impacted node has a path whose length equals its depth, unknown count consistency) are checked by tools/impact/scripts/check_impact.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "schema_version",
+    "status",
+    "generator",
+    "base",
+    "head",
+    "diff",
+    "impact",
+    "full_revalidation",
+    "limitations"
+  ],
+  "properties": {
+    "schema": { "const": "katadrive.impact" },
+    "schema_version": {
+      "description": "MAJOR.MINOR.PATCH. While MAJOR is 0, a MINOR change is incompatible.",
+      "type": "string",
+      "pattern": "^0\\.1\\.(0|[1-9][0-9]*)$"
+    },
+    "status": {
+      "description": "computed: diff and impact were computed. input_error: a precondition of semantic-diff.md section 2 failed; nothing was computed and full revalidation is recommended (F1). An input error is never 'no impact'.",
+      "enum": ["computed", "input_error"]
+    },
+    "generator": {
+      "description": "The tool and the rule versions that produced this document (EVD-01).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "rules"],
+      "properties": {
+        "name": { "const": "kd-impact" },
+        "version": { "$ref": "#/$defs/semver" },
+        "rules": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["semantic_diff", "propagation"],
+          "properties": {
+            "semantic_diff": { "$ref": "#/$defs/semver" },
+            "propagation": { "$ref": "#/$defs/semver" }
+          }
+        }
+      }
+    },
+    "base": { "$ref": "#/$defs/side" },
+    "head": { "$ref": "#/$defs/side" },
+    "diff": {
+      "description": "katadrive.semantic-diff 0.1.0 document, or its error form on input errors.",
+      "oneOf": [{ "$ref": "#/$defs/diff" }, { "$ref": "#/$defs/diff_error" }]
+    },
+    "impact": {
+      "description": "Null exactly when status is input_error.",
+      "oneOf": [{ "$ref": "#/$defs/impact" }, { "type": "null" }]
+    },
+    "full_revalidation": {
+      "description": "impact-propagation.md section 6.5. When recommended, the impact set must not be used to narrow revalidation. The revalidation plan itself is E12-04.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["recommended", "conditions"],
+      "properties": {
+        "recommended": { "type": "boolean" },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["condition", "detail"],
+            "properties": {
+              "condition": { "enum": ["F1", "F2", "F3", "F4", "F5"] },
+              "detail": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "limitations": {
+      "description": "Always present. F6: changes that the graph does not represent are not detected; absence of impact is not proof of no impact.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["condition", "detail"],
+        "properties": {
+          "condition": { "const": "F6" },
+          "detail": { "type": "string" }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "computed" } } },
+      "then": {
+        "properties": {
+          "impact": { "$ref": "#/$defs/impact" },
+          "diff": { "$ref": "#/$defs/diff" },
+          "base": { "$ref": "#/$defs/side_read" },
+          "head": { "$ref": "#/$defs/side_read" }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "status": { "const": "input_error" } } },
+      "then": {
+        "properties": {
+          "impact": { "type": "null" },
+          "diff": { "$ref": "#/$defs/diff_error" },
+          "full_revalidation": {
+            "properties": {
+              "recommended": { "const": true },
+              "conditions": { "contains": { "properties": { "condition": { "const": "F1" } } } }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "semver": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "commit": {
+      "description": "Git object name (SHA-1: 40, SHA-256: 64 lowercase hex digits).",
+      "type": "string",
+      "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$"
+    },
+    "node_id": { "type": "string", "pattern": "^(req|type|variant|field|fn|tr|inv|port|adapter|abi|test|proof|artifact|config|build):.+$" },
+    "node_kind": {
+      "enum": ["Requirement", "DomainType", "Variant", "Field", "Function", "Transition", "Invariant", "Port", "Adapter", "ABI", "Test", "Proof", "Artifact", "Config", "BuildTarget"]
+    },
+    "edge_kind": {
+      "enum": ["contains", "depends_on", "refines", "implements", "verifies", "declares_transition", "source_state", "target_state", "triggered_by", "binds", "generated_from"]
+    },
+    "unknown_reason": {
+      "enum": ["macro_expansion", "trait_dispatch", "cfg_features", "ffi", "generated_code", "foreign_language", "method_call_unresolved", "path_unresolved", "external_reference", "not_yet_defined", "not_analyzed", "extractor_error"]
+    },
+    "classification": { "enum": ["seed", "direct", "transitive", "unknown"] },
+    "graph_source": { "enum": ["base", "head", "both"] },
+    "attr_value": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "integer" },
+        { "type": "boolean" },
+        { "type": "array", "items": { "type": "string" } }
+      ]
+    },
+    "side": {
+      "description": "One side of the comparison (EVD-01): source commit, input hash, graph schema version, configuration and extractor versions. The graph fields are null only on an input error where the document could not be read.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commit", "graph_sha256", "schema", "schema_version", "configuration", "configuration_attributes", "extractors"],
+      "properties": {
+        "commit": { "$ref": "#/$defs/commit" },
+        "graph_sha256": {
+          "description": "SHA-256 of the input bytes. Equal to the graph content hash (graph.md section 8) because a valid graph is stored in canonical form.",
+          "$ref": "#/$defs/sha256"
+        },
+        "schema": { "oneOf": [{ "const": "katadrive.graph" }, { "type": "null" }] },
+        "schema_version": { "oneOf": [{ "$ref": "#/$defs/semver" }, { "type": "null" }] },
+        "configuration": { "oneOf": [{ "type": "string", "pattern": "^config:.+$" }, { "type": "null" }] },
+        "configuration_attributes": {
+          "description": "Attributes of the Config node named by configuration (target, features, cfg, profile, toolchain); null if the graph has no such node or could not be read.",
+          "oneOf": [{ "type": "object", "additionalProperties": { "$ref": "#/$defs/attr_value" } }, { "type": "null" }]
+        },
+        "extractors": {
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["id", "name", "version"],
+                "properties": {
+                  "id": { "type": "string" },
+                  "name": { "type": "string" },
+                  "version": { "type": "string" }
+                }
+              }
+            },
+            { "type": "null" }
+          ]
+        }
+      }
+    },
+    "side_read": {
+      "properties": {
+        "schema": { "const": "katadrive.graph" },
+        "schema_version": { "$ref": "#/$defs/semver" },
+        "configuration": { "type": "string" },
+        "extractors": { "type": "array" }
+      }
+    },
+    "diff_side": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["configuration", "extractors", "graph_sha256", "schema", "schema_version"],
+      "properties": {
+        "configuration": { "type": "string" },
+        "extractors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "version"],
+            "properties": { "id": { "type": "string" }, "version": { "type": "string" } }
+          }
+        },
+        "graph_sha256": { "$ref": "#/$defs/sha256" },
+        "schema": { "const": "katadrive.graph" },
+        "schema_version": { "$ref": "#/$defs/semver" }
+      }
+    },
+    "edge_ref": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["from", "kind", "to"],
+          "properties": {
+            "from": { "$ref": "#/$defs/node_id" },
+            "kind": { "$ref": "#/$defs/edge_kind" },
+            "to": { "$ref": "#/$defs/node_id" }
+          }
+        },
+        { "type": "null" }
+      ]
+    },
+    "gap_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reason", "scope"],
+      "properties": { "reason": { "$ref": "#/$defs/unknown_reason" }, "scope": { "$ref": "#/$defs/node_id" } }
+    },
+    "diff": {
+      "description": "katadrive.semantic-diff 0.1.0 (semantic-diff.md section 8).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["format", "format_version", "base", "head", "comparability", "nodes", "edges", "analysis_gaps", "diagnostics", "summary"],
+      "properties": {
+        "format": { "const": "katadrive.semantic-diff" },
+        "format_version": { "const": "0.1.0" },
+        "base": { "$ref": "#/$defs/diff_side" },
+        "head": { "$ref": "#/$defs/diff_side" },
+        "comparability": { "enum": ["comparable", "configuration_changed"] },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["class", "kind", "base_id", "head_id", "facets", "seeds", "edge_source"],
+            "properties": {
+              "class": { "enum": ["added", "removed", "changed", "renamed", "unknown", "unchanged"] },
+              "kind": { "$ref": "#/$defs/node_kind" },
+              "base_id": { "oneOf": [{ "$ref": "#/$defs/node_id" }, { "type": "null" }] },
+              "head_id": { "oneOf": [{ "$ref": "#/$defs/node_id" }, { "type": "null" }] },
+              "facets": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": { "enum": ["fingerprint", "attributes", "origin", "analysis", "fingerprint_unavailable", "analysis_unknown", "relocated"] }
+              },
+              "seeds": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": { "enum": ["requirement", "type", "function_signature", "function_body", "transition", "invariant", "contract", "abi", "config", "toolchain", "test", "proof", "artifact", "build"] }
+              },
+              "edge_source": { "$ref": "#/$defs/graph_source" },
+              "rename": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["evidence", "id_change"],
+                "properties": {
+                  "evidence": { "type": "object" },
+                  "id_change": { "enum": ["name", "path", "name_and_path"] }
+                }
+              }
+            }
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["class", "facets", "base", "head"],
+            "properties": {
+              "class": { "enum": ["added", "removed", "changed"] },
+              "facets": { "type": "array", "items": { "enum": ["origin", "analysis"] } },
+              "base": { "$ref": "#/$defs/edge_ref" },
+              "head": { "$ref": "#/$defs/edge_ref" }
+            }
+          }
+        },
+        "analysis_gaps": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["added", "removed"],
+          "properties": {
+            "added": { "type": "array", "items": { "$ref": "#/$defs/gap_ref" } },
+            "removed": { "type": "array", "items": { "$ref": "#/$defs/gap_ref" } }
+          }
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["code", "base_id", "head_id", "detail"],
+            "properties": {
+              "code": { "enum": ["W-SUPERSEDES-UNMATCHED", "W-SUPERSEDES-TARGET-EXISTED", "W-SUPERSEDES-MERGE"] },
+              "base_id": { "type": "string" },
+              "head_id": { "type": "string" },
+              "detail": { "type": "string" }
+            }
+          }
+        },
+        "summary": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["nodes", "edges"],
+          "properties": {
+            "nodes": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["added", "removed", "changed", "renamed", "unknown", "unchanged"],
+              "properties": {
+                "added": { "type": "integer", "minimum": 0 },
+                "removed": { "type": "integer", "minimum": 0 },
+                "changed": { "type": "integer", "minimum": 0 },
+                "renamed": { "type": "integer", "minimum": 0 },
+                "unknown": { "type": "integer", "minimum": 0 },
+                "unchanged": { "type": "integer", "minimum": 0 }
+              }
+            },
+            "edges": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["added", "removed", "changed"],
+              "properties": {
+                "added": { "type": "integer", "minimum": 0 },
+                "removed": { "type": "integer", "minimum": 0 },
+                "changed": { "type": "integer", "minimum": 0 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "diff_error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["format", "format_version", "error"],
+      "properties": {
+        "format": { "const": "katadrive.semantic-diff" },
+        "format_version": { "const": "0.1.0" },
+        "error": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["code", "side", "detail"],
+          "properties": {
+            "code": { "enum": ["D-INVALID-GRAPH", "D-SCHEMA-MISMATCH", "D-EXTRACTOR-MISMATCH", "D-CONFIG-MISMATCH"] },
+            "side": { "enum": ["base", "head", "both"] },
+            "detail": { "type": "string" }
+          }
+        }
+      }
+    },
+    "edge_state": {
+      "type": "object",
+      "required": ["edge", "graph", "origin", "analysis"],
+      "properties": {
+        "edge": { "type": "string", "pattern": "^\\S+ -[a-z_]+-> \\S+$" },
+        "graph": { "$ref": "#/$defs/graph_source" },
+        "origin": { "enum": ["declared", "extracted", "inferred"] },
+        "analysis": { "enum": ["resolved", "unknown"] },
+        "unknown_reason": { "$ref": "#/$defs/unknown_reason" }
+      },
+      "if": { "properties": { "analysis": { "const": "unknown" } } },
+      "then": { "required": ["unknown_reason"] },
+      "else": { "not": { "required": ["unknown_reason"] } }
+    },
+    "edge_listed": {
+      "allOf": [{ "$ref": "#/$defs/edge_state" }],
+      "unevaluatedProperties": false
+    },
+    "hop": {
+      "description": "One step of an evidence path (impact-propagation.md section 9).",
+      "allOf": [{ "$ref": "#/$defs/edge_state" }],
+      "required": ["direction", "rule", "mode"],
+      "properties": {
+        "direction": { "enum": ["reverse", "forward"] },
+        "rule": {
+          "enum": ["E-CON-R1", "E-CON-R2", "E-CON-F1", "E-DEP-R1", "E-DEP-R2", "E-DEP-R3", "E-REF-R", "E-REF-F", "E-IMP-R", "E-IMP-F", "E-VER-R", "E-VER-F", "E-DTR-R", "E-DTR-F", "E-STA-R", "E-BND-R", "E-BND-F", "E-GEN-R", "E-UNK"]
+        },
+        "mode": { "enum": ["S", "A", "P", "R", "B", "T"] }
+      },
+      "unevaluatedProperties": false
+    },
+    "seed": {
+      "description": "Start of an evidence path: a diff node, a diff edge, an analysis gap (G2/G3) or the configuration change (CF1).",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "class", "base_id", "head_id", "seeds"],
+          "properties": {
+            "type": { "const": "node" },
+            "class": { "enum": ["added", "removed", "changed", "renamed", "unknown", "unchanged"] },
+            "base_id": { "oneOf": [{ "$ref": "#/$defs/node_id" }, { "type": "null" }] },
+            "head_id": { "oneOf": [{ "$ref": "#/$defs/node_id" }, { "type": "null" }] },
+            "seeds": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "class", "edge", "graph"],
+          "properties": {
+            "type": { "const": "edge" },
+            "class": { "enum": ["added", "removed", "changed"] },
+            "edge": { "type": "string" },
+            "graph": { "$ref": "#/$defs/graph_source" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "node", "change", "reason", "scope"],
+          "properties": {
+            "type": { "const": "gap" },
+            "node": { "description": "The entrance node (the scope itself for G3, a node inside the gap for G2).", "$ref": "#/$defs/node_id" },
+            "change": { "enum": ["added", "removed", "present"] },
+            "reason": { "$ref": "#/$defs/unknown_reason" },
+            "scope": { "$ref": "#/$defs/node_id" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "node", "configuration"],
+          "properties": {
+            "type": { "const": "configuration" },
+            "node": { "description": "The entrance node (every node is one under CF1).", "$ref": "#/$defs/node_id" },
+            "configuration": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "brief": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "classification"],
+      "properties": {
+        "id": { "$ref": "#/$defs/node_id" },
+        "kind": { "$ref": "#/$defs/node_kind" },
+        "classification": { "$ref": "#/$defs/classification" }
+      }
+    },
+    "impacted_node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "present_in", "classification", "depth", "modes", "roles", "unknown_reasons", "path"],
+      "properties": {
+        "id": { "$ref": "#/$defs/node_id" },
+        "kind": { "$ref": "#/$defs/node_kind" },
+        "present_in": { "$ref": "#/$defs/graph_source" },
+        "classification": { "$ref": "#/$defs/classification" },
+        "depth": { "description": "Number of edges of the main path.", "type": "integer", "minimum": 0 },
+        "modes": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["S", "A", "P", "R", "B", "T"] } },
+        "roles": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["changed", "affected", "related", "build", "revalidate", "coverage", "regenerate"] }
+        },
+        "unknown_reasons": {
+          "description": "Reasons found on uncertain paths to the node (impact-propagation.md section 9, SHOULD).",
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "anyOf": [
+              { "$ref": "#/$defs/unknown_reason" },
+              { "enum": ["configuration_changed", "analysis_gap", "inferred_edge", "fingerprint_unavailable"] }
+            ]
+          }
+        },
+        "path": {
+          "description": "Main evidence path (section 9). Every impacted node has exactly one.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["seed", "hops"],
+          "properties": {
+            "seed": { "$ref": "#/$defs/seed" },
+            "hops": { "type": "array", "items": { "$ref": "#/$defs/hop" } }
+          }
+        }
+      }
+    },
+    "impact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "nodes", "related_requirements", "tests_and_proofs", "abi_impacts", "ffi_edges", "contract_impacts", "regeneration_candidates", "unanalyzed"],
+      "properties": {
+        "summary": {
+          "description": "Counts per classification. total always includes unknown (section 6.4).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["seed", "direct", "transitive", "unknown", "total", "graph_nodes", "not_reached"],
+          "properties": {
+            "seed": { "type": "integer", "minimum": 0 },
+            "direct": { "type": "integer", "minimum": 0 },
+            "transitive": { "type": "integer", "minimum": 0 },
+            "unknown": { "type": "integer", "minimum": 0 },
+            "total": { "type": "integer", "minimum": 0 },
+            "graph_nodes": { "type": "integer", "minimum": 0 },
+            "not_reached": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "nodes": { "type": "array", "items": { "$ref": "#/$defs/impacted_node" } },
+        "related_requirements": { "description": "Requirements and invariants in the impact set.", "type": "array", "items": { "$ref": "#/$defs/brief" } },
+        "tests_and_proofs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["reached", "full_revalidation_additions"],
+          "properties": {
+            "reached": { "type": "array", "items": { "$ref": "#/$defs/brief" } },
+            "full_revalidation_additions": {
+              "description": "Tests and proofs of the head graph not reached by propagation, listed only when full revalidation is recommended (section 6.5).",
+              "type": "array",
+              "items": { "$ref": "#/$defs/node_id" }
+            }
+          }
+        },
+        "abi_impacts": {
+          "description": "X1/X5: every ABI node that is an entrance or in the impact set.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "kind", "classification", "entrance"],
+            "properties": {
+              "id": { "$ref": "#/$defs/node_id" },
+              "kind": { "const": "ABI" },
+              "classification": { "$ref": "#/$defs/classification" },
+              "entrance": { "type": "boolean" }
+            }
+          }
+        },
+        "ffi_edges": { "description": "X3: followed unknown edges with reason ffi or foreign_language.", "type": "array", "items": { "$ref": "#/$defs/edge_listed" } },
+        "contract_impacts": { "description": "X4: Ports and Adapters in the impact set.", "type": "array", "items": { "$ref": "#/$defs/brief" } },
+        "regeneration_candidates": { "description": "Artifacts in the impact set.", "type": "array", "items": { "$ref": "#/$defs/brief" } },
+        "unanalyzed": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["nodes", "edges", "analysis_gaps"],
+          "properties": {
+            "nodes": { "description": "Nodes classified unknown.", "type": "array", "items": { "$ref": "#/$defs/node_id" } },
+            "edges": { "description": "Unknown edges followed by the propagation.", "type": "array", "items": { "$ref": "#/$defs/edge_listed" } },
+            "analysis_gaps": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["scope", "reason", "graph"],
+                "properties": {
+                  "scope": { "$ref": "#/$defs/node_id" },
+                  "reason": { "$ref": "#/$defs/unknown_reason" },
+                  "graph": { "$ref": "#/$defs/graph_source" }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

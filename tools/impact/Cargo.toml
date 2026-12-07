@@ -1,6 +1,6 @@
 [package]
 name = "kd-impact"
-description = "Change impact analysis (host tool). Skeleton only (E04-05)."
+description = "Change impact analysis (host tool): semantic diff of two graph-v0 documents, typed impact propagation, evidence paths and impact-v0 JSON output (E12-03)."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -11,3 +11,11 @@ publish.workspace = true
 [package.metadata.katadrive]
 layer = "host-tool"
 target = "host"
+
+[dependencies]
+# IR core (ADR-0005 C5: "C4のライブラリに依存する"; toolchain-dataflow.md C-03).
+kd-graph = { path = "../graph" }
+
+[[bin]]
+name = "kd-impact"
+path = "src/main.rs"

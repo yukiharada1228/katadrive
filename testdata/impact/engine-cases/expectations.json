@@ -1,0 +1,327 @@
+{
+  "cases": {
+    "c01-identical": {
+      "source": "差分が空．入口がないため影響集合は空（F6: 検出した影響なし）",
+      "status": "computed",
+      "summary": {"seed": 0, "direct": 0, "transitive": 0, "unknown": 0},
+      "complete": true,
+      "nodes": {},
+      "conditions": []
+    },
+    "c02-node-added": {
+      "source": "impact-propagation.md §11.2 S1",
+      "status": "computed",
+      "summary": {"seed": 2, "direct": 3, "transitive": 3, "unknown": 0},
+      "complete": true,
+      "nodes": {
+        "variant:kd_mini_domain::Mode::Dim": "seed",
+        "type:kd_mini_domain::Mode": "seed",
+        "fn:kd_mini_domain::decide": "direct",
+        "build:kd-mini-domain/lib": "direct",
+        "req:MIN-001.1": "direct",
+        "test:golden/mini/S01": "transitive",
+        "tr:mini/T-001": "transitive",
+        "req:MIN-001": "transitive"
+      },
+      "paths": {
+        "fn:kd_mini_domain::decide": ["E-DEP-R3"],
+        "tr:mini/T-001": ["E-DEP-R3", "E-DTR-F"]
+      },
+      "conditions": []
+    },
+    "c03-node-removed": {
+      "source": "impact-propagation.md §11.2 S4",
+      "status": "computed",
+      "summary": {"seed": 1, "direct": 2, "transitive": 0, "unknown": 0},
+      "complete": true,
+      "nodes": {
+        "test:golden/mini/S01": "seed",
+        "fn:kd_mini_domain::decide": "direct",
+        "req:MIN-001.1": "direct"
+      },
+      "roles": {"fn:kd_mini_domain::decide": ["coverage"], "req:MIN-001.1": ["coverage"]},
+      "paths": {"req:MIN-001.1": ["E-VER-F"]},
+      "path_graphs": {"req:MIN-001.1": ["base"]},
+      "conditions": []
+    },
+    "c04-function-body-changed": {
+      "source": "impact-propagation.md §11.2 S2",
+      "status": "computed",
+      "summary": {"seed": 1, "direct": 3, "transitive": 2, "unknown": 0},
+      "complete": true,
+      "nodes": {
+        "fn:kd_mini_domain::decide": "seed",
+        "tr:mini/T-001": "direct",
+        "test:golden/mini/S01": "direct",
+        "build:kd-mini-domain/lib": "direct",
+        "req:MIN-001.1": "transitive",
+        "req:MIN-001": "transitive"
+      },
+      "absent": ["port:mini/actuator-contract"],
+      "paths": {"req:MIN-001": ["E-DTR-F", "E-IMP-F", "E-REF-F"]},
+      "conditions": []
+    },
+    "c15-configuration-changed": {
+      "source": "impact-propagation.md §11.2 S6（CF1）",
+      "status": "computed",
+      "summary": {"seed": 1, "direct": 0, "transitive": 0, "unknown": 12},
+      "nodes": {"config:mini-host": "seed", "port:mini/actuator-contract": "unknown"},
+      "contract_impacts": ["port:mini/actuator-contract"],
+      "conditions": ["F2", "F3", "F4"]
+    },
+    "c16-toolchain-changed": {
+      "source": "構成差分（依存ツール）．CF1で全ノードがunknown",
+      "status": "computed",
+      "summary": {"seed": 1, "direct": 0, "transitive": 0, "unknown": 12},
+      "contract_impacts": ["port:mini/actuator-contract"],
+      "conditions": ["F2", "F3", "F4"]
+    },
+    "c17-configuration-id-mismatch": {"source": "F1", "status": "input_error", "conditions": ["F1"]},
+    "c18-extractor-version-mismatch": {"source": "F1", "status": "input_error", "conditions": ["F1"]},
+    "c19-invalid-head-graph": {"source": "F1（壊れたグラフ．IMP-02の負例）", "status": "input_error", "conditions": ["F1"]},
+    "c20-edge-removed-only": {
+      "source": "impact-propagation.md §11.2 S3",
+      "status": "computed",
+      "summary": {"seed": 0, "direct": 2, "transitive": 5, "unknown": 0},
+      "complete": true,
+      "nodes": {
+        "type:kd_mini_domain::Mode": "direct",
+        "req:MIN-001.1": "direct",
+        "fn:kd_mini_domain::decide": "transitive",
+        "build:kd-mini-domain/lib": "transitive",
+        "tr:mini/T-001": "transitive",
+        "test:golden/mini/S01": "transitive",
+        "req:MIN-001": "transitive"
+      },
+      "paths": {"type:kd_mini_domain::Mode": ["E-IMP-R"], "req:MIN-001.1": ["E-IMP-F"]},
+      "path_graphs": {"type:kd_mini_domain::Mode": ["base"]},
+      "conditions": []
+    },
+    "c21-edge-analysis-changed": {
+      "source": "impact-propagation.md §11.2 S5（U2）",
+      "status": "computed",
+      "summary": {"seed": 0, "direct": 0, "transitive": 0, "unknown": 7},
+      "complete": true,
+      "nodes": {
+        "fn:kd_mini_domain::decide": "unknown",
+        "type:kd_mini_domain::Event": "unknown",
+        "tr:mini/T-001": "unknown",
+        "test:golden/mini/S01": "unknown",
+        "build:kd-mini-domain/lib": "unknown",
+        "req:MIN-001.1": "unknown",
+        "req:MIN-001": "unknown"
+      },
+      "paths": {"type:kd_mini_domain::Event": ["E-UNK"]},
+      "conditions": ["F4"]
+    },
+    "s05p-resolved-callee-type-changed": {
+      "source": "impact-propagation.md §11.2 S5'",
+      "status": "computed",
+      "summary": {"seed": 1, "direct": 2, "transitive": 4, "unknown": 0},
+      "complete": true,
+      "nodes": {
+        "type:kd_mini_domain::Event": "seed",
+        "fn:kd_mini_domain::decide": "direct",
+        "build:kd-mini-domain/lib": "direct",
+        "test:golden/mini/S01": "transitive",
+        "tr:mini/T-001": "transitive",
+        "req:MIN-001.1": "transitive",
+        "req:MIN-001": "transitive"
+      },
+      "conditions": []
+    },
+    "s07-abi-changed": {
+      "source": "impact-propagation.md §11.2 S7（X1，X2，FFI変更の負例）",
+      "status": "computed",
+      "summary": {"seed": 1, "direct": 3, "transitive": 4, "unknown": 0},
+      "complete": true,
+      "nodes": {
+        "abi:mini/c-api": "seed",
+        "fn:kd_mini_domain::decide": "direct",
+        "req:MIN-001.1": "direct",
+        "test:golden/mini/S02": "direct",
+        "test:golden/mini/S01": "transitive",
+        "build:kd-mini-domain/lib": "transitive",
+        "tr:mini/T-001": "transitive",
+        "req:MIN-001": "transitive"
+      },
+      "paths": {"fn:kd_mini_domain::decide": ["E-BND-F"]},
+      "abi_impacts": ["abi:mini/c-api"],
+      "conditions": ["F5"]
+    },
+    "s08-abi-bound-function-changed": {
+      "source": "impact-propagation.md §11.2 S8（X5）",
+      "status": "computed",
+      "summary": {"seed": 1, "direct": 4, "transitive": 3, "unknown": 0},
+      "complete": true,
+      "nodes": {
+        "fn:kd_mini_domain::decide": "seed",
+        "abi:mini/c-api": "direct",
+        "test:golden/mini/S01": "direct",
+        "build:kd-mini-domain/lib": "direct",
+        "tr:mini/T-001": "direct",
+        "req:MIN-001.1": "transitive",
+        "test:golden/mini/S02": "transitive",
+        "req:MIN-001": "transitive"
+      },
+      "paths": {"abi:mini/c-api": ["E-BND-R"]},
+      "abi_impacts": ["abi:mini/c-api"],
+      "conditions": ["F5"]
+    },
+    "s09-callee-function-changed": {
+      "source": "impact-propagation.md §11.2 S9（偽陰性の回帰テスト）",
+      "status": "computed",
+      "summary": {"seed": 1, "direct": 2, "transitive": 4, "unknown": 0},
+      "complete": true,
+      "nodes": {
+        "fn:kd_mini_domain::helper": "seed",
+        "fn:kd_mini_domain::decide": "direct",
+        "build:kd-mini-domain/lib": "direct",
+        "test:golden/mini/S01": "transitive",
+        "tr:mini/T-001": "transitive",
+        "req:MIN-001.1": "transitive",
+        "req:MIN-001": "transitive"
+      },
+      "paths": {"tr:mini/T-001": ["E-DEP-R3", "E-DTR-F"]},
+      "conditions": []
+    },
+    "e01-port-changed": {
+      "source": "規則の手での適用（E-BND-R，E-DEP-R3，E-VER-R，E-GEN-R，X4）",
+      "status": "computed",
+      "summary": {"seed": 1, "direct": 2, "transitive": 7, "unknown": 0},
+      "complete": true,
+      "nodes": {
+        "port:mini/actuator-contract": "seed",
+        "adapter:mini_host::ActuatorDriver": "direct",
+        "fn:kd_mini_domain::decide": "direct",
+        "build:kd-mini-domain/lib": "transitive",
+        "test:golden/mini/S01": "transitive",
+        "proof:kd_mini_domain::proofs::decide_total": "transitive",
+        "tr:mini/T-001": "transitive",
+        "req:MIN-001.1": "transitive",
+        "req:MIN-001": "transitive",
+        "artifact:trace-matrix/mini": "transitive"
+      },
+      "paths": {"adapter:mini_host::ActuatorDriver": ["E-BND-R"]},
+      "contract_impacts": ["adapter:mini_host::ActuatorDriver", "port:mini/actuator-contract"],
+      "regeneration_candidates": ["artifact:trace-matrix/mini"],
+      "conditions": []
+    },
+    "e02-requirement-relocated": {
+      "source": "§4.1（位置だけの変化はE-GEN-Rだけ．入口にしない）",
+      "status": "computed",
+      "summary": {"seed": 0, "direct": 1, "transitive": 0, "unknown": 0},
+      "complete": true,
+      "nodes": {"artifact:trace-matrix/mini": "direct"},
+      "absent": ["req:MIN-001.1"],
+      "paths": {"artifact:trace-matrix/mini": ["E-GEN-R"]},
+      "regeneration_candidates": ["artifact:trace-matrix/mini"],
+      "conditions": []
+    },
+    "e03-inferred-edge": {
+      "source": "§5 C4，§6.1 U5（inferredの辺の先はunknown）",
+      "status": "computed",
+      "summary": {"seed": 1, "direct": 1, "transitive": 0, "unknown": 5},
+      "complete": true,
+      "nodes": {
+        "fn:kd_mini_domain::helper": "seed",
+        "build:kd-mini-domain/lib": "direct",
+        "fn:kd_mini_domain::decide": "unknown",
+        "test:golden/mini/S01": "unknown",
+        "tr:mini/T-001": "unknown",
+        "req:MIN-001.1": "unknown",
+        "req:MIN-001": "unknown"
+      },
+      "unknown_reasons": {"fn:kd_mini_domain::decide": ["inferred_edge"]},
+      "conditions": ["F4"]
+    },
+    "e04-ffi-unknown-edge": {
+      "source": "§6.1 U2，§7 X1・X3（FFIのunknown辺）",
+      "status": "computed",
+      "summary": {"seed": 1, "direct": 3, "transitive": 2, "unknown": 2},
+      "complete": true,
+      "nodes": {
+        "fn:kd_mini_domain::decide": "seed",
+        "test:golden/mini/S01": "direct",
+        "build:kd-mini-domain/lib": "direct",
+        "tr:mini/T-001": "direct",
+        "req:MIN-001.1": "transitive",
+        "req:MIN-001": "transitive",
+        "abi:mini/c-api": "unknown",
+        "test:golden/mini/S02": "unknown"
+      },
+      "paths": {"abi:mini/c-api": ["E-UNK"]},
+      "abi_impacts": ["abi:mini/c-api"],
+      "ffi_edges": ["abi:mini/c-api -binds-> fn:kd_mini_domain::decide"],
+      "conditions": ["F4", "F5"]
+    },
+    "e05-function-removed": {
+      "source": "§4.1（削除ノードはbaseの辺）",
+      "status": "computed",
+      "summary": {"seed": 1, "direct": 2, "transitive": 4, "unknown": 0},
+      "complete": true,
+      "nodes": {
+        "fn:kd_mini_domain::helper": "seed",
+        "fn:kd_mini_domain::decide": "direct",
+        "build:kd-mini-domain/lib": "direct",
+        "test:golden/mini/S01": "transitive",
+        "tr:mini/T-001": "transitive",
+        "req:MIN-001.1": "transitive",
+        "req:MIN-001": "transitive"
+      },
+      "paths": {"fn:kd_mini_domain::decide": ["E-DEP-R3"]},
+      "path_graphs": {"fn:kd_mini_domain::decide": ["base"]},
+      "conditions": []
+    },
+    "c90-t1-welcome-lighting": {
+      "source": "impact-propagation.md §11.3 T1（件数と種別ごとの内訳）",
+      "status": "computed",
+      "summary": {"seed": 27, "direct": 35, "transitive": 17, "unknown": 119},
+      "kinds": {
+        "seed": {"Transition": 22, "Requirement": 5},
+        "direct": {"Transition": 9, "Requirement": 18, "Test": 5, "DomainType": 2, "Function": 1},
+        "transitive": {"Test": 11, "Requirement": 3, "Invariant": 3},
+        "unknown": {"Transition": 60, "Variant": 27, "DomainType": 9, "Field": 7, "Invariant": 4, "Requirement": 4, "Port": 3, "Adapter": 3, "ABI": 1, "BuildTarget": 1}
+      },
+      "not_reached": ["config:lighting-host", "req:DDD-01", "req:DDD-01.1"],
+      "nodes": {
+        "fn:kd_lighting_domain::decide": "direct",
+        "type:kd_lighting_domain::Mode": "direct",
+        "req:LGT-001": "direct",
+        "inv:lighting/single-mode": "transitive",
+        "abi:lighting/c-abi": "unknown"
+      },
+      "abi_impacts": ["abi:lighting/c-abi"],
+      "contract_impacts": ["adapter:lighting/actuator-driver", "adapter:lighting/deadline-monitor", "adapter:lighting/input-receiver", "port:lighting/actuator-contract", "port:lighting/deadline-monitor-contract", "port:lighting/input-contract"],
+      "conditions": ["F4", "F5"]
+    },
+    "t2-brightness-limit": {
+      "source": "impact-propagation.md §11.4 T2（件数と種別ごとの内訳）",
+      "status": "computed",
+      "summary": {"seed": 2, "direct": 12, "transitive": 13, "unknown": 144},
+      "kinds": {
+        "seed": {"Requirement": 2},
+        "direct": {"Transition": 7, "Test": 4, "Requirement": 1},
+        "transitive": {"Test": 6, "Requirement": 4, "Invariant": 1, "DomainType": 1, "Function": 1}
+      },
+      "not_reached": ["config:lighting-host", "req:DDD-01", "req:DDD-01.1"],
+      "nodes": {
+        "req:LGT-002": "direct",
+        "inv:lighting/brightness-range": "transitive",
+        "type:kd_lighting_domain::Brightness": "transitive",
+        "fn:kd_lighting_domain::decide": "transitive",
+        "abi:lighting/c-abi": "unknown"
+      },
+      "paths": {
+        "req:LGT-002": ["E-REF-F"],
+        "inv:lighting/brightness-range": ["E-REF-F", "E-IMP-R"],
+        "type:kd_lighting_domain::Brightness": ["E-REF-F", "E-IMP-R", "E-IMP-R"]
+      },
+      "abi_impacts": ["abi:lighting/c-abi"],
+      "contract_impacts": ["adapter:lighting/actuator-driver", "adapter:lighting/deadline-monitor", "adapter:lighting/input-receiver", "port:lighting/actuator-contract", "port:lighting/deadline-monitor-contract", "port:lighting/input-contract"],
+      "conditions": ["F4", "F5"]
+    }
+  },
+  "format": "katadrive.impact-expectations",
+  "format_version": "0.1.0"
+}

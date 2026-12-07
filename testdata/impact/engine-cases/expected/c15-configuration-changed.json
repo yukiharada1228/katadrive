@@ -1,0 +1,539 @@
+{
+  "base": {
+    "commit": "1111111111111111111111111111111111111111",
+    "configuration": "config:mini-host",
+    "configuration_attributes": {
+      "cfg": [],
+      "features": [],
+      "profile": "dev",
+      "target": "x86_64-unknown-linux-gnu",
+      "toolchain": "1.97.1"
+    },
+    "extractors": [
+      {
+        "id": "fixture",
+        "name": "hand-written fixture (E12-01)",
+        "version": "0.1.0"
+      }
+    ],
+    "graph_sha256": "e315cdccdfd022370c29d30173db273b2917fb136fd6ba99dc361a5612cbd25e",
+    "schema": "katadrive.graph",
+    "schema_version": "0.1.0"
+  },
+  "diff": {
+    "analysis_gaps": {
+      "added": [],
+      "removed": []
+    },
+    "base": {
+      "configuration": "config:mini-host",
+      "extractors": [
+        {
+          "id": "fixture",
+          "version": "0.1.0"
+        }
+      ],
+      "graph_sha256": "e315cdccdfd022370c29d30173db273b2917fb136fd6ba99dc361a5612cbd25e",
+      "schema": "katadrive.graph",
+      "schema_version": "0.1.0"
+    },
+    "comparability": "configuration_changed",
+    "diagnostics": [],
+    "edges": [],
+    "format": "katadrive.semantic-diff",
+    "format_version": "0.1.0",
+    "head": {
+      "configuration": "config:mini-host",
+      "extractors": [
+        {
+          "id": "fixture",
+          "version": "0.1.0"
+        }
+      ],
+      "graph_sha256": "9ff1a89ccfc62036c11f86dd99b2aa752f8a3143c57f77652b1c59b1ca357910",
+      "schema": "katadrive.graph",
+      "schema_version": "0.1.0"
+    },
+    "nodes": [
+      {
+        "base_id": "config:mini-host",
+        "class": "changed",
+        "edge_source": "both",
+        "facets": [
+          "attributes",
+          "fingerprint"
+        ],
+        "head_id": "config:mini-host",
+        "kind": "Config",
+        "seeds": [
+          "config"
+        ]
+      }
+    ],
+    "summary": {
+      "edges": {
+        "added": 0,
+        "changed": 0,
+        "removed": 0
+      },
+      "nodes": {
+        "added": 0,
+        "changed": 1,
+        "removed": 0,
+        "renamed": 0,
+        "unchanged": 12,
+        "unknown": 0
+      }
+    }
+  },
+  "full_revalidation": {
+    "conditions": [
+      {
+        "condition": "F2",
+        "detail": "comparability is configuration_changed"
+      },
+      {
+        "condition": "F3",
+        "detail": "config/toolchain seeds: config:mini-host"
+      },
+      {
+        "condition": "F4",
+        "detail": "12 node(s) classified unknown"
+      }
+    ],
+    "recommended": true
+  },
+  "generator": {
+    "name": "kd-impact",
+    "rules": {
+      "propagation": "0.1.1",
+      "semantic_diff": "0.1.0"
+    },
+    "version": "0.0.0"
+  },
+  "head": {
+    "commit": "2222222222222222222222222222222222222222",
+    "configuration": "config:mini-host",
+    "configuration_attributes": {
+      "cfg": [],
+      "features": [
+        "welcome"
+      ],
+      "profile": "dev",
+      "target": "x86_64-unknown-linux-gnu",
+      "toolchain": "1.97.1"
+    },
+    "extractors": [
+      {
+        "id": "fixture",
+        "name": "hand-written fixture (E12-01)",
+        "version": "0.1.0"
+      }
+    ],
+    "graph_sha256": "9ff1a89ccfc62036c11f86dd99b2aa752f8a3143c57f77652b1c59b1ca357910",
+    "schema": "katadrive.graph",
+    "schema_version": "0.1.0"
+  },
+  "impact": {
+    "abi_impacts": [],
+    "contract_impacts": [
+      {
+        "classification": "unknown",
+        "id": "port:mini/actuator-contract",
+        "kind": "Port"
+      }
+    ],
+    "ffi_edges": [],
+    "nodes": [
+      {
+        "classification": "unknown",
+        "depth": 0,
+        "id": "build:kd-mini-domain/lib",
+        "kind": "BuildTarget",
+        "modes": [
+          "S",
+          "B"
+        ],
+        "path": {
+          "hops": [],
+          "seed": {
+            "configuration": "config:mini-host",
+            "node": "build:kd-mini-domain/lib",
+            "type": "configuration"
+          }
+        },
+        "present_in": "both",
+        "roles": [
+          "affected",
+          "build"
+        ],
+        "unknown_reasons": [
+          "configuration_changed"
+        ]
+      },
+      {
+        "classification": "seed",
+        "depth": 0,
+        "id": "config:mini-host",
+        "kind": "Config",
+        "modes": [
+          "S"
+        ],
+        "path": {
+          "hops": [],
+          "seed": {
+            "base_id": "config:mini-host",
+            "class": "changed",
+            "head_id": "config:mini-host",
+            "seeds": [
+              "config"
+            ],
+            "type": "node"
+          }
+        },
+        "present_in": "both",
+        "roles": [
+          "changed"
+        ],
+        "unknown_reasons": [
+          "configuration_changed"
+        ]
+      },
+      {
+        "classification": "unknown",
+        "depth": 0,
+        "id": "fn:kd_mini_domain::decide",
+        "kind": "Function",
+        "modes": [
+          "S",
+          "A"
+        ],
+        "path": {
+          "hops": [],
+          "seed": {
+            "configuration": "config:mini-host",
+            "node": "fn:kd_mini_domain::decide",
+            "type": "configuration"
+          }
+        },
+        "present_in": "both",
+        "roles": [
+          "affected"
+        ],
+        "unknown_reasons": [
+          "configuration_changed"
+        ]
+      },
+      {
+        "classification": "unknown",
+        "depth": 0,
+        "id": "port:mini/actuator-contract",
+        "kind": "Port",
+        "modes": [
+          "S"
+        ],
+        "path": {
+          "hops": [],
+          "seed": {
+            "configuration": "config:mini-host",
+            "node": "port:mini/actuator-contract",
+            "type": "configuration"
+          }
+        },
+        "present_in": "both",
+        "roles": [
+          "affected"
+        ],
+        "unknown_reasons": [
+          "configuration_changed"
+        ]
+      },
+      {
+        "classification": "unknown",
+        "depth": 0,
+        "id": "req:MIN-001",
+        "kind": "Requirement",
+        "modes": [
+          "S",
+          "P",
+          "R"
+        ],
+        "path": {
+          "hops": [],
+          "seed": {
+            "configuration": "config:mini-host",
+            "node": "req:MIN-001",
+            "type": "configuration"
+          }
+        },
+        "present_in": "both",
+        "roles": [
+          "affected",
+          "related"
+        ],
+        "unknown_reasons": [
+          "configuration_changed"
+        ]
+      },
+      {
+        "classification": "unknown",
+        "depth": 0,
+        "id": "req:MIN-001.1",
+        "kind": "Requirement",
+        "modes": [
+          "S",
+          "A",
+          "R"
+        ],
+        "path": {
+          "hops": [],
+          "seed": {
+            "configuration": "config:mini-host",
+            "node": "req:MIN-001.1",
+            "type": "configuration"
+          }
+        },
+        "present_in": "both",
+        "roles": [
+          "affected",
+          "related"
+        ],
+        "unknown_reasons": [
+          "configuration_changed"
+        ]
+      },
+      {
+        "classification": "unknown",
+        "depth": 0,
+        "id": "test:golden/mini/S01",
+        "kind": "Test",
+        "modes": [
+          "T"
+        ],
+        "path": {
+          "hops": [],
+          "seed": {
+            "configuration": "config:mini-host",
+            "node": "test:golden/mini/S01",
+            "type": "configuration"
+          }
+        },
+        "present_in": "both",
+        "roles": [
+          "revalidate"
+        ],
+        "unknown_reasons": [
+          "configuration_changed"
+        ]
+      },
+      {
+        "classification": "unknown",
+        "depth": 0,
+        "id": "tr:mini/T-001",
+        "kind": "Transition",
+        "modes": [
+          "S",
+          "A",
+          "R"
+        ],
+        "path": {
+          "hops": [],
+          "seed": {
+            "configuration": "config:mini-host",
+            "node": "tr:mini/T-001",
+            "type": "configuration"
+          }
+        },
+        "present_in": "both",
+        "roles": [
+          "affected",
+          "related"
+        ],
+        "unknown_reasons": [
+          "configuration_changed"
+        ]
+      },
+      {
+        "classification": "unknown",
+        "depth": 0,
+        "id": "type:kd_mini_domain::Event",
+        "kind": "DomainType",
+        "modes": [
+          "S",
+          "A"
+        ],
+        "path": {
+          "hops": [],
+          "seed": {
+            "configuration": "config:mini-host",
+            "node": "type:kd_mini_domain::Event",
+            "type": "configuration"
+          }
+        },
+        "present_in": "both",
+        "roles": [
+          "affected"
+        ],
+        "unknown_reasons": [
+          "configuration_changed"
+        ]
+      },
+      {
+        "classification": "unknown",
+        "depth": 0,
+        "id": "type:kd_mini_domain::Mode",
+        "kind": "DomainType",
+        "modes": [
+          "S",
+          "A"
+        ],
+        "path": {
+          "hops": [],
+          "seed": {
+            "configuration": "config:mini-host",
+            "node": "type:kd_mini_domain::Mode",
+            "type": "configuration"
+          }
+        },
+        "present_in": "both",
+        "roles": [
+          "affected"
+        ],
+        "unknown_reasons": [
+          "configuration_changed"
+        ]
+      },
+      {
+        "classification": "unknown",
+        "depth": 0,
+        "id": "variant:kd_mini_domain::Event::Toggle",
+        "kind": "Variant",
+        "modes": [
+          "S"
+        ],
+        "path": {
+          "hops": [],
+          "seed": {
+            "configuration": "config:mini-host",
+            "node": "variant:kd_mini_domain::Event::Toggle",
+            "type": "configuration"
+          }
+        },
+        "present_in": "both",
+        "roles": [
+          "affected"
+        ],
+        "unknown_reasons": [
+          "configuration_changed"
+        ]
+      },
+      {
+        "classification": "unknown",
+        "depth": 0,
+        "id": "variant:kd_mini_domain::Mode::Off",
+        "kind": "Variant",
+        "modes": [
+          "S"
+        ],
+        "path": {
+          "hops": [],
+          "seed": {
+            "configuration": "config:mini-host",
+            "node": "variant:kd_mini_domain::Mode::Off",
+            "type": "configuration"
+          }
+        },
+        "present_in": "both",
+        "roles": [
+          "affected"
+        ],
+        "unknown_reasons": [
+          "configuration_changed"
+        ]
+      },
+      {
+        "classification": "unknown",
+        "depth": 0,
+        "id": "variant:kd_mini_domain::Mode::On",
+        "kind": "Variant",
+        "modes": [
+          "S"
+        ],
+        "path": {
+          "hops": [],
+          "seed": {
+            "configuration": "config:mini-host",
+            "node": "variant:kd_mini_domain::Mode::On",
+            "type": "configuration"
+          }
+        },
+        "present_in": "both",
+        "roles": [
+          "affected"
+        ],
+        "unknown_reasons": [
+          "configuration_changed"
+        ]
+      }
+    ],
+    "regeneration_candidates": [],
+    "related_requirements": [
+      {
+        "classification": "unknown",
+        "id": "req:MIN-001",
+        "kind": "Requirement"
+      },
+      {
+        "classification": "unknown",
+        "id": "req:MIN-001.1",
+        "kind": "Requirement"
+      }
+    ],
+    "summary": {
+      "direct": 0,
+      "graph_nodes": 13,
+      "not_reached": 0,
+      "seed": 1,
+      "total": 13,
+      "transitive": 0,
+      "unknown": 12
+    },
+    "tests_and_proofs": {
+      "full_revalidation_additions": [],
+      "reached": [
+        {
+          "classification": "unknown",
+          "id": "test:golden/mini/S01",
+          "kind": "Test"
+        }
+      ]
+    },
+    "unanalyzed": {
+      "analysis_gaps": [],
+      "edges": [],
+      "nodes": [
+        "build:kd-mini-domain/lib",
+        "fn:kd_mini_domain::decide",
+        "port:mini/actuator-contract",
+        "req:MIN-001",
+        "req:MIN-001.1",
+        "test:golden/mini/S01",
+        "tr:mini/T-001",
+        "type:kd_mini_domain::Event",
+        "type:kd_mini_domain::Mode",
+        "variant:kd_mini_domain::Event::Toggle",
+        "variant:kd_mini_domain::Mode::Off",
+        "variant:kd_mini_domain::Mode::On"
+      ]
+    }
+  },
+  "limitations": [
+    {
+      "condition": "F6",
+      "detail": "Changes that graph-v0 does not represent (dependency crate versions, constants, macro definitions; semantic-diff.md §9) are not detected. An empty impact set means that no impact was detected, not that there is none (impact-propagation.md §6.5 F6)."
+    }
+  ],
+  "schema": "katadrive.impact",
+  "schema_version": "0.1.0",
+  "status": "computed"
+}
