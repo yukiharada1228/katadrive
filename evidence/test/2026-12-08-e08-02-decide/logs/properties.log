@@ -1,0 +1,18 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running tests/properties.rs (target/debug/deps/properties-29833ad512e720fc)
+
+running 11 tests
+test lgt_002_4_auto_brightness_all_lux ... ok
+test set_and_off_match_the_target ... ok
+test lgt_005_6_matching_ack_is_never_ignored ... ok
+test lgt_004_1_input_timeout_targets_off ... ok
+test lgt_004_4_error_rejected_ignored_change_nothing ... ok
+test core_04_same_input_same_decision ... ok
+test lgt_003_fault_rules ... ok
+test lgt_005_1_confirmed_output_changes_only_on_matching_ack ... ok
+test lgt_005_2_no_command_while_pending ... ok
+test lgt_003_3_fault_entry ... ok
+test core_04_same_sequence_same_decisions ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.87s
+

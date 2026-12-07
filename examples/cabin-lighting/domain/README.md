@@ -1,8 +1,8 @@
-# kd-lighting-domain: 照明例題のドメイン型
+# kd-lighting-domain: 照明例題のドメイン型と判断関数
 
-状態: 初版（2026-12-08）．Issue: E07-02（#72）．要求ID: `CORE-02`，`LGT-001`，`LGT-002`（研究仮説 `H2`）．
+状態: 第2版（2026-12-08）．Issue: E07-02（#72，型），E08-02（#75，判断関数 `decide`）．要求ID: `CORE-02`，`CORE-03`，`CORE-04`，`LGT-001`〜`LGT-005`，`RT-01`（研究仮説 `H2`）．
 
-本crate（`examples/cabin-lighting/domain/`，パッケージ `kd-lighting-domain`，層 `domain`）は，照明例題の検証済み値型・直和型・直積型を置く．Issueのマニフェスト上のパス `crates/domain-core/src/`，`crates/domain-core/tests/compile_fail/` は，ADR-0005 §4の読み替えにより本crateの `src/`，`tests/compile_fail/` である．
+本crate（`examples/cabin-lighting/domain/`，パッケージ `kd-lighting-domain`，層 `domain`）は，照明例題の検証済み値型・直和型・直積型を置く．Issueのマニフェスト上のパス `crates/domain-core/src/`，`crates/domain-core/src/decide.rs`，`crates/domain-core/tests/compile_fail/` は，ADR-0005 §4の読み替えにより本crateの `src/`，`tests/compile_fail/` である．
 
 研究用の仮仕様（`docs/requirements/lighting.md` 確定版 v1）に対する比較実験用の実装であり，車両の機能ではない．安全性・規格への適合を主張しない．
 
@@ -24,13 +24,19 @@
 | `src/mode.rs` | 直和型 `RequestedMode`（Off／Manual／Auto／Fault）と `FaultReason` |
 | `src/event.rs` | 直和型 `LightingEvent`（9種．値は検証前の `u32`） |
 | `src/command.rs` | 直和型 `Command`（NoChange／Set／Off）と保留中指令 `PendingCommand` |
-| `src/state.rs` | 直積型 `LightingState`（要求モード・確認済み出力・保留中指令・最終環境光・次の指令ID） |
+| `src/state.rs` | 直積型 `LightingState`（要求モード・確認済み出力・保留中指令・最終環境光・次の指令ID）．`decide` だけが使うcrate内の `with_*` 関数（新しい値を返す） |
+| `src/decision.rs` | 判断の直和型 `Decision`（判断種別ごとのバリアント），理由コード型5種，平坦な取り出し（`kind`・`reason`・`command`・`next_state`）（E08-02） |
+| `src/decide.rs` | 純粋な判断関数 `decide`（検証と遷移の2段．§10）（E08-02） |
 | `tests/values.rs` | 全u8・境界値のテスト（§4） |
 | `tests/types.rs` | 直和型・直積型のテスト |
 | `tests/compile_fail.rs` | trybuildの実行器．`tests/compile_fail/*.rs` がコンパイルエラーになり，`tests/compile_fail/pass/*.rs` がコンパイルできることを確かめる |
 | `tests/compile_fail/` | compile-failの14件と，期待するコンパイラの出力（`.stderr`） |
+| `tests/golden.rs` | ゴールデンオラクル（`testdata/golden/s*.jsonl`）の全13シナリオの再生（E08-02） |
+| `tests/properties.rs` | proptestによるプロパティテストと全照度の換算検査（E08-02） |
+| `tests/purity.rs` | ソースの語句検査（大域状態・時刻・I/O・ヒープ・ループ・再帰・ワイルドカード腕）（E08-02） |
+| `tests/decision.rs` | 判断の型（理由コード17種の名前と種別，平坦な取り出し）（E08-02） |
 
-遷移関数（`decide`）と判断の型（`Decision`，理由コード）は本Issueの範囲外であり（Non-goals．E08-02），本crateにはまだない．
+遷移関数（`decide`）と判断の型（`Decision`，理由コード）はE08-02で追加した（§10）．
 
 ## 3. 型の設計
 
@@ -56,7 +62,7 @@ ADR-0008が本Issueに委ねた選択:
 - **S-2（確認済み出力）**: ADR-0008のスケッチは専用の列挙型 `ConfirmedOutput { Unknown, Known(Brightness) }` だったが，用語集UL-029・UL-030の提案どおり `Option<Brightness>` とした．どちらも「不明」と「0」を区別できる直和型であり，型を増やす利点が見当たらなかったため（判断）．
 - 状態の検証付き構築関数（ADR-0008 仮定A-3）は作っていない．E15-01・E16-01で必要になった時点で追加する．
 
-整数の幅（イベントの `u32`）は暫定であり，E07-03・E16-01で決める．照度から自動輝度への換算（`lighting.md` §5.2）は演算のオーバーフロー方針（E07-03）と判断関数（E08-02）に属するため，本Issueでは実装していない．
+整数の幅（イベントの `u32`）は暫定であり，E07-03・E16-01で決める．照度から自動輝度への換算（`lighting.md` §5.2）はE08-02で `AutoBrightness::from_lux` として追加した．演算のオーバーフロー方針は暫定であり，E07-03で決める．
 
 ## 4. テスト
 
@@ -157,5 +163,80 @@ E06-05の形式（`katadrive.effort-record` 1.0.0）で記録した: `evidence/t
 
 - compile-failテストは「公開APIのうち試した14通り」で不正値を作れないことを示すものであり，全ての経路を網羅した証明ではない．別担当による探索（IssueのVerification Plan）は未実施である．
 - `.stderr` は `aarch64-apple-darwin` 上のrustc 1.97.1で生成した．他のホスト（CIのLinux）で同じ出力になることは，GitHub上のCIが未実行（ランナー未割当）のため未確認である．
-- 照度から自動輝度への換算，状態の遷移，判断の型は未実装である（E07-03，E08-02）．
-- `AutoBrightness`・`OnBrightness` の追加が遷移関数の記述をどれだけ増やすかは，E08-02の実装まで分からない．
+- （E07-02時点の記載）照度から自動輝度への換算，状態の遷移，判断の型は未実装だった．E08-02で実装した（§10）．
+- `AutoBrightness`・`OnBrightness` の追加が遷移関数に与えた影響は§10.4に記録した．
+
+## 10. 判断関数 `decide`（E08-02）
+
+根拠: `docs/requirements/lighting.md` §5〜§6，遷移表 `docs/requirements/lighting-transitions.csv`（69行），ADR-0008 §3〜§5．
+
+### 10.1 形
+
+```rust
+pub fn decide(state: &LightingState, event: LightingEvent) -> Decision;
+```
+
+- `Decision` は判断種別ごとのバリアント（`Accepted`・`SafeSide` は次状態・指令・理由，`Rejected`・`Ignored`・`Error` は理由だけ）を持つ直和型である（ADR-0008 D-1，D-2）．REJECTED・IGNORED・ERRORで状態を変えたり指令を出したりする値は構築できない．
+- 比較・記録用の平坦な取り出し: `kind()`，`reason()`（17種の `Reason`．`name()` で仕様名），`command()`，`next_state(&current)`，`Command::id()`（期限監視へ渡す指令ID，`lighting.md` §7.4）（D-3）．
+- 内部は2段である（ADR-0008 X-1）．`validate(LightingEvent) -> Result<ValidEvent, InputError>` が値の範囲を最初に検査し，`Err` だけがERRORになる（遷移表のpriority 1．FAULT中の範囲外の輝度もERROR）．`transition(&LightingState, ValidEvent) -> Transition` はERRORのバリアントを持たない型を返すため，遷移の段で入力エラーを作れない．
+- 遷移はイベントごとの `match` の中で要求モードの4バリアントを明示的に扱う．各腕に遷移表の行ID（`T-001`〜`T-069`）を注記した．`CMD(t)`（§5.3の規則1〜3）は状態更新の後の状態で判定する．
+- 時刻は判断関数の入力ではない．期限切れは期限監視が生成するイベント（INPUT_TIMEOUT・ACK_TIMEOUT）として受ける（ADR-0004 §4，ADR-0008 S-7）．
+
+### 10.2 ワイルドカード腕の禁止（CORE-03，ADR-0008 D-5）
+
+確認方法として次の2つを置いた．
+
+| 方法 | 内容 | 負例での確認 |
+|---|---|---|
+| Lint | `Cargo.toml` の `[lints.clippy]` で `wildcard_enum_match_arm` と `match_wildcard_for_single_variants` を `deny`．CIの `cargo clippy --workspace --all-targets -- -D warnings`（`scripts/ci/check.sh clippy`）で検査される | `_ =>` を挿入した3通りでclippyが失敗し，元のファイルでは成功する（証跡 `out/wildcard-negative.md`） |
+| 語句検査 | `tests/purity.rs` が `src/` の全ファイルに `_ =>` がないことを検査する．Lintが対象としない `Option` 等の `match`（ガード付きの腕の後の `_` など）も検出する | 語句の有無の検査であり，構文解析ではない |
+
+E07-02の `src/value.rs` にあった `Option` への `_ =>` 1箇所を `Some(_) | None` に書き換えた（動作は同じ）．
+
+### 10.3 純粋性・RT-01
+
+- `#![no_std]`，通常・ビルド依存なし，`#![forbid(unsafe_code)]`（`static mut` は `unsafe` なしに読み書きできない）．状態は参照で受け取り，新しい値を返す．
+- `tests/purity.rs` は `src/` に大域状態（`static`，`Atomic`，`Cell` 等）・時刻（`Instant`，`SystemTime`，`Duration`）・I/O（`print!` 等）・ヒープ（`Box`，`Vec` 等）の語句がないこと，判断のコードに `&mut` がないこと，`decide.rs` にループ（`loop`・`while`・`for`）と自己呼出しがないことを検査する．語句検査であり，禁止依存の検査（E09-03）を置き換えるものではない．
+- 1回の呼出しが返す指令は高々1つで，再送しない（ADR-0008 D-4）．
+
+### 10.4 E07-02の型の選択が遷移関数に与えた影響
+
+- `OnBrightness`（1〜100）: `CMD(t)` でSETとOFFを分ける判定が `OnBrightness::try_from(target)` の `Ok`／`Err` そのものになった（0のときOFF）．0のSETを作る経路がない．追加の記述は `match` 1つである．
+- `AutoBrightness`（20〜80）: 換算 `AutoBrightness::from_lux` の戻り値が直接 `RequestedMode::Auto` に入るため，範囲の再検査や `expect` が不要だった．
+- 状態のフィールドが非公開であるため，`decide` のためにcrate内の `with_*` 関数を5つ追加した（`src/state.rs`）．
+- `AutoBrightness::from_lux` を公開したため，rustcがcompile-failケース `auto_brightness_literal_out_of_range` で `from_lux` を候補に示すようになり，その `.stderr` を再生成した（エラーコードはE0423のまま）．
+
+### 10.5 テスト
+
+| 区分 | ファイル | 件数 | 内容 |
+|---|---|---|---|
+| ゴールデン | `tests/golden.rs` | 1（13シナリオ，180ステップ） | 判断種別・理由コード・指令・次状態の全項目を `expect` と比較する．期限監視のオラクル（`m*.jsonl`）は判断関数の対象外 |
+| プロパティ | `tests/properties.rs` | 10＋1 | 同一入力で同一結果（CORE-04．同じ状態への2回の呼出し・コピーへの呼出し・同じイベント列の2回の再生），ERROR・REJECTED・IGNOREDで状態と指令が変わらない（LGT-004.4），保留中は新しい指令を出さない（LGT-005.2），一致した応答はIGNOREDにならない（LGT-005.6），確認済み出力は一致した応答でのみ変わる（LGT-005.1，LGT-005.4），FAULTの規則（LGT-003.1〜003.4），INPUT_TIMEOUT（LGT-004.1），SET・OFFと目標の対応．各2048ケース．加えて全照度0〜100000の換算（LGT-002.4） |
+| ソース検査 | `tests/purity.rs` | 4 | §10.2，§10.3 |
+| 判断の型 | `tests/decision.rs` | 3 | 理由コード17種の名前と種別が `lighting.md` §5.5の表と一致する，平坦な取り出し |
+
+状態の注入: S12（指令IDの巡回）は `initial_state` に次の指令ID 65535を要求する（`requires_state_injection`）．本crateは状態を部分から構築する公開関数を持たない（ADR-0008 S-8，A-3）ため，`tests/golden.rs` は初期状態から `decide` だけでイベント列（REQ_MANUAL 1／ACK_OK／REQ_OFF／ACK_OK の繰り返し）を再生して同じ状態に到達させ，`initial_state` と一致することを確かめてからシナリオを実行する．
+
+proptestの状態は，初期状態からの任意のイベント列（最大40個）の結果として生成する．このため到達可能な状態だけが対象であり，到達不能な状態での振る舞いは検査していない．
+
+### 10.6 依存（E08-02で追加）
+
+| 種類 | crate | 版 | ライセンス | 用途 |
+|---|---|---|---|---|
+| dev-dependency | `proptest` | 1.12.0（`=` で固定，`default-features = false`，`std`） | MIT OR Apache-2.0（レジストリのCargo.tomlの `license` 欄．2026-12-08確認）．ベースラインB `benchmarks/rust/Cargo.toml` と同じ版・feature | プロパティテスト |
+| dev-dependency | `serde_json` | 1.0.157（`=` で固定．ワークスペースの `Cargo.lock` に既存） | MIT OR Apache-2.0（同上） | ゴールデン（JSON Lines）の読み込み |
+
+どちらもホスト用のテストcrateであり，ADR-0004 DR-09で `domain` のdev-dependencyとして許される．`cargo tree -p kd-lighting-domain --target thumbv7em-none-eabihf -e normal,build` は自身の1行だけである（証跡）．proptestの推移的依存に `rand`・`getrandom`・`libc` が含まれるが，dev-dependency経由であり，DR-03の検査対象（`-e normal,build`）には現れない．
+
+### 10.7 工数と証跡
+
+- 工数: `evidence/test/2026-12-08-e08-02-decide/raw/effort-record.json`（E06-05の形式，`actor_type: "ai"`，`task: "initial_implementation"`）．AIエージェントの壁時計時間であり，人時ではない．変更ファイルは同じディレクトリの `record.md` に列挙した．
+- 証跡: `evidence/test/2026-12-08-e08-02-decide/record.md`．
+
+### 10.8 既知の制限・未確認事項
+
+- ゴールデンの一致は，オラクル（E06-02）と同じ解釈で実装したことを示す．オラクル自体の誤りは検出しない．
+- ワイルドカード腕の語句検査は構文解析ではない．Lintは `Option` へのガード付き `match` の `_` を検出しない（本PRの確認で `src/value.rs` の1箇所がLintを通過していた）．
+- 禁止依存の検査（E09-03）は未実装である．§10.3の語句検査とno_stdビルドで代替している．
+- 実行は1つのホスト（macOS，arm64）だけである．GitHub上のCIはランナーが割り当てられず未実行である．
+

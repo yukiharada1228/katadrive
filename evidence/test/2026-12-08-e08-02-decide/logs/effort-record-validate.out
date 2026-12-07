@@ -1,0 +1,9 @@
+OK   protocol: 12 categories each have start and end rules; 34 rule IDs defined
+OK   evidence/test/2026-12-08-e08-02-decide/raw/effort-record.json
+  actor_type=ai unit=AI wall-clock hours (AI壁時計時間．人時ではない) data_status=reference
+    documentation        0.022
+    evidence_collection  0.176
+    implementation       0.079
+    test_authoring       0.069
+    total                0.346
+    tokens input=None output=None source=unavailable; interventions=0 human_minutes=0
