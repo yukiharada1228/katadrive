@@ -1,0 +1,143 @@
+m6: input deadline fires 1 ms late (LGT-004.2)
+  cargo test exit 101, failed tests ['lgt_004_2_error_inputs_do_not_refresh_the_origin', 'lgt_004_2_input_deadline_499_no_500_yes_once']
+  golden: exit 1, failed scenarios ['M01', 'M02', 'M03']
+  detected_by_tests: True
+
+== cargo test stdout
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+test lgt_005_5_command_id_boundaries_0_1_65535_65536 ... ok
+test lgt_002_1_brightness_0_100_accepted_101_and_above_error ... ok
+test lgt_002_3_lux_0_100000_accepted_100001_error ... ok
+test lgt_005_2_command_id_wraps_from_65535_to_1 ... ok
+test lgt_002_4_auto_brightness_conversion_boundaries ... ok
+test lgt_002_2_no_rounding_or_saturation ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+test lgt_005_6_ack_deadline_199_no_200_yes_once ... ok
+test response_at_the_deadline_is_processed_first_and_stops_it ... ok
+test generated_events_are_ordered_by_deadline ... ok
+test time_going_backwards_is_an_input_error ... ok
+test failure_response_stops_the_deadline_regardless_of_decision ... ok
+test lgt_004_2_error_inputs_do_not_refresh_the_origin ... FAILED
+test lgt_004_2_input_deadline_499_no_500_yes_once ... FAILED
+
+failures:
+
+---- lgt_004_2_error_inputs_do_not_refresh_the_origin stdout ----
+
+thread 'lgt_004_2_error_inputs_do_not_refresh_the_origin' (417626435) panicked at tests/deadline.rs:57:5:
+assertion `left == right` failed
+  left: []
+ right: [InputTimeout]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- lgt_004_2_input_deadline_499_no_500_yes_once stdout ----
+
+thread 'lgt_004_2_input_deadline_499_no_500_yes_once' (417626436) panicked at tests/deadline.rs:36:5:
+assertion `left == right` failed
+  left: []
+ right: [InputTimeout]
+
+
+failures:
+    lgt_004_2_error_inputs_do_not_refresh_the_origin
+    lgt_004_2_input_deadline_499_no_500_yes_once
+
+test result: FAILED. 5 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test auto_brightness_is_within_20_80 ... ok
+test decisions_are_deterministic ... ok
+test invariants_hold_for_every_step ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+
+
+running 15 tests
+test lgt_001_1_initial_mode_is_off_and_each_request_selects_one_mode ... ok
+test lgt_003_1_fault_rejects_normal_requests_without_state_change ... ok
+test lgt_001_2_manual_auto_fault_carry_their_parameter ... ok
+test lgt_003_3_fault_entered_only_by_matching_failure_and_issues_off ... ok
+test lgt_003_2_reset_leaves_fault_only_with_recovery_condition ... ok
+test lgt_004_1_input_timeout_targets_off_in_every_state ... ok
+test lgt_004_3_no_automatic_relight_after_input_recovers ... ok
+test lgt_003_4_in_fault_only_req_off_issues_a_command ... ok
+test lgt_004_4_error_is_distinct_from_safe_side_and_changes_nothing ... ok
+test lgt_005_1_confirmed_output_changes_only_on_matching_success ... ok
+test lgt_005_2_one_pending_command_and_follow_after_ack ... ok
+test lgt_005_4_matching_failure_makes_output_unknown_without_retry ... ok
+test lgt_005_3_unmatched_responses_are_ignored ... ok
+test lgt_005_6_unanswered_command_leads_to_fault_while_inputs_change ... ok
+test lgt_005_5_command_id_zero_and_above_65535_are_errors ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test every_row_of_the_transition_table_matches ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 4 tests
+test src/lib.rs - (line 20) - compile fail ... ok
+test src/lib.rs - (line 32) - compile fail ... ok
+test src/values.rs - values::Brightness (line 17) - compile fail ... ok
+test src/lib.rs - (line 26) - compile fail ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+
+== cargo test stderr (tail)
+   Compiling kd-baseline-statig v0.0.0 (<worktree>/benchmarks/.mutant)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.50s
+warning: the following packages contain code that will be rejected by a future version of Rust: proc-macro-error2 v2.0.1
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+     Running unittests src/lib.rs (<worktree>/target/mutant-build/debug/deps/lighting_statig-86324604c59d263e)
+     Running unittests src/bin/kdh-adapter.rs (<worktree>/target/mutant-build/debug/deps/kdh_adapter-b2d4125e9c9e53a6)
+     Running tests/boundaries.rs (<worktree>/target/mutant-build/debug/deps/boundaries-934747bf325c71b3)
+     Running tests/deadline.rs (<worktree>/target/mutant-build/debug/deps/deadline-92f01455fa4fdd52)
+error: test failed, to rerun pass `--test deadline`
+     Running tests/properties.rs (<worktree>/target/mutant-build/debug/deps/properties-bf8691ded731c2a4)
+     Running tests/requirements.rs (<worktree>/target/mutant-build/debug/deps/requirements-4645fb2f852d8b2f)
+     Running tests/transition_table.rs (<worktree>/target/mutant-build/debug/deps/transition_table-9ee6382789414990)
+   Doc-tests lighting_statig
+error: 1 target failed:
+    `--test deadline`
+
+== golden
+FAIL    M01 (deadline kind, 7/7 steps run, 3 failed) testdata/golden/m01-input-deadline-boundary.jsonl
+        M01 step 2 [TICK 2 500] generated: expected [{"type": "INPUT_TIMEOUT", "command_id": null}] actual []
+FAIL    M02 (deadline kind, 8/8 steps run, 2 failed) testdata/golden/m02-error-does-not-refresh.jsonl
+        M02 step 4 [TICK 4 500] generated: expected [{"type": "INPUT_TIMEOUT", "command_id": null}] actual []
+FAIL    M03 (deadline kind, 20/20 steps run, 2 failed) testdata/golden/m03-ack-deadline-boundary.jsonl
+        M03 step 13 [TICK 13 950] generated: expected [{"type": "INPUT_TIMEOUT", "command_id": null}] actual []
+PASS    S01 (decision kind, 8/8 steps run, 0 failed) testdata/golden/s01-manual-basic.jsonl
+PASS    S02 (decision kind, 8/8 steps run, 0 failed) testdata/golden/s02-brightness-boundaries.jsonl
+PASS    S03 (decision kind, 14/14 steps run, 0 failed) testdata/golden/s03-auto-conversion-boundaries.jsonl
+PASS    S04 (decision kind, 16/16 steps run, 0 failed) testdata/golden/s04-mode-switching.jsonl
+PASS    S05 (decision kind, 13/13 steps run, 0 failed) testdata/golden/s05-input-timeout.jsonl
+PASS    S06 (decision kind, 16/16 steps run, 0 failed) testdata/golden/s06-fault-reject-and-reset.jsonl
+PASS    S07 (decision kind, 12/12 steps run, 0 failed) testdata/golden/s07-fault-off-retry.jsonl
+PASS    S08 (decision kind, 20/20 steps run, 0 failed) testdata/golden/s08-fault-entry-each-state.jsonl
+PASS    S09 (decision kind, 35/35 steps run, 0 failed) testdata/golden/s09-stale-duplicate-invalid-acks.jsonl
+PASS    S10 (decision kind, 4/4 steps run, 0 failed) testdata/golden/s10-pending-not-replaced-no-response.jsonl
+PASS    S11 (decision kind, 18/18 steps run, 0 failed) testdata/golden/s11-follow-after-ack.jsonl
+PASS    S12 (decision kind, 4/4 steps run, 0 failed) testdata/golden/s12-command-id-wrap.jsonl
+PASS    S13 (decision kind, 12/12 steps run, 0 failed) testdata/golden/s13-wide-out-of-range-values.jsonl
+summary: 16 scenarios, 13 passed, 3 failed, 0 not_run, 0 error; overall failed

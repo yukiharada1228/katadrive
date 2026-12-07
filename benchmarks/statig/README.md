@@ -146,11 +146,25 @@ E24-01 が KataDrive に求めるテスト階層（unit・境界値・property�
 | 値・型・イベント・判断 | `src/values.rs`，`src/model.rs`，`src/lib.rs` | 77＋145＋11 |
 | 期限監視（通常のRust） | `src/deadline.rs` | 129 |
 | アダプタ（KDH/1） | `src/bin/kdh-adapter.rs` | 246 |
-| テスト | `tests/` | 1045 |
+| テスト | `tests/` | 1046 |
 
 ## 9. 実装工数
 
 E06-05の形式（`katadrive.effort-record` 1.0.0）で記録した: `evidence/test/2026-12-07-e05-04-statig-baseline/raw/effort-record.json`（`data_status: "reference"`，`task: "initial_implementation"`，実施者種別 `ai`）．AIエージェントの壁時計時間であり，人時ではない（measurement-protocol.md §6.1）．区間はセッション記録のツール呼出しの時刻から再構成した（同 §6.4）．
+
+| 区分 | AI壁時計時間（時間） |
+|---|---|
+| 実装（読解・設計を含む） | 0.118 |
+| 学習（statig） | 0.024 |
+| テスト作成 | 0.066 |
+| 設定（CI・検査スクリプト） | 0.017 |
+| 文書更新（本書） | 0.033 |
+| 証跡収集 | 0.087 |
+| 合計（`task_start` から `handoff_ready` まで） | 0.345 |
+
+- 全テストの初回成功（`tests_all_passed`）は開始から約11.5分，全テストとゴールデンの一致（`oracle_matched`）は約13分．人の介入は0件．トークン数はセッション記録から集計した（記録の `ai_usage`）．
+- 検査: `python3 scripts/evaluation/validate_effort_record.py --summary <記録>` が `OK`．
+- 参考値である（`data_status: "reference"`）．実装者はゴールデンの期待値を読みながら実装しており，情報遮断の条件は適用していない．AIの1回の実行であり，人間の開発者の工数を推定する根拠にしない（measurement-protocol.md §6.1）．PR作成などの `handoff_ready` 以後の作業は含まない．
 
 ## 10. 既知の制限・未確認事項
 
