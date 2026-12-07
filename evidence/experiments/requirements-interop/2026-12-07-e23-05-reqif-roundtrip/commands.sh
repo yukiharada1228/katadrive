@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# E23-05: commands of this run (repository root, source_commit 412df2664ff2f2ea899248de82d5f2b44c7a34fb).
+# E23-05: commands of this run (repository root, source_commit 05b8a45c7a0714860ae77978cc6ae612cee2212a).
 # <venv> and <xsd> are directories outside the repository.
 set -eu
 uv venv --python 3.12 <venv>

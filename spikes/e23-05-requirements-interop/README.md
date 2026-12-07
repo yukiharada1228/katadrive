@@ -42,7 +42,7 @@ STRICTDOC=/tmp/e2305-venv/bin/strictdoc PYTHON=/tmp/e2305-venv/bin/python \
   spikes/e23-05-requirements-interop/scripts/run-poc.sh <出力ディレクトリ>
 ```
 
-出力の `out/steps.tsv` が各手順の終了コード，`out/summary.md` が経路ごとの属性別の比較，`out/<case>/*.diff` が正規化JSONの差分である．StrictDocのReqIF出力はUUIDと時刻を含むため，実行のたびにハッシュが変わる．
+出力の `out/steps.tsv` が各手順の終了コード，`out/summary.md` が経路ごとの属性別の比較，`out/<case>/*.diff` が正規化JSONの差分，`out/<case>/convert-filenames.tsv` が `strictdoc convert` の生成したSDocのファイル名（表題が日本語だけだと `.sdoc` というドットファイルになる）である．StrictDocのReqIF出力はUUIDと時刻を含むため，実行のたびにハッシュが変わる．
 
 ## 削除の条件
 

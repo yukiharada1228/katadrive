@@ -13,7 +13,7 @@ Completed building document tree ............................ 0.02s
 Step 'Find and read SDoc files' took: 0.03 sec.
 Step 'Build traceability graph' start.
 Step 'Build traceability graph' took: 0.01 sec.
-Step 'Parse SDoc project tree' took: 0.05 sec.
+Step 'Parse SDoc project tree' took: 0.04 sec.
 Step 'Export SDoc' start.
 Step 'Export SDoc' took: 0.01 sec.
-Total execution time ........................................ 0.06s
+Total execution time ........................................ 0.05s

@@ -111,13 +111,15 @@ ADR-0012の規則（IDを削除・再利用しない，本文を変えたら版�
 | (1) StrictDoc（XHTML） → StrictDoc | すべて一致．22/22 | 同上（4/5） |
 | (2) StrictDoc（STRING） → 汎用リーダ | 本文・検証方法の22件すべてが `\uXXXX` の文字列（0/22） | 非ASCIIの4件と廃止理由が同様．改行は `\n` の2文字（1/5） |
 | (2) StrictDoc（XHTML） → 汎用リーダ | すべて一致（22/22） | 段落内の改行の後にインデントが入った1件と末尾空白の1件が変化（3/5） |
-| (3) 汎用ライタ → StrictDoc | 本文・検証方法の22件すべてが文字化け（0/22）．INTEGER型の版は取込後に文字列型の文法になった | 非ASCIIの4件と廃止理由が文字化け．ASCII本文中の `\u0041` が `A` に変化 |
+| (3) 汎用ライタ → StrictDoc | 本文・検証方法の22件すべてが文字化け（0/22）．INTEGER型の版は取込後に文字列型の文法になった（`out/lighting/generic-integer-reimported.sdoc` の文法で `VERSION` が `TYPE: String`．入力の `generic-integer.reqif` は `DATATYPE-DEFINITION-INTEGER`） | 非ASCIIの4件と廃止理由が文字化け．ASCII本文中の `\u0041` が `A` に変化 |
 | (4) 汎用ライタ → 汎用リーダ | すべて一致 | すべて一致 |
 | (5) XSD検証 | 8件すべて妥当．負例は不適合 | － |
 
 - 事実（確認: ソース）: StrictDoc 0.33.0はSTRING型の値の出力で `str.encode("unicode_escape")` を，取込で `decode("unicode_escape")` を使い（`strictdoc/helpers/string.py`），出力前に値の末尾の空白を `rstrip()` で除く（`sdoc_to_reqif_converter.py`）．(1)〜(3)の結果はこの実装と整合する．この表し方は実装ガイド 2.3の推奨（UTF-8の文字そのもの，または数値文字参照）と異なる．
 - 事実: ID・親・版・状態・指紋・検証方法の分類・文書位置・廃止の情報は，どの経路でも値が保たれた（ASCIIだけの値であるため．非ASCIIを含む場合は本文と同じ影響を受けると推測する）．
 - 事実: 要求の並び順と件数はすべての経路で保たれた．
+- 事実（確認: PoCとソース）: `strictdoc convert` はReqIFから作ったSDocのファイル名を文書の表題から作り，英数字以外の文字の並びを `_` に置き換えて末尾の `_` を除く（`strictdoc/helpers/string.py` の `create_safe_document_file_name`）．照明例題の表題は日本語だけのため，取込結果のファイル名は `.sdoc`（拡張子だけのドットファイル）になり，境界例の表題「E23-05 相互運用…」は `E23_05.sdoc` になった（経路(1)(3)の全4通り．`out/<case>/convert-filenames.tsv`）．ReqIFには元のSDocのファイル名（`lighting.sdoc` 等）を運ぶ置き場所がない．
+- 補足: 当初の実行スクリプトは `*.sdoc` のglobで取込結果を保存しており，ドットファイルに一致しないため照明例題の取込結果のSDocが証跡に残っていなかった．`run-poc.sh` を修正して再実行し，比較結果（`out/summary.md`）が修正前と同一であることを確かめた．
 
 ### 5.3 PoCから分かること
 
@@ -146,6 +148,9 @@ ADR-0012の規則（IDを削除・再利用しない，本文を変えたら版�
 | YAMLのコメント | 失われる（変換の対象外） | 同左 | 同左 | 同左 | 同左 |
 | 属性の意味（独自属性名の解釈） | 保たれる | 他ツールは独自属性を知らない．取り込むには写像の設定が要る（推測） | － | 同左（推測） | 同左（推測） |
 | 要求の順序・件数 | 保たれる（PoC） | 保たれる（PoC） | 保たれる（PoC） | IDをキーにした辞書のため順序は未確認 | 行の順（推測） |
+| 文書のファイル名（SDoc） | 失われる．取込時に表題から作り直され，日本語だけの表題では `.sdoc` になる（PoC） | － | 同左（PoC） | 該当なし（`needs.json` は文書単位のファイルを持たない．推測） | 該当なし（推測） |
+
+ファイル名の欠落について（推測）: 表題が英数字を含まない文書を同じ出力先へ複数取り込むと，ファイル名が同じ `.sdoc` になり衝突する可能性がある（2文書での取込は試していない）．ドットファイルは多くのシェルのglobや一部のツールで既定で無視されるため，取込結果を見落とす原因になる（本PoCの実行スクリプトで実際に起きた）．
 
 商用ALMの取込・出力で失われるもの（ツール固有の属性型，リッチテキスト，リンク，履歴，添付）は試していないため未確認である．
 
@@ -171,6 +176,16 @@ ADR-0012の規則（IDを削除・再利用しない，本文を変えたら版�
 - ADR-0012の決定1は「ReqIFの入出力はStrictDocを再利用する」としている．本PoCで，StrictDoc 0.33.0のReqIF取込は非ASCII文字を壊し，出力も既定では他のツールが読めない表し方をすることが分かった．ReqIFの経路にStrictDocを使うかどうかは，上の条件(3)とあわせてADR-0012の改訂（E00系，またはReqIF取込を担当する後続Issue）で再検討することを提案する．
 - StrictDocの上流への報告（文字の表し方が実装ガイドの推奨と異なること）は，第三者への連絡に当たるため，オーナーの承認を得てから行う．
 
+### 8.1 ADR-0012がE23-05に割り当てた事項との差分
+
+ADR-0012はE23-05に，変換器の作成のほか次の3点を割り当てている．本Issueでの扱いとADRとの差分を記録する．ADR-0012は編集していない（改訂の要否は §8 の追加の提案とあわせてE00系またはReqIF取込を担当する後続Issueで判断する）．
+
+| ADR-0012の記述 | 本Issueでの扱い | 差分と理由 |
+|---|---|---|
+| 決定4の5「版とリンク」: 版が上がった要求へのリンクを要確認（suspect）にする規則は，E23-02（リンク検査）とE23-05（suspect）で決める | §4の5で方針（外部の版が上がった，または本文指紋が変わった要求へのリンクを要確認にする）だけを示し，判定規則の詳細（どのリンク種別を対象とするか，要確認の解除手順等）はE23-02に回した | ADRはsuspectの規則の一部をE23-05に割り当てているが，本Issueは規則を確定していない．理由: 規則の実体はリンク検査の実装と不可分であり，外部ツール固有の部分（外部版・指紋の比較）だけを本Issueの範囲とした．E23-02で規則を決める際に，本書 §4の3・5を入力とする |
+| 決定2（要求の属性）の表: 廃止の情報（`deprecated.reason`・`deprecated.issue`・`deprecated.superseded_by`）は「変換時に本文へ付記」 | 変換器（`interop.py`）は本文に付記せず，独立した属性 `DEPRECATED_REASON`・`DEPRECATED_ISSUE`・`SUPERSEDED_BY` に写した（§5.1の写像kd-p0） | ADRの記述と異なる．理由: 本文へ付記すると本文の指紋（S6）が変わり，往復後に元の `statement` と廃止情報を分離して復元する規則が別に要る．独立属性なら往復で値をそのまま比較でき，PoCでは全経路で保たれた（ASCIIの値に限る．§5.2）．他ツールの利用者が本文だけを見る場合に廃止が目に入らない欠点は残る（推測）．どちらを正式とするかはADR-0012の改訂で決める |
+| 決定1・「影響」: 商用ALMとの往復の確認 | 実施していない．汎用XMLリーダ・ライタで代用した（§5，§10） | 未実施．理由: 商用ALMとの直接連携はIssueのNon-goalであり，試用ライセンスの取得は商用ツールの入手に当たりオーナーの承認が要る．§8 のReqIF取込の条件(1)（実在のALMが出力した見本）で確認する |
+
 ## 9. 要求IDとの対応
 
 | 要求 | 本書での扱い | 残る作業 |
@@ -183,7 +198,7 @@ ADR-0012の規則（IDを削除・再利用しない，本文を変えたら版�
 
 - 商用ALM（Polarion，DOORS Next，codebeamer等）は試用していない．§3.1・§3.3のALMの記述はベンダー文書と検索要約に基づく．
 - 「他のツール」は汎用XMLリーダ・ライタで代用した．実在のツールの出力は，XHTMLの本文，列挙型（ENUMERATION）の状態，関係（SPEC-RELATION），複数の型を含む可能性があり，本PoCはそれらを扱っていない．
-- ReqIF規格の本文は入手・閲読していない．XSDは検証のために実行時に取得しただけで，リポジトリに置いていない．
+- ReqIF規格の本文は入手・閲読していない．XSDは検証のために実行時に取得しただけで，リポジトリに置いていない．ReqIFのXSDと実装ガイドの利用条件は `docs/legal/standards-usage-rules.md` §1.4に記録した（OMGの正式な許諾文言は未確認．同 §5 Q11）．
 - `needs.json` とCSVは机上の調査であり，PoCをしていない．needの単位の版・指紋の扱いは未確認．
 - StrictDocの文字の扱いが今後の版で変わるか，上流で既に報告されているかは調べていない．
 - 本PoCの単一行のSTRING型の属性で非ASCIIを含む場合（例: 日本語の状態名）は実行していない．
@@ -193,6 +208,7 @@ ADR-0012の規則（IDを削除・再利用しない，本文を変えたら版�
 ReqIF:
 
 - ReqIF Implementor Forum, ReqIF Implementation Guideline referring to OMG ReqIF1.2, Version 1.10（2024-01-26．PDFの該当頁を読んだ．同文書は無改変での複製・配布を認め，改変を禁じている．本書は要約のみを記す）: https://www.prostep.org/fileadmin/prod-download/ProSTEP_iViP_ImplementationGuide_ReqIF_V1-10_aw.pdf
+- OMG ReqIF 仕様の掲載ページ（1.2，IPRモード「RF-Limited」の表示．検索要約）: https://www.omg.org/spec/ReqIF
 - OMG ReqIF XSD（取得してPoCの検証に使用．再配布しない）: https://www.omg.org/spec/ReqIF/20110401/reqif.xsd ，https://www.omg.org/spec/ReqIF/20110402/driver.xsd
 - codebeamer Round-trip ReqIF Export/Import（検索要約）: https://support.ptc.com/help/codebeamer/r3.3/en/codebeamer/user_guide/ug_FieldValueManagement_RoundTrip_ReqIF_ExportImport.html
 - codebeamer ReqIF（検索要約）: https://codebeamer.com/cb/wiki/639415

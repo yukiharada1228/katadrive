@@ -16,4 +16,4 @@ Step 'Build traceability graph' took: 0.01 sec.
 Step 'Parse SDoc project tree' took: 0.07 sec.
 Step 'Export SDoc' start.
 Step 'Export SDoc' took: 0.01 sec.
-Total execution time ........................................ 0.10s
+Total execution time ........................................ 0.09s
