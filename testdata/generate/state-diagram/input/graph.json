@@ -1,0 +1,728 @@
+{
+  "analysis_gaps": [
+    {
+      "config": "config:fixture-host",
+      "detail": "The transition is declared inside a macro that is not expanded.",
+      "reason": "macro_expansion",
+      "scope": "tr:door/D-06"
+    }
+  ],
+  "configuration": "config:fixture-host",
+  "edges": [
+    {
+      "analysis": "resolved",
+      "config": "config:fixture-host",
+      "evidence": [
+        {
+          "extractor": "handwritten",
+          "method": "transition-metadata",
+          "source": {
+            "anchor": "D-01",
+            "path": "testdata/generate/state-diagram/input/README.md"
+          }
+        }
+      ],
+      "from": "tr:door/D-01",
+      "kind": "source_state",
+      "origin": "declared",
+      "to": "variant:kd_fixture::DoorState::Locked"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture-host",
+      "evidence": [
+        {
+          "extractor": "handwritten",
+          "method": "transition-metadata",
+          "source": {
+            "anchor": "D-01",
+            "path": "testdata/generate/state-diagram/input/README.md"
+          }
+        }
+      ],
+      "from": "tr:door/D-01",
+      "kind": "target_state",
+      "origin": "declared",
+      "to": "variant:kd_fixture::DoorState::Unlocked"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture-host",
+      "evidence": [
+        {
+          "extractor": "handwritten",
+          "method": "transition-metadata",
+          "source": {
+            "anchor": "D-01",
+            "path": "testdata/generate/state-diagram/input/README.md"
+          }
+        }
+      ],
+      "from": "tr:door/D-01",
+      "kind": "triggered_by",
+      "origin": "declared",
+      "to": "variant:kd_fixture::DoorEvent::Unlock"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture-host",
+      "evidence": [
+        {
+          "extractor": "handwritten",
+          "method": "transition-metadata",
+          "source": {
+            "anchor": "D-02",
+            "path": "testdata/generate/state-diagram/input/README.md"
+          }
+        }
+      ],
+      "from": "tr:door/D-02",
+      "kind": "source_state",
+      "origin": "declared",
+      "to": "variant:kd_fixture::DoorState::Unlocked"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture-host",
+      "evidence": [
+        {
+          "extractor": "handwritten",
+          "method": "transition-metadata",
+          "source": {
+            "anchor": "D-02",
+            "path": "testdata/generate/state-diagram/input/README.md"
+          }
+        }
+      ],
+      "from": "tr:door/D-02",
+      "kind": "target_state",
+      "origin": "declared",
+      "to": "variant:kd_fixture::DoorState::Locked"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture-host",
+      "evidence": [
+        {
+          "extractor": "handwritten",
+          "method": "transition-metadata",
+          "source": {
+            "anchor": "D-02",
+            "path": "testdata/generate/state-diagram/input/README.md"
+          }
+        }
+      ],
+      "from": "tr:door/D-02",
+      "kind": "triggered_by",
+      "origin": "declared",
+      "to": "variant:kd_fixture::DoorEvent::Lock"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture-host",
+      "evidence": [
+        {
+          "extractor": "handwritten",
+          "method": "transition-metadata",
+          "source": {
+            "anchor": "D-03",
+            "path": "testdata/generate/state-diagram/input/README.md"
+          }
+        }
+      ],
+      "from": "tr:door/D-03",
+      "kind": "source_state",
+      "origin": "declared",
+      "to": "variant:kd_fixture::DoorState::Locked"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture-host",
+      "evidence": [
+        {
+          "extractor": "handwritten",
+          "method": "transition-metadata",
+          "source": {
+            "anchor": "D-03",
+            "path": "testdata/generate/state-diagram/input/README.md"
+          }
+        }
+      ],
+      "from": "tr:door/D-03",
+      "kind": "target_state",
+      "origin": "declared",
+      "to": "variant:kd_fixture::DoorState::Locked"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture-host",
+      "evidence": [
+        {
+          "extractor": "handwritten",
+          "method": "transition-metadata",
+          "source": {
+            "anchor": "D-03",
+            "path": "testdata/generate/state-diagram/input/README.md"
+          }
+        }
+      ],
+      "from": "tr:door/D-03",
+      "kind": "triggered_by",
+      "origin": "declared",
+      "to": "variant:kd_fixture::DoorEvent::Unlock"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture-host",
+      "evidence": [
+        {
+          "extractor": "handwritten",
+          "method": "transition-metadata",
+          "source": {
+            "anchor": "D-04",
+            "path": "testdata/generate/state-diagram/input/README.md"
+          }
+        }
+      ],
+      "from": "tr:door/D-04",
+      "kind": "source_state",
+      "origin": "declared",
+      "to": "variant:kd_fixture::DoorState::Locked"
+    },
+    {
+      "analysis": "unknown",
+      "config": "config:fixture-host",
+      "evidence": [
+        {
+          "extractor": "handwritten",
+          "method": "transition-metadata",
+          "source": {
+            "anchor": "D-04",
+            "path": "testdata/generate/state-diagram/input/README.md"
+          }
+        }
+      ],
+      "from": "tr:door/D-04",
+      "kind": "target_state",
+      "origin": "declared",
+      "to": "variant:kd_fixture::DoorState::Alarm",
+      "unknown_reason": "generated_code"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture-host",
+      "evidence": [
+        {
+          "extractor": "handwritten",
+          "method": "transition-metadata",
+          "source": {
+            "anchor": "D-04",
+            "path": "testdata/generate/state-diagram/input/README.md"
+          }
+        }
+      ],
+      "from": "tr:door/D-04",
+      "kind": "triggered_by",
+      "origin": "declared",
+      "to": "variant:kd_fixture::DoorEvent::Tamper"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture-host",
+      "evidence": [
+        {
+          "extractor": "handwritten",
+          "method": "transition-metadata",
+          "source": {
+            "anchor": "D-05",
+            "path": "testdata/generate/state-diagram/input/README.md"
+          }
+        }
+      ],
+      "from": "tr:door/D-05",
+      "kind": "source_state",
+      "origin": "declared",
+      "to": "variant:kd_fixture::DoorState::Alarm"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture-host",
+      "evidence": [
+        {
+          "extractor": "handwritten",
+          "method": "transition-metadata",
+          "source": {
+            "anchor": "D-05",
+            "path": "testdata/generate/state-diagram/input/README.md"
+          }
+        }
+      ],
+      "from": "tr:door/D-05",
+      "kind": "triggered_by",
+      "origin": "declared",
+      "to": "variant:kd_fixture::DoorEvent::Lock"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture-host",
+      "evidence": [
+        {
+          "extractor": "handwritten",
+          "method": "transition-metadata",
+          "source": {
+            "anchor": "D-06",
+            "path": "testdata/generate/state-diagram/input/README.md"
+          }
+        }
+      ],
+      "from": "tr:door/D-06",
+      "kind": "source_state",
+      "origin": "declared",
+      "to": "variant:kd_fixture::DoorState::Unlocked"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture-host",
+      "evidence": [
+        {
+          "extractor": "handwritten",
+          "method": "transition-metadata",
+          "source": {
+            "anchor": "D-06",
+            "path": "testdata/generate/state-diagram/input/README.md"
+          }
+        }
+      ],
+      "from": "tr:door/D-06",
+      "kind": "target_state",
+      "origin": "declared",
+      "to": "variant:kd_fixture::DoorState::Locked"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture-host",
+      "evidence": [
+        {
+          "extractor": "handwritten",
+          "method": "transition-metadata",
+          "source": {
+            "anchor": "H-01",
+            "path": "testdata/generate/state-diagram/input/README.md"
+          }
+        }
+      ],
+      "from": "tr:horn/H-01",
+      "kind": "source_state",
+      "origin": "declared",
+      "to": "variant:kd_fixture::HornState::Off"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture-host",
+      "evidence": [
+        {
+          "extractor": "handwritten",
+          "method": "transition-metadata",
+          "source": {
+            "anchor": "H-01",
+            "path": "testdata/generate/state-diagram/input/README.md"
+          }
+        }
+      ],
+      "from": "tr:horn/H-01",
+      "kind": "target_state",
+      "origin": "declared",
+      "to": "variant:kd_fixture::HornState::On"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture-host",
+      "evidence": [
+        {
+          "extractor": "handwritten",
+          "method": "transition-metadata",
+          "source": {
+            "anchor": "H-01",
+            "path": "testdata/generate/state-diagram/input/README.md"
+          }
+        }
+      ],
+      "from": "tr:horn/H-01",
+      "kind": "triggered_by",
+      "origin": "declared",
+      "to": "variant:kd_fixture::HornEvent::Sound"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture-host",
+      "evidence": [
+        {
+          "extractor": "handwritten",
+          "method": "transition-metadata",
+          "source": {
+            "anchor": "H-02",
+            "path": "testdata/generate/state-diagram/input/README.md"
+          }
+        }
+      ],
+      "from": "tr:horn/H-02",
+      "kind": "source_state",
+      "origin": "declared",
+      "to": "variant:kd_fixture::HornState::On"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture-host",
+      "evidence": [
+        {
+          "extractor": "handwritten",
+          "method": "transition-metadata",
+          "source": {
+            "anchor": "H-02",
+            "path": "testdata/generate/state-diagram/input/README.md"
+          }
+        }
+      ],
+      "from": "tr:horn/H-02",
+      "kind": "target_state",
+      "origin": "declared",
+      "to": "variant:kd_fixture::HornState::Off"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture-host",
+      "evidence": [
+        {
+          "extractor": "handwritten",
+          "method": "transition-metadata",
+          "source": {
+            "anchor": "H-02",
+            "path": "testdata/generate/state-diagram/input/README.md"
+          }
+        }
+      ],
+      "from": "tr:horn/H-02",
+      "kind": "triggered_by",
+      "origin": "declared",
+      "to": "variant:kd_fixture::HornEvent::Sound"
+    }
+  ],
+  "extractors": [
+    {
+      "id": "handwritten",
+      "name": "hand-written state-diagram fixture (E13-02)",
+      "version": "0.1.0"
+    }
+  ],
+  "nodes": [
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "cfg": [],
+        "features": [],
+        "target": "x86_64-unknown-linux-gnu"
+      },
+      "fingerprint": null,
+      "id": "config:fixture-host",
+      "kind": "Config",
+      "location": {
+        "anchor": "fixture host",
+        "path": "testdata/generate/state-diagram/input/README.md"
+      },
+      "name": "fixture host",
+      "origin": "declared"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "event": "UNLOCK",
+        "guard": "CODE_OK",
+        "machine": "door",
+        "next_state": "UNLOCKED",
+        "row_id": "D-01",
+        "state": "LOCKED"
+      },
+      "fingerprint": null,
+      "id": "tr:door/D-01",
+      "kind": "Transition",
+      "location": {
+        "anchor": "D-01",
+        "path": "testdata/generate/state-diagram/input/README.md"
+      },
+      "name": "LOCKED --UNLOCK [CODE_OK]--> UNLOCKED",
+      "origin": "declared"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "event": "LOCK",
+        "guard": "ALWAYS",
+        "machine": "door",
+        "next_state": "LOCKED",
+        "row_id": "D-02",
+        "state": "UNLOCKED"
+      },
+      "fingerprint": null,
+      "id": "tr:door/D-02",
+      "kind": "Transition",
+      "location": {
+        "anchor": "D-02",
+        "path": "testdata/generate/state-diagram/input/README.md"
+      },
+      "name": "UNLOCKED --LOCK [ALWAYS]--> LOCKED",
+      "origin": "declared"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "event": "UNLOCK",
+        "machine": "door",
+        "next_state": "LOCKED",
+        "row_id": "D-03",
+        "state": "LOCKED"
+      },
+      "fingerprint": null,
+      "id": "tr:door/D-03",
+      "kind": "Transition",
+      "location": {
+        "anchor": "D-03",
+        "path": "testdata/generate/state-diagram/input/README.md"
+      },
+      "name": "LOCKED --UNLOCK [no guard declared]--> LOCKED",
+      "origin": "declared"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "event": "TAMPER",
+        "guard": "ALWAYS",
+        "machine": "door",
+        "next_state": "ALARM",
+        "row_id": "D-04",
+        "state": "LOCKED"
+      },
+      "fingerprint": null,
+      "id": "tr:door/D-04",
+      "kind": "Transition",
+      "location": {
+        "anchor": "D-04",
+        "path": "testdata/generate/state-diagram/input/README.md"
+      },
+      "name": "LOCKED --TAMPER [ALWAYS]--> ALARM",
+      "origin": "declared"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "event": "LOCK",
+        "guard": "ALWAYS",
+        "machine": "door",
+        "next_state": "LOCKED",
+        "row_id": "D-05",
+        "state": "ALARM"
+      },
+      "fingerprint": null,
+      "id": "tr:door/D-05",
+      "kind": "Transition",
+      "location": {
+        "anchor": "D-05",
+        "path": "testdata/generate/state-diagram/input/README.md"
+      },
+      "name": "ALARM --LOCK [ALWAYS]--> LOCKED",
+      "origin": "declared"
+    },
+    {
+      "analysis": "unknown",
+      "attributes": {
+        "event": "TIMER",
+        "machine": "door",
+        "next_state": "LOCKED",
+        "row_id": "D-06",
+        "state": "UNLOCKED"
+      },
+      "fingerprint": null,
+      "id": "tr:door/D-06",
+      "kind": "Transition",
+      "location": {
+        "anchor": "D-06",
+        "path": "testdata/generate/state-diagram/input/README.md"
+      },
+      "name": "UNLOCKED --TIMER [no guard declared]--> LOCKED",
+      "origin": "declared",
+      "unknown_reason": "macro_expansion"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "event": "SOUND",
+        "guard": "ALWAYS",
+        "machine": "horn",
+        "next_state": "ON",
+        "row_id": "H-01",
+        "state": "OFF"
+      },
+      "fingerprint": null,
+      "id": "tr:horn/H-01",
+      "kind": "Transition",
+      "location": {
+        "anchor": "H-01",
+        "path": "testdata/generate/state-diagram/input/README.md"
+      },
+      "name": "OFF --SOUND [ALWAYS]--> ON",
+      "origin": "declared"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "event": "SOUND",
+        "guard": "ALWAYS",
+        "machine": "horn",
+        "next_state": "OFF",
+        "row_id": "H-02",
+        "state": "ON"
+      },
+      "fingerprint": null,
+      "id": "tr:horn/H-02",
+      "kind": "Transition",
+      "location": {
+        "anchor": "H-02",
+        "path": "testdata/generate/state-diagram/input/README.md"
+      },
+      "name": "ON --SOUND [ALWAYS]--> OFF",
+      "origin": "declared"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": null,
+      "id": "variant:kd_fixture::DoorEvent::Lock",
+      "kind": "Variant",
+      "location": {
+        "anchor": "DoorEvent::Lock",
+        "path": "testdata/generate/state-diagram/input/README.md"
+      },
+      "name": "DoorEvent::Lock",
+      "origin": "declared"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": null,
+      "id": "variant:kd_fixture::DoorEvent::Tamper",
+      "kind": "Variant",
+      "location": {
+        "anchor": "DoorEvent::Tamper",
+        "path": "testdata/generate/state-diagram/input/README.md"
+      },
+      "name": "DoorEvent::Tamper",
+      "origin": "declared"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": null,
+      "id": "variant:kd_fixture::DoorEvent::Timer",
+      "kind": "Variant",
+      "location": {
+        "anchor": "DoorEvent::Timer",
+        "path": "testdata/generate/state-diagram/input/README.md"
+      },
+      "name": "DoorEvent::Timer",
+      "origin": "declared"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": null,
+      "id": "variant:kd_fixture::DoorEvent::Unlock",
+      "kind": "Variant",
+      "location": {
+        "anchor": "DoorEvent::Unlock",
+        "path": "testdata/generate/state-diagram/input/README.md"
+      },
+      "name": "DoorEvent::Unlock",
+      "origin": "declared"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": null,
+      "id": "variant:kd_fixture::DoorState::Alarm",
+      "kind": "Variant",
+      "location": {
+        "anchor": "DoorState::Alarm",
+        "path": "testdata/generate/state-diagram/input/README.md"
+      },
+      "name": "DoorState::Alarm",
+      "origin": "declared"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": null,
+      "id": "variant:kd_fixture::DoorState::Locked",
+      "kind": "Variant",
+      "location": {
+        "anchor": "DoorState::Locked",
+        "path": "testdata/generate/state-diagram/input/README.md"
+      },
+      "name": "DoorState::Locked",
+      "origin": "declared"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": null,
+      "id": "variant:kd_fixture::DoorState::Unlocked",
+      "kind": "Variant",
+      "location": {
+        "anchor": "DoorState::Unlocked",
+        "path": "testdata/generate/state-diagram/input/README.md"
+      },
+      "name": "DoorState::Unlocked",
+      "origin": "declared"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": null,
+      "id": "variant:kd_fixture::HornEvent::Sound",
+      "kind": "Variant",
+      "location": {
+        "anchor": "HornEvent::Sound",
+        "path": "testdata/generate/state-diagram/input/README.md"
+      },
+      "name": "HornEvent::Sound",
+      "origin": "declared"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": null,
+      "id": "variant:kd_fixture::HornState::Off",
+      "kind": "Variant",
+      "location": {
+        "anchor": "HornState::Off",
+        "path": "testdata/generate/state-diagram/input/README.md"
+      },
+      "name": "HornState::Off",
+      "origin": "declared"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": null,
+      "id": "variant:kd_fixture::HornState::On",
+      "kind": "Variant",
+      "location": {
+        "anchor": "HornState::On",
+        "path": "testdata/generate/state-diagram/input/README.md"
+      },
+      "name": "HornState::On",
+      "origin": "declared"
+    }
+  ],
+  "note": "Hand-written fixture for the state-diagram generator (E13-02): declared, unknown-guard, dynamic-target and unknown transitions in two machines. Not derived from code.",
+  "schema": "katadrive.graph",
+  "schema_version": "0.1.0"
+}
