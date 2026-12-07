@@ -12,11 +12,15 @@
 //! - Provide a reverse index and traversals that keep a visited set and stop on
 //!   cyclic graphs (graph.md §6).
 //!
-//! Extraction from source code is out of scope (E11-04, E11-07).
+//! - Extract build targets, the analysis configuration, types, variants,
+//!   fields and functions from `cargo metadata` and a limited `syn` parse
+//!   (module [`extract`], Issue E11-07). Extraction from requirement links,
+//!   transition metadata and test links is E11-04.
 
 #![forbid(unsafe_code)]
 
 pub mod diag;
+pub mod extract;
 pub mod ids;
 pub mod json;
 pub mod model;

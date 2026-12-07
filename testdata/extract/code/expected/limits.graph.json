@@ -1,0 +1,582 @@
+{
+  "analysis_gaps": [
+    {
+      "config": "config:fixture/7ff729cfae37",
+      "detail": "testdata/extract/code/limits/src/lib.rs: impl Port for u8 in kd_extract_limits: self type is a standard/primitive type; its methods are not represented",
+      "reason": "external_reference",
+      "scope": "build:kd-extract-limits/lib"
+    },
+    {
+      "config": "config:fixture/7ff729cfae37",
+      "detail": "testdata/extract/code/limits/src/nested/broken.rs: syn could not parse the file (line 3: cannot parse string into token stream); its items are missing; testdata/extract/code/limits/src/nested/mod.rs: file of module kd_extract_limits::nested::missing not found (missing.rs or missing/mod.rs); its items are missing",
+      "reason": "extractor_error",
+      "scope": "build:kd-extract-limits/lib"
+    },
+    {
+      "config": "config:fixture/7ff729cfae37",
+      "detail": "testdata/extract/code/limits/src/lib.rs: foreign item fn c_side in kd_extract_limits (extern block; ABI nodes are E16-01)",
+      "reason": "ffi",
+      "scope": "build:kd-extract-limits/lib"
+    },
+    {
+      "config": "config:fixture/7ff729cfae37",
+      "detail": "testdata/extract/code/limits/src/lib.rs: include!(..) in kd_extract_limits; the included items are not analysed",
+      "reason": "generated_code",
+      "scope": "build:kd-extract-limits/lib"
+    },
+    {
+      "config": "config:fixture/7ff729cfae37",
+      "detail": "testdata/extract/code/limits/src/lib.rs: item macro make_type! in kd_extract_limits is not expanded; items it generates are missing",
+      "reason": "macro_expansion",
+      "scope": "build:kd-extract-limits/lib"
+    },
+    {
+      "config": "config:fixture/7ff729cfae37",
+      "detail": "function bodies (calls, paths, match arms, nested items) are not analysed by extractor v0(b); every Function node of this target is unknown (not_analyzed) and its depends_on edges come from the signature only; not represented: const kd_extract_limits::LIMIT; not represented: macro_rules! make_type in kd_extract_limits; not represented: trait kd_extract_limits::Port (trait definitions and their default methods are not nodes; Port classification is declared, E11-04); testdata/extract/code/limits/src/lib.rs: module kd_extract_limits::moved uses #[path], which the extractor does not follow; its items are missing",
+      "reason": "not_analyzed",
+      "scope": "build:kd-extract-limits/lib"
+    },
+    {
+      "config": "config:fixture/7ff729cfae37",
+      "detail": "testdata/extract/code/limits/src/lib.rs: impl Port for T in kd_extract_limits: self type not resolved to a local type from the syntax; its methods are not represented",
+      "reason": "path_unresolved",
+      "scope": "build:kd-extract-limits/lib"
+    },
+    {
+      "config": "config:fixture/7ff729cfae37",
+      "detail": "type paths not resolved from the syntax: <Holder as Port>::Out",
+      "reason": "path_unresolved",
+      "scope": "field:kd_extract_limits::Holder::assoc"
+    },
+    {
+      "config": "config:fixture/7ff729cfae37",
+      "detail": "type macros not expanded: my_type",
+      "reason": "macro_expansion",
+      "scope": "field:kd_extract_limits::Holder::from_macro"
+    },
+    {
+      "config": "config:fixture/7ff729cfae37",
+      "detail": "type paths not resolved from the syntax: SomeUnknownType",
+      "reason": "path_unresolved",
+      "scope": "field:kd_extract_limits::Holder::unknown"
+    },
+    {
+      "config": "config:fixture/7ff729cfae37",
+      "detail": "1 more definition(s) share this ID (e.g. cfg alternatives, impls differing only in generic arguments, or a lib and a bin with the same crate name); only the first is represented",
+      "reason": "extractor_error",
+      "scope": "fn:kd_extract_limits::Holder::{From}::from"
+    },
+    {
+      "config": "config:fixture/7ff729cfae37",
+      "detail": "exists only if cfg(unix) holds; the extractor does not evaluate this predicate for the configuration",
+      "reason": "cfg_features",
+      "scope": "fn:kd_extract_limits::only_on_unix"
+    },
+    {
+      "config": "config:fixture/7ff729cfae37",
+      "detail": "testdata/extract/code/limits/src/lib.rs: macro make_methods! in impl Holder is not expanded; methods it generates are missing",
+      "reason": "macro_expansion",
+      "scope": "type:kd_extract_limits::Holder"
+    }
+  ],
+  "configuration": "config:fixture/7ff729cfae37",
+  "edges": [
+    {
+      "analysis": "resolved",
+      "config": "config:fixture/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 83,
+            "path": "testdata/extract/code/limits/src/lib.rs"
+          }
+        }
+      ],
+      "from": "build:kd-extract-limits/lib",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "fn:kd_extract_limits::only_on_unix"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 36,
+            "path": "testdata/extract/code/limits/src/lib.rs"
+          }
+        }
+      ],
+      "from": "build:kd-extract-limits/lib",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "type:kd_extract_limits::Holder"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 6,
+            "path": "testdata/extract/code/limits/src/nested/mod.rs"
+          }
+        }
+      ],
+      "from": "build:kd-extract-limits/lib",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "type:kd_extract_limits::nested::Inner"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "cargo-metadata",
+          "source": {
+            "anchor": "package",
+            "path": "testdata/extract/code/limits/Cargo.toml"
+          }
+        }
+      ],
+      "from": "build:kd-extract-limits/lib",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "config:fixture/7ff729cfae37"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 44,
+            "path": "testdata/extract/code/limits/src/lib.rs"
+          }
+        }
+      ],
+      "from": "field:kd_extract_limits::Holder::assoc",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "type:kd_extract_limits::Holder"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 42,
+            "path": "testdata/extract/code/limits/src/lib.rs"
+          }
+        }
+      ],
+      "from": "field:kd_extract_limits::Holder::inner",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "type:kd_extract_limits::nested::Inner"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 77,
+            "path": "testdata/extract/code/limits/src/lib.rs"
+          }
+        }
+      ],
+      "from": "fn:kd_extract_limits::Holder::uses_local",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "type:kd_extract_limits::nested::Inner"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 62,
+            "path": "testdata/extract/code/limits/src/lib.rs"
+          }
+        }
+      ],
+      "from": "fn:kd_extract_limits::Holder::{From}::from",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "type:kd_extract_limits::Holder"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 44,
+            "path": "testdata/extract/code/limits/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_extract_limits::Holder",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_extract_limits::Holder::assoc"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 40,
+            "path": "testdata/extract/code/limits/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_extract_limits::Holder",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_extract_limits::Holder::from_macro"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 42,
+            "path": "testdata/extract/code/limits/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_extract_limits::Holder",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_extract_limits::Holder::inner"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 38,
+            "path": "testdata/extract/code/limits/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_extract_limits::Holder",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_extract_limits::Holder::unknown"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 77,
+            "path": "testdata/extract/code/limits/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_extract_limits::Holder",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "fn:kd_extract_limits::Holder::uses_local"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 62,
+            "path": "testdata/extract/code/limits/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_extract_limits::Holder",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "fn:kd_extract_limits::Holder::{From}::from"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 55,
+            "path": "testdata/extract/code/limits/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_extract_limits::Holder",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "fn:kd_extract_limits::Holder::{core::fmt::Display}::fmt"
+    }
+  ],
+  "extractors": [
+    {
+      "id": "kd-graph-extract",
+      "name": "kd-graph extract: cargo metadata + syn (E11-07)",
+      "version": "0.1.0-syn.3.0.10"
+    }
+  ],
+  "nodes": [
+    {
+      "analysis": "unknown",
+      "attributes": {
+        "crate_name": "kd_extract_limits",
+        "crate_types": [
+          "lib"
+        ],
+        "edition": "2024",
+        "enabled_features": [],
+        "package": "kd-extract-limits",
+        "package_version": "0.0.0",
+        "src_path": "testdata/extract/code/limits/src/lib.rs",
+        "target_kind": "lib"
+      },
+      "fingerprint": "sha256:1b64f9b9404bc78e140482e115de47147aacdc5f77e07b729e639f83ff165eb8",
+      "id": "build:kd-extract-limits/lib",
+      "kind": "BuildTarget",
+      "location": {
+        "anchor": "lib",
+        "path": "testdata/extract/code/limits/Cargo.toml"
+      },
+      "name": "kd-extract-limits (lib)",
+      "origin": "extracted",
+      "unknown_reason": "extractor_error"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "all_features": false,
+        "cfg": [],
+        "default_features": true,
+        "features": [],
+        "profile": "dev",
+        "target": "x86_64-unknown-linux-gnu",
+        "toolchain": "1.97.1"
+      },
+      "fingerprint": "sha256:7ff729cfae375716b437c95ec36b95b6d59c36a9041b09e020acdd5a4954fca1",
+      "id": "config:fixture/7ff729cfae37",
+      "kind": "Config",
+      "location": null,
+      "name": "fixture (x86_64-unknown-linux-gnu)",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "unknown",
+      "attributes": {
+        "visibility": "pub"
+      },
+      "fingerprint": "sha256:e33cf7c44b070bf419fa6a94d0d70f3c5d514a250ccef461742f16fbb19d0754",
+      "id": "field:kd_extract_limits::Holder::assoc",
+      "kind": "Field",
+      "location": {
+        "line_end": 44,
+        "line_start": 44,
+        "path": "testdata/extract/code/limits/src/lib.rs"
+      },
+      "name": "Holder::assoc",
+      "origin": "extracted",
+      "unknown_reason": "path_unresolved"
+    },
+    {
+      "analysis": "unknown",
+      "attributes": {
+        "visibility": "pub"
+      },
+      "fingerprint": "sha256:e36fed0670a4d92e69587adc14ae3822c8993a134209960947b0fd6f8395e903",
+      "id": "field:kd_extract_limits::Holder::from_macro",
+      "kind": "Field",
+      "location": {
+        "line_end": 40,
+        "line_start": 40,
+        "path": "testdata/extract/code/limits/src/lib.rs"
+      },
+      "name": "Holder::from_macro",
+      "origin": "extracted",
+      "unknown_reason": "macro_expansion"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "visibility": "pub"
+      },
+      "fingerprint": "sha256:bddb2791f21e150d91bbe973f77fc97ddef1c2cddddd58e47da378fd6e16db9c",
+      "id": "field:kd_extract_limits::Holder::inner",
+      "kind": "Field",
+      "location": {
+        "line_end": 42,
+        "line_start": 42,
+        "path": "testdata/extract/code/limits/src/lib.rs"
+      },
+      "name": "Holder::inner",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "unknown",
+      "attributes": {
+        "visibility": "pub"
+      },
+      "fingerprint": "sha256:3fdb58096f33a86d700d0e384f8811849dd83932d3122b6c1eb48138554c6a7f",
+      "id": "field:kd_extract_limits::Holder::unknown",
+      "kind": "Field",
+      "location": {
+        "line_end": 38,
+        "line_start": 38,
+        "path": "testdata/extract/code/limits/src/lib.rs"
+      },
+      "name": "Holder::unknown",
+      "origin": "extracted",
+      "unknown_reason": "path_unresolved"
+    },
+    {
+      "analysis": "unknown",
+      "attributes": {
+        "item_kind": "method",
+        "visibility": "pub"
+      },
+      "fingerprint": "sha256:ce88762b216b516c15f9c2b290f294a8e15d6efd3184e05d9d23dd7e910c859b",
+      "id": "fn:kd_extract_limits::Holder::uses_local",
+      "kind": "Function",
+      "location": {
+        "line_end": 79,
+        "line_start": 77,
+        "path": "testdata/extract/code/limits/src/lib.rs"
+      },
+      "name": "Holder::uses_local",
+      "origin": "extracted",
+      "unknown_reason": "not_analyzed"
+    },
+    {
+      "analysis": "unknown",
+      "attributes": {
+        "item_kind": "trait_method"
+      },
+      "fingerprint": "sha256:69460689c3f03444b25396cd69e6149059281c748678195a60da03f35eae319f",
+      "id": "fn:kd_extract_limits::Holder::{From}::from",
+      "kind": "Function",
+      "location": {
+        "line_end": 64,
+        "line_start": 62,
+        "path": "testdata/extract/code/limits/src/lib.rs"
+      },
+      "name": "Holder::from",
+      "origin": "extracted",
+      "unknown_reason": "not_analyzed"
+    },
+    {
+      "analysis": "unknown",
+      "attributes": {
+        "item_kind": "trait_method"
+      },
+      "fingerprint": "sha256:4709ab76f11ee315afe7aec29faa934221be64c5d6b115558273a88e51e21d77",
+      "id": "fn:kd_extract_limits::Holder::{core::fmt::Display}::fmt",
+      "kind": "Function",
+      "location": {
+        "line_end": 57,
+        "line_start": 55,
+        "path": "testdata/extract/code/limits/src/lib.rs"
+      },
+      "name": "Holder::fmt",
+      "origin": "extracted",
+      "unknown_reason": "not_analyzed"
+    },
+    {
+      "analysis": "unknown",
+      "attributes": {
+        "item_kind": "fn",
+        "visibility": "pub"
+      },
+      "fingerprint": "sha256:9ccc39fc4559827a5b37d8257883398e9620e7023d47d7990f372143fe2ac5a0",
+      "id": "fn:kd_extract_limits::only_on_unix",
+      "kind": "Function",
+      "location": {
+        "line_end": 84,
+        "line_start": 84,
+        "path": "testdata/extract/code/limits/src/lib.rs"
+      },
+      "name": "only_on_unix",
+      "origin": "extracted",
+      "unknown_reason": "cfg_features"
+    },
+    {
+      "analysis": "unknown",
+      "attributes": {
+        "item_kind": "struct",
+        "visibility": "pub"
+      },
+      "fingerprint": "sha256:7ca98a6f0fc3ab1e3c00503d386502359eb85e4af07b4c8b7d82d7aedbf2a982",
+      "id": "type:kd_extract_limits::Holder",
+      "kind": "DomainType",
+      "location": {
+        "line_end": 45,
+        "line_start": 36,
+        "path": "testdata/extract/code/limits/src/lib.rs"
+      },
+      "name": "Holder",
+      "origin": "extracted",
+      "unknown_reason": "macro_expansion"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "item_kind": "struct",
+        "visibility": "pub"
+      },
+      "fingerprint": "sha256:c95ed27dc8a446c319b05ff9dc628ac038ccd914f102ec6489c58616785a5204",
+      "id": "type:kd_extract_limits::nested::Inner",
+      "kind": "DomainType",
+      "location": {
+        "line_end": 6,
+        "line_start": 6,
+        "path": "testdata/extract/code/limits/src/nested/mod.rs"
+      },
+      "name": "Inner",
+      "origin": "extracted"
+    }
+  ],
+  "note": "Extracted by kd-graph extract (E11-07) from cargo metadata and a limited syn 3.0.10 parse for configuration 'fixture'. Types, variants, fields and functions only; function bodies, macros, generated code and traits are reported in analysis_gaps (tools/graph/README.md section 9).",
+  "schema": "katadrive.graph",
+  "schema_version": "0.1.0"
+}

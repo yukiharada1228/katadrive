@@ -1,0 +1,6 @@
+# Fixture for extractor v0(b) (Issue E11-07): two packages with a path
+# dependency, a re-export, a bin that uses its own lib, an optional dependency
+# and a test target. Extractor input only; not product code.
+[workspace]
+resolver = "3"
+members = ["core", "app"]

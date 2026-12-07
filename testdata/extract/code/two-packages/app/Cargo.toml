@@ -1,0 +1,15 @@
+[package]
+name = "kd-extract-app"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "Apache-2.0"
+
+[features]
+with-core-extra = ["dep:kd-extract-core-extra"]
+
+[dependencies]
+kd-extract-core = { path = "../core" }
+# Optional: enabled only by the `with-core-extra` feature. It is the same
+# package under another name so that the fixture needs no third package.
+kd-extract-core-extra = { package = "kd-extract-core", path = "../core", optional = true }

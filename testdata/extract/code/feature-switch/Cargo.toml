@@ -1,0 +1,19 @@
+# Fixture for extractor v0(b) (Issue E11-07): items that exist only for some
+# features, so that switching features changes the configuration ID and the
+# extracted nodes. Extractor input only; not product code.
+[package]
+name = "kd-extract-feature-switch"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "Apache-2.0"
+
+[features]
+default = ["base"]
+base = []
+extra = ["base"]
+
+[dependencies]
+
+# Keep this crate out of the surrounding KataDrive workspace.
+[workspace]

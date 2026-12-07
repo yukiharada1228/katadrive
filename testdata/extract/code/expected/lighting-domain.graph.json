@@ -1,0 +1,2739 @@
+{
+  "analysis_gaps": [
+    {
+      "config": "config:lighting-host/7ff729cfae37",
+      "detail": "function bodies (calls, paths, match arms, nested items) are not analysed by extractor v0(b); every Function node of this target is unknown (not_analyzed) and its depends_on edges come from the signature only",
+      "reason": "not_analyzed",
+      "scope": "build:kd-lighting-domain/lib"
+    }
+  ],
+  "configuration": "config:lighting-host/7ff729cfae37",
+  "edges": [
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 89,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "build:kd-lighting-domain/lib",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "fn:kd_lighting_domain::decide"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 11,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "build:kd-lighting-domain/lib",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "type:kd_lighting_domain::Brightness"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 73,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "build:kd-lighting-domain/lib",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "type:kd_lighting_domain::Command"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 19,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "build:kd-lighting-domain/lib",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "type:kd_lighting_domain::CommandId"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 38,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "build:kd-lighting-domain/lib",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "type:kd_lighting_domain::ConfirmedOutput"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 81,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "build:kd-lighting-domain/lib",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "type:kd_lighting_domain::Decision"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 60,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "build:kd-lighting-domain/lib",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "type:kd_lighting_domain::Event"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 22,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "build:kd-lighting-domain/lib",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "type:kd_lighting_domain::FaultReason"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 15,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "build:kd-lighting-domain/lib",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "type:kd_lighting_domain::Lux"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 29,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "build:kd-lighting-domain/lib",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "type:kd_lighting_domain::Mode"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 44,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "build:kd-lighting-domain/lib",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "type:kd_lighting_domain::PendingCommand"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 50,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "build:kd-lighting-domain/lib",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "type:kd_lighting_domain::State"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "cargo-metadata",
+          "source": {
+            "anchor": "package",
+            "path": "testdata/extract/code/lighting-domain/Cargo.toml"
+          }
+        }
+      ],
+      "from": "build:kd-lighting-domain/lib",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "config:lighting-host/7ff729cfae37"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 76,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "field:kd_lighting_domain::Command::Off::id",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "type:kd_lighting_domain::CommandId"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 75,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "field:kd_lighting_domain::Command::Set::id",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "type:kd_lighting_domain::CommandId"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 75,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "field:kd_lighting_domain::Command::Set::level",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "type:kd_lighting_domain::Brightness"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 40,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "field:kd_lighting_domain::ConfirmedOutput::Known::0",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "type:kd_lighting_domain::Brightness"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 82,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "field:kd_lighting_domain::Decision::Accepted::command",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "type:kd_lighting_domain::Command"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 82,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "field:kd_lighting_domain::Decision::Accepted::next",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "type:kd_lighting_domain::State"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 83,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "field:kd_lighting_domain::Decision::SafeSide::command",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "type:kd_lighting_domain::Command"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 83,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "field:kd_lighting_domain::Decision::SafeSide::next",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "type:kd_lighting_domain::State"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 32,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "field:kd_lighting_domain::Mode::Auto::0",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "type:kd_lighting_domain::Brightness"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 33,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "field:kd_lighting_domain::Mode::Fault::0",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "type:kd_lighting_domain::FaultReason"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 31,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "field:kd_lighting_domain::Mode::Manual::0",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "type:kd_lighting_domain::Brightness"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 45,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "field:kd_lighting_domain::PendingCommand::id",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "type:kd_lighting_domain::CommandId"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 46,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "field:kd_lighting_domain::PendingCommand::target",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "type:kd_lighting_domain::Brightness"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 52,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "field:kd_lighting_domain::State::confirmed",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "type:kd_lighting_domain::ConfirmedOutput"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 54,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "field:kd_lighting_domain::State::last_ambient",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "type:kd_lighting_domain::Lux"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 51,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "field:kd_lighting_domain::State::mode",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "type:kd_lighting_domain::Mode"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 55,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "field:kd_lighting_domain::State::next_id",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "type:kd_lighting_domain::CommandId"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 53,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "field:kd_lighting_domain::State::pending",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "type:kd_lighting_domain::PendingCommand"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 91,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "fn:kd_lighting_domain::decide",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "type:kd_lighting_domain::Decision"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 91,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "fn:kd_lighting_domain::decide",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "type:kd_lighting_domain::Event"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 91,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "fn:kd_lighting_domain::decide",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "type:kd_lighting_domain::State"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 11,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_lighting_domain::Brightness",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_lighting_domain::Brightness::0"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 74,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_lighting_domain::Command",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "variant:kd_lighting_domain::Command::NoChange"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 76,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_lighting_domain::Command",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "variant:kd_lighting_domain::Command::Off"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 75,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_lighting_domain::Command",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "variant:kd_lighting_domain::Command::Set"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 19,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_lighting_domain::CommandId",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_lighting_domain::CommandId::0"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 40,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_lighting_domain::ConfirmedOutput",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "variant:kd_lighting_domain::ConfirmedOutput::Known"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 39,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_lighting_domain::ConfirmedOutput",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "variant:kd_lighting_domain::ConfirmedOutput::Unknown"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 82,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_lighting_domain::Decision",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "variant:kd_lighting_domain::Decision::Accepted"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 86,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_lighting_domain::Decision",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "variant:kd_lighting_domain::Decision::Error"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 85,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_lighting_domain::Decision",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "variant:kd_lighting_domain::Decision::Ignored"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 84,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_lighting_domain::Decision",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "variant:kd_lighting_domain::Decision::Rejected"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 83,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_lighting_domain::Decision",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "variant:kd_lighting_domain::Decision::SafeSide"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 67,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_lighting_domain::Event",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "variant:kd_lighting_domain::Event::AckFail"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 66,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_lighting_domain::Event",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "variant:kd_lighting_domain::Event::AckOk"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 68,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_lighting_domain::Event",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "variant:kd_lighting_domain::Event::AckTimeout"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 65,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_lighting_domain::Event",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "variant:kd_lighting_domain::Event::InputTimeout"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 63,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_lighting_domain::Event",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "variant:kd_lighting_domain::Event::ReqAuto"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 62,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_lighting_domain::Event",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "variant:kd_lighting_domain::Event::ReqManual"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 61,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_lighting_domain::Event",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "variant:kd_lighting_domain::Event::ReqOff"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 69,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_lighting_domain::Event",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "variant:kd_lighting_domain::Event::Reset"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 64,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_lighting_domain::Event",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "variant:kd_lighting_domain::Event::Sample"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 23,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_lighting_domain::FaultReason",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "variant:kd_lighting_domain::FaultReason::ActuatorFailed"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 24,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_lighting_domain::FaultReason",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "variant:kd_lighting_domain::FaultReason::ActuatorNoResponse"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 15,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_lighting_domain::Lux",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_lighting_domain::Lux::0"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 32,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_lighting_domain::Mode",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "variant:kd_lighting_domain::Mode::Auto"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 33,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_lighting_domain::Mode",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "variant:kd_lighting_domain::Mode::Fault"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 31,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_lighting_domain::Mode",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "variant:kd_lighting_domain::Mode::Manual"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 30,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_lighting_domain::Mode",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "variant:kd_lighting_domain::Mode::Off"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 45,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_lighting_domain::PendingCommand",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_lighting_domain::PendingCommand::id"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 46,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_lighting_domain::PendingCommand",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_lighting_domain::PendingCommand::target"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 52,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_lighting_domain::State",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_lighting_domain::State::confirmed"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 54,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_lighting_domain::State",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_lighting_domain::State::last_ambient"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 51,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_lighting_domain::State",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_lighting_domain::State::mode"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 55,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_lighting_domain::State",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_lighting_domain::State::next_id"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 53,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_lighting_domain::State",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_lighting_domain::State::pending"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 76,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "variant:kd_lighting_domain::Command::Off",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_lighting_domain::Command::Off::id"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 75,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "variant:kd_lighting_domain::Command::Set",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_lighting_domain::Command::Set::id"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 75,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "variant:kd_lighting_domain::Command::Set",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_lighting_domain::Command::Set::level"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 40,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "variant:kd_lighting_domain::ConfirmedOutput::Known",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_lighting_domain::ConfirmedOutput::Known::0"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 82,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "variant:kd_lighting_domain::Decision::Accepted",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_lighting_domain::Decision::Accepted::command"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 82,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "variant:kd_lighting_domain::Decision::Accepted",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_lighting_domain::Decision::Accepted::next"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 82,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "variant:kd_lighting_domain::Decision::Accepted",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_lighting_domain::Decision::Accepted::reason"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 86,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "variant:kd_lighting_domain::Decision::Error",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_lighting_domain::Decision::Error::0"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 85,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "variant:kd_lighting_domain::Decision::Ignored",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_lighting_domain::Decision::Ignored::0"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 84,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "variant:kd_lighting_domain::Decision::Rejected",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_lighting_domain::Decision::Rejected::0"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 83,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "variant:kd_lighting_domain::Decision::SafeSide",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_lighting_domain::Decision::SafeSide::command"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 83,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "variant:kd_lighting_domain::Decision::SafeSide",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_lighting_domain::Decision::SafeSide::next"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 83,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "variant:kd_lighting_domain::Decision::SafeSide",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_lighting_domain::Decision::SafeSide::reason"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 67,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "variant:kd_lighting_domain::Event::AckFail",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_lighting_domain::Event::AckFail::id"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 66,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "variant:kd_lighting_domain::Event::AckOk",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_lighting_domain::Event::AckOk::id"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 68,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "variant:kd_lighting_domain::Event::AckTimeout",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_lighting_domain::Event::AckTimeout::id"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 62,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "variant:kd_lighting_domain::Event::ReqManual",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_lighting_domain::Event::ReqManual::level"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 64,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "variant:kd_lighting_domain::Event::Sample",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_lighting_domain::Event::Sample::lux"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 32,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "variant:kd_lighting_domain::Mode::Auto",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_lighting_domain::Mode::Auto::0"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 33,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "variant:kd_lighting_domain::Mode::Fault",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_lighting_domain::Mode::Fault::0"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:lighting-host/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 31,
+            "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "variant:kd_lighting_domain::Mode::Manual",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_lighting_domain::Mode::Manual::0"
+    }
+  ],
+  "extractors": [
+    {
+      "id": "kd-graph-extract",
+      "name": "kd-graph extract: cargo metadata + syn (E11-07)",
+      "version": "0.1.0-syn.3.0.10"
+    }
+  ],
+  "nodes": [
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "crate_name": "kd_lighting_domain",
+        "crate_types": [
+          "lib"
+        ],
+        "edition": "2024",
+        "enabled_features": [],
+        "layer": "domain",
+        "package": "kd-lighting-domain",
+        "package_version": "0.0.0",
+        "src_path": "testdata/extract/code/lighting-domain/src/lib.rs",
+        "target_kind": "lib"
+      },
+      "fingerprint": "sha256:5ade6f524cc8b85179e64b9e48fcba0eab6906daa1b80a2d298ffa7c0104800c",
+      "id": "build:kd-lighting-domain/lib",
+      "kind": "BuildTarget",
+      "location": {
+        "anchor": "lib",
+        "path": "testdata/extract/code/lighting-domain/Cargo.toml"
+      },
+      "name": "kd-lighting-domain (lib)",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "all_features": false,
+        "cfg": [],
+        "default_features": true,
+        "features": [],
+        "profile": "dev",
+        "target": "x86_64-unknown-linux-gnu",
+        "toolchain": "1.97.1"
+      },
+      "fingerprint": "sha256:7ff729cfae375716b437c95ec36b95b6d59c36a9041b09e020acdd5a4954fca1",
+      "id": "config:lighting-host/7ff729cfae37",
+      "kind": "Config",
+      "location": null,
+      "name": "lighting-host (x86_64-unknown-linux-gnu)",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "visibility": "private"
+      },
+      "fingerprint": "sha256:c89951a24c6ca28c13fd1cfdc646b2b656d69e61a92b91023be7eb58eb914b6b",
+      "id": "field:kd_lighting_domain::Brightness::0",
+      "kind": "Field",
+      "location": {
+        "line_end": 11,
+        "line_start": 11,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Brightness::0",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "visibility": "private"
+      },
+      "fingerprint": "sha256:5917935d99098b728ae76629e53c404f88b58f9b2acdd2098c0e9b4b472cc6c0",
+      "id": "field:kd_lighting_domain::Command::Off::id",
+      "kind": "Field",
+      "location": {
+        "line_end": 76,
+        "line_start": 76,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Command::Off::id",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "visibility": "private"
+      },
+      "fingerprint": "sha256:5917935d99098b728ae76629e53c404f88b58f9b2acdd2098c0e9b4b472cc6c0",
+      "id": "field:kd_lighting_domain::Command::Set::id",
+      "kind": "Field",
+      "location": {
+        "line_end": 75,
+        "line_start": 75,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Command::Set::id",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "visibility": "private"
+      },
+      "fingerprint": "sha256:96d1687821ed40b99708c71cce0497c9c9dc7050e6fbc12e9357e97f3aad5a45",
+      "id": "field:kd_lighting_domain::Command::Set::level",
+      "kind": "Field",
+      "location": {
+        "line_end": 75,
+        "line_start": 75,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Command::Set::level",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "visibility": "private"
+      },
+      "fingerprint": "sha256:2f492c9632a32fa12c05cc4a3f66879b1bd6bba4c376746af7162db9a6cbbad3",
+      "id": "field:kd_lighting_domain::CommandId::0",
+      "kind": "Field",
+      "location": {
+        "line_end": 19,
+        "line_start": 19,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "CommandId::0",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "visibility": "private"
+      },
+      "fingerprint": "sha256:ec811d30a89ce96d1c7555ffaede78b188fedb1d283adf7cdf55a4edae6697a7",
+      "id": "field:kd_lighting_domain::ConfirmedOutput::Known::0",
+      "kind": "Field",
+      "location": {
+        "line_end": 40,
+        "line_start": 40,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "ConfirmedOutput::Known::0",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "visibility": "private"
+      },
+      "fingerprint": "sha256:f589e6fef1445041755d6c63d5548059a6d6e272763e347540f5e0fc3eeac3e1",
+      "id": "field:kd_lighting_domain::Decision::Accepted::command",
+      "kind": "Field",
+      "location": {
+        "line_end": 82,
+        "line_start": 82,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Decision::Accepted::command",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "visibility": "private"
+      },
+      "fingerprint": "sha256:8772276584d727583a9aa2cff92454ef9566034a7e359a7a2344c1934c2ce08d",
+      "id": "field:kd_lighting_domain::Decision::Accepted::next",
+      "kind": "Field",
+      "location": {
+        "line_end": 82,
+        "line_start": 82,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Decision::Accepted::next",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "visibility": "private"
+      },
+      "fingerprint": "sha256:f293cef47ad36593a67e6c0acbb7d8fc2d6a8e1732e5158f45ecbbf07fb25768",
+      "id": "field:kd_lighting_domain::Decision::Accepted::reason",
+      "kind": "Field",
+      "location": {
+        "line_end": 82,
+        "line_start": 82,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Decision::Accepted::reason",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "visibility": "private"
+      },
+      "fingerprint": "sha256:c89951a24c6ca28c13fd1cfdc646b2b656d69e61a92b91023be7eb58eb914b6b",
+      "id": "field:kd_lighting_domain::Decision::Error::0",
+      "kind": "Field",
+      "location": {
+        "line_end": 86,
+        "line_start": 86,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Decision::Error::0",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "visibility": "private"
+      },
+      "fingerprint": "sha256:c89951a24c6ca28c13fd1cfdc646b2b656d69e61a92b91023be7eb58eb914b6b",
+      "id": "field:kd_lighting_domain::Decision::Ignored::0",
+      "kind": "Field",
+      "location": {
+        "line_end": 85,
+        "line_start": 85,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Decision::Ignored::0",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "visibility": "private"
+      },
+      "fingerprint": "sha256:c89951a24c6ca28c13fd1cfdc646b2b656d69e61a92b91023be7eb58eb914b6b",
+      "id": "field:kd_lighting_domain::Decision::Rejected::0",
+      "kind": "Field",
+      "location": {
+        "line_end": 84,
+        "line_start": 84,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Decision::Rejected::0",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "visibility": "private"
+      },
+      "fingerprint": "sha256:f589e6fef1445041755d6c63d5548059a6d6e272763e347540f5e0fc3eeac3e1",
+      "id": "field:kd_lighting_domain::Decision::SafeSide::command",
+      "kind": "Field",
+      "location": {
+        "line_end": 83,
+        "line_start": 83,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Decision::SafeSide::command",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "visibility": "private"
+      },
+      "fingerprint": "sha256:8772276584d727583a9aa2cff92454ef9566034a7e359a7a2344c1934c2ce08d",
+      "id": "field:kd_lighting_domain::Decision::SafeSide::next",
+      "kind": "Field",
+      "location": {
+        "line_end": 83,
+        "line_start": 83,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Decision::SafeSide::next",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "visibility": "private"
+      },
+      "fingerprint": "sha256:f293cef47ad36593a67e6c0acbb7d8fc2d6a8e1732e5158f45ecbbf07fb25768",
+      "id": "field:kd_lighting_domain::Decision::SafeSide::reason",
+      "kind": "Field",
+      "location": {
+        "line_end": 83,
+        "line_start": 83,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Decision::SafeSide::reason",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "visibility": "private"
+      },
+      "fingerprint": "sha256:e1771e7a3752478e55ea9181a0c29d63dd6aab144aae53200c31b562f25059be",
+      "id": "field:kd_lighting_domain::Event::AckFail::id",
+      "kind": "Field",
+      "location": {
+        "line_end": 67,
+        "line_start": 67,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Event::AckFail::id",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "visibility": "private"
+      },
+      "fingerprint": "sha256:e1771e7a3752478e55ea9181a0c29d63dd6aab144aae53200c31b562f25059be",
+      "id": "field:kd_lighting_domain::Event::AckOk::id",
+      "kind": "Field",
+      "location": {
+        "line_end": 66,
+        "line_start": 66,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Event::AckOk::id",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "visibility": "private"
+      },
+      "fingerprint": "sha256:e1771e7a3752478e55ea9181a0c29d63dd6aab144aae53200c31b562f25059be",
+      "id": "field:kd_lighting_domain::Event::AckTimeout::id",
+      "kind": "Field",
+      "location": {
+        "line_end": 68,
+        "line_start": 68,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Event::AckTimeout::id",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "visibility": "private"
+      },
+      "fingerprint": "sha256:be83231b4b957b14bb090661a78266323b41de079c8b7b44d635b67b0277d682",
+      "id": "field:kd_lighting_domain::Event::ReqManual::level",
+      "kind": "Field",
+      "location": {
+        "line_end": 62,
+        "line_start": 62,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Event::ReqManual::level",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "visibility": "private"
+      },
+      "fingerprint": "sha256:1af527a478907f4ccbf934e0c3318366c6676e93d90a0622196ac3504ffd351b",
+      "id": "field:kd_lighting_domain::Event::Sample::lux",
+      "kind": "Field",
+      "location": {
+        "line_end": 64,
+        "line_start": 64,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Event::Sample::lux",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "visibility": "private"
+      },
+      "fingerprint": "sha256:d7649d428b9ff33d188ecbf38a7e4d8fd167fa01b2e10fe9a8f9308e52f1d7cc",
+      "id": "field:kd_lighting_domain::Lux::0",
+      "kind": "Field",
+      "location": {
+        "line_end": 15,
+        "line_start": 15,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Lux::0",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "visibility": "private"
+      },
+      "fingerprint": "sha256:ec811d30a89ce96d1c7555ffaede78b188fedb1d283adf7cdf55a4edae6697a7",
+      "id": "field:kd_lighting_domain::Mode::Auto::0",
+      "kind": "Field",
+      "location": {
+        "line_end": 32,
+        "line_start": 32,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Mode::Auto::0",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "visibility": "private"
+      },
+      "fingerprint": "sha256:a294d0e78f3ff28a6d37f0a2267a33a14cca91004a25ae0846b04511595361db",
+      "id": "field:kd_lighting_domain::Mode::Fault::0",
+      "kind": "Field",
+      "location": {
+        "line_end": 33,
+        "line_start": 33,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Mode::Fault::0",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "visibility": "private"
+      },
+      "fingerprint": "sha256:ec811d30a89ce96d1c7555ffaede78b188fedb1d283adf7cdf55a4edae6697a7",
+      "id": "field:kd_lighting_domain::Mode::Manual::0",
+      "kind": "Field",
+      "location": {
+        "line_end": 31,
+        "line_start": 31,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Mode::Manual::0",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "visibility": "private"
+      },
+      "fingerprint": "sha256:5917935d99098b728ae76629e53c404f88b58f9b2acdd2098c0e9b4b472cc6c0",
+      "id": "field:kd_lighting_domain::PendingCommand::id",
+      "kind": "Field",
+      "location": {
+        "line_end": 45,
+        "line_start": 45,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "PendingCommand::id",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "visibility": "private"
+      },
+      "fingerprint": "sha256:7cd1c565479a7081de9c977ef13f480752ec9431a577b80de4b3959bccc0d710",
+      "id": "field:kd_lighting_domain::PendingCommand::target",
+      "kind": "Field",
+      "location": {
+        "line_end": 46,
+        "line_start": 46,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "PendingCommand::target",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "visibility": "private"
+      },
+      "fingerprint": "sha256:b8f0a4103bdfcec2867e7f38003ce4fbfb59e48a135d9db36705441f4c7e01fb",
+      "id": "field:kd_lighting_domain::State::confirmed",
+      "kind": "Field",
+      "location": {
+        "line_end": 52,
+        "line_start": 52,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "State::confirmed",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "visibility": "private"
+      },
+      "fingerprint": "sha256:c501b053976c2b63993f8f02ac9b5784327ef68716360691503557b1914f9a91",
+      "id": "field:kd_lighting_domain::State::last_ambient",
+      "kind": "Field",
+      "location": {
+        "line_end": 54,
+        "line_start": 54,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "State::last_ambient",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "visibility": "private"
+      },
+      "fingerprint": "sha256:eca884d4a403ef81b8e45032543f9106224a5ec83f887e504143957562a54770",
+      "id": "field:kd_lighting_domain::State::mode",
+      "kind": "Field",
+      "location": {
+        "line_end": 51,
+        "line_start": 51,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "State::mode",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "visibility": "private"
+      },
+      "fingerprint": "sha256:df159fb4b1897a7a73336302f1fe32a907c3035805aabd09dd90066051df52c2",
+      "id": "field:kd_lighting_domain::State::next_id",
+      "kind": "Field",
+      "location": {
+        "line_end": 55,
+        "line_start": 55,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "State::next_id",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "visibility": "private"
+      },
+      "fingerprint": "sha256:8772058a7cf7ba267c7246eb4a246751374c83da17a053e09df1cdbe531a74fd",
+      "id": "field:kd_lighting_domain::State::pending",
+      "kind": "Field",
+      "location": {
+        "line_end": 53,
+        "line_start": 53,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "State::pending",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "unknown",
+      "attributes": {
+        "item_kind": "fn",
+        "visibility": "pub"
+      },
+      "fingerprint": "sha256:d9f0d1561e764d36f7975e04666368202e23250046cdeaa1f67df4527dbdd664",
+      "id": "fn:kd_lighting_domain::decide",
+      "kind": "Function",
+      "location": {
+        "line_end": 94,
+        "line_start": 91,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "decide",
+      "origin": "extracted",
+      "unknown_reason": "not_analyzed"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "item_kind": "struct",
+        "visibility": "pub"
+      },
+      "fingerprint": "sha256:c19d9f91d2d889a873cdeb07c17b555c4070d42810652b5314a6de98c8d135ac",
+      "id": "type:kd_lighting_domain::Brightness",
+      "kind": "DomainType",
+      "location": {
+        "line_end": 11,
+        "line_start": 11,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Brightness",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "item_kind": "enum",
+        "visibility": "pub"
+      },
+      "fingerprint": "sha256:07c0bbe4e580ffeba999bc0eed1460c4240b30b4755477c34adf58d158c2eecd",
+      "id": "type:kd_lighting_domain::Command",
+      "kind": "DomainType",
+      "location": {
+        "line_end": 77,
+        "line_start": 73,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Command",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "item_kind": "struct",
+        "visibility": "pub"
+      },
+      "fingerprint": "sha256:2b35a1138ba75e847f38205c3aea3c890f03e8d2f9562d59c54b1935d8e9cf41",
+      "id": "type:kd_lighting_domain::CommandId",
+      "kind": "DomainType",
+      "location": {
+        "line_end": 19,
+        "line_start": 19,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "CommandId",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "item_kind": "enum",
+        "visibility": "pub"
+      },
+      "fingerprint": "sha256:3887073f2ee4797abc9bf522c6bfaa1289e30499dae47ab8dbd9667e827d792c",
+      "id": "type:kd_lighting_domain::ConfirmedOutput",
+      "kind": "DomainType",
+      "location": {
+        "line_end": 41,
+        "line_start": 38,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "ConfirmedOutput",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "item_kind": "enum",
+        "visibility": "pub"
+      },
+      "fingerprint": "sha256:ea7151455efe8cd9c60587b52a62ce8ee582418364bae21246c5bbb38e68361f",
+      "id": "type:kd_lighting_domain::Decision",
+      "kind": "DomainType",
+      "location": {
+        "line_end": 87,
+        "line_start": 81,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Decision",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "item_kind": "enum",
+        "visibility": "pub"
+      },
+      "fingerprint": "sha256:85bbc23408c85fe06b6144cd8d75e001d5cf70837773745bcd56d42dc55a69c0",
+      "id": "type:kd_lighting_domain::Event",
+      "kind": "DomainType",
+      "location": {
+        "line_end": 70,
+        "line_start": 60,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Event",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "item_kind": "enum",
+        "visibility": "pub"
+      },
+      "fingerprint": "sha256:37a1ca68320f60395e65e1c6969708253e95ec2b3f001ebe2e6ca309e49e7735",
+      "id": "type:kd_lighting_domain::FaultReason",
+      "kind": "DomainType",
+      "location": {
+        "line_end": 25,
+        "line_start": 22,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "FaultReason",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "item_kind": "struct",
+        "visibility": "pub"
+      },
+      "fingerprint": "sha256:f476258fafa85e7cde2257badff641346a3fff84b19c6bfb961e62b3ef6d0321",
+      "id": "type:kd_lighting_domain::Lux",
+      "kind": "DomainType",
+      "location": {
+        "line_end": 15,
+        "line_start": 15,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Lux",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "item_kind": "enum",
+        "visibility": "pub"
+      },
+      "fingerprint": "sha256:b50f0b1e5a60a7ffa823e21855b78276b611bb364316ab4114768abb15b71414",
+      "id": "type:kd_lighting_domain::Mode",
+      "kind": "DomainType",
+      "location": {
+        "line_end": 34,
+        "line_start": 29,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Mode",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "item_kind": "struct",
+        "visibility": "pub"
+      },
+      "fingerprint": "sha256:205f10aa994d0a5f2cecc71cd784fccd90234280362336113bde2e9791251793",
+      "id": "type:kd_lighting_domain::PendingCommand",
+      "kind": "DomainType",
+      "location": {
+        "line_end": 47,
+        "line_start": 44,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "PendingCommand",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "item_kind": "struct",
+        "visibility": "pub"
+      },
+      "fingerprint": "sha256:41e08842b904d2425edf040e86a0e7bc74043021283fdd26faeee47b062ea7e5",
+      "id": "type:kd_lighting_domain::State",
+      "kind": "DomainType",
+      "location": {
+        "line_end": 56,
+        "line_start": 50,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "State",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": "sha256:10981f6339069b3e753c4fb1cf3f1d96f57743a75b98d346c456732f34b0cf5c",
+      "id": "variant:kd_lighting_domain::Command::NoChange",
+      "kind": "Variant",
+      "location": {
+        "line_end": 74,
+        "line_start": 74,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Command::NoChange",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": "sha256:3e228f3eba8e5192ad1faadf2440960123ccae530d62475bbb3d83c9aa17f55f",
+      "id": "variant:kd_lighting_domain::Command::Off",
+      "kind": "Variant",
+      "location": {
+        "line_end": 76,
+        "line_start": 76,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Command::Off",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": "sha256:24c699fa6183b088204b678e7483c3a3ebbc8ed05694441dc91c18c14591f030",
+      "id": "variant:kd_lighting_domain::Command::Set",
+      "kind": "Variant",
+      "location": {
+        "line_end": 75,
+        "line_start": 75,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Command::Set",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": "sha256:98433eff7991c9c7adaf4a9520e5e683fcf224abdd2bf247549ca27d42bea230",
+      "id": "variant:kd_lighting_domain::ConfirmedOutput::Known",
+      "kind": "Variant",
+      "location": {
+        "line_end": 40,
+        "line_start": 40,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "ConfirmedOutput::Known",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": "sha256:b764cdc0eab7137467211272fa539f1260d1bf2e71bcf6ff3bdc960f5c16aa14",
+      "id": "variant:kd_lighting_domain::ConfirmedOutput::Unknown",
+      "kind": "Variant",
+      "location": {
+        "line_end": 39,
+        "line_start": 39,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "ConfirmedOutput::Unknown",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": "sha256:2aa71f723425141ace7cb04487e827627496d2209e74241d41d7c26427a4b0e5",
+      "id": "variant:kd_lighting_domain::Decision::Accepted",
+      "kind": "Variant",
+      "location": {
+        "line_end": 82,
+        "line_start": 82,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Decision::Accepted",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": "sha256:a64e4d4661d59bef1e7661b0580924341da4328dc58a8233a9e2104a1411ca94",
+      "id": "variant:kd_lighting_domain::Decision::Error",
+      "kind": "Variant",
+      "location": {
+        "line_end": 86,
+        "line_start": 86,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Decision::Error",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": "sha256:3d380ef4bf14652e08c8c01adf989c9b5afbb1bcfa2cdf9c50e46fe56ccd4e6e",
+      "id": "variant:kd_lighting_domain::Decision::Ignored",
+      "kind": "Variant",
+      "location": {
+        "line_end": 85,
+        "line_start": 85,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Decision::Ignored",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": "sha256:94555682e32d224b7b2202e00e63f5c1dcd9c3e8a88310a8d539b9992569a912",
+      "id": "variant:kd_lighting_domain::Decision::Rejected",
+      "kind": "Variant",
+      "location": {
+        "line_end": 84,
+        "line_start": 84,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Decision::Rejected",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": "sha256:c6654002f024cdbefd8cf906d416e273dc02124c624ce9c560f0a6fe776d2312",
+      "id": "variant:kd_lighting_domain::Decision::SafeSide",
+      "kind": "Variant",
+      "location": {
+        "line_end": 83,
+        "line_start": 83,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Decision::SafeSide",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": "sha256:6edc379b4c16c4df0bd18b2976a90f5d0b9868e22e68bfa44be28fc7fe4552f9",
+      "id": "variant:kd_lighting_domain::Event::AckFail",
+      "kind": "Variant",
+      "location": {
+        "line_end": 67,
+        "line_start": 67,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Event::AckFail",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": "sha256:28c60a9361917f805db5ec14001b9172c1c722b41a60938b295edb82223abb7e",
+      "id": "variant:kd_lighting_domain::Event::AckOk",
+      "kind": "Variant",
+      "location": {
+        "line_end": 66,
+        "line_start": 66,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Event::AckOk",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": "sha256:3f5223c0c37f923760adeae758dbb8a3d5ed40ecbf8ddf8155e5c9b10b1b4037",
+      "id": "variant:kd_lighting_domain::Event::AckTimeout",
+      "kind": "Variant",
+      "location": {
+        "line_end": 68,
+        "line_start": 68,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Event::AckTimeout",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": "sha256:1883127aff47b1bcfce0c5f94fda88805c045e2793ae6380cbe586d64846c20d",
+      "id": "variant:kd_lighting_domain::Event::InputTimeout",
+      "kind": "Variant",
+      "location": {
+        "line_end": 65,
+        "line_start": 65,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Event::InputTimeout",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": "sha256:5b4b82dadfaa013e0f01e4574ea01f6cd556f10e4fa92e0a961dfdb5961a4d72",
+      "id": "variant:kd_lighting_domain::Event::ReqAuto",
+      "kind": "Variant",
+      "location": {
+        "line_end": 63,
+        "line_start": 63,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Event::ReqAuto",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": "sha256:1a4c701735f268c0f3d161534470316442737c256528945542f9db9927217694",
+      "id": "variant:kd_lighting_domain::Event::ReqManual",
+      "kind": "Variant",
+      "location": {
+        "line_end": 62,
+        "line_start": 62,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Event::ReqManual",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": "sha256:b8caebe5b236584110e4b979c10b83e6a38707da317e545655d1d7d0f20ee33c",
+      "id": "variant:kd_lighting_domain::Event::ReqOff",
+      "kind": "Variant",
+      "location": {
+        "line_end": 61,
+        "line_start": 61,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Event::ReqOff",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": "sha256:daee7606b339f3c339076fe2c9f372a3ff40c8ee896005d829c7481b64ca5303",
+      "id": "variant:kd_lighting_domain::Event::Reset",
+      "kind": "Variant",
+      "location": {
+        "line_end": 69,
+        "line_start": 69,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Event::Reset",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": "sha256:53ab5632f5f86dacd2cd828e944d96525770eaa72e275e4b3a66a2bd75b29e52",
+      "id": "variant:kd_lighting_domain::Event::Sample",
+      "kind": "Variant",
+      "location": {
+        "line_end": 64,
+        "line_start": 64,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Event::Sample",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": "sha256:ed495cb1e8818b35c2043fd630921fa5b8240397040fc3edade5bdebca64f6ef",
+      "id": "variant:kd_lighting_domain::FaultReason::ActuatorFailed",
+      "kind": "Variant",
+      "location": {
+        "line_end": 23,
+        "line_start": 23,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "FaultReason::ActuatorFailed",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": "sha256:3d57d1f180eb9ef78ba9d07e1a63a53cea8dc6c5caab3efebfb9cc01b970c9c6",
+      "id": "variant:kd_lighting_domain::FaultReason::ActuatorNoResponse",
+      "kind": "Variant",
+      "location": {
+        "line_end": 24,
+        "line_start": 24,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "FaultReason::ActuatorNoResponse",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": "sha256:51f2e28c5e9149e8926630882eea67085efddee7aeec81e2bc2597e332b77bfc",
+      "id": "variant:kd_lighting_domain::Mode::Auto",
+      "kind": "Variant",
+      "location": {
+        "line_end": 32,
+        "line_start": 32,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Mode::Auto",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": "sha256:ead7e61c1fd6c9b4722c8219a240e616229bd4d42222ec04cc9ecc628ab2539c",
+      "id": "variant:kd_lighting_domain::Mode::Fault",
+      "kind": "Variant",
+      "location": {
+        "line_end": 33,
+        "line_start": 33,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Mode::Fault",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": "sha256:cb699d3f08ac4e1aeb3e08f771c0bd5849030b8a79cc3d377a54436d23689d42",
+      "id": "variant:kd_lighting_domain::Mode::Manual",
+      "kind": "Variant",
+      "location": {
+        "line_end": 31,
+        "line_start": 31,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Mode::Manual",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": "sha256:ca7981b46ecf2c1787b6d76d81d9fd7fa0ca95842e2fcc2a452869891a9334d1",
+      "id": "variant:kd_lighting_domain::Mode::Off",
+      "kind": "Variant",
+      "location": {
+        "line_end": 30,
+        "line_start": 30,
+        "path": "testdata/extract/code/lighting-domain/src/lib.rs"
+      },
+      "name": "Mode::Off",
+      "origin": "extracted"
+    }
+  ],
+  "note": "Extracted by kd-graph extract (E11-07) from cargo metadata and a limited syn 3.0.10 parse for configuration 'lighting-host'. Types, variants, fields and functions only; function bodies, macros, generated code and traits are reported in analysis_gaps (tools/graph/README.md section 9).",
+  "schema": "katadrive.graph",
+  "schema_version": "0.1.0"
+}

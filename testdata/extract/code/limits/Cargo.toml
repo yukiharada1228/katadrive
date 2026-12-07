@@ -1,0 +1,16 @@
+# Fixture for extractor v0(b) (Issue E11-07): elements the limited syntax
+# extraction cannot analyse. Each one must appear in the output as an unknown
+# node or an analysis gap (never dropped silently). The crate does not compile
+# on purpose (src/nested/broken.rs has a syntax error, src/nested/missing.rs
+# does not exist). Extractor input only; not product code.
+[package]
+name = "kd-extract-limits"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "Apache-2.0"
+
+[dependencies]
+
+# Keep this crate out of the surrounding KataDrive workspace.
+[workspace]

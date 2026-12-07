@@ -1,6 +1,6 @@
 [package]
 name = "kd-graph"
-description = "Semantic dependency graph core (host tool): graph-v0 read/write, normalization, deterministic serialization, integrity checks, reverse index and traversal (E11-03)."
+description = "Semantic dependency graph core (host tool): graph-v0 read/write, normalization, deterministic serialization, integrity checks, reverse index and traversal (E11-03); extractor v0(b) from cargo metadata and syn (E11-07)."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -16,6 +16,14 @@ target = "host"
 # Unicode NFC check for E-NFC (docs/architecture/graph.md §8, §9). The only
 # external dependency; review notes are in tools/graph/README.md §7.
 unicode-normalization = "0.1.26"
+# Extractor v0(b) (E11-07, ADR-0011 decision 1): limited syntax parse. Host
+# tool only; no target-side crate depends on kd-graph (ADR-0005 HS-1). The syn
+# version is part of the extractor version (extract::SYN_VERSION, checked
+# against Cargo.lock by a test). Review notes: tools/graph/README.md §7.
+syn = { version = "=3.0.10", default-features = false, features = ["full", "parsing", "printing", "visit", "clone-impls"] }
+# Line numbers of spans (display-only `line_start`/`line_end`, graph.md §5.1).
+proc-macro2 = { version = "1.0.107", default-features = false, features = ["span-locations"] }
+quote = { version = "1.0.47", default-features = false }
 
 [[bin]]
 name = "kd-graph"

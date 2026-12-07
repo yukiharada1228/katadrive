@@ -1,0 +1,487 @@
+{
+  "analysis_gaps": [
+    {
+      "config": "config:fixture/7ff729cfae37",
+      "detail": "function bodies (calls, paths, match arms, nested items) are not analysed by extractor v0(b); every Function node of this target is unknown (not_analyzed) and its depends_on edges come from the signature only",
+      "reason": "not_analyzed",
+      "scope": "build:kd-extract-feature-switch/lib"
+    },
+    {
+      "config": "config:fixture/7ff729cfae37",
+      "detail": "exists only if cfg(target_os=\"none\") holds; the extractor does not evaluate this predicate for the configuration",
+      "reason": "cfg_features",
+      "scope": "fn:kd_extract_feature_switch::on_bare_metal"
+    }
+  ],
+  "configuration": "config:fixture/7ff729cfae37",
+  "edges": [
+    {
+      "analysis": "resolved",
+      "config": "config:fixture/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 55,
+            "path": "testdata/extract/code/feature-switch/src/lib.rs"
+          }
+        }
+      ],
+      "from": "build:kd-extract-feature-switch/lib",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "fn:kd_extract_feature_switch::base_mod::base_only"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 48,
+            "path": "testdata/extract/code/feature-switch/src/lib.rs"
+          }
+        }
+      ],
+      "from": "build:kd-extract-feature-switch/lib",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "fn:kd_extract_feature_switch::fallback"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 60,
+            "path": "testdata/extract/code/feature-switch/src/lib.rs"
+          }
+        }
+      ],
+      "from": "build:kd-extract-feature-switch/lib",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "fn:kd_extract_feature_switch::on_bare_metal"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 12,
+            "path": "testdata/extract/code/feature-switch/src/lib.rs"
+          }
+        }
+      ],
+      "from": "build:kd-extract-feature-switch/lib",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "type:kd_extract_feature_switch::Always"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 21,
+            "path": "testdata/extract/code/feature-switch/src/lib.rs"
+          }
+        }
+      ],
+      "from": "build:kd-extract-feature-switch/lib",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "type:kd_extract_feature_switch::Kind"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "cargo-metadata",
+          "source": {
+            "anchor": "package",
+            "path": "testdata/extract/code/feature-switch/Cargo.toml"
+          }
+        }
+      ],
+      "from": "build:kd-extract-feature-switch/lib",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "config:fixture/7ff729cfae37"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 28,
+            "path": "testdata/extract/code/feature-switch/src/lib.rs"
+          }
+        }
+      ],
+      "from": "fn:kd_extract_feature_switch::Always::new",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "type:kd_extract_feature_switch::Always"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 43,
+            "path": "testdata/extract/code/feature-switch/src/lib.rs"
+          }
+        }
+      ],
+      "from": "fn:kd_extract_feature_switch::Always::{Default}::default",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "type:kd_extract_feature_switch::Always"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 55,
+            "path": "testdata/extract/code/feature-switch/src/lib.rs"
+          }
+        }
+      ],
+      "from": "fn:kd_extract_feature_switch::base_mod::base_only",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "type:kd_extract_feature_switch::Kind"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 49,
+            "path": "testdata/extract/code/feature-switch/src/lib.rs"
+          }
+        }
+      ],
+      "from": "fn:kd_extract_feature_switch::fallback",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "type:kd_extract_feature_switch::Always"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 13,
+            "path": "testdata/extract/code/feature-switch/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_extract_feature_switch::Always",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "field:kd_extract_feature_switch::Always::a"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 28,
+            "path": "testdata/extract/code/feature-switch/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_extract_feature_switch::Always",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "fn:kd_extract_feature_switch::Always::new"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 43,
+            "path": "testdata/extract/code/feature-switch/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_extract_feature_switch::Always",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "fn:kd_extract_feature_switch::Always::{Default}::default"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:fixture/7ff729cfae37",
+      "evidence": [
+        {
+          "extractor": "kd-graph-extract",
+          "method": "syn",
+          "source": {
+            "line_start": 22,
+            "path": "testdata/extract/code/feature-switch/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_extract_feature_switch::Kind",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "variant:kd_extract_feature_switch::Kind::Basic"
+    }
+  ],
+  "extractors": [
+    {
+      "id": "kd-graph-extract",
+      "name": "kd-graph extract: cargo metadata + syn (E11-07)",
+      "version": "0.1.0-syn.3.0.10"
+    }
+  ],
+  "nodes": [
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "cfg_disabled_items": [
+          "field:kd_extract_feature_switch::Always::extra_field",
+          "fn:kd_extract_feature_switch::Always::extra",
+          "type:kd_extract_feature_switch::Extra",
+          "variant:kd_extract_feature_switch::Kind::Extended"
+        ],
+        "crate_name": "kd_extract_feature_switch",
+        "crate_types": [
+          "lib"
+        ],
+        "edition": "2024",
+        "enabled_features": [
+          "base",
+          "default"
+        ],
+        "package": "kd-extract-feature-switch",
+        "package_version": "0.0.0",
+        "src_path": "testdata/extract/code/feature-switch/src/lib.rs",
+        "target_kind": "lib"
+      },
+      "fingerprint": "sha256:84561a10ef78801701af3c5b7d55af4866b5cea034570aefb963411afa48d066",
+      "id": "build:kd-extract-feature-switch/lib",
+      "kind": "BuildTarget",
+      "location": {
+        "anchor": "lib",
+        "path": "testdata/extract/code/feature-switch/Cargo.toml"
+      },
+      "name": "kd-extract-feature-switch (lib)",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "all_features": false,
+        "cfg": [],
+        "default_features": true,
+        "features": [],
+        "profile": "dev",
+        "target": "x86_64-unknown-linux-gnu",
+        "toolchain": "1.97.1"
+      },
+      "fingerprint": "sha256:7ff729cfae375716b437c95ec36b95b6d59c36a9041b09e020acdd5a4954fca1",
+      "id": "config:fixture/7ff729cfae37",
+      "kind": "Config",
+      "location": null,
+      "name": "fixture (x86_64-unknown-linux-gnu)",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "visibility": "pub"
+      },
+      "fingerprint": "sha256:73a3dc0548cc069daa8b186d0b2f3e9fcb029a85fdc75862bbcf54498b578757",
+      "id": "field:kd_extract_feature_switch::Always::a",
+      "kind": "Field",
+      "location": {
+        "line_end": 13,
+        "line_start": 13,
+        "path": "testdata/extract/code/feature-switch/src/lib.rs"
+      },
+      "name": "Always::a",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "unknown",
+      "attributes": {
+        "item_kind": "method",
+        "visibility": "pub"
+      },
+      "fingerprint": "sha256:c3e75e608ac3c08079749910c415fb1648143e9df9fe7b664a7fdb845824a522",
+      "id": "fn:kd_extract_feature_switch::Always::new",
+      "kind": "Function",
+      "location": {
+        "line_end": 34,
+        "line_start": 28,
+        "path": "testdata/extract/code/feature-switch/src/lib.rs"
+      },
+      "name": "Always::new",
+      "origin": "extracted",
+      "unknown_reason": "not_analyzed"
+    },
+    {
+      "analysis": "unknown",
+      "attributes": {
+        "item_kind": "trait_method"
+      },
+      "fingerprint": "sha256:616b7a531330186b34a52d14b2933e4fdfa74cc5a675d788f0931ebdcd8c0d8e",
+      "id": "fn:kd_extract_feature_switch::Always::{Default}::default",
+      "kind": "Function",
+      "location": {
+        "line_end": 45,
+        "line_start": 43,
+        "path": "testdata/extract/code/feature-switch/src/lib.rs"
+      },
+      "name": "Always::default",
+      "origin": "extracted",
+      "unknown_reason": "not_analyzed"
+    },
+    {
+      "analysis": "unknown",
+      "attributes": {
+        "item_kind": "fn",
+        "visibility": "pub"
+      },
+      "fingerprint": "sha256:def420d745c4aae8fdabc9e6bc366f785e490e28b190634a50731ed231f587a4",
+      "id": "fn:kd_extract_feature_switch::base_mod::base_only",
+      "kind": "Function",
+      "location": {
+        "line_end": 57,
+        "line_start": 55,
+        "path": "testdata/extract/code/feature-switch/src/lib.rs"
+      },
+      "name": "base_only",
+      "origin": "extracted",
+      "unknown_reason": "not_analyzed"
+    },
+    {
+      "analysis": "unknown",
+      "attributes": {
+        "item_kind": "fn",
+        "visibility": "pub"
+      },
+      "fingerprint": "sha256:be4f6a69015da1badeb22467d0b26a9225c2f7fd413eeea0c64c8536cd7226fc",
+      "id": "fn:kd_extract_feature_switch::fallback",
+      "kind": "Function",
+      "location": {
+        "line_end": 51,
+        "line_start": 49,
+        "path": "testdata/extract/code/feature-switch/src/lib.rs"
+      },
+      "name": "fallback",
+      "origin": "extracted",
+      "unknown_reason": "not_analyzed"
+    },
+    {
+      "analysis": "unknown",
+      "attributes": {
+        "item_kind": "fn",
+        "visibility": "pub"
+      },
+      "fingerprint": "sha256:04e696670ccd3bc5dcd1bac57a81bcf39847a74e030ca07b7cb53eb094a0d742",
+      "id": "fn:kd_extract_feature_switch::on_bare_metal",
+      "kind": "Function",
+      "location": {
+        "line_end": 61,
+        "line_start": 61,
+        "path": "testdata/extract/code/feature-switch/src/lib.rs"
+      },
+      "name": "on_bare_metal",
+      "origin": "extracted",
+      "unknown_reason": "cfg_features"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "item_kind": "struct",
+        "visibility": "pub"
+      },
+      "fingerprint": "sha256:496908ff7df842dc97cbd1ca8c20f860f6f1c89499a0382ccba78d5e49d28154",
+      "id": "type:kd_extract_feature_switch::Always",
+      "kind": "DomainType",
+      "location": {
+        "line_end": 16,
+        "line_start": 12,
+        "path": "testdata/extract/code/feature-switch/src/lib.rs"
+      },
+      "name": "Always",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "item_kind": "enum",
+        "visibility": "pub"
+      },
+      "fingerprint": "sha256:603b1fec95d83ea276dbcc215c2720413807de5a2f2b5cd5d6f8e91769261a08",
+      "id": "type:kd_extract_feature_switch::Kind",
+      "kind": "DomainType",
+      "location": {
+        "line_end": 25,
+        "line_start": 21,
+        "path": "testdata/extract/code/feature-switch/src/lib.rs"
+      },
+      "name": "Kind",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": "sha256:0e35f6e9742e074dfd62e874de3c242c6d9b64c21bf9afbaf3d11f05579b4495",
+      "id": "variant:kd_extract_feature_switch::Kind::Basic",
+      "kind": "Variant",
+      "location": {
+        "line_end": 22,
+        "line_start": 22,
+        "path": "testdata/extract/code/feature-switch/src/lib.rs"
+      },
+      "name": "Kind::Basic",
+      "origin": "extracted"
+    }
+  ],
+  "note": "Extracted by kd-graph extract (E11-07) from cargo metadata and a limited syn 3.0.10 parse for configuration 'fixture'. Types, variants, fields and functions only; function bodies, macros, generated code and traits are reported in analysis_gaps (tools/graph/README.md section 9).",
+  "schema": "katadrive.graph",
+  "schema_version": "0.1.0"
+}

@@ -1,0 +1,22 @@
+# Stand-in fixture for the extractor v0(b) test (Issue E11-07). NOT product
+# code: the cabin-lighting domain crate (examples/cabin-lighting/domain) is
+# still a skeleton (E04-05; types are added by E07-02), so this crate writes
+# the design-time code nodes of the hand-written sample graph
+# (testdata/graph/lighting-sample.json, E11-01) from ADR-0008 §1-§3 as Rust
+# items. The package name is the same as the real crate so that node IDs
+# (`type:kd_lighting_domain::...`) can be compared with the sample.
+[package]
+name = "kd-lighting-domain"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "Apache-2.0"
+
+[package.metadata.katadrive]
+layer = "domain"
+target = "any"
+
+[dependencies]
+
+# Keep this crate out of the surrounding KataDrive workspace.
+[workspace]
