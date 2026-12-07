@@ -1,0 +1,9 @@
+# Pinned dependencies of scripts/evidence/check_evidence.py (E23-03, OPS-01).
+# Versions are the ones used for the local verification on 2026-12-07.
+# Hashes are not pinned yet (see docs/architecture/evidence.md section 14).
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+referencing==0.37.0
+rpds-py==0.30.0
+attrs==25.4.0
+typing-extensions==4.16.0

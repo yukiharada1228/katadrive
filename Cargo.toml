@@ -1,0 +1,29 @@
+# KataDrive Cargo workspace (Issue E04-05; layout decided by ADR-0005,
+# docs/adr/0005-workspace-and-abstraction-gate.md).
+#
+# - Virtual manifest: the root has no package.
+# - `members` lists every crate path explicitly (no globs) so that adding a
+#   crate always shows up as a diff of this file (ADR-0005 §1, gate GT-crate).
+# - `benchmarks/` (baselines A/B/D) are independent workspaces and are
+#   excluded here (ADR-0005 §1).
+# - Target (MCU) builds must select crates with `-p`; never combine
+#   `--workspace` with `--target thumbv7em-none-eabihf` (ADR-0005 §5, HS-5).
+[workspace]
+resolver = "3"
+members = [
+    "examples/cabin-lighting/domain",
+    "examples/cabin-lighting/app",
+    "examples/cabin-lighting/host",
+    "tools/graph",
+    "tools/impact",
+    "tools/harness",
+]
+exclude = ["benchmarks"]
+
+[workspace.package]
+version = "0.0.0"
+edition = "2024"
+# Must match the minor version pinned in rust-toolchain.toml (ADR-0006).
+rust-version = "1.97"
+license = "Apache-2.0"
+publish = false

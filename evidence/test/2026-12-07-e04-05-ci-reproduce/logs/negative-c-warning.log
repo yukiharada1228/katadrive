@@ -1,0 +1,15 @@
+== check: c-harness
+== command: make -C tools/harness/c CC=cc test
+== commit: 31e29b20e715fa19abf17bf64ac1f600ccd34385
+== date: 2026-12-07T08:59:28Z
+== os: Darwin arm64
+== tool versions:
+GNU Make 3.81
+Apple clang version 21.0.0 (clang-2100.0.123.102)
+cc -std=c11 -O2 -g -Wall -Wextra -Wpedantic -Werror -o ../../../target/c-harness/harness_selftest src/harness_selftest.c
+src/harness_selftest.c:19:9: error: unused variable 'unused_var' [-Werror,-Wunused-variable]
+   19 |     int unused_var;
+      |         ^~~~~~~~~~
+1 error generated.
+make: *** [../../../target/c-harness/harness_selftest] Error 1
+== exit_code: 2

@@ -1,0 +1,118 @@
+{
+  "format": "katadrive.effort-record",
+  "format_version": "1.0.0",
+  "data_status": "sample",
+  "record_id": "2027-03-02-e19-02-t3-s2-p02-sample",
+  "issue": "E19-02",
+  "requirement_ids": ["EXP-03", "EXP-02"],
+  "protocol": { "document": "docs/evaluation/measurement-protocol.md", "version": "1" },
+  "prereg_tag": "eval-prereg-v3",
+  "context": {
+    "comparison_target": "B",
+    "task": "T3",
+    "series": "S2",
+    "order_position": 1,
+    "base_ref": "eval-base",
+    "base_commit": "0000000000000000000000000000000000000000",
+    "head_commit": "1111111111111111111111111111111111111111",
+    "first_attempt": true
+  },
+  "actor": {
+    "actor_type": "human",
+    "pseudonym": "P02",
+    "role": "performer",
+    "project_involvement": "external",
+    "human_profile": {
+      "rust_experience": "1y_3y",
+      "automotive_experience": "none",
+      "c_experience": "gt_3y",
+      "katadrive_prior_use": false
+    },
+    "consent": { "explained": true, "obtained": true, "form_version": "consent-v1", "date": "2027-02-20" },
+    "ai_assistance": { "used": false, "tools": [] }
+  },
+  "isolation": {
+    "applicable": true,
+    "before": {
+      "no_fixtures_access": true,
+      "no_answer_set_access": true,
+      "no_other_target_impl_access": true,
+      "task_not_done_before": true
+    },
+    "after": {
+      "no_fixtures_access": true,
+      "no_answer_set_access": true,
+      "no_other_target_impl_access": true,
+      "task_not_done_before": true
+    },
+    "reason": ""
+  },
+  "clock": { "source": "live_timer", "resolution_seconds": 60 },
+  "intervals": [
+    {
+      "id": "I001", "category": "impact_analysis",
+      "start": "2027-03-02T10:01:00+09:00", "end": "2027-03-02T10:15:00+09:00",
+      "start_rule": "S-IMPA-1", "end_rule": "E-IMPA-1",
+      "recorded": "live", "tags": [], "note": ""
+    },
+    {
+      "id": "I002", "category": "implementation",
+      "start": "2027-03-02T10:15:00+09:00", "end": "2027-03-02T10:48:00+09:00",
+      "start_rule": "S-COM-2", "end_rule": "E-COM-2",
+      "recorded": "live", "tags": [], "note": ""
+    },
+    {
+      "id": "I003", "category": "test_authoring",
+      "start": "2027-03-02T10:48:00+09:00", "end": "2027-03-02T11:05:00+09:00",
+      "start_rule": "S-COM-2", "end_rule": "E-COM-1",
+      "recorded": "live", "tags": [], "note": ""
+    },
+    {
+      "id": "I004", "category": "test_authoring",
+      "start": "2027-03-02T11:15:00+09:00", "end": "2027-03-02T11:22:00+09:00",
+      "start_rule": "S-COM-1", "end_rule": "E-TST-1",
+      "recorded": "reconstructed", "tags": [],
+      "note": "Sample: end time reconstructed from the commit time because the timer was not stopped."
+    },
+    {
+      "id": "I005", "category": "implementation",
+      "start": "2027-03-02T11:22:00+09:00", "end": "2027-03-02T11:30:00+09:00",
+      "start_rule": "S-COM-2", "end_rule": "E-IMPL-1",
+      "recorded": "live", "tags": [], "note": ""
+    },
+    {
+      "id": "I006", "category": "documentation",
+      "start": "2027-03-02T11:30:00+09:00", "end": "2027-03-02T11:41:00+09:00",
+      "start_rule": "S-DOC-1", "end_rule": "E-DOC-1",
+      "recorded": "live", "tags": [], "note": ""
+    }
+  ],
+  "events": [
+    { "id": "V001", "type": "task_start", "at": "2027-03-02T10:00:00+09:00", "interval_id": "none", "note": "" },
+    { "id": "V002", "type": "impact_set_fixed", "at": "2027-03-02T10:15:00+09:00", "interval_id": "I001", "note": "" },
+    {
+      "id": "V003", "type": "check_run", "at": "2027-03-02T10:40:00+09:00", "interval_id": "I002",
+      "check": "build", "result": "failed", "note": ""
+    },
+    {
+      "id": "V004", "type": "stumble", "at": "2027-03-02T10:58:00+09:00", "interval_id": "I003",
+      "resolved": true, "note": "Sample: unclear how to inject a timeout event in the test harness."
+    },
+    { "id": "V005", "type": "tests_all_passed", "at": "2027-03-02T11:30:00+09:00", "interval_id": "I005", "note": "" },
+    {
+      "id": "V006", "type": "manual_fix", "at": "2027-03-02T11:38:00+09:00", "interval_id": "I006",
+      "artifact": "state_diagram", "note": ""
+    },
+    { "id": "V007", "type": "oracle_matched", "at": "2027-03-02T11:41:00+09:00", "interval_id": "I006", "note": "" },
+    {
+      "id": "V008", "type": "protocol_deviation", "at": "2027-03-02T11:22:00+09:00", "interval_id": "I004",
+      "note": "Sample: timer was not stopped at the end of I004; end time reconstructed."
+    }
+  ],
+  "unmeasured": [],
+  "evidence": {
+    "record_md": "evidence/experiments/change-tasks/2027-03-02-e19-02-t3-s2-p02-sample/record.md",
+    "session_log": "evidence/experiments/change-tasks/2027-03-02-e19-02-t3-s2-p02-sample/logs/shell-history.txt"
+  },
+  "notes": "Fictitious sample for format illustration only. Not measured data. Do not analyse."
+}

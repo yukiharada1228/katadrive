@@ -1,0 +1,326 @@
+# 照明例題の要求レジストリ（requirements-v0）．
+# 形式と運用規則: docs/adr/0012-requirements-registry.md
+# スキーマ: docs/schemas/requirements-v0.schema.json
+# 検査: python3 scripts/registry/check_registry.py [--base <git ref>]
+#
+# 規則の要約（詳細はADR-0012）:
+# - id は削除・再利用しない．廃止するときは status を deprecated にし，エントリを残す．
+# - statement を変えたら version を1上げ，statement_sha256 を更新する．
+# - status が active の要求は docs/requirements/lighting.md §8 の表と本文・検証方法が一致しなければならない．
+# - verification.methods は verification.text を分類した機械用の語彙である．正は text．
+schema: katadrive.requirements
+schema_version: "0.1.0"
+document:
+  id: lighting
+  title: 照明例題 要求仕様（研究用仮仕様）
+  source: docs/requirements/lighting.md
+  source_version: 確定版 v1
+  issue: E06-01
+requirements:
+  - id: LGT-001.1
+    parent: LGT-001
+    version: 1
+    status: active
+    statement: "要求モードはOFF・MANUAL・AUTO・FAULTのちょうど一つであり，同時に二つを取らない"
+    statement_sha256: a52201eed6a431025586583d86cca826d1f5adca94efb9cc28d6f209c998e1f0
+    verification:
+      text: "型またはデータ表現のレビュー，表現できない組合せのcompile-fail（言語が対応する場合）または不正状態の構築失敗テスト"
+      methods: [review, compile-fail, unit-test]
+    source:
+      path: docs/requirements/lighting.md
+      section: "8"
+      table: requirements
+
+  - id: LGT-001.2
+    parent: LGT-001
+    version: 1
+    status: active
+    statement: "MANUALは手動輝度を，AUTOは自動輝度を，FAULTは故障理由を必ず持ち，OFFはパラメータを持たない"
+    statement_sha256: a41bf0dc452858e86cefeae08201e752322b621bba92904216fafac27b11e72d
+    verification:
+      text: "同上．遷移表の全行で次状態のパラメータが決まることを遷移表検査で確認"
+      methods: [review, compile-fail, unit-test, table-check]
+    source:
+      path: docs/requirements/lighting.md
+      section: "8"
+      table: requirements
+
+  - id: LGT-002.1
+    parent: LGT-002
+    version: 1
+    status: active
+    statement: "要求輝度が0〜100の整数のときだけ受理し，101以上はERROR（INVALID_BRIGHTNESS）とし状態を変えない"
+    statement_sha256: fd6575334b78b24a5a1ec7711fd9ef3cf67d72138e58d1779f04ec89e4798451
+    verification:
+      text: "境界値テスト（0，100，101）と入力全域（言語間境界では0〜255の全値）の検査"
+      methods: [boundary-test, exhaustive-test]
+    source:
+      path: docs/requirements/lighting.md
+      section: "8"
+      table: requirements
+
+  - id: LGT-002.2
+    parent: LGT-002
+    version: 1
+    status: active
+    statement: "輝度を丸め・飽和で範囲内に変換しない"
+    statement_sha256: 159ebf2907ecaad26c051381ef790b2a052db9d4f48dbd991fcc31406489cca6
+    verification:
+      text: "境界値テストで101→ERRORを確認．コードレビュー"
+      methods: [review, boundary-test]
+    source:
+      path: docs/requirements/lighting.md
+      section: "8"
+      table: requirements
+
+  - id: LGT-002.3
+    parent: LGT-002
+    version: 1
+    status: active
+    statement: "照度が0〜100000の整数のときだけ受理し，範囲外はERROR（INVALID_SAMPLE）とする"
+    statement_sha256: 3588e02a911463888f5280be9a8e3d42d227a247aa5e1bc4cf5edc71e63fadd1
+    verification:
+      text: "境界値テスト（0，100000，100001）"
+      methods: [boundary-test]
+    source:
+      path: docs/requirements/lighting.md
+      section: "8"
+      table: requirements
+
+  - id: LGT-002.4
+    parent: LGT-002
+    version: 1
+    status: active
+    statement: "自動輝度は§5.2の換算式で切り捨てにより求め，20〜80の範囲に収まる"
+    statement_sha256: 90b287fef51615670116469ca6ef046324bd291377b9ed9022f7b33606755232
+    verification:
+      text: "境界値テスト（照度0，16，17，999，1000，100000）とプロパティテスト（全照度で20〜80）"
+      methods: [boundary-test, property-test]
+    source:
+      path: docs/requirements/lighting.md
+      section: "8"
+      table: requirements
+
+  - id: LGT-003.1
+    parent: LGT-003
+    version: 1
+    status: active
+    statement: "FAULT中のREQ_MANUAL・REQ_AUTOはREJECTED（FAULT_ACTIVE）とし，状態を変えない"
+    statement_sha256: 31739c7660341648ea22cc2166264411134a7c6b68acb039241d0bb23d2f1843
+    verification:
+      text: "遷移表の行単位テスト，モデル検査（FAULTから復帰条件を満たすRESET以外でOFF・MANUAL・AUTOへ到達しない）"
+      methods: [transition-row-test, model-check]
+    source:
+      path: docs/requirements/lighting.md
+      section: "8"
+      table: requirements
+
+  - id: LGT-003.2
+    parent: LGT-003
+    version: 1
+    status: active
+    statement: "FAULTからの遷移は，復帰条件（保留中指令なし，確認済み出力0）を満たすRESETのみ許可し，満たさないRESETはREJECTEDとする"
+    statement_sha256: d48a724c11da7f9a15b7202d2d1ba4f49ba804f6f57fc043196ecb790f543ba3
+    verification:
+      text: "遷移表の行単位テスト，モデル検査"
+      methods: [transition-row-test, model-check]
+    source:
+      path: docs/requirements/lighting.md
+      section: "8"
+      table: requirements
+
+  - id: LGT-003.3
+    parent: LGT-003
+    version: 1
+    status: active
+    statement: "FAULTへは保留中指令の失敗応答または応答期限切れでのみ遷移し，遷移時に消灯指令を発行する"
+    statement_sha256: dc553b158ef534ab6d7af3aeafceded25e6ca8a2c8c57d9a9836beac78ad926a
+    verification:
+      text: "遷移表の行単位テスト"
+      methods: [transition-row-test]
+    source:
+      path: docs/requirements/lighting.md
+      section: "8"
+      table: requirements
+
+  - id: LGT-003.4
+    parent: LGT-003
+    version: 1
+    status: active
+    statement: "FAULT中に指令を発行するのはREQ_OFFのみとし，INPUT_TIMEOUT・応答・応答期限切れでは指令を自動で発行しない"
+    statement_sha256: efc90e2dc17ba7c7b7e010621b911d2c46ab17eb577d044d1791816174a680c0
+    verification:
+      text: "遷移表検査（FAULT行でCMDを持つのはREQ_OFFの行のみ），シナリオテスト（FAULT中の消灯失敗→INPUT_TIMEOUTで指令が出ない）"
+      methods: [table-check, scenario-test]
+    source:
+      path: docs/requirements/lighting.md
+      section: "8"
+      table: requirements
+
+  - id: LGT-004.1
+    parent: LGT-004
+    version: 1
+    status: active
+    statement: "INPUT_TIMEOUTではどの状態でも消灯を目標とし，判断種別をSAFE_SIDEとする．OFF・MANUAL・AUTOではCMD(0)を判定し，FAULTでは指令を出さない"
+    statement_sha256: 893b465316d1d490ed4f694611caec6add61d13a7672be07ec90fb3904e95af9
+    verification:
+      text: "仮想時計を使ったシナリオテスト，障害注入（入力欠損）"
+      methods: [scenario-test, fault-injection]
+    source:
+      path: docs/requirements/lighting.md
+      section: "8"
+      table: requirements
+
+  - id: LGT-004.2
+    parent: LGT-004
+    version: 1
+    status: active
+    statement: "期限監視は最後の有効入力（判断種別がERROR以外の要求・SAMPLE．§7.4）から500 ms以上経過したときINPUT_TIMEOUTを1回生成する．499 msでは生成しない"
+    statement_sha256: 01fa48e1b77431f9e67a4338d7d9759bc0d4a5b671ebe0c99350f9cd61da3c36
+    verification:
+      text: "仮想時計による境界値テスト（499 ms，500 ms），ERRORの入力で起点が更新されないことのテスト"
+      methods: [boundary-test, unit-test]
+    source:
+      path: docs/requirements/lighting.md
+      section: "8"
+      table: requirements
+
+  - id: LGT-004.3
+    parent: LGT-004
+    version: 1
+    status: active
+    statement: "入力回復後も自動では点灯に戻らない"
+    statement_sha256: 865cd7b70480d84cb1ab830c6bef8c80cb1ce3427e84e8c96365dd5886e1a8d8
+    verification:
+      text: "シナリオテスト（期限切れ→SAMPLE→OFFのまま）"
+      methods: [scenario-test]
+    source:
+      path: docs/requirements/lighting.md
+      section: "8"
+      table: requirements
+
+  - id: LGT-005.1
+    parent: LGT-005
+    version: 1
+    status: active
+    statement: "要求モードと確認済み出力を別の状態変数として保持し，確認済み出力は一致した成功応答でのみ更新する"
+    statement_sha256: efab4d32ba5e4d493ee169f1f5500caf63a19ea73abb398f5130de769dd494b3
+    verification:
+      text: "遷移表の行単位テスト，応答のない列で確認済み出力が変わらないことのプロパティテスト"
+      methods: [transition-row-test, property-test]
+    source:
+      path: docs/requirements/lighting.md
+      section: "8"
+      table: requirements
+
+  - id: LGT-005.2
+    parent: LGT-005
+    version: 1
+    status: active
+    statement: "保留中指令は最大1件とし，保留中の間は新しい指令を発行しない（置き換えない）．成功応答で解消した後に目標出力を判定する．指令IDは1〜65535を巡回し0を使わない"
+    statement_sha256: 6a59794adeffe64a14d42e34262a3befb272ba271442390affd60e5dc1a70d6d
+    verification:
+      text: "指令IDの巡回（65535→1）の境界値テスト，プロパティテスト（任意のイベント列で保留中指令がある間に指令が発行されない）"
+      methods: [boundary-test, property-test]
+    source:
+      path: docs/requirements/lighting.md
+      section: "8"
+      table: requirements
+
+  - id: LGT-005.6
+    parent: LGT-005
+    version: 1
+    status: active
+    statement: "発行した全ての指令は，一致する成功応答・失敗応答・応答期限切れのいずれかで解消される．入力が応答期限より短い周期で変わり続けても，無応答・失敗の機器ではFAULTへ遷移する"
+    statement_sha256: 2ff462f42ff896a4249d08b10162b0de405895a544e47542c66871ba85648510
+    verification:
+      text: "シナリオテスト（AUTOで100 msごとに照度を変え，機器が応答しない→最初の指令の発行から200 msでFAULT），プロパティテスト（発行した指令IDの応答・期限切れがIGNOREDにならない）"
+      methods: [property-test, scenario-test]
+    source:
+      path: docs/requirements/lighting.md
+      section: "8"
+      table: requirements
+
+  - id: LGT-005.3
+    parent: LGT-005
+    version: 1
+    status: active
+    statement: "保留中指令と一致しない応答・応答期限切れはIGNOREDとし，状態を変えない（重複・遅延・順序違い）"
+    statement_sha256: d1f36db310b1504fc8c404e5c85e465a2c834be0436e989786a9913fb16ab996
+    verification:
+      text: "障害注入（重複・遅延・順序違い）シナリオテスト"
+      methods: [scenario-test, fault-injection]
+    source:
+      path: docs/requirements/lighting.md
+      section: "8"
+      table: requirements
+
+  - id: LGT-005.4
+    parent: LGT-005
+    version: 1
+    status: active
+    statement: "一致した失敗応答・応答期限切れを観測した場合，確認済み出力を不明にする．自動再送しない"
+    statement_sha256: 3657f25bc491fcf9bfc0be599df98fb22de3413b509c62c79268764281eb6abf
+    verification:
+      text: "遷移表の行単位テスト，統合テスト（失敗を返す模擬機器）"
+      methods: [transition-row-test, integration-test]
+    source:
+      path: docs/requirements/lighting.md
+      section: "8"
+      table: requirements
+
+  - id: LGT-005.5
+    parent: LGT-005
+    version: 1
+    status: active
+    statement: "指令IDが0または65536以上の応答・応答期限切れは，呼出し経路によらずERROR（INVALID_COMMAND_ID）とする"
+    statement_sha256: c75c95177de6d70d34513ff2f4287e924668068b439f0466ac32452bf983abb4
+    verification:
+      text: "境界値テスト（0，1，65535，65536）"
+      methods: [boundary-test]
+    source:
+      path: docs/requirements/lighting.md
+      section: "8"
+      table: requirements
+
+  - id: LGT-006.1
+    parent: LGT-006
+    version: 1
+    status: active
+    statement: "ホスト直接呼出しと言語間境界経由で，同じイベント列に対し全イベントの判断が一致する．比較対象は両方の経路で表現できる値のイベント列とする（§7.3）"
+    statement_sha256: 2bdd8c320462b7e8b40d2964f316fa3378d30495dd34139883f9700c70698801
+    verification:
+      text: "差分テスト（E16-04）．ゴールデン入力列（E06-02）全件と，境界で表現できる範囲外値を含む入力"
+      methods: [differential-test]
+    source:
+      path: docs/requirements/lighting.md
+      section: "8"
+      table: requirements
+
+  - id: LGT-004.4
+    parent: LGT-004
+    version: 1
+    status: active
+    statement: "安全側判断（SAFE_SIDE）とエラー（ERROR）を別の判断種別として区別し，ERRORでは状態・指令を変えない（仕様書§5「Errorと安全側の判断を混同しない」）"
+    statement_sha256: 155447f05c6bbd956565d095bd8c09bde5220305cb133e09a4814dc61fcba562
+    verification:
+      text: "遷移表検査（ERROR行の次状態が元の状態，指令がNO_CHANGE，状態更新なし）"
+      methods: [table-check]
+    source:
+      path: docs/requirements/lighting.md
+      section: "8"
+      table: requirements
+
+  - id: DDD-01.1
+    parent: DDD-01
+    version: 1
+    status: active
+    statement: "ユビキタス言語・境界づけられたコンテキスト・不変条件の所有者・外部契約を例題で明示する"
+    statement_sha256: c452b1c9b89a600350bc14a8b7bb0179fdd532dfecbf29ea11d7ad16e450b4a8
+    verification:
+      text: "本書§2・§3・§7のレビュー．詳細はE07-01"
+      methods: [review]
+    source:
+      path: docs/requirements/lighting.md
+      section: "8"
+      table: requirements

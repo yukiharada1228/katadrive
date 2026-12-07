@@ -1,0 +1,11 @@
+[package]
+name = "scip-probe"
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+protobuf = "3"
+scip = "0.10"
+serde_json = { version = "1", features = ["preserve_order"] }
