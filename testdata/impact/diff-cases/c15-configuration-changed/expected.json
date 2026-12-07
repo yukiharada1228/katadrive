@@ -1,0 +1,66 @@
+{
+  "analysis_gaps": {
+    "added": [],
+    "removed": []
+  },
+  "base": {
+    "configuration": "config:mini-host",
+    "extractors": [
+      {
+        "id": "fixture",
+        "version": "0.1.0"
+      }
+    ],
+    "graph_sha256": "e315cdccdfd022370c29d30173db273b2917fb136fd6ba99dc361a5612cbd25e",
+    "schema": "katadrive.graph",
+    "schema_version": "0.1.0"
+  },
+  "comparability": "configuration_changed",
+  "diagnostics": [],
+  "edges": [],
+  "format": "katadrive.semantic-diff",
+  "format_version": "0.1.0",
+  "head": {
+    "configuration": "config:mini-host",
+    "extractors": [
+      {
+        "id": "fixture",
+        "version": "0.1.0"
+      }
+    ],
+    "graph_sha256": "9ff1a89ccfc62036c11f86dd99b2aa752f8a3143c57f77652b1c59b1ca357910",
+    "schema": "katadrive.graph",
+    "schema_version": "0.1.0"
+  },
+  "nodes": [
+    {
+      "base_id": "config:mini-host",
+      "class": "changed",
+      "edge_source": "both",
+      "facets": [
+        "attributes",
+        "fingerprint"
+      ],
+      "head_id": "config:mini-host",
+      "kind": "Config",
+      "seeds": [
+        "config"
+      ]
+    }
+  ],
+  "summary": {
+    "edges": {
+      "added": 0,
+      "changed": 0,
+      "removed": 0
+    },
+    "nodes": {
+      "added": 0,
+      "changed": 1,
+      "removed": 0,
+      "renamed": 0,
+      "unchanged": 12,
+      "unknown": 0
+    }
+  }
+}

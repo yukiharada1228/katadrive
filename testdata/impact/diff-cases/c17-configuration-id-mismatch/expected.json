@@ -1,0 +1,9 @@
+{
+  "error": {
+    "code": "D-CONFIG-MISMATCH",
+    "detail": "config:mini-host vs config:mini-target",
+    "side": "both"
+  },
+  "format": "katadrive.semantic-diff",
+  "format_version": "0.1.0"
+}

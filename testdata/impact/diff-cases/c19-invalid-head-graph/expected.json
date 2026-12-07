@@ -1,0 +1,9 @@
+{
+  "error": {
+    "code": "D-INVALID-GRAPH",
+    "detail": "graph-v0 check failed: E-DANGLING",
+    "side": "head"
+  },
+  "format": "katadrive.semantic-diff",
+  "format_version": "0.1.0"
+}

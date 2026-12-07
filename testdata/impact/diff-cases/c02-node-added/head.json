@@ -1,0 +1,575 @@
+{
+  "analysis_gaps": [],
+  "configuration": "config:mini-host",
+  "edges": [
+    {
+      "analysis": "resolved",
+      "config": "config:mini-host",
+      "evidence": [
+        {
+          "extractor": "fixture",
+          "method": "syn",
+          "source": {
+            "anchor": "kd-mini-domain/lib",
+            "path": "examples/mini/domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "build:kd-mini-domain/lib",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "fn:kd_mini_domain::decide"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:mini-host",
+      "evidence": [
+        {
+          "extractor": "fixture",
+          "method": "syn",
+          "source": {
+            "anchor": "kd-mini-domain/lib",
+            "path": "examples/mini/domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "build:kd-mini-domain/lib",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "type:kd_mini_domain::Event"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:mini-host",
+      "evidence": [
+        {
+          "extractor": "fixture",
+          "method": "syn",
+          "source": {
+            "anchor": "kd-mini-domain/lib",
+            "path": "examples/mini/domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "build:kd-mini-domain/lib",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "type:kd_mini_domain::Mode"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:mini-host",
+      "evidence": [
+        {
+          "extractor": "fixture",
+          "method": "transition-metadata",
+          "source": {
+            "anchor": "kd_mini_domain::decide",
+            "path": "examples/mini/domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "fn:kd_mini_domain::decide",
+      "kind": "declares_transition",
+      "origin": "declared",
+      "to": "tr:mini/T-001"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:mini-host",
+      "evidence": [
+        {
+          "extractor": "fixture",
+          "method": "syn",
+          "source": {
+            "anchor": "kd_mini_domain::decide",
+            "path": "examples/mini/domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "fn:kd_mini_domain::decide",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "port:mini/actuator-contract"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:mini-host",
+      "evidence": [
+        {
+          "extractor": "fixture",
+          "method": "syn",
+          "source": {
+            "anchor": "kd_mini_domain::decide",
+            "path": "examples/mini/domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "fn:kd_mini_domain::decide",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "type:kd_mini_domain::Event"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:mini-host",
+      "evidence": [
+        {
+          "extractor": "fixture",
+          "method": "syn",
+          "source": {
+            "anchor": "kd_mini_domain::decide",
+            "path": "examples/mini/domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "fn:kd_mini_domain::decide",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "type:kd_mini_domain::Mode"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:mini-host",
+      "evidence": [
+        {
+          "extractor": "fixture",
+          "method": "requirement-registry",
+          "source": {
+            "anchor": "MIN-001.1",
+            "path": "requirements/mini.yaml"
+          }
+        }
+      ],
+      "from": "req:MIN-001.1",
+      "kind": "refines",
+      "origin": "declared",
+      "to": "req:MIN-001"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:mini-host",
+      "evidence": [
+        {
+          "extractor": "fixture",
+          "method": "golden-header",
+          "source": {
+            "anchor": "header",
+            "path": "testdata/golden/mini/s01-toggle.jsonl"
+          }
+        }
+      ],
+      "from": "test:golden/mini/S01",
+      "kind": "verifies",
+      "origin": "declared",
+      "to": "fn:kd_mini_domain::decide"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:mini-host",
+      "evidence": [
+        {
+          "extractor": "fixture",
+          "method": "golden-header",
+          "source": {
+            "anchor": "header",
+            "path": "testdata/golden/mini/s01-toggle.jsonl"
+          }
+        }
+      ],
+      "from": "test:golden/mini/S01",
+      "kind": "verifies",
+      "origin": "declared",
+      "to": "req:MIN-001.1"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:mini-host",
+      "evidence": [
+        {
+          "extractor": "fixture",
+          "method": "transition-table",
+          "source": {
+            "anchor": "T-001",
+            "path": "docs/requirements/mini-transitions.csv"
+          }
+        }
+      ],
+      "from": "tr:mini/T-001",
+      "kind": "implements",
+      "origin": "declared",
+      "to": "req:MIN-001.1"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:mini-host",
+      "evidence": [
+        {
+          "extractor": "fixture",
+          "method": "transition-table",
+          "source": {
+            "anchor": "T-001",
+            "path": "docs/requirements/mini-transitions.csv"
+          }
+        }
+      ],
+      "from": "tr:mini/T-001",
+      "kind": "source_state",
+      "origin": "declared",
+      "to": "variant:kd_mini_domain::Mode::Off"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:mini-host",
+      "evidence": [
+        {
+          "extractor": "fixture",
+          "method": "transition-table",
+          "source": {
+            "anchor": "T-001",
+            "path": "docs/requirements/mini-transitions.csv"
+          }
+        }
+      ],
+      "from": "tr:mini/T-001",
+      "kind": "target_state",
+      "origin": "declared",
+      "to": "variant:kd_mini_domain::Mode::On"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:mini-host",
+      "evidence": [
+        {
+          "extractor": "fixture",
+          "method": "transition-table",
+          "source": {
+            "anchor": "T-001",
+            "path": "docs/requirements/mini-transitions.csv"
+          }
+        }
+      ],
+      "from": "tr:mini/T-001",
+      "kind": "triggered_by",
+      "origin": "declared",
+      "to": "variant:kd_mini_domain::Event::Toggle"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:mini-host",
+      "evidence": [
+        {
+          "extractor": "fixture",
+          "method": "syn",
+          "source": {
+            "anchor": "kd_mini_domain::Event",
+            "path": "examples/mini/domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_mini_domain::Event",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "variant:kd_mini_domain::Event::Toggle"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:mini-host",
+      "evidence": [
+        {
+          "extractor": "fixture",
+          "method": "syn",
+          "source": {
+            "anchor": "kd_mini_domain::Mode",
+            "path": "examples/mini/domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_mini_domain::Mode",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "variant:kd_mini_domain::Mode::Dim"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:mini-host",
+      "evidence": [
+        {
+          "extractor": "fixture",
+          "method": "syn",
+          "source": {
+            "anchor": "kd_mini_domain::Mode",
+            "path": "examples/mini/domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_mini_domain::Mode",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "variant:kd_mini_domain::Mode::Off"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:mini-host",
+      "evidence": [
+        {
+          "extractor": "fixture",
+          "method": "syn",
+          "source": {
+            "anchor": "kd_mini_domain::Mode",
+            "path": "examples/mini/domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_mini_domain::Mode",
+      "kind": "contains",
+      "origin": "extracted",
+      "to": "variant:kd_mini_domain::Mode::On"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:mini-host",
+      "evidence": [
+        {
+          "extractor": "fixture",
+          "method": "requirement-link",
+          "source": {
+            "anchor": "kd_mini_domain::Mode",
+            "path": "examples/mini/domain/src/lib.rs"
+          }
+        }
+      ],
+      "from": "type:kd_mini_domain::Mode",
+      "kind": "implements",
+      "origin": "declared",
+      "to": "req:MIN-001.1"
+    }
+  ],
+  "extractors": [
+    {
+      "id": "fixture",
+      "name": "hand-written fixture (E12-01)",
+      "version": "0.1.0"
+    }
+  ],
+  "nodes": [
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "layer": "domain",
+        "package": "kd-mini-domain",
+        "target_kind": "lib"
+      },
+      "fingerprint": "sha256:c3cc1974a99dc356ef443575ed9f5ccd3318710a4d6e316de1b6dd5767564d49",
+      "id": "build:kd-mini-domain/lib",
+      "kind": "BuildTarget",
+      "location": {
+        "anchor": "kd-mini-domain",
+        "path": "examples/mini/domain/Cargo.toml"
+      },
+      "name": "kd-mini-domain (lib)",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "cfg": [],
+        "features": [],
+        "profile": "dev",
+        "target": "x86_64-unknown-linux-gnu",
+        "toolchain": "1.97.1"
+      },
+      "fingerprint": "sha256:9dae9a4958c1212333a793c432c0d069190c737a9a6d497ee7c74ad2405ea191",
+      "id": "config:mini-host",
+      "kind": "Config",
+      "location": {
+        "anchor": "mini-host",
+        "path": "katadrive.toml"
+      },
+      "name": "mini-host",
+      "origin": "declared"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "signature": "decide(mode: Mode, event: Event) -> Mode"
+      },
+      "fingerprint": "sha256:3bebca8e538d92abd939d341ceab3f5656ca6ed3d877973df462960cef1a31bd",
+      "id": "fn:kd_mini_domain::decide",
+      "kind": "Function",
+      "location": {
+        "anchor": "decide",
+        "path": "examples/mini/domain/src/lib.rs"
+      },
+      "name": "decide",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": "sha256:abc4cc0422cef1dcbd307d8589d855aa2fb789195bd6109764c834d181f4647e",
+      "id": "port:mini/actuator-contract",
+      "kind": "Port",
+      "location": {
+        "anchor": "§7",
+        "path": "docs/requirements/mini.md"
+      },
+      "name": "actuator contract",
+      "origin": "declared"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "text": "照明はOFFとONを切り替えられる"
+      },
+      "fingerprint": "sha256:94e73e7b4bcef66597f6cb1244e7513bc8f9a5097739b5dee2321d4834796d10",
+      "id": "req:MIN-001",
+      "kind": "Requirement",
+      "location": {
+        "anchor": "MIN-001",
+        "path": "docs/planning/requirements.json"
+      },
+      "name": "MIN-001",
+      "origin": "declared"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "text": "OFF中のTOGGLEでONになる",
+        "verification": "遷移表の行単位テスト",
+        "version": 1
+      },
+      "fingerprint": "sha256:05389e78df545080d74007b19bdcc70a997bf0baa7c0f75fb087a3e3afb42942",
+      "id": "req:MIN-001.1",
+      "kind": "Requirement",
+      "location": {
+        "anchor": "MIN-001.1",
+        "path": "requirements/mini.yaml"
+      },
+      "name": "MIN-001.1",
+      "origin": "declared"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "format": "katadrive.golden.mini",
+        "format_version": "1.0.0",
+        "scenario_id": "S01"
+      },
+      "fingerprint": "sha256:0e7fa051b8e1f9ce81e8e2fa7667af04f73f47e43435837b72c3b15f5c61baf6",
+      "id": "test:golden/mini/S01",
+      "kind": "Test",
+      "location": {
+        "anchor": "header",
+        "path": "testdata/golden/mini/s01-toggle.jsonl"
+      },
+      "name": "S01 toggle",
+      "origin": "declared"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "command": "CMD(100)",
+        "decision": "ACCEPTED",
+        "event": "TOGGLE",
+        "guard": "ALWAYS",
+        "machine": "mini",
+        "next_state": "ON",
+        "priority": 1,
+        "reason": "OK",
+        "row_id": "T-001",
+        "state": "OFF",
+        "updates": []
+      },
+      "fingerprint": "sha256:8044389746018fec6a4259121fd38886c0f761e58d376c93f4f184e8976c0ba1",
+      "id": "tr:mini/T-001",
+      "kind": "Transition",
+      "location": {
+        "anchor": "T-001",
+        "path": "docs/requirements/mini-transitions.csv"
+      },
+      "name": "OFF --TOGGLE [ALWAYS]--> ON",
+      "origin": "declared"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": "sha256:ac3a171c4fc6f24bbd98f1801ee08973c25209061531c26376ac5248f02211c0",
+      "id": "type:kd_mini_domain::Event",
+      "kind": "DomainType",
+      "location": {
+        "anchor": "Event",
+        "path": "examples/mini/domain/src/lib.rs"
+      },
+      "name": "Event",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": "sha256:ec37957927360bc4fcac04879ece9a91caccf2da328caccfd9632860444cd42b",
+      "id": "type:kd_mini_domain::Mode",
+      "kind": "DomainType",
+      "location": {
+        "anchor": "Mode",
+        "path": "examples/mini/domain/src/lib.rs"
+      },
+      "name": "Mode",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": "sha256:3d03a1dea561d0dbeadf0694dd44a3398e3e0bfecbb88bcf7d4a6d9e8b91e409",
+      "id": "variant:kd_mini_domain::Event::Toggle",
+      "kind": "Variant",
+      "location": {
+        "anchor": "Event::Toggle",
+        "path": "examples/mini/domain/src/lib.rs"
+      },
+      "name": "Event::Toggle",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": "sha256:ea53b1cb304d7da0226fc28849e38beec99a47e96fee2e19acc1ae17ceeae0f4",
+      "id": "variant:kd_mini_domain::Mode::Dim",
+      "kind": "Variant",
+      "location": {
+        "anchor": "Mode::Dim",
+        "path": "examples/mini/domain/src/lib.rs"
+      },
+      "name": "Mode::Dim",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": "sha256:ca7981b46ecf2c1787b6d76d81d9fd7fa0ca95842e2fcc2a452869891a9334d1",
+      "id": "variant:kd_mini_domain::Mode::Off",
+      "kind": "Variant",
+      "location": {
+        "anchor": "Mode::Off",
+        "path": "examples/mini/domain/src/lib.rs"
+      },
+      "name": "Mode::Off",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": "sha256:130011756125313c72f2cab730db4347e2841526d236a89cb25f38789fa49229",
+      "id": "variant:kd_mini_domain::Mode::On",
+      "kind": "Variant",
+      "location": {
+        "anchor": "Mode::On",
+        "path": "examples/mini/domain/src/lib.rs"
+      },
+      "name": "Mode::On",
+      "origin": "extracted"
+    }
+  ],
+  "schema": "katadrive.graph",
+  "schema_version": "0.1.0"
+}

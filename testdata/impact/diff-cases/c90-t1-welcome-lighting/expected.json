@@ -1,0 +1,2501 @@
+{
+  "analysis_gaps": {
+    "added": [],
+    "removed": []
+  },
+  "base": {
+    "configuration": "config:lighting-host",
+    "extractors": [
+      {
+        "id": "handwritten",
+        "version": "0.1.0"
+      }
+    ],
+    "graph_sha256": "f3c2732c2e1735493b1cd5619151ea993f3f4e0591872d46e1b2400025b74fa5",
+    "schema": "katadrive.graph",
+    "schema_version": "0.1.0"
+  },
+  "comparability": "comparable",
+  "diagnostics": [],
+  "edges": [
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "fn:kd_lighting_domain::decide",
+        "kind": "declares_transition",
+        "to": "tr:lighting/T-101"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "fn:kd_lighting_domain::decide",
+        "kind": "declares_transition",
+        "to": "tr:lighting/T-102"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "fn:kd_lighting_domain::decide",
+        "kind": "declares_transition",
+        "to": "tr:lighting/T-103"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "fn:kd_lighting_domain::decide",
+        "kind": "declares_transition",
+        "to": "tr:lighting/T-104"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "fn:kd_lighting_domain::decide",
+        "kind": "declares_transition",
+        "to": "tr:lighting/T-105"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "fn:kd_lighting_domain::decide",
+        "kind": "declares_transition",
+        "to": "tr:lighting/T-106"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "fn:kd_lighting_domain::decide",
+        "kind": "declares_transition",
+        "to": "tr:lighting/T-107"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "fn:kd_lighting_domain::decide",
+        "kind": "declares_transition",
+        "to": "tr:lighting/T-108"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "fn:kd_lighting_domain::decide",
+        "kind": "declares_transition",
+        "to": "tr:lighting/T-109"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "fn:kd_lighting_domain::decide",
+        "kind": "declares_transition",
+        "to": "tr:lighting/T-110"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "fn:kd_lighting_domain::decide",
+        "kind": "declares_transition",
+        "to": "tr:lighting/T-111"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "fn:kd_lighting_domain::decide",
+        "kind": "declares_transition",
+        "to": "tr:lighting/T-112"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "fn:kd_lighting_domain::decide",
+        "kind": "declares_transition",
+        "to": "tr:lighting/T-113"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "fn:kd_lighting_domain::decide",
+        "kind": "declares_transition",
+        "to": "tr:lighting/T-114"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "fn:kd_lighting_domain::decide",
+        "kind": "declares_transition",
+        "to": "tr:lighting/T-115"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "fn:kd_lighting_domain::decide",
+        "kind": "declares_transition",
+        "to": "tr:lighting/T-116"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "fn:kd_lighting_domain::decide",
+        "kind": "declares_transition",
+        "to": "tr:lighting/T-117"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "fn:kd_lighting_domain::decide",
+        "kind": "declares_transition",
+        "to": "tr:lighting/T-118"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "fn:kd_lighting_domain::decide",
+        "kind": "declares_transition",
+        "to": "tr:lighting/T-119"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "fn:kd_lighting_domain::decide",
+        "kind": "declares_transition",
+        "to": "tr:lighting/T-120"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "fn:kd_lighting_domain::decide",
+        "kind": "declares_transition",
+        "to": "tr:lighting/T-121"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "fn:kd_lighting_domain::decide",
+        "kind": "declares_transition",
+        "to": "tr:lighting/T-122"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "req:LGT-001.3",
+        "kind": "refines",
+        "to": "req:LGT-001"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "req:LGT-001.4",
+        "kind": "refines",
+        "to": "req:LGT-001"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "req:LGT-003.5",
+        "kind": "refines",
+        "to": "req:LGT-003"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-101",
+        "kind": "implements",
+        "to": "req:LGT-001.1"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-101",
+        "kind": "source_state",
+        "to": "variant:kd_lighting_domain::Mode::Welcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-101",
+        "kind": "target_state",
+        "to": "variant:kd_lighting_domain::Mode::Off"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-101",
+        "kind": "triggered_by",
+        "to": "variant:kd_lighting_domain::Event::ReqOff"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-102",
+        "kind": "implements",
+        "to": "req:LGT-002.1"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-102",
+        "kind": "implements",
+        "to": "req:LGT-002.2"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-102",
+        "kind": "implements",
+        "to": "req:LGT-004.4"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-102",
+        "kind": "source_state",
+        "to": "variant:kd_lighting_domain::Mode::Welcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-102",
+        "kind": "target_state",
+        "to": "variant:kd_lighting_domain::Mode::Welcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-102",
+        "kind": "triggered_by",
+        "to": "variant:kd_lighting_domain::Event::ReqManual"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-103",
+        "kind": "implements",
+        "to": "req:LGT-001.2"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-103",
+        "kind": "implements",
+        "to": "req:LGT-002.1"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-103",
+        "kind": "source_state",
+        "to": "variant:kd_lighting_domain::Mode::Welcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-103",
+        "kind": "target_state",
+        "to": "variant:kd_lighting_domain::Mode::Manual"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-103",
+        "kind": "triggered_by",
+        "to": "variant:kd_lighting_domain::Event::ReqManual"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-104",
+        "kind": "implements",
+        "to": "req:LGT-001.2"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-104",
+        "kind": "implements",
+        "to": "req:LGT-002.4"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-104",
+        "kind": "source_state",
+        "to": "variant:kd_lighting_domain::Mode::Welcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-104",
+        "kind": "target_state",
+        "to": "variant:kd_lighting_domain::Mode::Auto"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-104",
+        "kind": "triggered_by",
+        "to": "variant:kd_lighting_domain::Event::ReqAuto"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-105",
+        "kind": "implements",
+        "to": "req:LGT-001.3"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-105",
+        "kind": "source_state",
+        "to": "variant:kd_lighting_domain::Mode::Welcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-105",
+        "kind": "target_state",
+        "to": "variant:kd_lighting_domain::Mode::Welcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-105",
+        "kind": "triggered_by",
+        "to": "variant:kd_lighting_domain::Event::ReqWelcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-106",
+        "kind": "implements",
+        "to": "req:LGT-002.3"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-106",
+        "kind": "implements",
+        "to": "req:LGT-004.4"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-106",
+        "kind": "source_state",
+        "to": "variant:kd_lighting_domain::Mode::Welcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-106",
+        "kind": "target_state",
+        "to": "variant:kd_lighting_domain::Mode::Welcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-106",
+        "kind": "triggered_by",
+        "to": "variant:kd_lighting_domain::Event::Sample"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-107",
+        "kind": "implements",
+        "to": "req:LGT-001.3"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-107",
+        "kind": "implements",
+        "to": "req:LGT-002.3"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-107",
+        "kind": "source_state",
+        "to": "variant:kd_lighting_domain::Mode::Welcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-107",
+        "kind": "target_state",
+        "to": "variant:kd_lighting_domain::Mode::Welcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-107",
+        "kind": "triggered_by",
+        "to": "variant:kd_lighting_domain::Event::Sample"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-108",
+        "kind": "implements",
+        "to": "req:LGT-004.1"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-108",
+        "kind": "implements",
+        "to": "req:LGT-004.3"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-108",
+        "kind": "implements",
+        "to": "req:LGT-004.4"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-108",
+        "kind": "source_state",
+        "to": "variant:kd_lighting_domain::Mode::Welcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-108",
+        "kind": "target_state",
+        "to": "variant:kd_lighting_domain::Mode::Off"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-108",
+        "kind": "triggered_by",
+        "to": "variant:kd_lighting_domain::Event::InputTimeout"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-109",
+        "kind": "implements",
+        "to": "req:LGT-004.4"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-109",
+        "kind": "implements",
+        "to": "req:LGT-005.5"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-109",
+        "kind": "source_state",
+        "to": "variant:kd_lighting_domain::Mode::Welcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-109",
+        "kind": "target_state",
+        "to": "variant:kd_lighting_domain::Mode::Welcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-109",
+        "kind": "triggered_by",
+        "to": "variant:kd_lighting_domain::Event::AckOk"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-110",
+        "kind": "implements",
+        "to": "req:LGT-005.1"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-110",
+        "kind": "implements",
+        "to": "req:LGT-005.2"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-110",
+        "kind": "source_state",
+        "to": "variant:kd_lighting_domain::Mode::Welcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-110",
+        "kind": "target_state",
+        "to": "variant:kd_lighting_domain::Mode::Welcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-110",
+        "kind": "triggered_by",
+        "to": "variant:kd_lighting_domain::Event::AckOk"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-111",
+        "kind": "implements",
+        "to": "req:LGT-005.3"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-111",
+        "kind": "source_state",
+        "to": "variant:kd_lighting_domain::Mode::Welcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-111",
+        "kind": "target_state",
+        "to": "variant:kd_lighting_domain::Mode::Welcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-111",
+        "kind": "triggered_by",
+        "to": "variant:kd_lighting_domain::Event::AckOk"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-112",
+        "kind": "implements",
+        "to": "req:LGT-004.4"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-112",
+        "kind": "implements",
+        "to": "req:LGT-005.5"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-112",
+        "kind": "source_state",
+        "to": "variant:kd_lighting_domain::Mode::Welcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-112",
+        "kind": "target_state",
+        "to": "variant:kd_lighting_domain::Mode::Welcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-112",
+        "kind": "triggered_by",
+        "to": "variant:kd_lighting_domain::Event::AckFail"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-113",
+        "kind": "implements",
+        "to": "req:LGT-003.3"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-113",
+        "kind": "implements",
+        "to": "req:LGT-005.4"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-113",
+        "kind": "source_state",
+        "to": "variant:kd_lighting_domain::Mode::Welcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-113",
+        "kind": "target_state",
+        "to": "variant:kd_lighting_domain::Mode::Fault"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-113",
+        "kind": "triggered_by",
+        "to": "variant:kd_lighting_domain::Event::AckFail"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-114",
+        "kind": "implements",
+        "to": "req:LGT-005.3"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-114",
+        "kind": "source_state",
+        "to": "variant:kd_lighting_domain::Mode::Welcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-114",
+        "kind": "target_state",
+        "to": "variant:kd_lighting_domain::Mode::Welcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-114",
+        "kind": "triggered_by",
+        "to": "variant:kd_lighting_domain::Event::AckFail"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-115",
+        "kind": "implements",
+        "to": "req:LGT-004.4"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-115",
+        "kind": "implements",
+        "to": "req:LGT-005.5"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-115",
+        "kind": "source_state",
+        "to": "variant:kd_lighting_domain::Mode::Welcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-115",
+        "kind": "target_state",
+        "to": "variant:kd_lighting_domain::Mode::Welcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-115",
+        "kind": "triggered_by",
+        "to": "variant:kd_lighting_domain::Event::AckTimeout"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-116",
+        "kind": "implements",
+        "to": "req:LGT-003.3"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-116",
+        "kind": "implements",
+        "to": "req:LGT-005.4"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-116",
+        "kind": "implements",
+        "to": "req:LGT-005.6"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-116",
+        "kind": "source_state",
+        "to": "variant:kd_lighting_domain::Mode::Welcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-116",
+        "kind": "target_state",
+        "to": "variant:kd_lighting_domain::Mode::Fault"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-116",
+        "kind": "triggered_by",
+        "to": "variant:kd_lighting_domain::Event::AckTimeout"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-117",
+        "kind": "implements",
+        "to": "req:LGT-005.3"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-117",
+        "kind": "source_state",
+        "to": "variant:kd_lighting_domain::Mode::Welcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-117",
+        "kind": "target_state",
+        "to": "variant:kd_lighting_domain::Mode::Welcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-117",
+        "kind": "triggered_by",
+        "to": "variant:kd_lighting_domain::Event::AckTimeout"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-118",
+        "kind": "implements",
+        "to": "req:LGT-003.2"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-118",
+        "kind": "source_state",
+        "to": "variant:kd_lighting_domain::Mode::Welcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-118",
+        "kind": "target_state",
+        "to": "variant:kd_lighting_domain::Mode::Welcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-118",
+        "kind": "triggered_by",
+        "to": "variant:kd_lighting_domain::Event::Reset"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-119",
+        "kind": "implements",
+        "to": "req:LGT-001.3"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-119",
+        "kind": "source_state",
+        "to": "variant:kd_lighting_domain::Mode::Off"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-119",
+        "kind": "target_state",
+        "to": "variant:kd_lighting_domain::Mode::Welcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-119",
+        "kind": "triggered_by",
+        "to": "variant:kd_lighting_domain::Event::ReqWelcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-120",
+        "kind": "implements",
+        "to": "req:LGT-001.4"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-120",
+        "kind": "source_state",
+        "to": "variant:kd_lighting_domain::Mode::Manual"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-120",
+        "kind": "target_state",
+        "to": "variant:kd_lighting_domain::Mode::Manual"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-120",
+        "kind": "triggered_by",
+        "to": "variant:kd_lighting_domain::Event::ReqWelcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-121",
+        "kind": "implements",
+        "to": "req:LGT-001.4"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-121",
+        "kind": "source_state",
+        "to": "variant:kd_lighting_domain::Mode::Auto"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-121",
+        "kind": "target_state",
+        "to": "variant:kd_lighting_domain::Mode::Auto"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-121",
+        "kind": "triggered_by",
+        "to": "variant:kd_lighting_domain::Event::ReqWelcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-122",
+        "kind": "implements",
+        "to": "req:LGT-003.1"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-122",
+        "kind": "implements",
+        "to": "req:LGT-003.5"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-122",
+        "kind": "source_state",
+        "to": "variant:kd_lighting_domain::Mode::Fault"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-122",
+        "kind": "target_state",
+        "to": "variant:kd_lighting_domain::Mode::Fault"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "tr:lighting/T-122",
+        "kind": "triggered_by",
+        "to": "variant:kd_lighting_domain::Event::ReqWelcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "type:kd_lighting_domain::Event",
+        "kind": "contains",
+        "to": "variant:kd_lighting_domain::Event::ReqWelcome"
+      }
+    },
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "type:kd_lighting_domain::Mode",
+        "kind": "contains",
+        "to": "variant:kd_lighting_domain::Mode::Welcome"
+      }
+    }
+  ],
+  "format": "katadrive.semantic-diff",
+  "format_version": "0.1.0",
+  "head": {
+    "configuration": "config:lighting-host",
+    "extractors": [
+      {
+        "id": "handwritten",
+        "version": "0.1.0"
+      }
+    ],
+    "graph_sha256": "64ad66db3601553f01dab97a72245abdb228b18403137c7b1526b24f02b74cb6",
+    "schema": "katadrive.graph",
+    "schema_version": "0.1.0"
+  },
+  "nodes": [
+    {
+      "base_id": "abi:lighting/c-abi",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "abi:lighting/c-abi",
+      "kind": "ABI",
+      "seeds": [
+        "abi"
+      ]
+    },
+    {
+      "base_id": "adapter:lighting/actuator-driver",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "fingerprint_unavailable"
+      ],
+      "head_id": "adapter:lighting/actuator-driver",
+      "kind": "Adapter",
+      "seeds": [
+        "contract"
+      ]
+    },
+    {
+      "base_id": "adapter:lighting/deadline-monitor",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "fingerprint_unavailable"
+      ],
+      "head_id": "adapter:lighting/deadline-monitor",
+      "kind": "Adapter",
+      "seeds": [
+        "contract"
+      ]
+    },
+    {
+      "base_id": "adapter:lighting/input-receiver",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "fingerprint_unavailable"
+      ],
+      "head_id": "adapter:lighting/input-receiver",
+      "kind": "Adapter",
+      "seeds": [
+        "contract"
+      ]
+    },
+    {
+      "base_id": "build:kd-lighting-domain/lib",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "build:kd-lighting-domain/lib",
+      "kind": "BuildTarget",
+      "seeds": [
+        "build"
+      ]
+    },
+    {
+      "base_id": "field:kd_lighting_domain::PendingCommand::id",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "field:kd_lighting_domain::PendingCommand::id",
+      "kind": "Field",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "field:kd_lighting_domain::PendingCommand::target",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "field:kd_lighting_domain::PendingCommand::target",
+      "kind": "Field",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "field:kd_lighting_domain::State::confirmed",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "field:kd_lighting_domain::State::confirmed",
+      "kind": "Field",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "field:kd_lighting_domain::State::last_ambient",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "field:kd_lighting_domain::State::last_ambient",
+      "kind": "Field",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "field:kd_lighting_domain::State::mode",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "field:kd_lighting_domain::State::mode",
+      "kind": "Field",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "field:kd_lighting_domain::State::next_id",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "field:kd_lighting_domain::State::next_id",
+      "kind": "Field",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "field:kd_lighting_domain::State::pending",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "field:kd_lighting_domain::State::pending",
+      "kind": "Field",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "fn:kd_lighting_domain::decide",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "fn:kd_lighting_domain::decide",
+      "kind": "Function",
+      "seeds": [
+        "function_body"
+      ]
+    },
+    {
+      "base_id": "inv:lighting/boundary-validation",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "fingerprint_unavailable"
+      ],
+      "head_id": "inv:lighting/boundary-validation",
+      "kind": "Invariant",
+      "seeds": [
+        "invariant"
+      ]
+    },
+    {
+      "base_id": "inv:lighting/brightness-range",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "fingerprint_unavailable"
+      ],
+      "head_id": "inv:lighting/brightness-range",
+      "kind": "Invariant",
+      "seeds": [
+        "invariant"
+      ]
+    },
+    {
+      "base_id": "inv:lighting/deadline-measurement",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "fingerprint_unavailable"
+      ],
+      "head_id": "inv:lighting/deadline-measurement",
+      "kind": "Invariant",
+      "seeds": [
+        "invariant"
+      ]
+    },
+    {
+      "base_id": "inv:lighting/fault-command-only-req-off",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "fingerprint_unavailable"
+      ],
+      "head_id": "inv:lighting/fault-command-only-req-off",
+      "kind": "Invariant",
+      "seeds": [
+        "invariant"
+      ]
+    },
+    {
+      "base_id": "inv:lighting/fault-exit-only-reset",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "fingerprint_unavailable"
+      ],
+      "head_id": "inv:lighting/fault-exit-only-reset",
+      "kind": "Invariant",
+      "seeds": [
+        "invariant"
+      ]
+    },
+    {
+      "base_id": "inv:lighting/single-mode",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "fingerprint_unavailable"
+      ],
+      "head_id": "inv:lighting/single-mode",
+      "kind": "Invariant",
+      "seeds": [
+        "invariant"
+      ]
+    },
+    {
+      "base_id": "inv:lighting/single-pending-command",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "fingerprint_unavailable"
+      ],
+      "head_id": "inv:lighting/single-pending-command",
+      "kind": "Invariant",
+      "seeds": [
+        "invariant"
+      ]
+    },
+    {
+      "base_id": "port:lighting/actuator-contract",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "fingerprint_unavailable"
+      ],
+      "head_id": "port:lighting/actuator-contract",
+      "kind": "Port",
+      "seeds": [
+        "contract"
+      ]
+    },
+    {
+      "base_id": "port:lighting/deadline-monitor-contract",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "fingerprint_unavailable"
+      ],
+      "head_id": "port:lighting/deadline-monitor-contract",
+      "kind": "Port",
+      "seeds": [
+        "contract"
+      ]
+    },
+    {
+      "base_id": "port:lighting/input-contract",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "fingerprint_unavailable"
+      ],
+      "head_id": "port:lighting/input-contract",
+      "kind": "Port",
+      "seeds": [
+        "contract"
+      ]
+    },
+    {
+      "base_id": "req:LGT-001.1",
+      "class": "changed",
+      "edge_source": "both",
+      "facets": [
+        "attributes",
+        "fingerprint"
+      ],
+      "head_id": "req:LGT-001.1",
+      "kind": "Requirement",
+      "seeds": [
+        "requirement"
+      ]
+    },
+    {
+      "base_id": "req:LGT-001.2",
+      "class": "changed",
+      "edge_source": "both",
+      "facets": [
+        "attributes",
+        "fingerprint"
+      ],
+      "head_id": "req:LGT-001.2",
+      "kind": "Requirement",
+      "seeds": [
+        "requirement"
+      ]
+    },
+    {
+      "base_id": null,
+      "class": "added",
+      "edge_source": "head",
+      "facets": [],
+      "head_id": "req:LGT-001.3",
+      "kind": "Requirement",
+      "seeds": [
+        "requirement"
+      ]
+    },
+    {
+      "base_id": null,
+      "class": "added",
+      "edge_source": "head",
+      "facets": [],
+      "head_id": "req:LGT-001.4",
+      "kind": "Requirement",
+      "seeds": [
+        "requirement"
+      ]
+    },
+    {
+      "base_id": null,
+      "class": "added",
+      "edge_source": "head",
+      "facets": [],
+      "head_id": "req:LGT-003.5",
+      "kind": "Requirement",
+      "seeds": [
+        "requirement"
+      ]
+    },
+    {
+      "base_id": null,
+      "class": "added",
+      "edge_source": "head",
+      "facets": [],
+      "head_id": "tr:lighting/T-101",
+      "kind": "Transition",
+      "seeds": [
+        "transition"
+      ]
+    },
+    {
+      "base_id": null,
+      "class": "added",
+      "edge_source": "head",
+      "facets": [],
+      "head_id": "tr:lighting/T-102",
+      "kind": "Transition",
+      "seeds": [
+        "transition"
+      ]
+    },
+    {
+      "base_id": null,
+      "class": "added",
+      "edge_source": "head",
+      "facets": [],
+      "head_id": "tr:lighting/T-103",
+      "kind": "Transition",
+      "seeds": [
+        "transition"
+      ]
+    },
+    {
+      "base_id": null,
+      "class": "added",
+      "edge_source": "head",
+      "facets": [],
+      "head_id": "tr:lighting/T-104",
+      "kind": "Transition",
+      "seeds": [
+        "transition"
+      ]
+    },
+    {
+      "base_id": null,
+      "class": "added",
+      "edge_source": "head",
+      "facets": [],
+      "head_id": "tr:lighting/T-105",
+      "kind": "Transition",
+      "seeds": [
+        "transition"
+      ]
+    },
+    {
+      "base_id": null,
+      "class": "added",
+      "edge_source": "head",
+      "facets": [],
+      "head_id": "tr:lighting/T-106",
+      "kind": "Transition",
+      "seeds": [
+        "transition"
+      ]
+    },
+    {
+      "base_id": null,
+      "class": "added",
+      "edge_source": "head",
+      "facets": [],
+      "head_id": "tr:lighting/T-107",
+      "kind": "Transition",
+      "seeds": [
+        "transition"
+      ]
+    },
+    {
+      "base_id": null,
+      "class": "added",
+      "edge_source": "head",
+      "facets": [],
+      "head_id": "tr:lighting/T-108",
+      "kind": "Transition",
+      "seeds": [
+        "transition"
+      ]
+    },
+    {
+      "base_id": null,
+      "class": "added",
+      "edge_source": "head",
+      "facets": [],
+      "head_id": "tr:lighting/T-109",
+      "kind": "Transition",
+      "seeds": [
+        "transition"
+      ]
+    },
+    {
+      "base_id": null,
+      "class": "added",
+      "edge_source": "head",
+      "facets": [],
+      "head_id": "tr:lighting/T-110",
+      "kind": "Transition",
+      "seeds": [
+        "transition"
+      ]
+    },
+    {
+      "base_id": null,
+      "class": "added",
+      "edge_source": "head",
+      "facets": [],
+      "head_id": "tr:lighting/T-111",
+      "kind": "Transition",
+      "seeds": [
+        "transition"
+      ]
+    },
+    {
+      "base_id": null,
+      "class": "added",
+      "edge_source": "head",
+      "facets": [],
+      "head_id": "tr:lighting/T-112",
+      "kind": "Transition",
+      "seeds": [
+        "transition"
+      ]
+    },
+    {
+      "base_id": null,
+      "class": "added",
+      "edge_source": "head",
+      "facets": [],
+      "head_id": "tr:lighting/T-113",
+      "kind": "Transition",
+      "seeds": [
+        "transition"
+      ]
+    },
+    {
+      "base_id": null,
+      "class": "added",
+      "edge_source": "head",
+      "facets": [],
+      "head_id": "tr:lighting/T-114",
+      "kind": "Transition",
+      "seeds": [
+        "transition"
+      ]
+    },
+    {
+      "base_id": null,
+      "class": "added",
+      "edge_source": "head",
+      "facets": [],
+      "head_id": "tr:lighting/T-115",
+      "kind": "Transition",
+      "seeds": [
+        "transition"
+      ]
+    },
+    {
+      "base_id": null,
+      "class": "added",
+      "edge_source": "head",
+      "facets": [],
+      "head_id": "tr:lighting/T-116",
+      "kind": "Transition",
+      "seeds": [
+        "transition"
+      ]
+    },
+    {
+      "base_id": null,
+      "class": "added",
+      "edge_source": "head",
+      "facets": [],
+      "head_id": "tr:lighting/T-117",
+      "kind": "Transition",
+      "seeds": [
+        "transition"
+      ]
+    },
+    {
+      "base_id": null,
+      "class": "added",
+      "edge_source": "head",
+      "facets": [],
+      "head_id": "tr:lighting/T-118",
+      "kind": "Transition",
+      "seeds": [
+        "transition"
+      ]
+    },
+    {
+      "base_id": null,
+      "class": "added",
+      "edge_source": "head",
+      "facets": [],
+      "head_id": "tr:lighting/T-119",
+      "kind": "Transition",
+      "seeds": [
+        "transition"
+      ]
+    },
+    {
+      "base_id": null,
+      "class": "added",
+      "edge_source": "head",
+      "facets": [],
+      "head_id": "tr:lighting/T-120",
+      "kind": "Transition",
+      "seeds": [
+        "transition"
+      ]
+    },
+    {
+      "base_id": null,
+      "class": "added",
+      "edge_source": "head",
+      "facets": [],
+      "head_id": "tr:lighting/T-121",
+      "kind": "Transition",
+      "seeds": [
+        "transition"
+      ]
+    },
+    {
+      "base_id": null,
+      "class": "added",
+      "edge_source": "head",
+      "facets": [],
+      "head_id": "tr:lighting/T-122",
+      "kind": "Transition",
+      "seeds": [
+        "transition"
+      ]
+    },
+    {
+      "base_id": "type:kd_lighting_domain::Brightness",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "type:kd_lighting_domain::Brightness",
+      "kind": "DomainType",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "type:kd_lighting_domain::Command",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "type:kd_lighting_domain::Command",
+      "kind": "DomainType",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "type:kd_lighting_domain::CommandId",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "type:kd_lighting_domain::CommandId",
+      "kind": "DomainType",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "type:kd_lighting_domain::ConfirmedOutput",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "type:kd_lighting_domain::ConfirmedOutput",
+      "kind": "DomainType",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "type:kd_lighting_domain::Decision",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "type:kd_lighting_domain::Decision",
+      "kind": "DomainType",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "type:kd_lighting_domain::Event",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "type:kd_lighting_domain::Event",
+      "kind": "DomainType",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "type:kd_lighting_domain::FaultReason",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "type:kd_lighting_domain::FaultReason",
+      "kind": "DomainType",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "type:kd_lighting_domain::Lux",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "type:kd_lighting_domain::Lux",
+      "kind": "DomainType",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "type:kd_lighting_domain::Mode",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "type:kd_lighting_domain::Mode",
+      "kind": "DomainType",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "type:kd_lighting_domain::PendingCommand",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "type:kd_lighting_domain::PendingCommand",
+      "kind": "DomainType",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "type:kd_lighting_domain::State",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "type:kd_lighting_domain::State",
+      "kind": "DomainType",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "variant:kd_lighting_domain::Command::NoChange",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "variant:kd_lighting_domain::Command::NoChange",
+      "kind": "Variant",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "variant:kd_lighting_domain::Command::Off",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "variant:kd_lighting_domain::Command::Off",
+      "kind": "Variant",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "variant:kd_lighting_domain::Command::Set",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "variant:kd_lighting_domain::Command::Set",
+      "kind": "Variant",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "variant:kd_lighting_domain::ConfirmedOutput::Known",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "variant:kd_lighting_domain::ConfirmedOutput::Known",
+      "kind": "Variant",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "variant:kd_lighting_domain::ConfirmedOutput::Unknown",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "variant:kd_lighting_domain::ConfirmedOutput::Unknown",
+      "kind": "Variant",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "variant:kd_lighting_domain::Decision::Accepted",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "variant:kd_lighting_domain::Decision::Accepted",
+      "kind": "Variant",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "variant:kd_lighting_domain::Decision::Error",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "variant:kd_lighting_domain::Decision::Error",
+      "kind": "Variant",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "variant:kd_lighting_domain::Decision::Ignored",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "variant:kd_lighting_domain::Decision::Ignored",
+      "kind": "Variant",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "variant:kd_lighting_domain::Decision::Rejected",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "variant:kd_lighting_domain::Decision::Rejected",
+      "kind": "Variant",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "variant:kd_lighting_domain::Decision::SafeSide",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "variant:kd_lighting_domain::Decision::SafeSide",
+      "kind": "Variant",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "variant:kd_lighting_domain::Event::AckFail",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "variant:kd_lighting_domain::Event::AckFail",
+      "kind": "Variant",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "variant:kd_lighting_domain::Event::AckOk",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "variant:kd_lighting_domain::Event::AckOk",
+      "kind": "Variant",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "variant:kd_lighting_domain::Event::AckTimeout",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "variant:kd_lighting_domain::Event::AckTimeout",
+      "kind": "Variant",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "variant:kd_lighting_domain::Event::InputTimeout",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "variant:kd_lighting_domain::Event::InputTimeout",
+      "kind": "Variant",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "variant:kd_lighting_domain::Event::ReqAuto",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "variant:kd_lighting_domain::Event::ReqAuto",
+      "kind": "Variant",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "variant:kd_lighting_domain::Event::ReqManual",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "variant:kd_lighting_domain::Event::ReqManual",
+      "kind": "Variant",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "variant:kd_lighting_domain::Event::ReqOff",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "variant:kd_lighting_domain::Event::ReqOff",
+      "kind": "Variant",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": null,
+      "class": "added",
+      "edge_source": "head",
+      "facets": [],
+      "head_id": "variant:kd_lighting_domain::Event::ReqWelcome",
+      "kind": "Variant",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "variant:kd_lighting_domain::Event::Reset",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "variant:kd_lighting_domain::Event::Reset",
+      "kind": "Variant",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "variant:kd_lighting_domain::Event::Sample",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "variant:kd_lighting_domain::Event::Sample",
+      "kind": "Variant",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "variant:kd_lighting_domain::FaultReason::ActuatorFailed",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "variant:kd_lighting_domain::FaultReason::ActuatorFailed",
+      "kind": "Variant",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "variant:kd_lighting_domain::FaultReason::ActuatorNoResponse",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "variant:kd_lighting_domain::FaultReason::ActuatorNoResponse",
+      "kind": "Variant",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "variant:kd_lighting_domain::Mode::Auto",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "variant:kd_lighting_domain::Mode::Auto",
+      "kind": "Variant",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "variant:kd_lighting_domain::Mode::Fault",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "variant:kd_lighting_domain::Mode::Fault",
+      "kind": "Variant",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "variant:kd_lighting_domain::Mode::Manual",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "variant:kd_lighting_domain::Mode::Manual",
+      "kind": "Variant",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": "variant:kd_lighting_domain::Mode::Off",
+      "class": "unknown",
+      "edge_source": "both",
+      "facets": [
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "variant:kd_lighting_domain::Mode::Off",
+      "kind": "Variant",
+      "seeds": [
+        "type"
+      ]
+    },
+    {
+      "base_id": null,
+      "class": "added",
+      "edge_source": "head",
+      "facets": [],
+      "head_id": "variant:kd_lighting_domain::Mode::Welcome",
+      "kind": "Variant",
+      "seeds": [
+        "type"
+      ]
+    }
+  ],
+  "summary": {
+    "edges": {
+      "added": 131,
+      "changed": 0,
+      "removed": 0
+    },
+    "nodes": {
+      "added": 27,
+      "changed": 2,
+      "removed": 0,
+      "renamed": 0,
+      "unchanged": 113,
+      "unknown": 59
+    }
+  }
+}

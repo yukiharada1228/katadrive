@@ -1,0 +1,72 @@
+{
+  "analysis_gaps": {
+    "added": [
+      {
+        "reason": "not_analyzed",
+        "scope": "fn:kd_mini_domain::decide"
+      }
+    ],
+    "removed": []
+  },
+  "base": {
+    "configuration": "config:mini-host",
+    "extractors": [
+      {
+        "id": "fixture",
+        "version": "0.1.0"
+      }
+    ],
+    "graph_sha256": "e315cdccdfd022370c29d30173db273b2917fb136fd6ba99dc361a5612cbd25e",
+    "schema": "katadrive.graph",
+    "schema_version": "0.1.0"
+  },
+  "comparability": "comparable",
+  "diagnostics": [],
+  "edges": [],
+  "format": "katadrive.semantic-diff",
+  "format_version": "0.1.0",
+  "head": {
+    "configuration": "config:mini-host",
+    "extractors": [
+      {
+        "id": "fixture",
+        "version": "0.1.0"
+      }
+    ],
+    "graph_sha256": "dd308616c270437f029cd4b6cd677ed723a3f66e0951e8820cff3df38b8e4cac",
+    "schema": "katadrive.graph",
+    "schema_version": "0.1.0"
+  },
+  "nodes": [
+    {
+      "base_id": "fn:kd_mini_domain::decide",
+      "class": "changed",
+      "edge_source": "both",
+      "facets": [
+        "analysis",
+        "analysis_unknown",
+        "fingerprint_unavailable"
+      ],
+      "head_id": "fn:kd_mini_domain::decide",
+      "kind": "Function",
+      "seeds": [
+        "function_body"
+      ]
+    }
+  ],
+  "summary": {
+    "edges": {
+      "added": 0,
+      "changed": 0,
+      "removed": 0
+    },
+    "nodes": {
+      "added": 0,
+      "changed": 1,
+      "removed": 0,
+      "renamed": 0,
+      "unchanged": 12,
+      "unknown": 0
+    }
+  }
+}
