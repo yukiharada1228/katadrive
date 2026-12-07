@@ -1,0 +1,6 @@
+default config:fixture/7ff729cfae37 10
+extra config:fixture/7d075b19f5db 15
+nodefault config:fixture/348669782734 9
+only in extra vs default: ['field:kd_extract_feature_switch::Always::extra_field', 'field:kd_extract_feature_switch::Extra::0', 'field:kd_extract_feature_switch::Kind::Extended::0', 'fn:kd_extract_feature_switch::Always::extra', 'type:kd_extract_feature_switch::Extra', 'variant:kd_extract_feature_switch::Kind::Extended']
+only in default vs extra: ['fn:kd_extract_feature_switch::fallback']
+only in default vs nodefault: ['fn:kd_extract_feature_switch::base_mod::base_only']

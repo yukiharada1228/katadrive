@@ -1,0 +1,23 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+     Running tests/extract.rs (target/debug/deps/extract-dfb83ec586eab7a3)
+
+running 1 test
+test lighting_code_nodes_match_hand_written_sample ... FAILED
+
+failures:
+
+---- lighting_code_nodes_match_hand_written_sample stdout ----
+sample: 37 DomainType/Variant/Function nodes; extracted: 37; missing: 1; extra: 1
+
+thread 'lighting_code_nodes_match_hand_written_sample' (418411051) panicked at tools/graph/tests/extract.rs:105:5:
+missing from extraction: [("variant:kd_lighting_domain::FaultReason::ActuatorNoResponse", "Variant")]
+not in sample: [("variant:kd_lighting_domain::FaultReason::ActuatorTimeout", "Variant")]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    lighting_code_nodes_match_hand_written_sample
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.06s
+
+error: test failed, to rerun pass `-p kd-graph --test extract`

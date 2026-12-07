@@ -1,0 +1,10 @@
+same: lighting-domain.graph.json
+same: feature-switch.default.graph.json
+same: feature-switch.extra.graph.json
+same: feature-switch.no-default.graph.json
+DIFFERENT: limits.graph.json
+testdata/extract/code/expected/feature-switch.default.graph.json: OK (nodes=11, edges=14, gaps=2) digest=ab8cb947e093a5bb4a1bcc7ddcfedd6b1ce143465981f8995e0f3a2c1bbbfe84
+testdata/extract/code/expected/feature-switch.extra.graph.json: OK (nodes=16, edges=20, gaps=2) digest=d4e4dffa02d3ae168cf85ca073c18f98e319b96afdf866035dc4a61b755b0892
+testdata/extract/code/expected/feature-switch.no-default.graph.json: OK (nodes=10, edges=12, gaps=2) digest=76d89db82833628f1d38e85e5e62eec24b106fbdbf740b28f1deab8048dd9811
+testdata/extract/code/expected/lighting-domain.graph.json: OK (nodes=70, edges=90, gaps=1) digest=0b073767928f843d3acfcf3f69a2bba417ba6d3b10d3a5fdf4d1077587b9055d
+testdata/extract/code/expected/limits.graph.json: OK (nodes=12, edges=15, gaps=10) digest=9ecb7bfb2b2a4361edd7c8c7b46c33a04da78f5356e8be948899e3eeb32b8bd6
