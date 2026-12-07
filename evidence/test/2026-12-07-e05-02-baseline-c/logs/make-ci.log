@@ -1,0 +1,97 @@
+rm -rf ../../target/baseline-c
+uvx clang-format@21.1.8 --dry-run --Werror include/kd_lighting.h include/kd_deadline.h src/kd_lighting.c src/kd_deadline.c adapter/kdh_adapter.c tests/kd_test.h tests/test_lighting.c tests/compile_fail/decide_mutates_input.c tests/compile_fail/lux_as_brightness.c tests/compile_fail/raw_int_as_brightness.c tests/compile_fail/raw_int_as_command_id.c tests/object_check_negative/global_and_heap.c tests/analyzer_negative/null_deref.c
+mkdir -p ../../target/baseline-c
+cc -Iinclude -std=c11 -O2 -g -fno-common -Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion -Wshadow -Wswitch-enum -Wswitch-default -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wold-style-definition -Wundef -Wwrite-strings -Wpointer-arith -Wformat=2 -Wnull-dereference -Wvla -Wdouble-promotion -Wfloat-equal -c -o ../../target/baseline-c/test_lighting.o tests/test_lighting.c
+cc -Iinclude -std=c11 -O2 -g -fno-common -Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion -Wshadow -Wswitch-enum -Wswitch-default -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wold-style-definition -Wundef -Wwrite-strings -Wpointer-arith -Wformat=2 -Wnull-dereference -Wvla -Wdouble-promotion -Wfloat-equal -c -o ../../target/baseline-c/kd_lighting.o src/kd_lighting.c
+cc -Iinclude -std=c11 -O2 -g -fno-common -Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion -Wshadow -Wswitch-enum -Wswitch-default -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wold-style-definition -Wundef -Wwrite-strings -Wpointer-arith -Wformat=2 -Wnull-dereference -Wvla -Wdouble-promotion -Wfloat-equal -c -o ../../target/baseline-c/kd_deadline.o src/kd_deadline.c
+cc -std=c11 -O2 -g -fno-common -Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion -Wshadow -Wswitch-enum -Wswitch-default -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wold-style-definition -Wundef -Wwrite-strings -Wpointer-arith -Wformat=2 -Wnull-dereference -Wvla -Wdouble-promotion -Wfloat-equal -o ../../target/baseline-c/test_lighting ../../target/baseline-c/test_lighting.o ../../target/baseline-c/kd_lighting.o ../../target/baseline-c/kd_deadline.o
+cc -Iinclude -std=c11 -O2 -g -fno-common -Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion -Wshadow -Wswitch-enum -Wswitch-default -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wold-style-definition -Wundef -Wwrite-strings -Wpointer-arith -Wformat=2 -Wnull-dereference -Wvla -Wdouble-promotion -Wfloat-equal -c -o ../../target/baseline-c/kdh_adapter.o adapter/kdh_adapter.c
+cc -std=c11 -O2 -g -fno-common -Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion -Wshadow -Wswitch-enum -Wswitch-default -Wcast-qual -Wcast-align -Wstrict-prototypes -Wmissing-prototypes -Wold-style-definition -Wundef -Wwrite-strings -Wpointer-arith -Wformat=2 -Wnull-dereference -Wvla -Wdouble-promotion -Wfloat-equal -o ../../target/baseline-c/kdh_adapter ../../target/baseline-c/kdh_adapter.o ../../target/baseline-c/kd_lighting.o ../../target/baseline-c/kd_deadline.o
+../../target/baseline-c/test_lighting
+baseline-a-c tests (property seed 20204881154)
+ok   unit      transition_rows_T001_T069                     484 checks  [LGT-001.1,LGT-001.2,LGT-002.1,LGT-002.3,LGT-002.4,LGT-003.1,LGT-003.2,LGT-003.3,LGT-003.4,LGT-004.1,LGT-004.4,LGT-005.1,LGT-005.2,LGT-005.3,LGT-005.4,LGT-005.5,LGT-005.6]
+ok   unit      mode_tagged_union_and_validity                 12 checks  [LGT-001.1,LGT-001.2]
+ok   unit      invalid_event_tag_is_error                      4 checks  [LGT-004.4]
+ok   unit      no_auto_relight_after_timeout                   8 checks  [LGT-004.3,LGT-004.1]
+ok   unit      pending_not_replaced_until_timeout             32 checks  [LGT-005.2,LGT-005.6]
+ok   unit      fault_off_retry_only_on_request                15 checks  [LGT-003.2,LGT-003.4,LGT-005.4]
+ok   unit      fault_rows_issue_nothing_for_any_pending       64 checks  [LGT-003.4]
+ok   boundary  brightness_0_100_101_255_u32max               288 checks  [LGT-002.1,LGT-002.2]
+ok   boundary  lux_0_100000_100001                            21 checks  [LGT-002.3]
+ok   boundary  auto_conversion_0_16_17_999_1000_100000         7 checks  [LGT-002.4]
+ok   boundary  command_id_0_1_65535_65536                     36 checks  [LGT-005.5]
+ok   boundary  command_id_wrap_65535_to_1                      8 checks  [LGT-005.2]
+ok   boundary  recovery_condition_boundaries                   4 checks  [LGT-003.2]
+ok   boundary  input_deadline_499_500                         19 checks  [LGT-004.2]
+ok   boundary  ack_deadline_199_200                           21 checks  [LGT-005.6,LGT-004.2]
+ok   boundary  deadline_time_reversal_and_capacity            14 checks  [LGT-004.2]
+ok   property  invariants_random_sequences                366330 checks  [LGT-001.1,LGT-001.2,LGT-002.1,LGT-003.1,LGT-003.2,LGT-003.3,LGT-003.4,LGT-004.1,LGT-004.4,LGT-005.1,LGT-005.2,LGT-005.3,LGT-005.4,LGT-005.6]
+ok   property  auto_brightness_all_lux                         1 checks  [LGT-002.4]
+ok   property  deadline_monitor_random_sequences          209113 checks  [LGT-004.2,LGT-005.6]
+summary: 19 tests, 0 failed, 576481 checks
+ok   rejected: tests/compile_fail/decide_mutates_input.c (cannot assign to variable 'state' with const-qualified type 'const kd_state_t *')
+ok   rejected: tests/compile_fail/lux_as_brightness.c (initializing 'kd_brightness_t' with an expression of incompatible type 'kd_lux_t')
+ok   rejected: tests/compile_fail/raw_int_as_brightness.c (passing 'unsigned int' to parameter of incompatible type 'kd_brightness_t')
+ok   rejected: tests/compile_fail/raw_int_as_command_id.c (assigning to 'kd_command_id_t' from incompatible type 'unsigned int')
+cc -std=c11 -O0 -fno-common -c -o ../../target/baseline-c/negative_global_and_heap.o tests/object_check_negative/global_and_heap.c
+python3 scripts/check_objects.py --nm "nm" ../../target/baseline-c/kd_lighting.o ../../target/baseline-c/kd_deadline.o ../../target/baseline-c/kdh_adapter.o
+ok   3 object(s): no malloc family, no writable data symbols (Mach-O)
+python3 scripts/check_objects.py --nm "nm" --expect-fail ../../target/baseline-c/negative_global_and_heap.o
+../../target/baseline-c/negative_global_and_heap.o: references dynamic memory function free
+../../target/baseline-c/negative_global_and_heap.o: references dynamic memory function malloc
+../../target/baseline-c/negative_global_and_heap.o: writable data symbol negative_case.calls in (__DATA,__bss)
+../../target/baseline-c/negative_global_and_heap.o: writable data symbol negative_counter in (__DATA,__common)
+../../target/baseline-c/negative_global_and_heap.o: writable data symbol ltmp1 in (__DATA,__bss)
+../../target/baseline-c/negative_global_and_heap.o: writable data symbol ltmp2 in (__DATA,__common)
+ok   negative case detected (6 problem(s))
+clang --analyze src/kd_lighting.c
+clang --analyze src/kd_deadline.c
+clang --analyze adapter/kdh_adapter.c
+clang --analyze tests/test_lighting.c
+gcc-16 -fanalyzer src/kd_lighting.c
+gcc-16 -fanalyzer src/kd_deadline.c
+gcc-16 -fanalyzer adapter/kdh_adapter.c
+gcc-16 -fanalyzer tests/test_lighting.c
+cppcheck --std=c11 --enable=warning,style,performance,portability --inconclusive --error-exitcode=1 --inline-suppr --suppressions-list=cppcheck-suppressions.txt --check-level=exhaustive -Iinclude --quiet src/kd_lighting.c src/kd_deadline.c adapter/kdh_adapter.c tests/test_lighting.c
+uvx --from clang-tidy@23.1.6 clang-tidy --quiet src/kd_lighting.c src/kd_deadline.c adapter/kdh_adapter.c tests/test_lighting.c -- -Iinclude -std=c11 -isysroot <sdk>
+[1/4] Processing file <repo>/benchmarks/c/src/kd_lighting.c.
+[2/4] Processing file <repo>/benchmarks/c/src/kd_deadline.c.
+[3/4] Processing file <repo>/benchmarks/c/adapter/kdh_adapter.c.
+[4/4] Processing file <repo>/benchmarks/c/tests/test_lighting.c.
+ok   clang --analyze reports: 15:12: error: Dereference of null pointer (loaded from variable 'p') [core.NullDereference]
+ok   gcc -fanalyzer reports: 15:12: error: dereference of NULL '0' [CWE-476] [-Werror=analyzer-null-dereference]
+ok   cppcheck reports: 15:13: error: Null pointer dereference: p [nullPointer]
+ok   clang-tidy reports: 15:12: error: Dereference of null pointer (loaded from variable 'p') [clang-analyzer-core.NullDereference,-warnings-as-errors]
+python3 scripts/mutation_smoke.py --cc "cc" --cflags "-std=c11 -O2" --out ../../target/baseline-c
+killed  id-wrap-to-zero                  [LGT-005.2] by command_id_wrap_65535_to_1, invariants_random_sequences
+killed  brightness-off-by-one            [LGT-002.1] by transition_rows_T001_T069, brightness_0_100_101_255_u32max, invariants_random_sequences
+killed  lux-limit-off-by-one             [LGT-002.3] by transition_rows_T001_T069, lux_0_100000_100001, invariants_random_sequences
+killed  replace-pending-command          [LGT-005.2] by transition_rows_T001_T069, pending_not_replaced_until_timeout, invariants_random_sequences
+killed  reset-ignores-pending            [LGT-003.2] by recovery_condition_boundaries
+killed  fault-input-timeout-issues-off   [LGT-003.4] by transition_rows_T001_T069, fault_off_retry_only_on_request, fault_rows_issue_nothing_for_any_pending, invariants_random_sequences
+killed  fault-ack-ok-follows-target      [LGT-003.4] by fault_rows_issue_nothing_for_any_pending
+killed  auto-without-cap                 [LGT-002.4] by auto_conversion_0_16_17_999_1000_100000, auto_brightness_all_lux
+killed  input-deadline-strict            [LGT-004.2] by input_deadline_499_500, ack_deadline_199_200, deadline_time_reversal_and_capacity, deadline_monitor_random_sequences
+killed  error-refreshes-input-origin     [LGT-004.2] by input_deadline_499_500, deadline_monitor_random_sequences
+summary: 10 mutants, 10 killed, 0 survived or stale
+cd ../.. && cargo build -p kd-harness --locked --bin kd-harness
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.05s
+cd ../.. && target/debug/kd-harness run --golden testdata/golden --out target/baseline-c/golden.json \
+	  --source-commit "$(git rev-parse HEAD)" -- target/baseline-c/kdh_adapter
+PASS    M01 (deadline kind, 7/7 steps run, 0 failed) testdata/golden/m01-input-deadline-boundary.jsonl
+PASS    M02 (deadline kind, 8/8 steps run, 0 failed) testdata/golden/m02-error-does-not-refresh.jsonl
+PASS    M03 (deadline kind, 20/20 steps run, 0 failed) testdata/golden/m03-ack-deadline-boundary.jsonl
+PASS    S01 (decision kind, 8/8 steps run, 0 failed) testdata/golden/s01-manual-basic.jsonl
+PASS    S02 (decision kind, 8/8 steps run, 0 failed) testdata/golden/s02-brightness-boundaries.jsonl
+PASS    S03 (decision kind, 14/14 steps run, 0 failed) testdata/golden/s03-auto-conversion-boundaries.jsonl
+PASS    S04 (decision kind, 16/16 steps run, 0 failed) testdata/golden/s04-mode-switching.jsonl
+PASS    S05 (decision kind, 13/13 steps run, 0 failed) testdata/golden/s05-input-timeout.jsonl
+PASS    S06 (decision kind, 16/16 steps run, 0 failed) testdata/golden/s06-fault-reject-and-reset.jsonl
+PASS    S07 (decision kind, 12/12 steps run, 0 failed) testdata/golden/s07-fault-off-retry.jsonl
+PASS    S08 (decision kind, 20/20 steps run, 0 failed) testdata/golden/s08-fault-entry-each-state.jsonl
+PASS    S09 (decision kind, 35/35 steps run, 0 failed) testdata/golden/s09-stale-duplicate-invalid-acks.jsonl
+PASS    S10 (decision kind, 4/4 steps run, 0 failed) testdata/golden/s10-pending-not-replaced-no-response.jsonl
+PASS    S11 (decision kind, 18/18 steps run, 0 failed) testdata/golden/s11-follow-after-ack.jsonl
+PASS    S12 (decision kind, 4/4 steps run, 0 failed) testdata/golden/s12-command-id-wrap.jsonl
+PASS    S13 (decision kind, 12/12 steps run, 0 failed) testdata/golden/s13-wide-out-of-range-values.jsonl
+summary: 16 scenarios, 16 passed, 0 failed, 0 not_run, 0 error; overall passed

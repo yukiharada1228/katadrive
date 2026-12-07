@@ -1,0 +1,7 @@
+tool-versions exit=0
+make-ci exit=0
+gcc16-build-test exit=0
+property-seed-12345 exit=0
+action-pins exit=0
+claims exit=0
+effort-record-validate exit=0

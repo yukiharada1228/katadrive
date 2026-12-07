@@ -1,0 +1,129 @@
+{
+  "format": "katadrive.effort-record",
+  "format_version": "1.0.0",
+  "data_status": "reference",
+  "record_id": "2026-12-07-e05-02-baseline-c",
+  "issue": "E05-02",
+  "requirement_ids": ["EXP-01", "EXP-03"],
+  "protocol": { "document": "docs/evaluation/measurement-protocol.md", "version": "1" },
+  "prereg_tag": "none",
+  "context": {
+    "comparison_target": "A",
+    "task": "initial_implementation",
+    "series": "none",
+    "order_position": null,
+    "base_ref": "develop",
+    "base_commit": "af6af746ebe77e206fd515c2f9f19b25207682c3",
+    "head_commit": "dd0754ff80d4d1ec4da344ae3e72527eb89721a8",
+    "first_attempt": true
+  },
+  "actor": {
+    "actor_type": "ai",
+    "pseudonym": "AI-E0502",
+    "role": "performer",
+    "project_involvement": "core_developer",
+    "ai_profile": {
+      "model_id": "claude-opus-5-5",
+      "harness": "claude-agent-sdk-subagent",
+      "harness_version": "unknown",
+      "settings": {
+        "launched_by": "workflow orchestration script",
+        "tool_permissions": "bypass permissions within an isolated git worktree",
+        "effort": "unknown"
+      },
+      "new_session": true,
+      "operator_pseudonym": "P01"
+    }
+  },
+  "isolation": {
+    "applicable": false,
+    "before": null,
+    "after": null,
+    "reason": "Reference record of a baseline's initial implementation (measurement-protocol.md section 3.3); the information isolation declarations of preregistration section 4.3 apply to change tasks. The golden oracle files (testdata/golden) were read before and during implementation; see notes."
+  },
+  "clock": { "source": "reconstructed", "resolution_seconds": 1 },
+  "intervals": [
+    {
+      "id": "I001", "session": "s1", "category": "implementation",
+      "start": "2026-12-07T22:01:19+09:00", "end": "2026-12-07T22:03:12+09:00",
+      "start_rule": "S-IMPL-1", "end_rule": "E-COM-2",
+      "recorded": "reconstructed", "tags": [],
+      "note": "Boundaries from date commands run during the session. Reading the specification, ADR-0006 and the harness/golden documents, and installing cppcheck and clang-tidy (about 1 min, setup work kept in this interval because the split time was not recorded)."
+    },
+    {
+      "id": "I002", "session": "s1", "category": "implementation",
+      "start": "2026-12-07T22:03:12+09:00", "end": "2026-12-07T22:07:25+09:00",
+      "start_rule": "S-COM-2", "end_rule": "E-COM-2",
+      "recorded": "reconstructed", "tags": [],
+      "note": "Headers, decision function, deadline monitor, KDH/1 adapter and Makefile written; ended at the first golden run (16/16 passed)."
+    },
+    {
+      "id": "I003", "session": "s1", "category": "test_authoring",
+      "start": "2026-12-07T22:07:25+09:00", "end": "2026-12-07T22:17:45+09:00",
+      "start_rule": "S-COM-2", "end_rule": "E-COM-2",
+      "recorded": "reconstructed", "tags": [],
+      "note": "Unit/boundary/property tests, compile-fail tests, object check and analyzer negative cases, mutation smoke script. Includes fixing clang-tidy and cppcheck findings in product code and installing GCC (split times not recorded)."
+    },
+    {
+      "id": "I004", "session": "s1", "category": "setup",
+      "start": "2026-12-07T22:17:45+09:00", "end": "2026-12-07T22:18:30+09:00",
+      "start_rule": "S-SET-1", "end_rule": "E-COM-2",
+      "recorded": "reconstructed", "tags": [],
+      "note": "Makefile ci target and the ci-baseline-c GitHub Actions workflow; action pin check run."
+    },
+    {
+      "id": "I005", "session": "s1", "category": "documentation",
+      "start": "2026-12-07T22:18:30+09:00", "end": "2026-12-07T22:20:36+09:00",
+      "start_rule": "S-DOC-1", "end_rule": "E-COM-2",
+      "recorded": "reconstructed", "tags": [],
+      "note": "benchmarks/c/README.md, claims and registry checks, commits."
+    },
+    {
+      "id": "I006", "session": "s1", "category": "evidence_collection",
+      "start": "2026-12-07T22:20:36+09:00", "end": "2026-12-07T22:23:12+09:00",
+      "start_rule": "S-EVC-1", "end_rule": "E-COM-2",
+      "recorded": "reconstructed", "tags": [],
+      "note": "commands.sh, first full run (failed on one clang-tidy finding), fix commit dd0754f, second full run (passed), record.md."
+    },
+    {
+      "id": "I007", "session": "s1", "category": "evidence_collection",
+      "start": "2026-12-07T22:23:12+09:00", "end": "2026-12-07T22:23:46+09:00",
+      "start_rule": "S-COM-2", "end_rule": "E-EVC-1",
+      "recorded": "reconstructed", "tags": [],
+      "note": "This effort record, its validation, SHA256SUMS. End time taken when the evidence set was complete."
+    }
+  ],
+  "events": [
+    { "id": "V001", "type": "task_start", "at": "2026-12-07T22:01:19+09:00", "interval_id": "I001", "note": "First recorded time. The task instruction arrived a few minutes earlier; the exact time is not available (see protocol_deviation V006)." },
+    { "id": "V002", "type": "check_run", "at": "2026-12-07T22:07:25+09:00", "interval_id": "I002", "check": "golden", "result": "passed", "note": "First kd-harness run: 16/16 scenarios passed before the unit tests existed." },
+    { "id": "V003", "type": "check_run", "at": "2026-12-07T22:21:33+09:00", "interval_id": "I006", "check": "lint", "result": "failed", "note": "First full make ci at commit 170c009 failed on one clang-tidy readability-trailing-comma finding; fixed in dd0754f. The time is that of the fix commit, an upper bound of the failure time." },
+    { "id": "V004", "type": "tests_all_passed", "at": "2026-12-07T22:22:33+09:00", "interval_id": "I006", "note": "Second full make ci at dd0754f passed (tests, compile-fail, analyzers, mutation smoke, golden). Time is when completion was observed, an upper bound." },
+    { "id": "V005", "type": "oracle_matched", "at": "2026-12-07T22:22:33+09:00", "interval_id": "I006", "note": "Same run: all tests and all 16 golden scenarios matched." },
+    { "id": "V006", "type": "protocol_deviation", "at": "2026-12-07T22:01:19+09:00", "interval_id": "I001", "note": "Intervals were reconstructed from date commands, not from the harness session log (section 6.4), and work before the first date command (reading the issue and dependency documents) is not covered. Effect: the recorded wall-clock time is a lower bound." },
+    { "id": "V007", "type": "handoff_ready", "at": "2026-12-07T22:23:46+09:00", "interval_id": "I007", "note": "" }
+  ],
+  "ai_usage": {
+    "sessions": 1,
+    "tokens": {
+      "input": null,
+      "output": null,
+      "cache_read": null,
+      "cache_write": null,
+      "source": "unavailable",
+      "unavailable_reason": "The subagent cannot read the token usage of its own session."
+    },
+    "tool_calls": null,
+    "intervention_count": 0,
+    "intervention_human_minutes": 0
+  },
+  "unmeasured": [
+    { "item": "ai_usage.tokens", "reason": "Not available to the subagent during the session." },
+    { "item": "ai_usage.tool_calls", "reason": "The session log was not available to the subagent; not counted." },
+    { "item": "work before 2026-12-07T22:01:19+09:00", "reason": "No timestamp was taken before the first date command." }
+  ],
+  "evidence": {
+    "record_md": "evidence/test/2026-12-07-e05-02-baseline-c/record.md",
+    "session_log": "none"
+  },
+  "notes": "AI wall-clock time, not person-hours (measurement-protocol.md section 6.1). The implementer read testdata/golden/README.md and a few golden lines (S12, S13, M01-M03) to learn the adapter protocol and value ranges before writing the code; the unit-test expectations were derived from the transition table. operator_pseudonym P01 denotes the project owner who started the workflow; no human input was given during the session."
+}

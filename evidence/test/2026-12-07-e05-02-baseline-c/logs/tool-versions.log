@@ -1,0 +1,16 @@
+Darwin arm64
+26.5
+Apple clang version 21.0.0 (clang-2100.0.123.102)
+Apple clang version 21.0.0 (clang-2100.0.123.102)
+gcc-16 (Homebrew GCC 16.2.0) 16.2.0
+Cppcheck 2.22.0
+LLVM (http://llvm.org/):
+  LLVM version 23.1.6
+  Optimized build.
+clang-format version 21.1.8
+Python 3.14.2
+GNU Make 3.81
+rustc 1.97.1 (8bab26f4f 2026-07-14)
+cargo 1.97.1 (c980f4866 2026-06-30)
+dd0754ff80d4d1ec4da344ae3e72527eb89721a8
+       1
