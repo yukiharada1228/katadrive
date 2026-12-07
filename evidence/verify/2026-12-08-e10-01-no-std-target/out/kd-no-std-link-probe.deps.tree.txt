@@ -1,0 +1,3 @@
+kd-no-std-link-probe v0.0.0 (<repo>/scripts/no-std/link-probe)
+├── kd-lighting-app v0.0.0 (<repo>/examples/cabin-lighting/app)
+└── kd-lighting-domain v0.0.0 (<repo>/examples/cabin-lighting/domain)

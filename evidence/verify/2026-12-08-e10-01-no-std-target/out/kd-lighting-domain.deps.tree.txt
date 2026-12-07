@@ -1,0 +1,1 @@
+kd-lighting-domain v0.0.0 (<repo>/examples/cabin-lighting/domain)
