@@ -1,0 +1,9 @@
+{"kind":"header","format":"katadrive.golden.lighting.deadline_monitor","format_version":"2.0.0","change_task":"T3","task_golden_version":"1.0.0","diff":"docs/requirements/changes/eval-t3-timeout.md","diff_sha256":"feec5075b36c1b47ea52f7717e5c6cac5a4ed161d5b42b3b9ef9e7973e414662","spec":"docs/requirements/changes/eval-t3-timeout.md v1 applied to docs/requirements/lighting.md v1","scenario_id":"T3-M05","title":"INPUT_TIMEOUTとSAMPLE_TIMEOUTの同時成立の生成順","requirements":["LGT-004.5","LGT-004.2"],"note":"T3-AC4．同じ時刻ならINPUT_TIMEOUT，SAMPLE_TIMEOUT，ACK_TIMEOUTの順．","start_t_ms":0,"input_deadline_ms":500,"sample_deadline_ms":1000,"ack_deadline_ms":200}
+{"kind":"notify","seq":1,"t_ms":0,"event":"SAMPLE","event_kind":"SAMPLE","decision":"ACCEPTED","issued_command_id":null,"why":"両方の起点0"}
+{"kind":"notify","seq":2,"t_ms":500,"event":"REQ_MANUAL","event_kind":"REQUEST","decision":"ACCEPTED","issued_command_id":1,"why":"入力期限の起点500．指令1"}
+{"kind":"notify","seq":3,"t_ms":600,"event":"ACK_OK","event_kind":"OTHER","event_command_id":1,"decision":"ACCEPTED","issued_command_id":null,"why":"指令1の期限停止"}
+{"kind":"tick","seq":4,"t_ms":999,"expect_generated":[],"why":""}
+{"kind":"tick","seq":5,"t_ms":1000,"expect_generated":[{"type":"INPUT_TIMEOUT"},{"type":"SAMPLE_TIMEOUT"}],"why":"両方1000 msで成立．INPUT_TIMEOUTが先"}
+{"kind":"notify","seq":6,"t_ms":1000,"event":"INPUT_TIMEOUT","event_kind":"OTHER","decision":"SAFE_SIDE","issued_command_id":2,"why":"MANUAL→OFF．消灯指令2"}
+{"kind":"notify","seq":7,"t_ms":1000,"event":"SAMPLE_TIMEOUT","event_kind":"OTHER","decision":"ACCEPTED","issued_command_id":null,"why":"OFF中．SAMPLE_STALE"}
+{"kind":"tick","seq":8,"t_ms":1200,"expect_generated":[{"type":"ACK_TIMEOUT","command_id":2}],"why":""}

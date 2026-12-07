@@ -1,0 +1,17 @@
+{"kind":"header","format":"katadrive.golden.lighting.change_mapping","format_version":"2.0.0","change_task":"T2","task_golden_version":"1.0.0","diff":"docs/requirements/changes/t2-brightness-limit.md","diff_sha256":"0d587c83c8330e08339d19348055b61f94e5d4892125e139f806c170cbdc5fc7"}
+{"kind":"map","base_file":"m01-input-deadline-boundary.jsonl","base_sha256":"5b7dffb3875c940318628d87c87d4ea9f2484c0f7cef79f6fc0f664fa11d02dd","action":"reuse","why":"81〜100の要求輝度を含まないため，変更なしで成立する"}
+{"kind":"map","base_file":"m02-error-does-not-refresh.jsonl","base_sha256":"8dd0975a03c486be7f68031fcc9fdde18a64ce336b310036671037afe566b08d","action":"reuse","why":"81〜100の要求輝度を含まないため，変更なしで成立する"}
+{"kind":"map","base_file":"m03-ack-deadline-boundary.jsonl","base_sha256":"1d173ff22ff6494605d52f4d37848d11ae285d62ff4a3427b0d89276370269f4","action":"reuse","why":"81〜100の要求輝度を含まないため，変更なしで成立する"}
+{"kind":"map","base_file":"s01-manual-basic.jsonl","base_sha256":"7b384f8aaa78dac8e7b531289412ba0aa8cee61baf4f1fd010a798e6c2c4cbd7","action":"reuse","why":"81〜100の要求輝度を含まないため，変更なしで成立する"}
+{"kind":"map","base_file":"s02-brightness-boundaries.jsonl","base_sha256":"9a9a4c2cbfaf75ad9217f00513998c0a500cfcf6c9970fea54eb1b5b15feef18","action":"revised","replaced_by":["s02r-brightness-boundaries.jsonl"],"why":"seq 5の要求輝度100が範囲外になる．同じイベント列で期待値を再導出した"}
+{"kind":"map","base_file":"s03-auto-conversion-boundaries.jsonl","base_sha256":"1b9ff52c02baadb32c8f39dcf4aad6a99188619c543164d7e4f20d994da610a9","action":"reuse","why":"81〜100の要求輝度を含まないため，変更なしで成立する"}
+{"kind":"map","base_file":"s04-mode-switching.jsonl","base_sha256":"ac0d827fcf2ade136fa9077bf84d5df4f4ae3ea380eecc595f693bd377a1061e","action":"reuse","why":"81〜100の要求輝度を含まないため，変更なしで成立する"}
+{"kind":"map","base_file":"s05-input-timeout.jsonl","base_sha256":"310fdc014f9c760427fcd097561e0dbafc97c1640f39d07ac4fae094eb21c2cc","action":"reuse","why":"81〜100の要求輝度を含まないため，変更なしで成立する"}
+{"kind":"map","base_file":"s06-fault-reject-and-reset.jsonl","base_sha256":"10676d5c6e47c45d73a0961ded14fbbb0547f95510ae4e972483eb8564243ef6","action":"reuse","why":"81〜100の要求輝度を含まないため，変更なしで成立する"}
+{"kind":"map","base_file":"s07-fault-off-retry.jsonl","base_sha256":"3d02baf59a4cb6535183dae852085ca4692d94b71e57c4b9dc90dbde455e41dc","action":"reuse","why":"81〜100の要求輝度を含まないため，変更なしで成立する"}
+{"kind":"map","base_file":"s08-fault-entry-each-state.jsonl","base_sha256":"32c925a3f68810b22eaad7eba54bd37c09264406cfd18c63c38ba9d22f4b42de","action":"reuse","why":"81〜100の要求輝度を含まないため，変更なしで成立する"}
+{"kind":"map","base_file":"s09-stale-duplicate-invalid-acks.jsonl","base_sha256":"1c199d4165f31a8a7021cf557d60fa4049b7d7a7e8b679a2fe225d90799b03eb","action":"reuse","why":"81〜100の要求輝度を含まないため，変更なしで成立する"}
+{"kind":"map","base_file":"s10-pending-not-replaced-no-response.jsonl","base_sha256":"1cf8b471c143e82296d8a47ef73e37949e1b215cadff424f4d7fb25524f983c0","action":"reuse","why":"81〜100の要求輝度を含まないため，変更なしで成立する"}
+{"kind":"map","base_file":"s11-follow-after-ack.jsonl","base_sha256":"46f75158460f60854b3b3b068de2481d0808ae101f4505d62fafbb42c58bfdb1","action":"revised","replaced_by":["s11r-follow-after-ack.jsonl"],"why":"seq 3の要求輝度90が範囲外になる．同じイベント列で期待値を再導出した"}
+{"kind":"map","base_file":"s12-command-id-wrap.jsonl","base_sha256":"fcac45d93267b2d1658d16b05a2a3ccfd645a1d3392159e369ed853cd9d87da3","action":"reuse","why":"81〜100の要求輝度を含まないため，変更なしで成立する"}
+{"kind":"map","base_file":"s13-wide-out-of-range-values.jsonl","base_sha256":"da748d2ce04c10ffeb6c0188121f015ed05b9cfffdaae8ec17d77e1068812f69","action":"reuse","why":"81〜100の要求輝度を含まないため，変更なしで成立する"}

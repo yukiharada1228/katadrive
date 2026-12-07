@@ -1,0 +1,19 @@
+{
+  "task": "T5",
+  "diff": "docs/requirements/changes/t5-abi-contract.md",
+  "diff_sha256": "b0ab073473e6e4e51ca78877eb6ff6f796cd5fc76bd9d551ed7912a4bd6b27c0",
+  "task_golden_version": "1.0.0",
+  "reuse_only": true,
+  "compare": [
+    "decision",
+    "reason",
+    "command",
+    "state.confirmed_output",
+    "state.pending"
+  ],
+  "requirements_out_of_scope": {
+    "LGT-006.2": "観測情報の照合は言語間境界の差分テスト（E16-04の拡張）で行う．照合の正解は再利用する基本ゴールデンの expect.state であり，本検査器はC ABIを実行しない",
+    "LGT-006.3": "版不一致の負例はABIテスト（E16-03）で扱い，判断オラクルの対象外（要求差分§4）"
+  },
+  "note": "判断オラクルの追加シナリオは不要（要求差分§4）．基本ゴールデン（E06-02）を変更なしで再利用する．"
+}

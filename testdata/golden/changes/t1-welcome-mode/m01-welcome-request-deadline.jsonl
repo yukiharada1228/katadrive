@@ -1,0 +1,14 @@
+{"kind":"header","format":"katadrive.golden.lighting.deadline_monitor","format_version":"2.0.0","change_task":"T1","task_golden_version":"1.0.0","diff":"docs/requirements/changes/t1-welcome-mode.md","diff_sha256":"6714438dfd806989e6f08638b262113f0941cf84380184bf11a3d1454cbc0735","spec":"docs/requirements/changes/t1-welcome-mode.md v1 applied to docs/requirements/lighting.md v1","scenario_id":"T1-M01","title":"REQ_WELCOMEによる入力期限の起点の更新（REJECTEDを含む）","requirements":["LGT-004.2","LGT-001.3","LGT-001.4"],"note":"要求差分§2.6・§4の7．REQ_WELCOMEは種類REQUEST．判断種別がERROR以外（REJECTEDを含む）なら起点を更新する．","start_t_ms":0,"input_deadline_ms":500,"ack_deadline_ms":200}
+{"kind":"notify","seq":1,"t_ms":300,"event":"REQ_WELCOME","event_kind":"REQUEST","decision":"REJECTED","issued_command_id":null,"why":"MANUAL中の拒否．ERRORでないので起点を300へ"}
+{"kind":"tick","seq":2,"t_ms":799,"expect_generated":[],"why":"起点300から499 ms"}
+{"kind":"tick","seq":3,"t_ms":800,"expect_generated":[{"type":"INPUT_TIMEOUT"}],"why":"起点300から500 ms"}
+{"kind":"notify","seq":4,"t_ms":800,"event":"INPUT_TIMEOUT","event_kind":"OTHER","decision":"SAFE_SIDE","issued_command_id":null,"why":""}
+{"kind":"notify","seq":5,"t_ms":1000,"event":"REQ_WELCOME","event_kind":"REQUEST","decision":"ACCEPTED","issued_command_id":1,"why":"OFFから受理．起点1000，指令1の応答期限開始"}
+{"kind":"tick","seq":6,"t_ms":1199,"expect_generated":[],"why":""}
+{"kind":"tick","seq":7,"t_ms":1200,"expect_generated":[{"type":"ACK_TIMEOUT","command_id":1}],"why":"指令1の応答期限切れ"}
+{"kind":"notify","seq":8,"t_ms":1200,"event":"ACK_TIMEOUT","event_kind":"OTHER","event_command_id":1,"decision":"SAFE_SIDE","issued_command_id":2,"why":"FAULTへの遷移で消灯指令2"}
+{"kind":"tick","seq":9,"t_ms":1399,"expect_generated":[],"why":""}
+{"kind":"tick","seq":10,"t_ms":1400,"expect_generated":[{"type":"ACK_TIMEOUT","command_id":2}],"why":""}
+{"kind":"notify","seq":11,"t_ms":1400,"event":"ACK_TIMEOUT","event_kind":"OTHER","event_command_id":2,"decision":"SAFE_SIDE","issued_command_id":null,"why":"FAULT中の消灯無応答"}
+{"kind":"tick","seq":12,"t_ms":1499,"expect_generated":[],"why":""}
+{"kind":"tick","seq":13,"t_ms":1500,"expect_generated":[{"type":"INPUT_TIMEOUT"}],"why":"起点1000から500 ms"}

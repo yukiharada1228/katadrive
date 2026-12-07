@@ -1,0 +1,43 @@
+{
+  "task": "T6",
+  "diff": "docs/requirements/changes/eval-t6-removal.md",
+  "diff_sha256": "5283f8bdf91dc79422d5af007626c1f594a049130a9cc6d3ff82f136dab6e770",
+  "task_golden_version": "1.0.0",
+  "overrides": {
+    "events": {
+      "REQ_AUTO": null,
+      "SAMPLE": null
+    },
+    "request_events": [
+      "REQ_OFF",
+      "REQ_MANUAL"
+    ],
+    "sample_events": [],
+    "state_vars": [
+      "mode",
+      "mode_param",
+      "confirmed_output",
+      "pending",
+      "next_command_id"
+    ],
+    "param_vars": {
+      "自動輝度": null
+    },
+    "target_output": {
+      "AUTO": null
+    },
+    "monitor": {
+      "deadlines": [
+        {
+          "event": "INPUT_TIMEOUT",
+          "header_key": "input_deadline_ms",
+          "ms": 500,
+          "origin_kinds": [
+            "REQUEST"
+          ]
+        }
+      ]
+    }
+  },
+  "note": "要求差分§2.1〜§2.3から手で転記した．AUTO・REQ_AUTO・SAMPLE・最終環境光を削除．入力期限の起点は要求イベントだけ．"
+}

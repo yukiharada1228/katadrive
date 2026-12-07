@@ -1,0 +1,14 @@
+{
+  "task": "T8",
+  "diff": "docs/requirements/changes/t8-porting.md",
+  "diff_sha256": "cf657496c6d86ed07450a56997bb30a1c6691d4d0ff123dfbd1a1a764070dfa7",
+  "task_golden_version": "1.0.0",
+  "reuse_only": true,
+  "compare": [
+    "decision",
+    "reason",
+    "command",
+    "state"
+  ],
+  "note": "判断オラクルの追加シナリオは不要（要求差分§4）．基本ゴールデン（E06-02）を変更なしで再利用する．"
+}
