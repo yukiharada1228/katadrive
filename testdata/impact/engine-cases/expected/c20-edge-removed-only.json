@@ -1,0 +1,456 @@
+{
+  "base": {
+    "commit": "1111111111111111111111111111111111111111",
+    "configuration": "config:mini-host",
+    "configuration_attributes": {
+      "cfg": [],
+      "features": [],
+      "profile": "dev",
+      "target": "x86_64-unknown-linux-gnu",
+      "toolchain": "1.97.1"
+    },
+    "extractors": [
+      {
+        "id": "fixture",
+        "name": "hand-written fixture (E12-01)",
+        "version": "0.1.0"
+      }
+    ],
+    "graph_sha256": "e315cdccdfd022370c29d30173db273b2917fb136fd6ba99dc361a5612cbd25e",
+    "schema": "katadrive.graph",
+    "schema_version": "0.1.0"
+  },
+  "diff": {
+    "analysis_gaps": {
+      "added": [],
+      "removed": []
+    },
+    "base": {
+      "configuration": "config:mini-host",
+      "extractors": [
+        {
+          "id": "fixture",
+          "version": "0.1.0"
+        }
+      ],
+      "graph_sha256": "e315cdccdfd022370c29d30173db273b2917fb136fd6ba99dc361a5612cbd25e",
+      "schema": "katadrive.graph",
+      "schema_version": "0.1.0"
+    },
+    "comparability": "comparable",
+    "diagnostics": [],
+    "edges": [
+      {
+        "base": {
+          "from": "type:kd_mini_domain::Mode",
+          "kind": "implements",
+          "to": "req:MIN-001.1"
+        },
+        "class": "removed",
+        "facets": [],
+        "head": null
+      }
+    ],
+    "format": "katadrive.semantic-diff",
+    "format_version": "0.1.0",
+    "head": {
+      "configuration": "config:mini-host",
+      "extractors": [
+        {
+          "id": "fixture",
+          "version": "0.1.0"
+        }
+      ],
+      "graph_sha256": "9a0e9e57ae17daa04a07ef2cf38a40d4c796c745fe90832747c09eb9c79312c8",
+      "schema": "katadrive.graph",
+      "schema_version": "0.1.0"
+    },
+    "nodes": [],
+    "summary": {
+      "edges": {
+        "added": 0,
+        "changed": 0,
+        "removed": 1
+      },
+      "nodes": {
+        "added": 0,
+        "changed": 0,
+        "removed": 0,
+        "renamed": 0,
+        "unchanged": 13,
+        "unknown": 0
+      }
+    }
+  },
+  "full_revalidation": {
+    "conditions": [],
+    "recommended": false
+  },
+  "generator": {
+    "name": "kd-impact",
+    "rules": {
+      "propagation": "0.1.1",
+      "semantic_diff": "0.1.0"
+    },
+    "version": "0.0.0"
+  },
+  "head": {
+    "commit": "2222222222222222222222222222222222222222",
+    "configuration": "config:mini-host",
+    "configuration_attributes": {
+      "cfg": [],
+      "features": [],
+      "profile": "dev",
+      "target": "x86_64-unknown-linux-gnu",
+      "toolchain": "1.97.1"
+    },
+    "extractors": [
+      {
+        "id": "fixture",
+        "name": "hand-written fixture (E12-01)",
+        "version": "0.1.0"
+      }
+    ],
+    "graph_sha256": "9a0e9e57ae17daa04a07ef2cf38a40d4c796c745fe90832747c09eb9c79312c8",
+    "schema": "katadrive.graph",
+    "schema_version": "0.1.0"
+  },
+  "impact": {
+    "abi_impacts": [],
+    "contract_impacts": [],
+    "ffi_edges": [],
+    "nodes": [
+      {
+        "classification": "transitive",
+        "depth": 2,
+        "id": "build:kd-mini-domain/lib",
+        "kind": "BuildTarget",
+        "modes": [
+          "B"
+        ],
+        "path": {
+          "hops": [
+            {
+              "analysis": "resolved",
+              "direction": "reverse",
+              "edge": "type:kd_mini_domain::Mode -implements-> req:MIN-001.1",
+              "graph": "base",
+              "mode": "A",
+              "origin": "declared",
+              "rule": "E-IMP-R"
+            },
+            {
+              "analysis": "resolved",
+              "direction": "reverse",
+              "edge": "build:kd-mini-domain/lib -contains-> type:kd_mini_domain::Mode",
+              "graph": "both",
+              "mode": "B",
+              "origin": "extracted",
+              "rule": "E-CON-R2"
+            }
+          ],
+          "seed": {
+            "class": "removed",
+            "edge": "type:kd_mini_domain::Mode -implements-> req:MIN-001.1",
+            "graph": "base",
+            "type": "edge"
+          }
+        },
+        "present_in": "both",
+        "roles": [
+          "build"
+        ],
+        "unknown_reasons": []
+      },
+      {
+        "classification": "transitive",
+        "depth": 2,
+        "id": "fn:kd_mini_domain::decide",
+        "kind": "Function",
+        "modes": [
+          "A"
+        ],
+        "path": {
+          "hops": [
+            {
+              "analysis": "resolved",
+              "direction": "reverse",
+              "edge": "type:kd_mini_domain::Mode -implements-> req:MIN-001.1",
+              "graph": "base",
+              "mode": "A",
+              "origin": "declared",
+              "rule": "E-IMP-R"
+            },
+            {
+              "analysis": "resolved",
+              "direction": "reverse",
+              "edge": "fn:kd_mini_domain::decide -depends_on-> type:kd_mini_domain::Mode",
+              "graph": "both",
+              "mode": "A",
+              "origin": "extracted",
+              "rule": "E-DEP-R3"
+            }
+          ],
+          "seed": {
+            "class": "removed",
+            "edge": "type:kd_mini_domain::Mode -implements-> req:MIN-001.1",
+            "graph": "base",
+            "type": "edge"
+          }
+        },
+        "present_in": "both",
+        "roles": [
+          "affected"
+        ],
+        "unknown_reasons": []
+      },
+      {
+        "classification": "transitive",
+        "depth": 2,
+        "id": "req:MIN-001",
+        "kind": "Requirement",
+        "modes": [
+          "R"
+        ],
+        "path": {
+          "hops": [
+            {
+              "analysis": "resolved",
+              "direction": "forward",
+              "edge": "type:kd_mini_domain::Mode -implements-> req:MIN-001.1",
+              "graph": "base",
+              "mode": "R",
+              "origin": "declared",
+              "rule": "E-IMP-F"
+            },
+            {
+              "analysis": "resolved",
+              "direction": "forward",
+              "edge": "req:MIN-001.1 -refines-> req:MIN-001",
+              "graph": "both",
+              "mode": "R",
+              "origin": "declared",
+              "rule": "E-REF-F"
+            }
+          ],
+          "seed": {
+            "class": "removed",
+            "edge": "type:kd_mini_domain::Mode -implements-> req:MIN-001.1",
+            "graph": "base",
+            "type": "edge"
+          }
+        },
+        "present_in": "both",
+        "roles": [
+          "related"
+        ],
+        "unknown_reasons": []
+      },
+      {
+        "classification": "direct",
+        "depth": 1,
+        "id": "req:MIN-001.1",
+        "kind": "Requirement",
+        "modes": [
+          "R"
+        ],
+        "path": {
+          "hops": [
+            {
+              "analysis": "resolved",
+              "direction": "forward",
+              "edge": "type:kd_mini_domain::Mode -implements-> req:MIN-001.1",
+              "graph": "base",
+              "mode": "R",
+              "origin": "declared",
+              "rule": "E-IMP-F"
+            }
+          ],
+          "seed": {
+            "class": "removed",
+            "edge": "type:kd_mini_domain::Mode -implements-> req:MIN-001.1",
+            "graph": "base",
+            "type": "edge"
+          }
+        },
+        "present_in": "both",
+        "roles": [
+          "related"
+        ],
+        "unknown_reasons": []
+      },
+      {
+        "classification": "transitive",
+        "depth": 2,
+        "id": "test:golden/mini/S01",
+        "kind": "Test",
+        "modes": [
+          "T"
+        ],
+        "path": {
+          "hops": [
+            {
+              "analysis": "resolved",
+              "direction": "forward",
+              "edge": "type:kd_mini_domain::Mode -implements-> req:MIN-001.1",
+              "graph": "base",
+              "mode": "R",
+              "origin": "declared",
+              "rule": "E-IMP-F"
+            },
+            {
+              "analysis": "resolved",
+              "direction": "reverse",
+              "edge": "test:golden/mini/S01 -verifies-> req:MIN-001.1",
+              "graph": "both",
+              "mode": "T",
+              "origin": "declared",
+              "rule": "E-VER-R"
+            }
+          ],
+          "seed": {
+            "class": "removed",
+            "edge": "type:kd_mini_domain::Mode -implements-> req:MIN-001.1",
+            "graph": "base",
+            "type": "edge"
+          }
+        },
+        "present_in": "both",
+        "roles": [
+          "revalidate"
+        ],
+        "unknown_reasons": []
+      },
+      {
+        "classification": "transitive",
+        "depth": 3,
+        "id": "tr:mini/T-001",
+        "kind": "Transition",
+        "modes": [
+          "R"
+        ],
+        "path": {
+          "hops": [
+            {
+              "analysis": "resolved",
+              "direction": "reverse",
+              "edge": "type:kd_mini_domain::Mode -implements-> req:MIN-001.1",
+              "graph": "base",
+              "mode": "A",
+              "origin": "declared",
+              "rule": "E-IMP-R"
+            },
+            {
+              "analysis": "resolved",
+              "direction": "reverse",
+              "edge": "fn:kd_mini_domain::decide -depends_on-> type:kd_mini_domain::Mode",
+              "graph": "both",
+              "mode": "A",
+              "origin": "extracted",
+              "rule": "E-DEP-R3"
+            },
+            {
+              "analysis": "resolved",
+              "direction": "forward",
+              "edge": "fn:kd_mini_domain::decide -declares_transition-> tr:mini/T-001",
+              "graph": "both",
+              "mode": "R",
+              "origin": "declared",
+              "rule": "E-DTR-F"
+            }
+          ],
+          "seed": {
+            "class": "removed",
+            "edge": "type:kd_mini_domain::Mode -implements-> req:MIN-001.1",
+            "graph": "base",
+            "type": "edge"
+          }
+        },
+        "present_in": "both",
+        "roles": [
+          "related"
+        ],
+        "unknown_reasons": []
+      },
+      {
+        "classification": "direct",
+        "depth": 1,
+        "id": "type:kd_mini_domain::Mode",
+        "kind": "DomainType",
+        "modes": [
+          "A"
+        ],
+        "path": {
+          "hops": [
+            {
+              "analysis": "resolved",
+              "direction": "reverse",
+              "edge": "type:kd_mini_domain::Mode -implements-> req:MIN-001.1",
+              "graph": "base",
+              "mode": "A",
+              "origin": "declared",
+              "rule": "E-IMP-R"
+            }
+          ],
+          "seed": {
+            "class": "removed",
+            "edge": "type:kd_mini_domain::Mode -implements-> req:MIN-001.1",
+            "graph": "base",
+            "type": "edge"
+          }
+        },
+        "present_in": "both",
+        "roles": [
+          "affected"
+        ],
+        "unknown_reasons": []
+      }
+    ],
+    "regeneration_candidates": [],
+    "related_requirements": [
+      {
+        "classification": "transitive",
+        "id": "req:MIN-001",
+        "kind": "Requirement"
+      },
+      {
+        "classification": "direct",
+        "id": "req:MIN-001.1",
+        "kind": "Requirement"
+      }
+    ],
+    "summary": {
+      "direct": 2,
+      "graph_nodes": 13,
+      "not_reached": 6,
+      "seed": 0,
+      "total": 7,
+      "transitive": 5,
+      "unknown": 0
+    },
+    "tests_and_proofs": {
+      "full_revalidation_additions": [],
+      "reached": [
+        {
+          "classification": "transitive",
+          "id": "test:golden/mini/S01",
+          "kind": "Test"
+        }
+      ]
+    },
+    "unanalyzed": {
+      "analysis_gaps": [],
+      "edges": [],
+      "nodes": []
+    }
+  },
+  "limitations": [
+    {
+      "condition": "F6",
+      "detail": "Changes that graph-v0 does not represent (dependency crate versions, constants, macro definitions; semantic-diff.md §9) are not detected. An empty impact set means that no impact was detected, not that there is none (impact-propagation.md §6.5 F6)."
+    }
+  ],
+  "schema": "katadrive.impact",
+  "schema_version": "0.1.0",
+  "status": "computed"
+}

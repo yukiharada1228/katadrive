@@ -1,0 +1,376 @@
+{
+  "cases": [
+    {
+      "aspect": "差分なし",
+      "base": "testdata/impact/diff-cases/c01-identical/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "E12-01の差分fixture（そのまま使う）",
+      "expected": "testdata/impact/engine-cases/expected/c01-identical.json",
+      "head": "testdata/impact/diff-cases/c01-identical/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "c01-identical"
+    },
+    {
+      "aspect": "追加",
+      "base": "testdata/impact/diff-cases/c02-node-added/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "E12-01の差分fixture（そのまま使う）",
+      "expected": "testdata/impact/engine-cases/expected/c02-node-added.json",
+      "head": "testdata/impact/diff-cases/c02-node-added/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "c02-node-added"
+    },
+    {
+      "aspect": "削除",
+      "base": "testdata/impact/diff-cases/c03-node-removed/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "E12-01の差分fixture（そのまま使う）",
+      "expected": "testdata/impact/engine-cases/expected/c03-node-removed.json",
+      "head": "testdata/impact/diff-cases/c03-node-removed/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "c03-node-removed"
+    },
+    {
+      "aspect": "変更",
+      "base": "testdata/impact/diff-cases/c04-function-body-changed/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "E12-01の差分fixture（そのまま使う）",
+      "expected": "testdata/impact/engine-cases/expected/c04-function-body-changed.json",
+      "head": "testdata/impact/diff-cases/c04-function-body-changed/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "c04-function-body-changed"
+    },
+    {
+      "aspect": "変更",
+      "base": "testdata/impact/diff-cases/c05-function-signature-changed/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "E12-01の差分fixture（そのまま使う）",
+      "expected": "testdata/impact/engine-cases/expected/c05-function-signature-changed.json",
+      "head": "testdata/impact/diff-cases/c05-function-signature-changed/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "c05-function-signature-changed"
+    },
+    {
+      "aspect": "変更",
+      "base": "testdata/impact/diff-cases/c06-requirement-text-changed/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "E12-01の差分fixture（そのまま使う）",
+      "expected": "testdata/impact/engine-cases/expected/c06-requirement-text-changed.json",
+      "head": "testdata/impact/diff-cases/c06-requirement-text-changed/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "c06-requirement-text-changed"
+    },
+    {
+      "aspect": "変更",
+      "base": "testdata/impact/diff-cases/c07-attributes-only-changed/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "E12-01の差分fixture（そのまま使う）",
+      "expected": "testdata/impact/engine-cases/expected/c07-attributes-only-changed.json",
+      "head": "testdata/impact/diff-cases/c07-attributes-only-changed/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "c07-attributes-only-changed"
+    },
+    {
+      "aspect": "改名（削除＋追加）",
+      "base": "testdata/impact/diff-cases/c08-rename-without-migration/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "E12-01の差分fixture（そのまま使う）",
+      "expected": "testdata/impact/engine-cases/expected/c08-rename-without-migration.json",
+      "head": "testdata/impact/diff-cases/c08-rename-without-migration/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "c08-rename-without-migration"
+    },
+    {
+      "aspect": "改名",
+      "base": "testdata/impact/diff-cases/c09-rename-with-supersedes/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "E12-01の差分fixture（そのまま使う）",
+      "expected": "testdata/impact/engine-cases/expected/c09-rename-with-supersedes.json",
+      "head": "testdata/impact/diff-cases/c09-rename-with-supersedes/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "c09-rename-with-supersedes"
+    },
+    {
+      "aspect": "位置だけの変化",
+      "base": "testdata/impact/diff-cases/c10-move-file-same-module-path/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "E12-01の差分fixture（そのまま使う）",
+      "expected": "testdata/impact/engine-cases/expected/c10-move-file-same-module-path.json",
+      "head": "testdata/impact/diff-cases/c10-move-file-same-module-path/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "c10-move-file-same-module-path"
+    },
+    {
+      "aspect": "移動（削除＋追加）",
+      "base": "testdata/impact/diff-cases/c11-move-path-changed-without-migration/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "E12-01の差分fixture（そのまま使う）",
+      "expected": "testdata/impact/engine-cases/expected/c11-move-path-changed-without-migration.json",
+      "head": "testdata/impact/diff-cases/c11-move-path-changed-without-migration/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "c11-move-path-changed-without-migration"
+    },
+    {
+      "aspect": "移動",
+      "base": "testdata/impact/diff-cases/c12-move-with-supersedes/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "E12-01の差分fixture（そのまま使う）",
+      "expected": "testdata/impact/engine-cases/expected/c12-move-with-supersedes.json",
+      "head": "testdata/impact/diff-cases/c12-move-with-supersedes/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "c12-move-with-supersedes"
+    },
+    {
+      "aspect": "未解析",
+      "base": "testdata/impact/diff-cases/c13-fingerprint-unavailable/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "E12-01の差分fixture（そのまま使う）",
+      "expected": "testdata/impact/engine-cases/expected/c13-fingerprint-unavailable.json",
+      "head": "testdata/impact/diff-cases/c13-fingerprint-unavailable/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "c13-fingerprint-unavailable"
+    },
+    {
+      "aspect": "未解析・解析範囲",
+      "base": "testdata/impact/diff-cases/c14-analysis-became-unknown/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "E12-01の差分fixture（そのまま使う）",
+      "expected": "testdata/impact/engine-cases/expected/c14-analysis-became-unknown.json",
+      "head": "testdata/impact/diff-cases/c14-analysis-became-unknown/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "c14-analysis-became-unknown"
+    },
+    {
+      "aspect": "構成差分",
+      "base": "testdata/impact/diff-cases/c15-configuration-changed/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "E12-01の差分fixture（そのまま使う）",
+      "expected": "testdata/impact/engine-cases/expected/c15-configuration-changed.json",
+      "head": "testdata/impact/diff-cases/c15-configuration-changed/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "c15-configuration-changed"
+    },
+    {
+      "aspect": "構成差分",
+      "base": "testdata/impact/diff-cases/c16-toolchain-changed/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "E12-01の差分fixture（そのまま使う）",
+      "expected": "testdata/impact/engine-cases/expected/c16-toolchain-changed.json",
+      "head": "testdata/impact/diff-cases/c16-toolchain-changed/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "c16-toolchain-changed"
+    },
+    {
+      "aspect": "入力エラー",
+      "base": "testdata/impact/diff-cases/c17-configuration-id-mismatch/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "E12-01の差分fixture（そのまま使う）",
+      "expected": "testdata/impact/engine-cases/expected/c17-configuration-id-mismatch.json",
+      "head": "testdata/impact/diff-cases/c17-configuration-id-mismatch/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "c17-configuration-id-mismatch"
+    },
+    {
+      "aspect": "入力エラー",
+      "base": "testdata/impact/diff-cases/c18-extractor-version-mismatch/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "E12-01の差分fixture（そのまま使う）",
+      "expected": "testdata/impact/engine-cases/expected/c18-extractor-version-mismatch.json",
+      "head": "testdata/impact/diff-cases/c18-extractor-version-mismatch/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "c18-extractor-version-mismatch"
+    },
+    {
+      "aspect": "入力エラー",
+      "base": "testdata/impact/diff-cases/c19-invalid-head-graph/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "E12-01の差分fixture（そのまま使う）",
+      "expected": "testdata/impact/engine-cases/expected/c19-invalid-head-graph.json",
+      "head": "testdata/impact/diff-cases/c19-invalid-head-graph/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "c19-invalid-head-graph"
+    },
+    {
+      "aspect": "辺の削除",
+      "base": "testdata/impact/diff-cases/c20-edge-removed-only/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "E12-01の差分fixture（そのまま使う）",
+      "expected": "testdata/impact/engine-cases/expected/c20-edge-removed-only.json",
+      "head": "testdata/impact/diff-cases/c20-edge-removed-only/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "c20-edge-removed-only"
+    },
+    {
+      "aspect": "unknown辺",
+      "base": "testdata/impact/diff-cases/c21-edge-analysis-changed/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "E12-01の差分fixture（そのまま使う）",
+      "expected": "testdata/impact/engine-cases/expected/c21-edge-analysis-changed.json",
+      "head": "testdata/impact/diff-cases/c21-edge-analysis-changed/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "c21-edge-analysis-changed"
+    },
+    {
+      "aspect": "改名（警告）",
+      "base": "testdata/impact/diff-cases/c22-supersedes-unmatched/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "E12-01の差分fixture（そのまま使う）",
+      "expected": "testdata/impact/engine-cases/expected/c22-supersedes-unmatched.json",
+      "head": "testdata/impact/diff-cases/c22-supersedes-unmatched/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "c22-supersedes-unmatched"
+    },
+    {
+      "aspect": "改名（警告）",
+      "base": "testdata/impact/diff-cases/c23-supersedes-merge/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "E12-01の差分fixture（そのまま使う）",
+      "expected": "testdata/impact/engine-cases/expected/c23-supersedes-merge.json",
+      "head": "testdata/impact/diff-cases/c23-supersedes-merge/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "c23-supersedes-merge"
+    },
+    {
+      "aspect": "改名（警告）",
+      "base": "testdata/impact/diff-cases/c24-supersedes-target-existed/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "E12-01の差分fixture（そのまま使う）",
+      "expected": "testdata/impact/engine-cases/expected/c24-supersedes-target-existed.json",
+      "head": "testdata/impact/diff-cases/c24-supersedes-target-existed/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "c24-supersedes-target-existed"
+    },
+    {
+      "aspect": "変更",
+      "base": "testdata/impact/diff-cases/c25-id-reused/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "E12-01の差分fixture（そのまま使う）",
+      "expected": "testdata/impact/engine-cases/expected/c25-id-reused.json",
+      "head": "testdata/impact/diff-cases/c25-id-reused/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "c25-id-reused"
+    },
+    {
+      "aspect": "前提条件",
+      "base": "testdata/impact/diff-cases/c26-schema-patch-differs/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "E12-01の差分fixture（そのまま使う）",
+      "expected": "testdata/impact/engine-cases/expected/c26-schema-patch-differs.json",
+      "head": "testdata/impact/diff-cases/c26-schema-patch-differs/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "c26-schema-patch-differs"
+    },
+    {
+      "aspect": "開発用タスク",
+      "base": "testdata/impact/diff-cases/c90-t1-welcome-lighting/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "E12-01の差分fixture（そのまま使う）",
+      "expected": "testdata/impact/engine-cases/expected/c90-t1-welcome-lighting.json",
+      "head": "testdata/impact/diff-cases/c90-t1-welcome-lighting/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "c90-t1-welcome-lighting"
+    },
+    {
+      "aspect": "外部契約・再生成・証明",
+      "base": "testdata/impact/engine-cases/inputs/e01-port-changed/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "Portの変更．Adapter（E-BND-R），利用する関数（E-DEP-R3），生成物（E-GEN-R），証明（E-VER-R）に届く",
+      "expected": "testdata/impact/engine-cases/expected/e01-port-changed.json",
+      "head": "testdata/impact/engine-cases/inputs/e01-port-changed/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "e01-port-changed"
+    },
+    {
+      "aspect": "位置だけの変化",
+      "base": "testdata/impact/engine-cases/inputs/e02-requirement-relocated/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "要求の位置だけが変わる（unchanged＋relocated）．生成物だけを再生成候補にし，要求自体は影響集合に入れない",
+      "expected": "testdata/impact/engine-cases/expected/e02-requirement-relocated.json",
+      "head": "testdata/impact/engine-cases/inputs/e02-requirement-relocated/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "e02-requirement-relocated"
+    },
+    {
+      "aspect": "推定辺",
+      "base": "testdata/impact/engine-cases/inputs/e03-inferred-edge/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "inferredの辺（decide→helper）の先の変更．辿るが分類はunknown（C4）",
+      "expected": "testdata/impact/engine-cases/expected/e03-inferred-edge.json",
+      "head": "testdata/impact/engine-cases/inputs/e03-inferred-edge/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "e03-inferred-edge"
+    },
+    {
+      "aspect": "ABI影響・unknown辺",
+      "base": "testdata/impact/engine-cases/inputs/e04-ffi-unknown-edge/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "ABIからdecideへのbinds辺がunknown（ffi）．decideの変更でABIにunknownとして届き，FFI辺を外部契約影響に挙げる",
+      "expected": "testdata/impact/engine-cases/expected/e04-ffi-unknown-edge.json",
+      "head": "testdata/impact/engine-cases/inputs/e04-ffi-unknown-edge/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "e04-ffi-unknown-edge"
+    },
+    {
+      "aspect": "削除",
+      "base": "testdata/impact/engine-cases/inputs/e05-function-removed/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "呼ばれていた関数helperの削除．呼出し元はbaseの辺でだけ届く",
+      "expected": "testdata/impact/engine-cases/expected/e05-function-removed.json",
+      "head": "testdata/impact/engine-cases/inputs/e05-function-removed/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "e05-function-removed"
+    },
+    {
+      "aspect": "変更・伝播",
+      "base": "testdata/impact/engine-cases/inputs/s05p-resolved-callee-type-changed/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "§11.2 S5'．c21と同じ辺が解決済みのまま，Eventの中身だけが変わる（非縮小性の比較対象）",
+      "expected": "testdata/impact/engine-cases/expected/s05p-resolved-callee-type-changed.json",
+      "head": "testdata/impact/engine-cases/inputs/s05p-resolved-callee-type-changed/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "s05p-resolved-callee-type-changed"
+    },
+    {
+      "aspect": "ABI影響",
+      "base": "testdata/impact/engine-cases/inputs/s07-abi-changed/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "§11.2 S7．ABIノードのフィンガープリントだけが変わる（FFI変更の負例）",
+      "expected": "testdata/impact/engine-cases/expected/s07-abi-changed.json",
+      "head": "testdata/impact/engine-cases/inputs/s07-abi-changed/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "s07-abi-changed"
+    },
+    {
+      "aspect": "ABI影響",
+      "base": "testdata/impact/engine-cases/inputs/s08-abi-bound-function-changed/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "§11.2 S8．ABIに接続した関数の本体が変わる（E-BND-RでABIに届く）",
+      "expected": "testdata/impact/engine-cases/expected/s08-abi-bound-function-changed.json",
+      "head": "testdata/impact/engine-cases/inputs/s08-abi-bound-function-changed/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "s08-abi-bound-function-changed"
+    },
+    {
+      "aspect": "変更・伝播",
+      "base": "testdata/impact/engine-cases/inputs/s09-callee-function-changed/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "§11.2 S9．呼出し先の関数の変更が呼出し元の遷移・要求に届く（偽陰性の回帰テスト）",
+      "expected": "testdata/impact/engine-cases/expected/s09-callee-function-changed.json",
+      "head": "testdata/impact/engine-cases/inputs/s09-callee-function-changed/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "s09-callee-function-changed"
+    },
+    {
+      "aspect": "開発用タスク",
+      "base": "testdata/impact/engine-cases/inputs/t2-brightness-limit/base.json",
+      "base_commit": "1111111111111111111111111111111111111111",
+      "description": "§11.4 T2．照明例題のサンプルにT2の要求差分（LGT-002.1・LGT-002.2）を反映",
+      "expected": "testdata/impact/engine-cases/expected/t2-brightness-limit.json",
+      "head": "testdata/impact/engine-cases/inputs/t2-brightness-limit/head.json",
+      "head_commit": "2222222222222222222222222222222222222222",
+      "name": "t2-brightness-limit"
+    }
+  ],
+  "format": "katadrive.impact-engine-cases",
+  "format_version": "0.1.0"
+}

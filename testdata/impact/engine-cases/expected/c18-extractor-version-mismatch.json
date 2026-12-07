@@ -1,0 +1,80 @@
+{
+  "base": {
+    "commit": "1111111111111111111111111111111111111111",
+    "configuration": "config:mini-host",
+    "configuration_attributes": {
+      "cfg": [],
+      "features": [],
+      "profile": "dev",
+      "target": "x86_64-unknown-linux-gnu",
+      "toolchain": "1.97.1"
+    },
+    "extractors": [
+      {
+        "id": "fixture",
+        "name": "hand-written fixture (E12-01)",
+        "version": "0.1.0"
+      }
+    ],
+    "graph_sha256": "e315cdccdfd022370c29d30173db273b2917fb136fd6ba99dc361a5612cbd25e",
+    "schema": "katadrive.graph",
+    "schema_version": "0.1.0"
+  },
+  "diff": {
+    "error": {
+      "code": "D-EXTRACTOR-MISMATCH",
+      "detail": "[('fixture', '0.1.0')] vs [('fixture', '0.2.0')]",
+      "side": "both"
+    },
+    "format": "katadrive.semantic-diff",
+    "format_version": "0.1.0"
+  },
+  "full_revalidation": {
+    "conditions": [
+      {
+        "condition": "F1",
+        "detail": "input error D-EXTRACTOR-MISMATCH: the impact set was not computed (it is not empty)"
+      }
+    ],
+    "recommended": true
+  },
+  "generator": {
+    "name": "kd-impact",
+    "rules": {
+      "propagation": "0.1.1",
+      "semantic_diff": "0.1.0"
+    },
+    "version": "0.0.0"
+  },
+  "head": {
+    "commit": "2222222222222222222222222222222222222222",
+    "configuration": "config:mini-host",
+    "configuration_attributes": {
+      "cfg": [],
+      "features": [],
+      "profile": "dev",
+      "target": "x86_64-unknown-linux-gnu",
+      "toolchain": "1.97.1"
+    },
+    "extractors": [
+      {
+        "id": "fixture",
+        "name": "hand-written fixture (E12-01)",
+        "version": "0.2.0"
+      }
+    ],
+    "graph_sha256": "b06dd97aabf1653d5f53537cce8b1d9db30af5f3fc235f09cdf628c6db68c693",
+    "schema": "katadrive.graph",
+    "schema_version": "0.1.0"
+  },
+  "impact": null,
+  "limitations": [
+    {
+      "condition": "F6",
+      "detail": "Changes that graph-v0 does not represent (dependency crate versions, constants, macro definitions; semantic-diff.md §9) are not detected. An empty impact set means that no impact was detected, not that there is none (impact-propagation.md §6.5 F6)."
+    }
+  ],
+  "schema": "katadrive.impact",
+  "schema_version": "0.1.0",
+  "status": "input_error"
+}

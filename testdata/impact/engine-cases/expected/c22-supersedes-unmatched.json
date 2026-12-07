@@ -1,0 +1,239 @@
+{
+  "base": {
+    "commit": "1111111111111111111111111111111111111111",
+    "configuration": "config:mini-host",
+    "configuration_attributes": {
+      "cfg": [],
+      "features": [],
+      "profile": "dev",
+      "target": "x86_64-unknown-linux-gnu",
+      "toolchain": "1.97.1"
+    },
+    "extractors": [
+      {
+        "id": "fixture",
+        "name": "hand-written fixture (E12-01)",
+        "version": "0.1.0"
+      }
+    ],
+    "graph_sha256": "e315cdccdfd022370c29d30173db273b2917fb136fd6ba99dc361a5612cbd25e",
+    "schema": "katadrive.graph",
+    "schema_version": "0.1.0"
+  },
+  "diff": {
+    "analysis_gaps": {
+      "added": [],
+      "removed": []
+    },
+    "base": {
+      "configuration": "config:mini-host",
+      "extractors": [
+        {
+          "id": "fixture",
+          "version": "0.1.0"
+        }
+      ],
+      "graph_sha256": "e315cdccdfd022370c29d30173db273b2917fb136fd6ba99dc361a5612cbd25e",
+      "schema": "katadrive.graph",
+      "schema_version": "0.1.0"
+    },
+    "comparability": "comparable",
+    "diagnostics": [
+      {
+        "base_id": "fn:kd_mini_domain::clear",
+        "code": "W-SUPERSEDES-UNMATCHED",
+        "detail": "previous_id is not in the base graph; the node is classified on its own",
+        "head_id": "fn:kd_mini_domain::reset"
+      }
+    ],
+    "edges": [
+      {
+        "base": null,
+        "class": "added",
+        "facets": [],
+        "head": {
+          "from": "build:kd-mini-domain/lib",
+          "kind": "contains",
+          "to": "fn:kd_mini_domain::reset"
+        }
+      }
+    ],
+    "format": "katadrive.semantic-diff",
+    "format_version": "0.1.0",
+    "head": {
+      "configuration": "config:mini-host",
+      "extractors": [
+        {
+          "id": "fixture",
+          "version": "0.1.0"
+        }
+      ],
+      "graph_sha256": "5778a4c30e2e675814ba76855cc7c8b88eb2b6cb0af713c38ee6dc7087ada36a",
+      "schema": "katadrive.graph",
+      "schema_version": "0.1.0"
+    },
+    "nodes": [
+      {
+        "base_id": null,
+        "class": "added",
+        "edge_source": "head",
+        "facets": [],
+        "head_id": "fn:kd_mini_domain::reset",
+        "kind": "Function",
+        "seeds": [
+          "function_body",
+          "function_signature"
+        ]
+      }
+    ],
+    "summary": {
+      "edges": {
+        "added": 1,
+        "changed": 0,
+        "removed": 0
+      },
+      "nodes": {
+        "added": 1,
+        "changed": 0,
+        "removed": 0,
+        "renamed": 0,
+        "unchanged": 13,
+        "unknown": 0
+      }
+    }
+  },
+  "full_revalidation": {
+    "conditions": [],
+    "recommended": false
+  },
+  "generator": {
+    "name": "kd-impact",
+    "rules": {
+      "propagation": "0.1.1",
+      "semantic_diff": "0.1.0"
+    },
+    "version": "0.0.0"
+  },
+  "head": {
+    "commit": "2222222222222222222222222222222222222222",
+    "configuration": "config:mini-host",
+    "configuration_attributes": {
+      "cfg": [],
+      "features": [],
+      "profile": "dev",
+      "target": "x86_64-unknown-linux-gnu",
+      "toolchain": "1.97.1"
+    },
+    "extractors": [
+      {
+        "id": "fixture",
+        "name": "hand-written fixture (E12-01)",
+        "version": "0.1.0"
+      }
+    ],
+    "graph_sha256": "5778a4c30e2e675814ba76855cc7c8b88eb2b6cb0af713c38ee6dc7087ada36a",
+    "schema": "katadrive.graph",
+    "schema_version": "0.1.0"
+  },
+  "impact": {
+    "abi_impacts": [],
+    "contract_impacts": [],
+    "ffi_edges": [],
+    "nodes": [
+      {
+        "classification": "direct",
+        "depth": 1,
+        "id": "build:kd-mini-domain/lib",
+        "kind": "BuildTarget",
+        "modes": [
+          "B"
+        ],
+        "path": {
+          "hops": [
+            {
+              "analysis": "resolved",
+              "direction": "reverse",
+              "edge": "build:kd-mini-domain/lib -contains-> fn:kd_mini_domain::reset",
+              "graph": "head",
+              "mode": "B",
+              "origin": "extracted",
+              "rule": "E-CON-R2"
+            }
+          ],
+          "seed": {
+            "base_id": null,
+            "class": "added",
+            "head_id": "fn:kd_mini_domain::reset",
+            "seeds": [
+              "function_body",
+              "function_signature"
+            ],
+            "type": "node"
+          }
+        },
+        "present_in": "both",
+        "roles": [
+          "build"
+        ],
+        "unknown_reasons": []
+      },
+      {
+        "classification": "seed",
+        "depth": 0,
+        "id": "fn:kd_mini_domain::reset",
+        "kind": "Function",
+        "modes": [
+          "S",
+          "A"
+        ],
+        "path": {
+          "hops": [],
+          "seed": {
+            "base_id": null,
+            "class": "added",
+            "head_id": "fn:kd_mini_domain::reset",
+            "seeds": [
+              "function_body",
+              "function_signature"
+            ],
+            "type": "node"
+          }
+        },
+        "present_in": "head",
+        "roles": [
+          "changed"
+        ],
+        "unknown_reasons": []
+      }
+    ],
+    "regeneration_candidates": [],
+    "related_requirements": [],
+    "summary": {
+      "direct": 1,
+      "graph_nodes": 14,
+      "not_reached": 12,
+      "seed": 1,
+      "total": 2,
+      "transitive": 0,
+      "unknown": 0
+    },
+    "tests_and_proofs": {
+      "full_revalidation_additions": [],
+      "reached": []
+    },
+    "unanalyzed": {
+      "analysis_gaps": [],
+      "edges": [],
+      "nodes": []
+    }
+  },
+  "limitations": [
+    {
+      "condition": "F6",
+      "detail": "Changes that graph-v0 does not represent (dependency crate versions, constants, macro definitions; semantic-diff.md §9) are not detected. An empty impact set means that no impact was detected, not that there is none (impact-propagation.md §6.5 F6)."
+    }
+  ],
+  "schema": "katadrive.impact",
+  "schema_version": "0.1.0",
+  "status": "computed"
+}
