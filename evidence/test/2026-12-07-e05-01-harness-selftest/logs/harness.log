@@ -1,0 +1,28 @@
+== check: harness
+== command: CC=gcc tools/harness/selftest.sh
+== commit: 0c6b896910438667bcbe1b4cf4d6d8c9007d1e59
+== date: 2026-12-07T12:54:58Z
+== os: Darwin arm64
+== tool versions:
+rustc 1.97.1 (8bab26f4f 2026-07-14)
+cargo 1.97.1 (c980f4866 2026-06-30)
+GNU Make 3.81
+Apple clang version 21.0.0 (clang-2100.0.123.102)
+Python 3.14.2
+make: Nothing to be done for `dummy'.
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.00s
+ok    c-correct (exit 0)
+ok    c-bug-wrap (exit 1)
+ok    c-bug-ack (exit 1)
+ok    c-bug-tick (exit 1)
+ok    c-bug-crash (exit 1)
+ok    c-golden (exit 1)
+ok    rust-correct (exit 0)
+ok    rust-bug-wrap (exit 1)
+ok    rust-bug-ack (exit 1)
+ok    rust-bug-tick (exit 1)
+ok    rust-bug-crash (exit 1)
+ok    rust-golden (exit 1)
+check_selftest: passed (0 problem(s))
+harness selftest: passed
+== exit_code: 0

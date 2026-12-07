@@ -1,0 +1,3 @@
+check_selftest: c-bug-wrap: first difference {'seq': 1, 'field': 'state.next_command_id', 'expected': 1, 'actual': 1}, expected {'seq': 1, 'field': 'state.next_command_id', 'expected': 1, 'actual': 0}
+check_selftest: bug-wrap: C and Rust reports differ
+check_selftest: FAILED (2 problem(s))

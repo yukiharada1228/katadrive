@@ -1,0 +1,5 @@
+[harness] not_run: missing tools: no-such-cc
+
+| check | result | log |
+|---|---|---|
+| harness | not_run | target/ci-logs/harness.log |

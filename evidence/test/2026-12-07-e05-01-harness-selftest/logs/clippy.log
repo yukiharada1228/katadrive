@@ -1,0 +1,12 @@
+== check: clippy
+== command: cargo clippy --workspace --all-targets --locked -- -D warnings
+== commit: 0c6b896910438667bcbe1b4cf4d6d8c9007d1e59
+== date: 2026-12-07T12:54:51Z
+== os: Darwin arm64
+== tool versions:
+rustc 1.97.1 (8bab26f4f 2026-07-14)
+cargo 1.97.1 (c980f4866 2026-06-30)
+clippy 0.1.97 (8bab26f4f6 2026-07-14)
+    Checking kd-harness v0.0.0 (<worktree>/tools/harness)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.70s
+== exit_code: 0
