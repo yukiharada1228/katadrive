@@ -1,6 +1,6 @@
 [package]
 name = "kd-lighting-app"
-description = "Cabin lighting example: application (event handling, output ports). Skeleton only (E04-05)."
+description = "Cabin lighting example: application (start-up procedure with typestate; event handling and output ports follow)."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -11,3 +11,16 @@ publish.workspace = true
 [package.metadata.katadrive]
 layer = "application"
 target = "any"
+
+# ADR-0004 DR-02: only domain/application crates of this workspace.
+[dependencies]
+kd-lighting-domain = { path = "../domain" }
+
+[dev-dependencies]
+# Compile-fail tests only (E08-03). A host test crate, allowed by ADR-0004
+# DR-09. Same pinned version as kd-lighting-domain (E07-02).
+trybuild = "=1.0.126"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"

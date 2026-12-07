@@ -1,0 +1,7 @@
+error[E0599]: no method named `handle` found for struct `LightingProcedure<Unconfigured>` in the current scope
+  --> tests/compile_fail/ts1_f1_handle_before_configure.rs:10:15
+   |
+10 |     procedure.handle(LightingEvent::ReqOff, |s, _| (*s, ()));
+   |               ^^^^^^ method not found in `LightingProcedure<Unconfigured>`
+   |
+   = note: the method was found for `LightingProcedure<Running>`

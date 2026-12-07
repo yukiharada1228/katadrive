@@ -1,0 +1,15 @@
+error[E0382]: use of moved value: `procedure`
+  --> tests/compile_fail/ts1_f3_configure_same_value_twice.rs:11:19
+   |
+ 9 |     let procedure = LightingProcedure::new();
+   |         --------- move occurs because `procedure` has type `LightingProcedure<Unconfigured>`, which does not implement the `Copy` trait
+10 |     let _first = procedure.configure(DeadlineConfig::SPEC);
+   |                            ------------------------------- `procedure` moved due to this method call
+11 |     let _second = procedure.configure(DeadlineConfig::SPEC);
+   |                   ^^^^^^^^^ value used here after move
+   |
+note: `LightingProcedure::<Unconfigured>::configure` takes ownership of the receiver `self`, which moves `procedure`
+  --> src/procedure.rs
+   |
+   |     pub const fn configure(self, config: DeadlineConfig) -> LightingProcedure<Configured> {
+   |                            ^^^^

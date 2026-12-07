@@ -1,0 +1,15 @@
+error[E0382]: use of moved value: `configured`
+  --> tests/compile_fail/ts1_f4_start_same_value_twice.rs:11:19
+   |
+ 9 |     let configured = LightingProcedure::new().configure(DeadlineConfig::SPEC);
+   |         ---------- move occurs because `configured` has type `LightingProcedure<Configured>`, which does not implement the `Copy` trait
+10 |     let _first = configured.start(0);
+   |                             -------- `configured` moved due to this method call
+11 |     let _second = configured.start(100);
+   |                   ^^^^^^^^^^ value used here after move
+   |
+note: `LightingProcedure::<Configured>::start` takes ownership of the receiver `self`, which moves `configured`
+  --> src/procedure.rs
+   |
+   |     pub const fn start(self, now_ms: u64) -> LightingProcedure<Running> {
+   |                        ^^^^

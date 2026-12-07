@@ -1,0 +1,7 @@
+error[E0599]: no method named `start` found for struct `LightingProcedure<Running>` in the current scope
+  --> tests/compile_fail/ts1_f4_start_after_start.rs:12:21
+   |
+12 |     let _ = running.start(100);
+   |                     ^^^^^ method not found in `LightingProcedure<Running>`
+   |
+   = note: the method was found for `LightingProcedure<Configured>`
