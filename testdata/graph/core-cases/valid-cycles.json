@@ -1,0 +1,264 @@
+{
+  "analysis_gaps": [],
+  "configuration": "config:example-host",
+  "edges": [
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "syn",
+          "method": "syn",
+          "source": {
+            "anchor": "kd_cycles::a",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "fn:kd_cycles::a",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "fn:kd_cycles::b"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "syn",
+          "method": "syn",
+          "source": {
+            "anchor": "kd_cycles::b",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "fn:kd_cycles::b",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "fn:kd_cycles::c"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "syn",
+          "method": "syn",
+          "source": {
+            "anchor": "kd_cycles::c",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "fn:kd_cycles::c",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "fn:kd_cycles::a"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "syn",
+          "method": "syn",
+          "source": {
+            "anchor": "kd_cycles::c",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "fn:kd_cycles::c",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "fn:kd_cycles::d"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "syn",
+          "method": "syn",
+          "source": {
+            "anchor": "kd_cycles::d",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "fn:kd_cycles::d",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "fn:kd_cycles::c"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "syn",
+          "method": "syn",
+          "source": {
+            "anchor": "kd_cycles::e",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "fn:kd_cycles::e",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "fn:kd_cycles::a"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "syn",
+          "method": "syn",
+          "source": {
+            "anchor": "kd_cycles::self_rec",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "fn:kd_cycles::self_rec",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "fn:kd_cycles::e"
+    },
+    {
+      "analysis": "resolved",
+      "config": "config:example-host",
+      "evidence": [
+        {
+          "extractor": "syn",
+          "method": "syn",
+          "source": {
+            "anchor": "kd_cycles::self_rec",
+            "path": "examples/example/src/lib.rs"
+          }
+        }
+      ],
+      "from": "fn:kd_cycles::self_rec",
+      "kind": "depends_on",
+      "origin": "extracted",
+      "to": "fn:kd_cycles::self_rec"
+    }
+  ],
+  "extractors": [
+    {
+      "id": "cargo",
+      "name": "cargo metadata reader",
+      "version": "0.1.0"
+    },
+    {
+      "id": "syn",
+      "name": "syn-based extractor",
+      "version": "0.1.0"
+    }
+  ],
+  "nodes": [
+    {
+      "analysis": "resolved",
+      "attributes": {
+        "cfg": [],
+        "features": [
+          "std"
+        ],
+        "target": "x86_64-unknown-linux-gnu"
+      },
+      "fingerprint": "sha256:a3642d040c18b53820afc1bccd7d1d4914b33aae69568b14089419a0d0361feb",
+      "id": "config:example-host",
+      "kind": "Config",
+      "location": {
+        "anchor": "configurations.example-host",
+        "path": "katadrive.toml"
+      },
+      "name": "example host",
+      "origin": "declared"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": null,
+      "id": "fn:kd_cycles::a",
+      "kind": "Function",
+      "location": {
+        "anchor": "a",
+        "path": "examples/example/src/lib.rs"
+      },
+      "name": "a",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": null,
+      "id": "fn:kd_cycles::b",
+      "kind": "Function",
+      "location": {
+        "anchor": "b",
+        "path": "examples/example/src/lib.rs"
+      },
+      "name": "b",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": null,
+      "id": "fn:kd_cycles::c",
+      "kind": "Function",
+      "location": {
+        "anchor": "c",
+        "path": "examples/example/src/lib.rs"
+      },
+      "name": "c",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": null,
+      "id": "fn:kd_cycles::d",
+      "kind": "Function",
+      "location": {
+        "anchor": "d",
+        "path": "examples/example/src/lib.rs"
+      },
+      "name": "d",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": null,
+      "id": "fn:kd_cycles::e",
+      "kind": "Function",
+      "location": {
+        "anchor": "e",
+        "path": "examples/example/src/lib.rs"
+      },
+      "name": "e",
+      "origin": "extracted"
+    },
+    {
+      "analysis": "resolved",
+      "attributes": {},
+      "fingerprint": null,
+      "id": "fn:kd_cycles::self_rec",
+      "kind": "Function",
+      "location": {
+        "anchor": "self_rec",
+        "path": "examples/example/src/lib.rs"
+      },
+      "name": "self_rec",
+      "origin": "extracted"
+    }
+  ],
+  "note": "E11-03 traversal fixture: 3-cycle a->b->c->a, 2-cycle c<->d, self-loop on self_rec.",
+  "schema": "katadrive.graph",
+  "schema_version": "0.1.0"
+}
