@@ -9,3 +9,7 @@ note: constructor is not visible here due to private fields
   |
   | pub struct AutoBrightness(u8);
   |                           ^^ private field
+help: you might have meant to use the `from_lux` associated function
+  |
+6 |     let _ = AutoBrightness::from_lux(90);
+  |                           ++++++++++

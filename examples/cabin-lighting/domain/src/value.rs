@@ -78,9 +78,8 @@ impl From<Brightness> for u8 {
 /// AUTO. A separate type so that AUTO cannot carry a brightness outside
 /// 20..=80.
 ///
-/// The conversion from ambient light (`20 + floor(60 * min(lux, 1000) /
-/// 1000)`) is not defined here; its arithmetic policy belongs to E07-03 and
-/// its use to E08-02.
+/// The conversion from ambient light is [`AutoBrightness::from_lux`]
+/// (E08-02). Its arithmetic policy is provisional until E07-03.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct AutoBrightness(u8);
 
@@ -100,6 +99,35 @@ impl AutoBrightness {
     #[must_use]
     pub const fn brightness(self) -> Brightness {
         Brightness(self.0)
+    }
+
+    /// Lux at and above which the automatic brightness is the maximum.
+    pub const SATURATION_LX: u32 = 1_000;
+
+    /// Automatic brightness for the last ambient light (lighting.md §5.2):
+    /// `20 + floor(60 * min(lux, 1000) / 1000)`, and 20 when no sample was
+    /// received (`None`).
+    ///
+    /// Integer arithmetic only. `min(lux, 1000) * 60` is at most 60000, the
+    /// quotient at most 60 and the result at most 80, so nothing overflows
+    /// and the result is always within 20..=80 (LGT-002.4). The arithmetic
+    /// policy (checked/wrapping operations) is provisional until E07-03.
+    #[must_use]
+    pub const fn from_lux(lux: Option<Lux>) -> Self {
+        let lx = match lux {
+            Some(l) => l.0,
+            None => 0,
+        };
+        let clamped = if lx > Self::SATURATION_LX {
+            Self::SATURATION_LX
+        } else {
+            lx
+        };
+        // 0..=60, so the narrowing below cannot lose information.
+        let step = (60 * clamped) / Self::SATURATION_LX;
+        #[allow(clippy::cast_possible_truncation)]
+        let step = step as u8;
+        Self(Self::MIN_PERCENT + step)
     }
 }
 

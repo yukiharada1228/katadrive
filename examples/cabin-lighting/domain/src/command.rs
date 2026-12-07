@@ -24,6 +24,18 @@ pub enum Command {
     },
 }
 
+impl Command {
+    /// ID of the issued command; `None` for [`Command::NoChange`]. This is
+    /// what the deadline monitor receives (lighting.md §7.4).
+    #[must_use]
+    pub const fn id(self) -> Option<CommandId> {
+        match self {
+            Self::NoChange => None,
+            Self::Set { id, .. } | Self::Off { id } => Some(id),
+        }
+    }
+}
+
 /// A command that was issued and is not yet resolved (lighting.md §4).
 ///
 /// The state holds at most one (`Option<PendingCommand>`, ADR-0008 S-3). It

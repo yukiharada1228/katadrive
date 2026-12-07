@@ -1,6 +1,6 @@
 [package]
 name = "kd-lighting-domain"
-description = "Cabin lighting example: domain (checked values, requested mode, events, commands, state)."
+description = "Cabin lighting example: domain (checked values, requested mode, events, commands, state, decision function)."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -20,7 +20,22 @@ target = "any"
 # DR-09. Pinned with `=`. License: MIT OR Apache-2.0 (`cargo info trybuild`,
 # checked 2026-12-07).
 trybuild = "=1.0.126"
+# Property tests only (E08-02). A host test crate, allowed by ADR-0004 DR-09.
+# `std` without the default `fork`/`timeout` features, the same version and
+# features as baseline B (benchmarks/rust). License: MIT OR Apache-2.0.
+proptest = { version = "=1.12.0", default-features = false, features = ["std"] }
+# Reading the golden oracle (testdata/golden/*.jsonl) in tests only (E08-02).
+# Already in the workspace Cargo.lock (host tools). License: MIT OR Apache-2.0.
+serde_json = "=1.0.157"
 
 [lints.rust]
 unsafe_code = "forbid"
 missing_docs = "warn"
+
+# CORE-03 / ADR-0008 D-5: no wildcard arm in any match of this crate, so that
+# every state and event variant is handled explicitly and adding a variant
+# makes every affected match fail to compile or lint (E08-02). Enforced by
+# `cargo clippy --workspace --all-targets -- -D warnings` (scripts/ci/check.sh).
+[lints.clippy]
+wildcard_enum_match_arm = "deny"
+match_wildcard_for_single_variants = "deny"
