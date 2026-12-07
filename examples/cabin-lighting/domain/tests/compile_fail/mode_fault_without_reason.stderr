@@ -1,0 +1,14 @@
+error[E0308]: mismatched types
+ --> tests/compile_fail/mode_fault_without_reason.rs:6:28
+  |
+6 |     let _: RequestedMode = RequestedMode::Fault;
+  |            -------------   ^^^^^^^^^^^^^^^^^^^^ expected `RequestedMode`, found enum constructor
+  |            |
+  |            expected due to this
+  |
+  = note:          expected enum `RequestedMode`
+          found enum constructor `fn(FaultReason) -> RequestedMode {Fault}`
+help: use parentheses to construct this tuple variant
+  |
+6 |     let _: RequestedMode = RequestedMode::Fault(/* FaultReason */);
+  |                                                +++++++++++++++++++

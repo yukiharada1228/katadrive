@@ -1,0 +1,11 @@
+error[E0423]: cannot initialize a tuple struct which contains private fields
+ --> tests/compile_fail/command_id_literal_zero.rs:6:13
+  |
+6 |     let _ = CommandId(0);
+  |             ^^^^^^^^^
+  |
+note: constructor is not visible here due to private fields
+ --> src/value.rs
+  |
+  | pub struct CommandId(NonZeroU16);
+  |                      ^^^^^^^^^^ private field
