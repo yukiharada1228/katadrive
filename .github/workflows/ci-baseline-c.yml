@@ -1,0 +1,57 @@
+# CI check: baseline A, the lighting example in C (Issue E05-02; EXP-01, LGT-001..LGT-005).
+# One check per workflow file (AGENTS.md §6). The job runs the same command as a
+# local run: `make -C benchmarks/c ci` (benchmarks/c/README.md section 7):
+# format check, warnings-as-errors build, unit/boundary/property tests,
+# compile-fail tests, object check (no malloc family, no writable data),
+# four static analyzers and their negative case, mutation smoke test, and all
+# golden scenarios through kd-harness.
+name: ci-baseline-c
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  baseline-c:
+    # Fixed image instead of ubuntu-latest (ADR-0006 §4 assumes Ubuntu 24.04).
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CARGO_TERM_COLOR: never
+    steps:
+      # actions/checkout v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install the pinned Rust toolchain (for kd-harness)
+        run: scripts/ci/setup-rust.sh
+      - name: Install the C analysis tools
+        # cppcheck from the Ubuntu archive; clang-tidy and clang-format from PyPI at the
+        # versions used for the local run (benchmarks/c/README.md section 4).
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cppcheck clang
+          pipx install clang-tidy==23.1.6
+          pipx install clang-format==21.1.8
+          gcc --version | head -n 1
+          clang --version | head -n 1
+          cppcheck --version
+          clang-tidy --version
+          clang-format --version
+      - name: make -C benchmarks/c ci
+        run: make -C benchmarks/c ci CC=gcc GCC_ANALYZER=gcc CLANG=clang
+      # actions/upload-artifact v7.0.2
+      - name: Save the golden report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: baseline-c-golden
+          path: target/baseline-c/golden.json
+          if-no-files-found: warn
+          retention-days: 90
