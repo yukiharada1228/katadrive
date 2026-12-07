@@ -1,0 +1,12 @@
+[package]
+name = "syn-probe"
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+proc-macro2 = { version = "1", features = ["span-locations"] }
+quote = "1"
+serde_json = { version = "1", features = ["preserve_order"] }
+syn = { version = "3", features = ["full", "visit", "extra-traits"] }
