@@ -1,0 +1,22 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+     Running tests/golden.rs (target/debug/deps/golden-a3606b8d3f012b54)
+
+running 1 test
+S01: 8 steps matched
+S02: 8 steps matched
+S03: 14 steps matched
+S04: 16 steps matched
+S05: 13 steps matched
+S06: 16 steps matched
+S07: 12 steps matched
+S08: 20 steps matched
+S09: 35 steps matched
+S10: 4 steps matched
+S11: 18 steps matched
+S12: 4 steps matched (initial state reached by an event prefix)
+S13: 12 steps matched
+13 scenarios, 180 steps matched
+test golden_decision_scenarios_match ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+

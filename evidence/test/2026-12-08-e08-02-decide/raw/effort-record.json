@@ -1,0 +1,118 @@
+{
+  "format": "katadrive.effort-record",
+  "format_version": "1.0.0",
+  "data_status": "reference",
+  "record_id": "2026-12-08-e08-02-decide",
+  "issue": "E08-02",
+  "requirement_ids": ["CORE-03", "CORE-04", "LGT-003", "LGT-004", "LGT-005", "RT-01"],
+  "protocol": { "document": "docs/evaluation/measurement-protocol.md", "version": "1" },
+  "prereg_tag": "eval-prereg-v3",
+  "context": {
+    "comparison_target": "C",
+    "task": "initial_implementation",
+    "series": "none",
+    "order_position": null,
+    "base_ref": "develop",
+    "base_commit": "0c9f3abbe6879b53bae673e980d47fbefd030741",
+    "head_commit": "none",
+    "first_attempt": true
+  },
+  "actor": {
+    "actor_type": "ai",
+    "pseudonym": "AI-E0802",
+    "role": "performer",
+    "project_involvement": "not_applicable",
+    "ai_profile": {
+      "model_id": "claude-opus-5-5",
+      "harness": "Claude Agent SDK workflow subagent",
+      "harness_version": "unknown",
+      "settings": { "effort": "unknown", "tool_permissions": "bypass permissions mode (as stated by the session)" },
+      "new_session": true,
+      "operator_pseudonym": "P01"
+    }
+  },
+  "isolation": {
+    "applicable": false,
+    "before": null,
+    "after": null,
+    "reason": "Initial implementation of the KataDrive decision function (reference record, comparison target C), not a change task of the experiment. The actor read baseline B (benchmarks/rust/src/decision.rs and its tests), ADR-0008, the specification and the golden oracle while implementing."
+  },
+  "clock": { "source": "reconstructed", "resolution_seconds": 1 },
+  "intervals": [
+    {
+      "id": "I001", "session": "s1", "category": "implementation",
+      "start": "2026-12-08T02:57:10+09:00", "end": "2026-12-08T03:01:55+09:00",
+      "start_rule": "S-IMPL-1", "end_rule": "E-COM-2",
+      "recorded": "reconstructed", "tags": [],
+      "note": "Start: modification time of the worktree files before the branch checkout. Includes reading the issue, the domain crate of E07-02, lighting.md, the transition table, ADR-0008, the golden README and baseline B, then writing src/decision.rs, src/decide.rs, the state/value helpers and the clippy lints, and the first lint negative check (wildcard_negative.py written at 03:01:55). The boundary is approximate."
+    },
+    {
+      "id": "I002", "session": "s1", "category": "test_authoring",
+      "start": "2026-12-08T03:01:55+09:00", "end": "2026-12-08T03:06:04+09:00",
+      "start_rule": "S-COM-2", "end_rule": "E-COM-2",
+      "recorded": "reconstructed", "tags": [],
+      "note": "tests/golden.rs, tests/properties.rs, tests/purity.rs, tests/decision.rs, fixing a clippy finding in a test, regenerating one compile-fail .stderr, and mutants.py (file time 03:06:04)."
+    },
+    {
+      "id": "I003", "session": "s1", "category": "evidence_collection",
+      "start": "2026-12-08T03:06:04+09:00", "end": "2026-12-08T03:09:14+09:00",
+      "start_rule": "S-COM-2", "end_rule": "E-COM-2",
+      "recorded": "reconstructed", "tags": [],
+      "note": "First commit (03:07:07), commands.sh and the first evidence run (03:07:22-03:09:14)."
+    },
+    {
+      "id": "I004", "session": "s1", "category": "documentation",
+      "start": "2026-12-08T03:09:14+09:00", "end": "2026-12-08T03:10:33+09:00",
+      "start_rule": "S-COM-2", "end_rule": "E-COM-2",
+      "recorded": "reconstructed", "tags": [],
+      "note": "README §10 and the second commit. Includes replacing the remaining `_ =>` in src/value.rs (found by the first evidence run's grep; less than two minutes of product-code work, kept in this interval by the switching rule)."
+    },
+    {
+      "id": "I005", "session": "s1", "category": "evidence_collection",
+      "start": "2026-12-08T03:10:33+09:00", "end": "2026-12-08T03:16:34+09:00",
+      "start_rule": "S-COM-2", "end_rule": "E-COM-2",
+      "recorded": "reconstructed", "tags": [],
+      "note": "Three more evidence runs: on the second commit, and after each of two rebases onto develop, which advanced twice during the task (E10-01, E08-03). The no-std check of E10-01 was added to commands.sh after the first rebase."
+    },
+    {
+      "id": "I006", "session": "s1", "category": "evidence_collection",
+      "start": "2026-12-08T03:16:34+09:00", "end": "2026-12-08T03:17:56+09:00",
+      "start_rule": "S-COM-2", "end_rule": "E-EVC-1",
+      "recorded": "reconstructed", "tags": [],
+      "note": "record.md and this effort record. Validating this record, SHA256SUMS, the commit and the PR after 03:17:56 are not included."
+    }
+  ],
+  "events": [
+    { "id": "V001", "type": "task_start", "at": "2026-12-08T02:57:10+09:00", "interval_id": "I001", "note": "Worktree creation time. The task instruction was read just before; that time is not measured (see unmeasured)." },
+    { "id": "V002", "type": "tests_all_passed", "at": "2026-12-08T03:04:49+09:00", "interval_id": "I002", "note": "Start of the first run of scripts/ci/check.sh fmt clippy test in which all checks passed (an earlier full run failed on one compile-fail .stderr)." },
+    { "id": "V003", "type": "oracle_matched", "at": "2026-12-08T03:04:49+09:00", "interval_id": "I002", "note": "Upper bound. The golden test (13 scenarios, 180 steps) first passed earlier in I002, at a time that was not recorded; 03:04:49 is the first recorded timestamp after it." },
+    { "id": "V004", "type": "check_run", "at": "2026-12-08T03:07:22+09:00", "interval_id": "I003", "check": "test", "result": "passed", "note": "First evidence run (fmt, clippy, test, golden, properties, lint negatives, deliberate defects)." },
+    { "id": "V005", "type": "check_run", "at": "2026-12-08T03:15:08+09:00", "interval_id": "I005", "check": "test", "result": "passed", "note": "Final evidence run on fd4b4b8 (after the second rebase), including the no-std check." },
+    { "id": "V006", "type": "handoff_ready", "at": "2026-12-08T03:17:56+09:00", "interval_id": "I006", "note": "record.md, logs and reports in place." }
+  ],
+  "ai_usage": {
+    "sessions": 1,
+    "tokens": {
+      "input": null,
+      "output": null,
+      "cache_read": null,
+      "cache_write": null,
+      "source": "unavailable",
+      "unavailable_reason": "The subagent has no access to its token usage."
+    },
+    "tool_calls": null,
+    "intervention_count": 0,
+    "intervention_human_minutes": 0
+  },
+  "unmeasured": [
+    { "item": "ai_usage.tokens", "reason": "Not reported to the subagent." },
+    { "item": "ai_usage.tool_calls", "reason": "Not counted by a tool; a hand count from memory would not be reliable." },
+    { "item": "time before 2026-12-08T02:57:10+09:00", "reason": "No timestamp was taken while reading the task instruction; that time is not in the intervals." },
+    { "item": "exact time of the first golden pass", "reason": "Not timestamped; oracle_matched is recorded as an upper bound." }
+  ],
+  "evidence": {
+    "record_md": "evidence/test/2026-12-08-e08-02-decide/record.md",
+    "session_log": "none"
+  },
+  "notes": "Reference record (initial implementation of the KataDrive decision function, comparison target C; input to metrics MET-01, MET-09 and MET-10 as requested by the issue). AI wall-clock time, not person-hours; do not convert to person-hours. Intervals were reconstructed from `date` outputs taken during the session and from file modification times, at one-second resolution; boundaries between categories are approximate. Changed files are listed in record.md. base_commit is the develop commit the branch was created from; the branch was later rebased twice (final base 55686d8). The session log is held by the orchestration and is not stored in the repository. operator_pseudonym P01 stands for the person who started the workflow; it was not checked against pseudonyms in other records."
+}

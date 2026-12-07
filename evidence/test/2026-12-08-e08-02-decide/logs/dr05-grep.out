@@ -1,0 +1,2 @@
+examples/cabin-lighting/domain/src/decide.rs:27://!   `no_std` with no dependencies and `unsafe` is forbidden; the function
+examples/cabin-lighting/domain/src/lib.rs:30:#![forbid(unsafe_code)]

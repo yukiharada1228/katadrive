@@ -1,0 +1,17 @@
+== check: security-audit
+== commit: fd4b4b87ed77728552960b24ded022138fc5f847
+== date: 2026-12-07T18:16:31Z
+== exceptions: <repo>/docs/security/advisory-exceptions.toml
+== accepted advisories: none
+== lockfile: <repo>/Cargo.lock (sha256 19fb62bc7c7a974bcd54291a0be722d8746b149006d5e7787a588a65c6ec5dbe)
+== tool: cargo-audit-audit 0.22.2
+== command: cargo audit --json --file <repo>/Cargo.lock --deny unsound
+== advisory-db commit: 3fb8d8a3cefedbe6f98a6ecea0b2af55080e800b
+== advisories in DB: 1627, dependencies scanned: 52
+
+| kind | advisory | crate | version | fails | title |
+|---|---|---|---|---|---|
+| (none) | | | | | |
+
+== result: passed
+== exit_code: 0

@@ -1,0 +1,824 @@
+--- M1 exit=101
+
+running 1 test
+test golden_decision_scenarios_match ... FAILED
+
+failures:
+
+---- golden_decision_scenarios_match stdout ----
+S01: 8 steps matched
+S02: 8 steps matched
+S03: 14 steps matched
+S04: 16 steps matched
+
+thread 'golden_decision_scenarios_match' (418765493) panicked at examples/cabin-lighting/domain/tests/golden.rs:207:5:
+2 mismatches:
+S05#11 ("T-041") event InputTimeout
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"SAFE_SIDE","reason":"INPUT_TIMEOUT_SAFE_OFF","state":{"confirmed_output":20,"last_lux":null,"mode":"OFF","mode_param":null,"next_command_id":5,"pending":{"brightness":80,"command_id":4}}}
+  actual   {"command":{"command_id":5,"kind":"OFF"},"decision":"SAFE_SIDE","reason":"INPUT_TIMEOUT_SAFE_OFF","state":{"confirmed_output":20,"last_lux":null,"mode":"OFF","mode_param":null,"next_command_id":6,"pending":{"brightness":0,"command_id":5}}}
+S05#12 ("T-009") event AckOk { command_id: 4 }
+  expected {"command":{"command_id":5,"kind":"OFF"},"decision":"ACCEPTED","reason":"ACK_CONFIRMED","state":{"confirmed_output":80,"last_lux":null,"mode":"OFF","mode_param":null,"next_command_id":6,"pending":{"brightness":0,"command_id":5}}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"IGNORED","reason":"STALE_OR_DUPLICATE_ACK","state":{"confirmed_output":20,"last_lux":null,"mode":"OFF","mode_param":null,"next_command_id":6,"pending":{"brightness":0,"command_id":5}}}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    golden_decision_scenarios_match
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 11 tests
+test lgt_005_2_no_command_while_pending ... FAILED
+test lgt_002_4_auto_brightness_all_lux ... ok
+test lgt_005_6_matching_ack_is_never_ignored ... ok
+test lgt_004_1_input_timeout_targets_off ... ok
+test lgt_003_fault_rules ... ok
+test lgt_004_4_error_rejected_ignored_change_nothing ... ok
+test set_and_off_match_the_target ... ok
+test lgt_005_1_confirmed_output_changes_only_on_matching_ack ... ok
+test core_04_same_input_same_decision ... ok
+test lgt_003_3_fault_entry ... ok
+test core_04_same_sequence_same_decisions ... ok
+
+failures:
+
+---- lgt_005_2_no_command_while_pending stdout ----
+
+thread 'lgt_005_2_no_command_while_pending' (418765521) panicked at examples/cabin-lighting/domain/tests/properties.rs:103:1:
+Test failed: a command is issued while pending only after the pending one is resolved at examples/cabin-lighting/domain/tests/properties.rs:177.
+minimal failing input: s = LightingState {
+    mode: Off,
+    confirmed_output: None,
+    pending: Some(
+        PendingCommand {
+            id: CommandId(
+                8,
+            ),
+            brightness: Brightness(
+                0,
+            ),
+        },
+    ),
+    last_lux: None,
+    next_command_id: CommandId(
+        9,
+    ),
+}, e = ReqOff
+	successes: 0
+	local rejects: 0
+	global rejects: 0
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    lgt_005_2_no_command_while_pending
+
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.32s
+
+   Compiling kd-lighting-domain v0.0.0 (<repo>/examples/cabin-lighting/domain)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.49s
+     Running tests/golden.rs (target/debug/deps/golden-a3606b8d3f012b54)
+error: test failed, to rerun pass `-p kd-lighting-domain --test golden`
+     Running tests/properties.rs (target/debug/deps/properties-29833ad512e720fc)
+error: test failed, to rerun pass `-p kd-lighting-domain --test properties`
+error: 2 targets failed:
+    `-p kd-lighting-domain --test golden`
+    `-p kd-lighting-domain --test properties`
+
+--- M2 exit=101
+
+running 1 test
+test golden_decision_scenarios_match ... FAILED
+
+failures:
+
+---- golden_decision_scenarios_match stdout ----
+
+thread 'golden_decision_scenarios_match' (418770787) panicked at examples/cabin-lighting/domain/tests/golden.rs:207:5:
+7 mismatches:
+S01#2 ("T-026") event AckOk { command_id: 1 }
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"ACK_CONFIRMED","state":{"confirmed_output":50,"last_lux":null,"mode":"MANUAL","mode_param":50,"next_command_id":2,"pending":null}}
+  actual   {"command":{"brightness":50,"command_id":2,"kind":"SET"},"decision":"ACCEPTED","reason":"ACK_CONFIRMED","state":{"confirmed_output":50,"last_lux":null,"mode":"MANUAL","mode_param":50,"next_command_id":3,"pending":{"brightness":50,"command_id":2}}}
+S01#3 ("T-020") event ReqManual { brightness: 50 }
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"OK","state":{"confirmed_output":50,"last_lux":null,"mode":"MANUAL","mode_param":50,"next_command_id":2,"pending":null}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"OK","state":{"confirmed_output":50,"last_lux":null,"mode":"MANUAL","mode_param":50,"next_command_id":3,"pending":{"brightness":50,"command_id":2}}}
+S01#4 ("T-020") event ReqManual { brightness: 80 }
+  expected {"command":{"brightness":80,"command_id":2,"kind":"SET"},"decision":"ACCEPTED","reason":"OK","state":{"confirmed_output":50,"last_lux":null,"mode":"MANUAL","mode_param":80,"next_command_id":3,"pending":{"brightness":80,"command_id":2}}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"OK","state":{"confirmed_output":50,"last_lux":null,"mode":"MANUAL","mode_param":80,"next_command_id":3,"pending":{"brightness":50,"command_id":2}}}
+S01#5 ("T-026") event AckOk { command_id: 2 }
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"ACK_CONFIRMED","state":{"confirmed_output":80,"last_lux":null,"mode":"MANUAL","mode_param":80,"next_command_id":3,"pending":null}}
+  actual   {"command":{"brightness":80,"command_id":3,"kind":"SET"},"decision":"ACCEPTED","reason":"ACK_CONFIRMED","state":{"confirmed_output":50,"last_lux":null,"mode":"MANUAL","mode_param":80,"next_command_id":4,"pending":{"brightness":80,"command_id":3}}}
+S01#6 ("T-018") event ReqOff
+  expected {"command":{"command_id":3,"kind":"OFF"},"decision":"ACCEPTED","reason":"OK","state":{"confirmed_output":80,"last_lux":null,"mode":"OFF","mode_param":null,"next_command_id":4,"pending":{"brightness":0,"command_id":3}}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"OK","state":{"confirmed_output":50,"last_lux":null,"mode":"OFF","mode_param":null,"next_command_id":4,"pending":{"brightness":80,"command_id":3}}}
+S01#7 ("T-009") event AckOk { command_id: 3 }
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"ACK_CONFIRMED","state":{"confirmed_output":0,"last_lux":null,"mode":"OFF","mode_param":null,"next_command_id":4,"pending":null}}
+  actual   {"command":{"command_id":4,"kind":"OFF"},"decision":"ACCEPTED","reason":"ACK_CONFIRMED","state":{"confirmed_output":80,"last_lux":null,"mode":"OFF","mode_param":null,"next_command_id":5,"pending":{"brightness":0,"command_id":4}}}
+S01#8 ("T-001") event ReqOff
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"OK","state":{"confirmed_output":0,"last_lux":null,"mode":"OFF","mode_param":null,"next_command_id":4,"pending":null}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"OK","state":{"confirmed_output":80,"last_lux":null,"mode":"OFF","mode_param":null,"next_command_id":5,"pending":{"brightness":0,"command_id":4}}}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    golden_decision_scenarios_match
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 11 tests
+test lgt_002_4_auto_brightness_all_lux ... ok
+test lgt_005_6_matching_ack_is_never_ignored ... ok
+test lgt_005_1_confirmed_output_changes_only_on_matching_ack ... ok
+test lgt_004_1_input_timeout_targets_off ... ok
+test lgt_003_fault_rules ... ok
+test core_04_same_input_same_decision ... ok
+test lgt_004_4_error_rejected_ignored_change_nothing ... ok
+test set_and_off_match_the_target ... ok
+test lgt_005_2_no_command_while_pending ... ok
+test lgt_003_3_fault_entry ... ok
+test core_04_same_sequence_same_decisions ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.61s
+
+   Compiling kd-lighting-domain v0.0.0 (<repo>/examples/cabin-lighting/domain)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.38s
+     Running tests/golden.rs (target/debug/deps/golden-a3606b8d3f012b54)
+error: test failed, to rerun pass `-p kd-lighting-domain --test golden`
+     Running tests/properties.rs (target/debug/deps/properties-29833ad512e720fc)
+error: 1 target failed:
+    `-p kd-lighting-domain --test golden`
+
+--- M3 exit=101
+
+running 1 test
+test golden_decision_scenarios_match ... FAILED
+
+failures:
+
+---- golden_decision_scenarios_match stdout ----
+S01: 8 steps matched
+S02: 8 steps matched
+S03: 14 steps matched
+S04: 16 steps matched
+S05: 13 steps matched
+
+thread 'golden_decision_scenarios_match' (418774084) panicked at examples/cabin-lighting/domain/tests/golden.rs:207:5:
+10 mismatches:
+S06#3 ("T-054") event ReqManual { brightness: 50 }
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"REJECTED","reason":"FAULT_ACTIVE","state":{"confirmed_output":null,"last_lux":null,"mode":"FAULT","mode_param":"ACTUATOR_FAILED","next_command_id":3,"pending":{"brightness":0,"command_id":2}}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"OK","state":{"confirmed_output":null,"last_lux":null,"mode":"MANUAL","mode_param":50,"next_command_id":3,"pending":{"brightness":0,"command_id":2}}}
+S06#4 ("T-053") event ReqManual { brightness: 101 }
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"ERROR","reason":"INVALID_BRIGHTNESS","state":{"confirmed_output":null,"last_lux":null,"mode":"FAULT","mode_param":"ACTUATOR_FAILED","next_command_id":3,"pending":{"brightness":0,"command_id":2}}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"ERROR","reason":"INVALID_BRIGHTNESS","state":{"confirmed_output":null,"last_lux":null,"mode":"MANUAL","mode_param":50,"next_command_id":3,"pending":{"brightness":0,"command_id":2}}}
+S06#5 ("T-055") event ReqAuto
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"REJECTED","reason":"FAULT_ACTIVE","state":{"confirmed_output":null,"last_lux":null,"mode":"FAULT","mode_param":"ACTUATOR_FAILED","next_command_id":3,"pending":{"brightness":0,"command_id":2}}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"OK","state":{"confirmed_output":null,"last_lux":null,"mode":"AUTO","mode_param":20,"next_command_id":3,"pending":{"brightness":0,"command_id":2}}}
+S06#6 ("T-069") event Reset
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"REJECTED","reason":"RECOVERY_CONDITION_NOT_MET","state":{"confirmed_output":null,"last_lux":null,"mode":"FAULT","mode_param":"ACTUATOR_FAILED","next_command_id":3,"pending":{"brightness":0,"command_id":2}}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"IGNORED","reason":"NOT_IN_FAULT","state":{"confirmed_output":null,"last_lux":null,"mode":"AUTO","mode_param":20,"next_command_id":3,"pending":{"brightness":0,"command_id":2}}}
+S06#7 ("T-056") event Sample { lux: 100001 }
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"ERROR","reason":"INVALID_SAMPLE","state":{"confirmed_output":null,"last_lux":null,"mode":"FAULT","mode_param":"ACTUATOR_FAILED","next_command_id":3,"pending":{"brightness":0,"command_id":2}}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"ERROR","reason":"INVALID_SAMPLE","state":{"confirmed_output":null,"last_lux":null,"mode":"AUTO","mode_param":20,"next_command_id":3,"pending":{"brightness":0,"command_id":2}}}
+S06#8 ("T-057") event Sample { lux: 200 }
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"OK","state":{"confirmed_output":null,"last_lux":200,"mode":"FAULT","mode_param":"ACTUATOR_FAILED","next_command_id":3,"pending":{"brightness":0,"command_id":2}}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"OK","state":{"confirmed_output":null,"last_lux":200,"mode":"AUTO","mode_param":32,"next_command_id":3,"pending":{"brightness":0,"command_id":2}}}
+S06#9 ("T-060") event AckOk { command_id: 2 }
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"ACK_CONFIRMED","state":{"confirmed_output":0,"last_lux":200,"mode":"FAULT","mode_param":"ACTUATOR_FAILED","next_command_id":3,"pending":null}}
+  actual   {"command":{"brightness":32,"command_id":3,"kind":"SET"},"decision":"ACCEPTED","reason":"ACK_CONFIRMED","state":{"confirmed_output":0,"last_lux":200,"mode":"AUTO","mode_param":32,"next_command_id":4,"pending":{"brightness":32,"command_id":3}}}
+S06#10 ("T-068") event Reset
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"RESET_ACCEPTED","state":{"confirmed_output":0,"last_lux":200,"mode":"OFF","mode_param":null,"next_command_id":3,"pending":null}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"IGNORED","reason":"NOT_IN_FAULT","state":{"confirmed_output":0,"last_lux":200,"mode":"AUTO","mode_param":32,"next_command_id":4,"pending":{"brightness":32,"command_id":3}}}
+S06#11 ("T-017") event Reset
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"IGNORED","reason":"NOT_IN_FAULT","state":{"confirmed_output":0,"last_lux":200,"mode":"OFF","mode_param":null,"next_command_id":3,"pending":null}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"IGNORED","reason":"NOT_IN_FAULT","state":{"confirmed_output":0,"last_lux":200,"mode":"AUTO","mode_param":32,"next_command_id":4,"pending":{"brightness":32,"command_id":3}}}
+S06#12 ("T-004") event ReqAuto
+  expected {"command":{"brightness":32,"command_id":3,"kind":"SET"},"decision":"ACCEPTED","reason":"OK","state":{"confirmed_output":0,"last_lux":200,"mode":"AUTO","mode_param":32,"next_command_id":4,"pending":{"brightness":32,"command_id":3}}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"OK","state":{"confirmed_output":0,"last_lux":200,"mode":"AUTO","mode_param":32,"next_command_id":4,"pending":{"brightness":32,"command_id":3}}}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    golden_decision_scenarios_match
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 11 tests
+test lgt_003_fault_rules ... FAILED
+test lgt_002_4_auto_brightness_all_lux ... ok
+test lgt_004_1_input_timeout_targets_off ... ok
+test lgt_005_2_no_command_while_pending ... ok
+test lgt_005_6_matching_ack_is_never_ignored ... ok
+test lgt_005_1_confirmed_output_changes_only_on_matching_ack ... ok
+test lgt_004_4_error_rejected_ignored_change_nothing ... ok
+test set_and_off_match_the_target ... ok
+test core_04_same_input_same_decision ... ok
+test lgt_003_3_fault_entry ... ok
+test core_04_same_sequence_same_decisions ... ok
+
+failures:
+
+---- lgt_003_fault_rules stdout ----
+
+thread 'lgt_003_fault_rules' (418774782) panicked at examples/cabin-lighting/domain/tests/properties.rs:103:1:
+Test failed: assertion failed: `(left == right)` 
+  left: `Accepted { next: LightingState { mode: Manual(Brightness(0)), confirmed_output: None, pending: Some(PendingCommand { id: CommandId(2), brightness: Brightness(0) }), last_lux: None, next_command_id: CommandId(3) }, command: NoChange, reason: Ok }`,
+ right: `Rejected(FaultActive)` at examples/cabin-lighting/domain/tests/properties.rs:269.
+minimal failing input: s = LightingState {
+    mode: Fault(
+        ActuatorFailed,
+    ),
+    confirmed_output: None,
+    pending: Some(
+        PendingCommand {
+            id: CommandId(
+                2,
+            ),
+            brightness: Brightness(
+                0,
+            ),
+        },
+    ),
+    last_lux: None,
+    next_command_id: CommandId(
+        3,
+    ),
+}, e = ReqManual {
+    brightness: 0,
+}
+	successes: 0
+	local rejects: 0
+	global rejects: 0
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    lgt_003_fault_rules
+
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.49s
+
+   Compiling kd-lighting-domain v0.0.0 (<repo>/examples/cabin-lighting/domain)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.32s
+     Running tests/golden.rs (target/debug/deps/golden-a3606b8d3f012b54)
+error: test failed, to rerun pass `-p kd-lighting-domain --test golden`
+     Running tests/properties.rs (target/debug/deps/properties-29833ad512e720fc)
+error: test failed, to rerun pass `-p kd-lighting-domain --test properties`
+error: 2 targets failed:
+    `-p kd-lighting-domain --test golden`
+    `-p kd-lighting-domain --test properties`
+
+--- M4 exit=101
+
+running 1 test
+test golden_decision_scenarios_match ... FAILED
+
+failures:
+
+---- golden_decision_scenarios_match stdout ----
+S01: 8 steps matched
+S02: 8 steps matched
+S03: 14 steps matched
+S04: 16 steps matched
+S05: 13 steps matched
+S06: 16 steps matched
+
+thread 'golden_decision_scenarios_match' (418778548) panicked at examples/cabin-lighting/domain/tests/golden.rs:207:5:
+4 mismatches:
+S07#6 ("T-069") event Reset
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"REJECTED","reason":"RECOVERY_CONDITION_NOT_MET","state":{"confirmed_output":null,"last_lux":null,"mode":"FAULT","mode_param":"ACTUATOR_NO_RESPONSE","next_command_id":3,"pending":null}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"RESET_ACCEPTED","state":{"confirmed_output":null,"last_lux":null,"mode":"OFF","mode_param":null,"next_command_id":3,"pending":null}}
+S07#7 ("T-052") event ReqOff
+  expected {"command":{"command_id":3,"kind":"OFF"},"decision":"ACCEPTED","reason":"FAULT_OFF_REQUEST","state":{"confirmed_output":null,"last_lux":null,"mode":"FAULT","mode_param":"ACTUATOR_NO_RESPONSE","next_command_id":4,"pending":{"brightness":0,"command_id":3}}}
+  actual   {"command":{"command_id":3,"kind":"OFF"},"decision":"ACCEPTED","reason":"OK","state":{"confirmed_output":null,"last_lux":null,"mode":"OFF","mode_param":null,"next_command_id":4,"pending":{"brightness":0,"command_id":3}}}
+S07#8 ("T-066") event AckTimeout { command_id: 3 }
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"SAFE_SIDE","reason":"FAULT_OFF_NO_RESPONSE","state":{"confirmed_output":null,"last_lux":null,"mode":"FAULT","mode_param":"ACTUATOR_NO_RESPONSE","next_command_id":4,"pending":null}}
+  actual   {"command":{"command_id":4,"kind":"OFF"},"decision":"SAFE_SIDE","reason":"ACTUATOR_NO_RESPONSE","state":{"confirmed_output":null,"last_lux":null,"mode":"FAULT","mode_param":"ACTUATOR_NO_RESPONSE","next_command_id":5,"pending":{"brightness":0,"command_id":4}}}
+S07#9 ("T-052") event ReqOff
+  expected {"command":{"command_id":4,"kind":"OFF"},"decision":"ACCEPTED","reason":"FAULT_OFF_REQUEST","state":{"confirmed_output":null,"last_lux":null,"mode":"FAULT","mode_param":"ACTUATOR_NO_RESPONSE","next_command_id":5,"pending":{"brightness":0,"command_id":4}}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"FAULT_OFF_REQUEST","state":{"confirmed_output":null,"last_lux":null,"mode":"FAULT","mode_param":"ACTUATOR_NO_RESPONSE","next_command_id":5,"pending":{"brightness":0,"command_id":4}}}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    golden_decision_scenarios_match
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 11 tests
+test lgt_002_4_auto_brightness_all_lux ... ok
+test lgt_003_fault_rules ... FAILED
+test lgt_004_4_error_rejected_ignored_change_nothing ... ok
+test lgt_004_1_input_timeout_targets_off ... ok
+test lgt_005_6_matching_ack_is_never_ignored ... ok
+test lgt_005_1_confirmed_output_changes_only_on_matching_ack ... ok
+test set_and_off_match_the_target ... ok
+test lgt_005_2_no_command_while_pending ... ok
+test core_04_same_input_same_decision ... ok
+test lgt_003_3_fault_entry ... ok
+test core_04_same_sequence_same_decisions ... ok
+
+failures:
+
+---- lgt_003_fault_rules stdout ----
+
+thread 'lgt_003_fault_rules' (418778975) panicked at examples/cabin-lighting/domain/tests/properties.rs:103:1:
+Test failed: assertion failed: `(left == right)` 
+  left: `None`,
+ right: `Some(0)` at examples/cabin-lighting/domain/tests/properties.rs:288.
+minimal failing input: s = LightingState {
+    mode: Fault(
+        ActuatorFailed,
+    ),
+    confirmed_output: None,
+    pending: None,
+    last_lux: None,
+    next_command_id: CommandId(
+        3,
+    ),
+}, e = Reset
+	successes: 10
+	local rejects: 0
+	global rejects: 1
+		1 times at examples/cabin-lighting/domain/tests/properties.rs:261:9: is_fault(s.mode())
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    lgt_003_fault_rules
+
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.57s
+
+   Compiling kd-lighting-domain v0.0.0 (<repo>/examples/cabin-lighting/domain)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.39s
+     Running tests/golden.rs (target/debug/deps/golden-a3606b8d3f012b54)
+error: test failed, to rerun pass `-p kd-lighting-domain --test golden`
+     Running tests/properties.rs (target/debug/deps/properties-29833ad512e720fc)
+error: test failed, to rerun pass `-p kd-lighting-domain --test properties`
+error: 2 targets failed:
+    `-p kd-lighting-domain --test golden`
+    `-p kd-lighting-domain --test properties`
+
+--- M5 exit=101
+
+running 1 test
+test golden_decision_scenarios_match ... FAILED
+
+failures:
+
+---- golden_decision_scenarios_match stdout ----
+S01: 8 steps matched
+S02: 8 steps matched
+S03: 14 steps matched
+S04: 16 steps matched
+
+thread 'golden_decision_scenarios_match' (418782468) panicked at examples/cabin-lighting/domain/tests/golden.rs:207:5:
+9 mismatches:
+S05#4 ("T-024") event InputTimeout
+  expected {"command":{"command_id":2,"kind":"OFF"},"decision":"SAFE_SIDE","reason":"INPUT_TIMEOUT_SAFE_OFF","state":{"confirmed_output":60,"last_lux":null,"mode":"OFF","mode_param":null,"next_command_id":3,"pending":{"brightness":0,"command_id":2}}}
+  actual   {"command":{"command_id":2,"kind":"OFF"},"decision":"SAFE_SIDE","reason":"INPUT_TIMEOUT_SAFE_OFF","state":{"confirmed_output":60,"last_lux":700,"mode":"OFF","mode_param":null,"next_command_id":3,"pending":{"brightness":0,"command_id":2}}}
+S05#5 ("T-009") event AckOk { command_id: 2 }
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"ACK_CONFIRMED","state":{"confirmed_output":0,"last_lux":null,"mode":"OFF","mode_param":null,"next_command_id":3,"pending":null}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"ACK_CONFIRMED","state":{"confirmed_output":0,"last_lux":700,"mode":"OFF","mode_param":null,"next_command_id":3,"pending":null}}
+S05#7 ("T-007") event InputTimeout
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"SAFE_SIDE","reason":"INPUT_TIMEOUT_SAFE_OFF","state":{"confirmed_output":0,"last_lux":null,"mode":"OFF","mode_param":null,"next_command_id":3,"pending":null}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"SAFE_SIDE","reason":"INPUT_TIMEOUT_SAFE_OFF","state":{"confirmed_output":0,"last_lux":300,"mode":"OFF","mode_param":null,"next_command_id":3,"pending":null}}
+S05#8 ("T-004") event ReqAuto
+  expected {"command":{"brightness":20,"command_id":3,"kind":"SET"},"decision":"ACCEPTED","reason":"OK","state":{"confirmed_output":0,"last_lux":null,"mode":"AUTO","mode_param":20,"next_command_id":4,"pending":{"brightness":20,"command_id":3}}}
+  actual   {"command":{"brightness":38,"command_id":3,"kind":"SET"},"decision":"ACCEPTED","reason":"OK","state":{"confirmed_output":0,"last_lux":300,"mode":"AUTO","mode_param":38,"next_command_id":4,"pending":{"brightness":38,"command_id":3}}}
+S05#9 ("T-043") event AckOk { command_id: 3 }
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"ACK_CONFIRMED","state":{"confirmed_output":20,"last_lux":null,"mode":"AUTO","mode_param":20,"next_command_id":4,"pending":null}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"ACK_CONFIRMED","state":{"confirmed_output":38,"last_lux":300,"mode":"AUTO","mode_param":38,"next_command_id":4,"pending":null}}
+S05#10 ("T-040") event Sample { lux: 1000 }
+  expected {"command":{"brightness":80,"command_id":4,"kind":"SET"},"decision":"ACCEPTED","reason":"OK","state":{"confirmed_output":20,"last_lux":1000,"mode":"AUTO","mode_param":80,"next_command_id":5,"pending":{"brightness":80,"command_id":4}}}
+  actual   {"command":{"brightness":80,"command_id":4,"kind":"SET"},"decision":"ACCEPTED","reason":"OK","state":{"confirmed_output":38,"last_lux":1000,"mode":"AUTO","mode_param":80,"next_command_id":5,"pending":{"brightness":80,"command_id":4}}}
+S05#11 ("T-041") event InputTimeout
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"SAFE_SIDE","reason":"INPUT_TIMEOUT_SAFE_OFF","state":{"confirmed_output":20,"last_lux":null,"mode":"OFF","mode_param":null,"next_command_id":5,"pending":{"brightness":80,"command_id":4}}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"SAFE_SIDE","reason":"INPUT_TIMEOUT_SAFE_OFF","state":{"confirmed_output":38,"last_lux":1000,"mode":"OFF","mode_param":null,"next_command_id":5,"pending":{"brightness":80,"command_id":4}}}
+S05#12 ("T-009") event AckOk { command_id: 4 }
+  expected {"command":{"command_id":5,"kind":"OFF"},"decision":"ACCEPTED","reason":"ACK_CONFIRMED","state":{"confirmed_output":80,"last_lux":null,"mode":"OFF","mode_param":null,"next_command_id":6,"pending":{"brightness":0,"command_id":5}}}
+  actual   {"command":{"command_id":5,"kind":"OFF"},"decision":"ACCEPTED","reason":"ACK_CONFIRMED","state":{"confirmed_output":80,"last_lux":1000,"mode":"OFF","mode_param":null,"next_command_id":6,"pending":{"brightness":0,"command_id":5}}}
+S05#13 ("T-009") event AckOk { command_id: 5 }
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"ACK_CONFIRMED","state":{"confirmed_output":0,"last_lux":null,"mode":"OFF","mode_param":null,"next_command_id":6,"pending":null}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"ACK_CONFIRMED","state":{"confirmed_output":0,"last_lux":1000,"mode":"OFF","mode_param":null,"next_command_id":6,"pending":null}}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    golden_decision_scenarios_match
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 11 tests
+test lgt_002_4_auto_brightness_all_lux ... ok
+test lgt_004_1_input_timeout_targets_off ... FAILED
+test set_and_off_match_the_target ... ok
+test lgt_004_4_error_rejected_ignored_change_nothing ... ok
+test lgt_003_fault_rules ... ok
+test lgt_005_2_no_command_while_pending ... ok
+test core_04_same_input_same_decision ... ok
+test lgt_005_1_confirmed_output_changes_only_on_matching_ack ... ok
+test lgt_005_6_matching_ack_is_never_ignored ... ok
+test lgt_003_3_fault_entry ... ok
+test core_04_same_sequence_same_decisions ... ok
+
+failures:
+
+---- lgt_004_1_input_timeout_targets_off stdout ----
+
+thread 'lgt_004_1_input_timeout_targets_off' (418782478) panicked at examples/cabin-lighting/domain/tests/properties.rs:103:1:
+Test failed: assertion failed: `(left == right)` 
+  left: `Some(Lux(0))`,
+ right: `None` at examples/cabin-lighting/domain/tests/properties.rs:316.
+minimal failing input: s = LightingState {
+    mode: Off,
+    confirmed_output: None,
+    pending: None,
+    last_lux: Some(
+        Lux(
+            0,
+        ),
+    ),
+    next_command_id: CommandId(
+        1,
+    ),
+}
+	successes: 0
+	local rejects: 0
+	global rejects: 0
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    lgt_004_1_input_timeout_targets_off
+
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.05s
+
+   Compiling kd-lighting-domain v0.0.0 (<repo>/examples/cabin-lighting/domain)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.35s
+     Running tests/golden.rs (target/debug/deps/golden-a3606b8d3f012b54)
+error: test failed, to rerun pass `-p kd-lighting-domain --test golden`
+     Running tests/properties.rs (target/debug/deps/properties-29833ad512e720fc)
+error: test failed, to rerun pass `-p kd-lighting-domain --test properties`
+error: 2 targets failed:
+    `-p kd-lighting-domain --test golden`
+    `-p kd-lighting-domain --test properties`
+
+--- M6 exit=101
+
+running 1 test
+test golden_decision_scenarios_match ... FAILED
+
+failures:
+
+---- golden_decision_scenarios_match stdout ----
+S01: 8 steps matched
+S02: 8 steps matched
+S03: 14 steps matched
+S04: 16 steps matched
+S05: 13 steps matched
+S06: 16 steps matched
+S07: 12 steps matched
+
+thread 'golden_decision_scenarios_match' (418783257) panicked at examples/cabin-lighting/domain/tests/golden.rs:207:5:
+14 mismatches:
+S08#7 ("T-032") event AckTimeout { command_id: 3 }
+  expected {"command":{"command_id":4,"kind":"OFF"},"decision":"SAFE_SIDE","reason":"ACTUATOR_NO_RESPONSE","state":{"confirmed_output":null,"last_lux":null,"mode":"FAULT","mode_param":"ACTUATOR_NO_RESPONSE","next_command_id":5,"pending":{"brightness":0,"command_id":4}}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"SAFE_SIDE","reason":"ACTUATOR_NO_RESPONSE","state":{"confirmed_output":0,"last_lux":null,"mode":"FAULT","mode_param":"ACTUATOR_NO_RESPONSE","next_command_id":4,"pending":null}}
+S08#8 ("T-060") event AckOk { command_id: 4 }
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"ACK_CONFIRMED","state":{"confirmed_output":0,"last_lux":null,"mode":"FAULT","mode_param":"ACTUATOR_NO_RESPONSE","next_command_id":5,"pending":null}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"IGNORED","reason":"STALE_OR_DUPLICATE_ACK","state":{"confirmed_output":0,"last_lux":null,"mode":"FAULT","mode_param":"ACTUATOR_NO_RESPONSE","next_command_id":4,"pending":null}}
+S08#9 ("T-068") event Reset
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"RESET_ACCEPTED","state":{"confirmed_output":0,"last_lux":null,"mode":"OFF","mode_param":null,"next_command_id":5,"pending":null}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"RESET_ACCEPTED","state":{"confirmed_output":0,"last_lux":null,"mode":"OFF","mode_param":null,"next_command_id":4,"pending":null}}
+S08#10 ("T-003") event ReqManual { brightness: 5 }
+  expected {"command":{"brightness":5,"command_id":5,"kind":"SET"},"decision":"ACCEPTED","reason":"OK","state":{"confirmed_output":0,"last_lux":null,"mode":"MANUAL","mode_param":5,"next_command_id":6,"pending":{"brightness":5,"command_id":5}}}
+  actual   {"command":{"brightness":5,"command_id":4,"kind":"SET"},"decision":"ACCEPTED","reason":"OK","state":{"confirmed_output":0,"last_lux":null,"mode":"MANUAL","mode_param":5,"next_command_id":5,"pending":{"brightness":5,"command_id":4}}}
+S08#11 ("T-018") event ReqOff
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"OK","state":{"confirmed_output":0,"last_lux":null,"mode":"OFF","mode_param":null,"next_command_id":6,"pending":{"brightness":5,"command_id":5}}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"OK","state":{"confirmed_output":0,"last_lux":null,"mode":"OFF","mode_param":null,"next_command_id":5,"pending":{"brightness":5,"command_id":4}}}
+S08#12 ("T-015") event AckTimeout { command_id: 5 }
+  expected {"command":{"command_id":6,"kind":"OFF"},"decision":"SAFE_SIDE","reason":"ACTUATOR_NO_RESPONSE","state":{"confirmed_output":null,"last_lux":null,"mode":"FAULT","mode_param":"ACTUATOR_NO_RESPONSE","next_command_id":7,"pending":{"brightness":0,"command_id":6}}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"IGNORED","reason":"STALE_ACK_TIMEOUT","state":{"confirmed_output":0,"last_lux":null,"mode":"OFF","mode_param":null,"next_command_id":5,"pending":{"brightness":5,"command_id":4}}}
+S08#13 ("T-060") event AckOk { command_id: 6 }
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"ACK_CONFIRMED","state":{"confirmed_output":0,"last_lux":null,"mode":"FAULT","mode_param":"ACTUATOR_NO_RESPONSE","next_command_id":7,"pending":null}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"IGNORED","reason":"STALE_OR_DUPLICATE_ACK","state":{"confirmed_output":0,"last_lux":null,"mode":"OFF","mode_param":null,"next_command_id":5,"pending":{"brightness":5,"command_id":4}}}
+S08#14 ("T-068") event Reset
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"RESET_ACCEPTED","state":{"confirmed_output":0,"last_lux":null,"mode":"OFF","mode_param":null,"next_command_id":7,"pending":null}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"IGNORED","reason":"NOT_IN_FAULT","state":{"confirmed_output":0,"last_lux":null,"mode":"OFF","mode_param":null,"next_command_id":5,"pending":{"brightness":5,"command_id":4}}}
+S08#15 ("T-004") event ReqAuto
+  expected {"command":{"brightness":20,"command_id":7,"kind":"SET"},"decision":"ACCEPTED","reason":"OK","state":{"confirmed_output":0,"last_lux":null,"mode":"AUTO","mode_param":20,"next_command_id":8,"pending":{"brightness":20,"command_id":7}}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"OK","state":{"confirmed_output":0,"last_lux":null,"mode":"AUTO","mode_param":20,"next_command_id":5,"pending":{"brightness":5,"command_id":4}}}
+S08#16 ("T-046") event AckFail { command_id: 7 }
+  expected {"command":{"command_id":8,"kind":"OFF"},"decision":"SAFE_SIDE","reason":"ACTUATOR_FAILED","state":{"confirmed_output":null,"last_lux":null,"mode":"FAULT","mode_param":"ACTUATOR_FAILED","next_command_id":9,"pending":{"brightness":0,"command_id":8}}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"IGNORED","reason":"STALE_OR_DUPLICATE_ACK","state":{"confirmed_output":0,"last_lux":null,"mode":"AUTO","mode_param":20,"next_command_id":5,"pending":{"brightness":5,"command_id":4}}}
+S08#17 ("T-063") event AckFail { command_id: 8 }
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"SAFE_SIDE","reason":"FAULT_OFF_FAILED","state":{"confirmed_output":null,"last_lux":null,"mode":"FAULT","mode_param":"ACTUATOR_FAILED","next_command_id":9,"pending":null}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"IGNORED","reason":"STALE_OR_DUPLICATE_ACK","state":{"confirmed_output":0,"last_lux":null,"mode":"AUTO","mode_param":20,"next_command_id":5,"pending":{"brightness":5,"command_id":4}}}
+S08#18 ("T-052") event ReqOff
+  expected {"command":{"command_id":9,"kind":"OFF"},"decision":"ACCEPTED","reason":"FAULT_OFF_REQUEST","state":{"confirmed_output":null,"last_lux":null,"mode":"FAULT","mode_param":"ACTUATOR_FAILED","next_command_id":10,"pending":{"brightness":0,"command_id":9}}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"OK","state":{"confirmed_output":0,"last_lux":null,"mode":"OFF","mode_param":null,"next_command_id":5,"pending":{"brightness":5,"command_id":4}}}
+S08#19 ("T-060") event AckOk { command_id: 9 }
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"ACK_CONFIRMED","state":{"confirmed_output":0,"last_lux":null,"mode":"FAULT","mode_param":"ACTUATOR_FAILED","next_command_id":10,"pending":null}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"IGNORED","reason":"STALE_OR_DUPLICATE_ACK","state":{"confirmed_output":0,"last_lux":null,"mode":"OFF","mode_param":null,"next_command_id":5,"pending":{"brightness":5,"command_id":4}}}
+S08#20 ("T-068") event Reset
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"RESET_ACCEPTED","state":{"confirmed_output":0,"last_lux":null,"mode":"OFF","mode_param":null,"next_command_id":10,"pending":null}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"IGNORED","reason":"NOT_IN_FAULT","state":{"confirmed_output":0,"last_lux":null,"mode":"OFF","mode_param":null,"next_command_id":5,"pending":{"brightness":5,"command_id":4}}}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    golden_decision_scenarios_match
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 11 tests
+test lgt_002_4_auto_brightness_all_lux ... ok
+test lgt_003_3_fault_entry ... FAILED
+test lgt_005_2_no_command_while_pending ... ok
+test set_and_off_match_the_target ... ok
+test lgt_004_1_input_timeout_targets_off ... ok
+test core_04_same_input_same_decision ... ok
+test lgt_004_4_error_rejected_ignored_change_nothing ... ok
+test lgt_005_6_matching_ack_is_never_ignored ... ok
+test lgt_005_1_confirmed_output_changes_only_on_matching_ack ... ok
+test lgt_003_fault_rules ... ok
+test core_04_same_sequence_same_decisions ... ok
+
+failures:
+
+---- lgt_003_3_fault_entry stdout ----
+
+thread 'lgt_003_3_fault_entry' (418783349) panicked at examples/cabin-lighting/domain/tests/properties.rs:103:1:
+Test failed: OFF issued on FAULT entry at examples/cabin-lighting/domain/tests/properties.rs:304.
+minimal failing input: s = LightingState {
+    mode: Auto(
+        AutoBrightness(
+            20,
+        ),
+    ),
+    confirmed_output: Some(
+        Brightness(
+            0,
+        ),
+    ),
+    pending: Some(
+        PendingCommand {
+            id: CommandId(
+                3,
+            ),
+            brightness: Brightness(
+                20,
+            ),
+        },
+    ),
+    last_lux: None,
+    next_command_id: CommandId(
+        4,
+    ),
+}, e = AckFail {
+    command_id: 3,
+}
+	successes: 1029
+	local rejects: 0
+	global rejects: 276
+		276 times at examples/cabin-lighting/domain/tests/properties.rs:296:9: !is_fault(s.mode())
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    lgt_003_3_fault_entry
+
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.80s
+
+   Compiling kd-lighting-domain v0.0.0 (<repo>/examples/cabin-lighting/domain)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.31s
+     Running tests/golden.rs (target/debug/deps/golden-a3606b8d3f012b54)
+error: test failed, to rerun pass `-p kd-lighting-domain --test golden`
+     Running tests/properties.rs (target/debug/deps/properties-29833ad512e720fc)
+error: test failed, to rerun pass `-p kd-lighting-domain --test properties`
+error: 2 targets failed:
+    `-p kd-lighting-domain --test golden`
+    `-p kd-lighting-domain --test properties`
+
+--- M7 exit=101
+
+running 1 test
+test golden_decision_scenarios_match ... FAILED
+
+failures:
+
+---- golden_decision_scenarios_match stdout ----
+S01: 8 steps matched
+S02: 8 steps matched
+S03: 14 steps matched
+S04: 16 steps matched
+S05: 13 steps matched
+S06: 16 steps matched
+
+thread 'golden_decision_scenarios_match' (418787834) panicked at examples/cabin-lighting/domain/tests/golden.rs:207:5:
+6 mismatches:
+S07#4 ("T-063") event AckFail { command_id: 2 }
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"SAFE_SIDE","reason":"FAULT_OFF_FAILED","state":{"confirmed_output":null,"last_lux":1000,"mode":"FAULT","mode_param":"ACTUATOR_NO_RESPONSE","next_command_id":3,"pending":null}}
+  actual   {"command":{"command_id":3,"kind":"OFF"},"decision":"SAFE_SIDE","reason":"FAULT_OFF_FAILED","state":{"confirmed_output":null,"last_lux":1000,"mode":"FAULT","mode_param":"ACTUATOR_NO_RESPONSE","next_command_id":4,"pending":{"brightness":0,"command_id":3}}}
+S07#5 ("T-058") event InputTimeout
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"SAFE_SIDE","reason":"INPUT_TIMEOUT_SAFE_OFF","state":{"confirmed_output":null,"last_lux":null,"mode":"FAULT","mode_param":"ACTUATOR_NO_RESPONSE","next_command_id":3,"pending":null}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"SAFE_SIDE","reason":"INPUT_TIMEOUT_SAFE_OFF","state":{"confirmed_output":null,"last_lux":null,"mode":"FAULT","mode_param":"ACTUATOR_NO_RESPONSE","next_command_id":4,"pending":{"brightness":0,"command_id":3}}}
+S07#6 ("T-069") event Reset
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"REJECTED","reason":"RECOVERY_CONDITION_NOT_MET","state":{"confirmed_output":null,"last_lux":null,"mode":"FAULT","mode_param":"ACTUATOR_NO_RESPONSE","next_command_id":3,"pending":null}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"REJECTED","reason":"RECOVERY_CONDITION_NOT_MET","state":{"confirmed_output":null,"last_lux":null,"mode":"FAULT","mode_param":"ACTUATOR_NO_RESPONSE","next_command_id":4,"pending":{"brightness":0,"command_id":3}}}
+S07#7 ("T-052") event ReqOff
+  expected {"command":{"command_id":3,"kind":"OFF"},"decision":"ACCEPTED","reason":"FAULT_OFF_REQUEST","state":{"confirmed_output":null,"last_lux":null,"mode":"FAULT","mode_param":"ACTUATOR_NO_RESPONSE","next_command_id":4,"pending":{"brightness":0,"command_id":3}}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"FAULT_OFF_REQUEST","state":{"confirmed_output":null,"last_lux":null,"mode":"FAULT","mode_param":"ACTUATOR_NO_RESPONSE","next_command_id":4,"pending":{"brightness":0,"command_id":3}}}
+S07#8 ("T-066") event AckTimeout { command_id: 3 }
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"SAFE_SIDE","reason":"FAULT_OFF_NO_RESPONSE","state":{"confirmed_output":null,"last_lux":null,"mode":"FAULT","mode_param":"ACTUATOR_NO_RESPONSE","next_command_id":4,"pending":null}}
+  actual   {"command":{"command_id":4,"kind":"OFF"},"decision":"SAFE_SIDE","reason":"FAULT_OFF_NO_RESPONSE","state":{"confirmed_output":null,"last_lux":null,"mode":"FAULT","mode_param":"ACTUATOR_NO_RESPONSE","next_command_id":5,"pending":{"brightness":0,"command_id":4}}}
+S07#9 ("T-052") event ReqOff
+  expected {"command":{"command_id":4,"kind":"OFF"},"decision":"ACCEPTED","reason":"FAULT_OFF_REQUEST","state":{"confirmed_output":null,"last_lux":null,"mode":"FAULT","mode_param":"ACTUATOR_NO_RESPONSE","next_command_id":5,"pending":{"brightness":0,"command_id":4}}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"FAULT_OFF_REQUEST","state":{"confirmed_output":null,"last_lux":null,"mode":"FAULT","mode_param":"ACTUATOR_NO_RESPONSE","next_command_id":5,"pending":{"brightness":0,"command_id":4}}}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    golden_decision_scenarios_match
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 11 tests
+test lgt_002_4_auto_brightness_all_lux ... ok
+test lgt_003_fault_rules ... FAILED
+test lgt_005_6_matching_ack_is_never_ignored ... ok
+test lgt_005_2_no_command_while_pending ... ok
+test lgt_004_1_input_timeout_targets_off ... ok
+test lgt_005_1_confirmed_output_changes_only_on_matching_ack ... ok
+test lgt_004_4_error_rejected_ignored_change_nothing ... ok
+test core_04_same_input_same_decision ... ok
+test set_and_off_match_the_target ... ok
+test lgt_003_3_fault_entry ... ok
+test core_04_same_sequence_same_decisions ... ok
+
+failures:
+
+---- lgt_003_fault_rules stdout ----
+
+thread 'lgt_003_fault_rules' (418788557) panicked at examples/cabin-lighting/domain/tests/properties.rs:103:1:
+Test failed: assertion failed: `(left == right)` 
+  left: `AckTimeout { command_id: 2 }`,
+ right: `ReqOff` at examples/cabin-lighting/domain/tests/properties.rs:265.
+minimal failing input: s = LightingState {
+    mode: Fault(
+        ActuatorFailed,
+    ),
+    confirmed_output: None,
+    pending: Some(
+        PendingCommand {
+            id: CommandId(
+                2,
+            ),
+            brightness: Brightness(
+                0,
+            ),
+        },
+    ),
+    last_lux: None,
+    next_command_id: CommandId(
+        3,
+    ),
+}, e = AckTimeout {
+    command_id: 2,
+}
+	successes: 13
+	local rejects: 0
+	global rejects: 0
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    lgt_003_fault_rules
+
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.18s
+
+   Compiling kd-lighting-domain v0.0.0 (<repo>/examples/cabin-lighting/domain)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.36s
+     Running tests/golden.rs (target/debug/deps/golden-a3606b8d3f012b54)
+error: test failed, to rerun pass `-p kd-lighting-domain --test golden`
+     Running tests/properties.rs (target/debug/deps/properties-29833ad512e720fc)
+error: test failed, to rerun pass `-p kd-lighting-domain --test properties`
+error: 2 targets failed:
+    `-p kd-lighting-domain --test golden`
+    `-p kd-lighting-domain --test properties`
+
+--- M8 exit=101
+
+running 1 test
+test golden_decision_scenarios_match ... FAILED
+
+failures:
+
+---- golden_decision_scenarios_match stdout ----
+S01: 8 steps matched
+S02: 8 steps matched
+S03: 14 steps matched
+S04: 16 steps matched
+S05: 13 steps matched
+S06: 16 steps matched
+S07: 12 steps matched
+S08: 20 steps matched
+S09: 35 steps matched
+S10: 4 steps matched
+S11: 18 steps matched
+S12: 4 steps matched (initial state reached by an event prefix)
+
+thread 'golden_decision_scenarios_match' (418793448) panicked at examples/cabin-lighting/domain/tests/golden.rs:207:5:
+5 mismatches:
+S13#8 ("T-025") event AckOk { command_id: 65537 }
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"ERROR","reason":"INVALID_COMMAND_ID","state":{"confirmed_output":null,"last_lux":null,"mode":"MANUAL","mode_param":10,"next_command_id":2,"pending":{"brightness":10,"command_id":1}}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"ACK_CONFIRMED","state":{"confirmed_output":10,"last_lux":null,"mode":"MANUAL","mode_param":10,"next_command_id":2,"pending":null}}
+S13#9 ("T-028") event AckFail { command_id: 65537 }
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"ERROR","reason":"INVALID_COMMAND_ID","state":{"confirmed_output":null,"last_lux":null,"mode":"MANUAL","mode_param":10,"next_command_id":2,"pending":{"brightness":10,"command_id":1}}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"IGNORED","reason":"STALE_OR_DUPLICATE_ACK","state":{"confirmed_output":10,"last_lux":null,"mode":"MANUAL","mode_param":10,"next_command_id":2,"pending":null}}
+S13#10 ("T-031") event AckTimeout { command_id: 65537 }
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"ERROR","reason":"INVALID_COMMAND_ID","state":{"confirmed_output":null,"last_lux":null,"mode":"MANUAL","mode_param":10,"next_command_id":2,"pending":{"brightness":10,"command_id":1}}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"IGNORED","reason":"STALE_ACK_TIMEOUT","state":{"confirmed_output":10,"last_lux":null,"mode":"MANUAL","mode_param":10,"next_command_id":2,"pending":null}}
+S13#11 ("T-019") event ReqManual { brightness: 357 }
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"ERROR","reason":"INVALID_BRIGHTNESS","state":{"confirmed_output":null,"last_lux":null,"mode":"MANUAL","mode_param":10,"next_command_id":2,"pending":{"brightness":10,"command_id":1}}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"ERROR","reason":"INVALID_BRIGHTNESS","state":{"confirmed_output":10,"last_lux":null,"mode":"MANUAL","mode_param":10,"next_command_id":2,"pending":null}}
+S13#12 ("T-026") event AckOk { command_id: 1 }
+  expected {"command":{"kind":"NO_CHANGE"},"decision":"ACCEPTED","reason":"ACK_CONFIRMED","state":{"confirmed_output":10,"last_lux":null,"mode":"MANUAL","mode_param":10,"next_command_id":2,"pending":null}}
+  actual   {"command":{"kind":"NO_CHANGE"},"decision":"IGNORED","reason":"STALE_OR_DUPLICATE_ACK","state":{"confirmed_output":10,"last_lux":null,"mode":"MANUAL","mode_param":10,"next_command_id":2,"pending":null}}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    golden_decision_scenarios_match
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 11 tests
+test lgt_002_4_auto_brightness_all_lux ... ok
+test lgt_004_4_error_rejected_ignored_change_nothing ... FAILED
+test core_04_same_input_same_decision ... ok
+test lgt_005_1_confirmed_output_changes_only_on_matching_ack ... ok
+test lgt_005_6_matching_ack_is_never_ignored ... ok
+test set_and_off_match_the_target ... ok
+test lgt_004_1_input_timeout_targets_off ... ok
+test lgt_003_fault_rules ... ok
+test lgt_005_2_no_command_while_pending ... ok
+test lgt_003_3_fault_entry ... ok
+test core_04_same_sequence_same_decisions ... ok
+
+failures:
+
+---- lgt_004_4_error_rejected_ignored_change_nothing stdout ----
+
+thread 'lgt_004_4_error_rejected_ignored_change_nothing' (418793761) panicked at examples/cabin-lighting/domain/tests/properties.rs:103:1:
+Test failed: assertion failed: `(left == right)` 
+  left: `false`,
+ right: `true` at examples/cabin-lighting/domain/tests/properties.rs:156.
+minimal failing input: s = LightingState {
+    mode: Off,
+    confirmed_output: None,
+    pending: None,
+    last_lux: None,
+    next_command_id: CommandId(
+        1,
+    ),
+}, e = AckTimeout {
+    command_id: 65537,
+}
+	successes: 11
+	local rejects: 0
+	global rejects: 0
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    lgt_004_4_error_rejected_ignored_change_nothing
+
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.44s
+
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling kd-lighting-domain v0.0.0 (<repo>/examples/cabin-lighting/domain)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.37s
+     Running tests/golden.rs (target/debug/deps/golden-a3606b8d3f012b54)
+error: test failed, to rerun pass `-p kd-lighting-domain --test golden`
+     Running tests/properties.rs (target/debug/deps/properties-29833ad512e720fc)
+error: test failed, to rerun pass `-p kd-lighting-domain --test properties`
+error: 2 targets failed:
+    `-p kd-lighting-domain --test golden`
+    `-p kd-lighting-domain --test properties`
+

@@ -1,0 +1,46 @@
+== check: no-std
+== command: python3 scripts/no-std/check.py --out target/ci-logs/no-std
+== commit: fd4b4b87ed77728552960b24ded022138fc5f847
+== date: 2026-12-07T18:15:42Z
+== os: Darwin arm64
+== tool versions:
+rustc 1.97.1 (8bab26f4f 2026-07-14)
+cargo 1.97.1 (c980f4866 2026-06-30)
+rustup 1.29.3 (edbc831ce 2026-11-02)
+Python 3.14.2
+$ cargo metadata --format-version 1 --no-deps --locked
+$ cargo build -p kd-lighting-domain -p kd-lighting-app --target thumbv7em-none-eabihf --locked
+$ cargo build -p kd-lighting-domain -p kd-lighting-app --target thumbv7em-none-eabihf --locked --release
+$ cargo build --manifest-path <repo>/scripts/no-std/link-probe/Cargo.toml --target thumbv7em-none-eabihf --target-dir <repo>/target/no-std-probe
+$ cargo build --manifest-path <repo>/scripts/no-std/link-probe/Cargo.toml --target thumbv7em-none-eabihf --target-dir <repo>/target/no-std-probe --release
+$ rustfmt --check --edition 2024 <repo>/scripts/no-std/link-probe/src/main.rs
+$ cargo clippy --manifest-path <repo>/scripts/no-std/link-probe/Cargo.toml --target thumbv7em-none-eabihf --target-dir <repo>/target/no-std-probe -- -D warnings
+$ cargo tree --target thumbv7em-none-eabihf -p kd-lighting-domain --locked -e normal,build
+$ cargo tree --target thumbv7em-none-eabihf -p kd-lighting-domain --locked -e normal,build,features --prefix none
+$ cargo tree --target thumbv7em-none-eabihf -p kd-lighting-domain --locked -e normal,build --prefix none --format {p}
+$ cargo tree --target thumbv7em-none-eabihf -p kd-lighting-domain --locked -e normal,build,dev
+$ cargo tree --target thumbv7em-none-eabihf -p kd-lighting-app --locked -e normal,build
+$ cargo tree --target thumbv7em-none-eabihf -p kd-lighting-app --locked -e normal,build,features --prefix none
+$ cargo tree --target thumbv7em-none-eabihf -p kd-lighting-app --locked -e normal,build --prefix none --format {p}
+$ cargo tree --target thumbv7em-none-eabihf -p kd-lighting-app --locked -e normal,build,dev
+$ cargo tree --target thumbv7em-none-eabihf --manifest-path <repo>/scripts/no-std/link-probe/Cargo.toml -e normal,build
+$ cargo tree --target thumbv7em-none-eabihf --manifest-path <repo>/scripts/no-std/link-probe/Cargo.toml -e normal,build,features --prefix none
+$ cargo tree --target thumbv7em-none-eabihf --manifest-path <repo>/scripts/no-std/link-probe/Cargo.toml -e normal,build --prefix none --format {p}
+$ cargo build -p kd-lighting-domain --target thumbv7em-none-eabihf --locked --no-default-features
+$ cargo build -p kd-lighting-app --target thumbv7em-none-eabihf --locked --no-default-features
+$ cargo check -p kd-lighting-host --locked --no-default-features
+$ cargo check -p kd-graph --locked --no-default-features
+$ cargo check -p kd-impact --locked --no-default-features
+$ cargo check -p kd-generate --locked --no-default-features
+$ cargo check -p kd-harness --locked --no-default-features
+
+| step | result |
+|---|---|
+| NS-1 | passed |
+| NS-2 | passed |
+| NS-3 | passed |
+| NS-4 | passed |
+| NS-5 | passed |
+
+outputs: target/ci-logs/no-std
+== exit_code: 0
