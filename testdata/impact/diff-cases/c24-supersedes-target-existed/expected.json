@@ -1,0 +1,95 @@
+{
+  "analysis_gaps": {
+    "added": [],
+    "removed": []
+  },
+  "base": {
+    "configuration": "config:mini-host",
+    "extractors": [
+      {
+        "id": "fixture",
+        "version": "0.1.0"
+      }
+    ],
+    "graph_sha256": "36a9d9519bf5ea472c0619555dc7cb9caf79e1bade6a7c5680ab91a664a254f9",
+    "schema": "katadrive.graph",
+    "schema_version": "0.1.0"
+  },
+  "comparability": "comparable",
+  "diagnostics": [
+    {
+      "base_id": "fn:kd_mini_domain::on_enter",
+      "code": "W-SUPERSEDES-TARGET-EXISTED",
+      "detail": "the new ID already exists in the base graph; previous_id is classified as removed",
+      "head_id": "fn:kd_mini_domain::decide"
+    }
+  ],
+  "edges": [
+    {
+      "base": {
+        "from": "build:kd-mini-domain/lib",
+        "kind": "contains",
+        "to": "fn:kd_mini_domain::on_enter"
+      },
+      "class": "removed",
+      "facets": [],
+      "head": null
+    }
+  ],
+  "format": "katadrive.semantic-diff",
+  "format_version": "0.1.0",
+  "head": {
+    "configuration": "config:mini-host",
+    "extractors": [
+      {
+        "id": "fixture",
+        "version": "0.1.0"
+      }
+    ],
+    "graph_sha256": "ddf9805571de60bd3073f35a377f19c4cb60eadb40cdd0c2365aafbda5d006ba",
+    "schema": "katadrive.graph",
+    "schema_version": "0.1.0"
+  },
+  "nodes": [
+    {
+      "base_id": "fn:kd_mini_domain::decide",
+      "class": "changed",
+      "edge_source": "both",
+      "facets": [
+        "fingerprint"
+      ],
+      "head_id": "fn:kd_mini_domain::decide",
+      "kind": "Function",
+      "seeds": [
+        "function_body"
+      ]
+    },
+    {
+      "base_id": "fn:kd_mini_domain::on_enter",
+      "class": "removed",
+      "edge_source": "base",
+      "facets": [],
+      "head_id": null,
+      "kind": "Function",
+      "seeds": [
+        "function_body",
+        "function_signature"
+      ]
+    }
+  ],
+  "summary": {
+    "edges": {
+      "added": 0,
+      "changed": 0,
+      "removed": 1
+    },
+    "nodes": {
+      "added": 0,
+      "changed": 1,
+      "removed": 1,
+      "renamed": 0,
+      "unchanged": 13,
+      "unknown": 0
+    }
+  }
+}

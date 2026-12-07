@@ -1,0 +1,132 @@
+{
+  "analysis_gaps": {
+    "added": [],
+    "removed": []
+  },
+  "base": {
+    "configuration": "config:mini-host",
+    "extractors": [
+      {
+        "id": "fixture",
+        "version": "0.1.0"
+      }
+    ],
+    "graph_sha256": "36a9d9519bf5ea472c0619555dc7cb9caf79e1bade6a7c5680ab91a664a254f9",
+    "schema": "katadrive.graph",
+    "schema_version": "0.1.0"
+  },
+  "comparability": "comparable",
+  "diagnostics": [
+    {
+      "base_id": "fn:kd_mini_domain::on_enter",
+      "code": "W-SUPERSEDES-MERGE",
+      "detail": "several base nodes are superseded by one node; no rename is confirmed",
+      "head_id": "fn:kd_mini_domain::on_change"
+    },
+    {
+      "base_id": "fn:kd_mini_domain::on_exit",
+      "code": "W-SUPERSEDES-MERGE",
+      "detail": "several base nodes are superseded by one node; no rename is confirmed",
+      "head_id": "fn:kd_mini_domain::on_change"
+    }
+  ],
+  "edges": [
+    {
+      "base": null,
+      "class": "added",
+      "facets": [],
+      "head": {
+        "from": "build:kd-mini-domain/lib",
+        "kind": "contains",
+        "to": "fn:kd_mini_domain::on_change"
+      }
+    },
+    {
+      "base": {
+        "from": "build:kd-mini-domain/lib",
+        "kind": "contains",
+        "to": "fn:kd_mini_domain::on_enter"
+      },
+      "class": "removed",
+      "facets": [],
+      "head": null
+    },
+    {
+      "base": {
+        "from": "build:kd-mini-domain/lib",
+        "kind": "contains",
+        "to": "fn:kd_mini_domain::on_exit"
+      },
+      "class": "removed",
+      "facets": [],
+      "head": null
+    }
+  ],
+  "format": "katadrive.semantic-diff",
+  "format_version": "0.1.0",
+  "head": {
+    "configuration": "config:mini-host",
+    "extractors": [
+      {
+        "id": "fixture",
+        "version": "0.1.0"
+      }
+    ],
+    "graph_sha256": "f87e9557a9aa2a5b01be3bf7a8cf743cf09610493afd3ae51cfa4be1f21eec8c",
+    "schema": "katadrive.graph",
+    "schema_version": "0.1.0"
+  },
+  "nodes": [
+    {
+      "base_id": null,
+      "class": "added",
+      "edge_source": "head",
+      "facets": [],
+      "head_id": "fn:kd_mini_domain::on_change",
+      "kind": "Function",
+      "seeds": [
+        "function_body",
+        "function_signature"
+      ]
+    },
+    {
+      "base_id": "fn:kd_mini_domain::on_enter",
+      "class": "removed",
+      "edge_source": "base",
+      "facets": [],
+      "head_id": null,
+      "kind": "Function",
+      "seeds": [
+        "function_body",
+        "function_signature"
+      ]
+    },
+    {
+      "base_id": "fn:kd_mini_domain::on_exit",
+      "class": "removed",
+      "edge_source": "base",
+      "facets": [],
+      "head_id": null,
+      "kind": "Function",
+      "seeds": [
+        "function_body",
+        "function_signature"
+      ]
+    }
+  ],
+  "summary": {
+    "edges": {
+      "added": 1,
+      "changed": 0,
+      "removed": 2
+    },
+    "nodes": {
+      "added": 1,
+      "changed": 0,
+      "removed": 2,
+      "renamed": 0,
+      "unchanged": 13,
+      "unknown": 0
+    }
+  }
+}
