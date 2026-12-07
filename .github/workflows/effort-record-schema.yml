@@ -1,0 +1,32 @@
+name: effort-record-schema
+
+on:
+  pull_request:
+    paths:
+      - "docs/evaluation/measurement-protocol.md"
+      - "docs/evaluation/schemas/**"
+      - "scripts/evaluation/validate_effort_record.py"
+      - "scripts/evaluation/test_validate_effort_record.py"
+      - ".github/workflows/effort-record-schema.yml"
+  push:
+    branches: [develop, main]
+    paths:
+      - "docs/evaluation/measurement-protocol.md"
+      - "docs/evaluation/schemas/**"
+      - "scripts/evaluation/validate_effort_record.py"
+      - "scripts/evaluation/test_validate_effort_record.py"
+      - ".github/workflows/effort-record-schema.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  effort-record-schema:
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Check category start/end rules and validate sample records
+        run: python3 scripts/evaluation/validate_effort_record.py --check-protocol --summary docs/evaluation/schemas/examples/*.json
+      - name: Run validator self-tests (positive and negative cases)
+        run: python3 -m unittest discover -s scripts/evaluation -p 'test_*.py' -v

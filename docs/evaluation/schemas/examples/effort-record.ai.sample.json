@@ -1,0 +1,132 @@
+{
+  "format": "katadrive.effort-record",
+  "format_version": "1.0.0",
+  "data_status": "sample",
+  "record_id": "2027-03-05-e19-02-t3-s3-ai-sample",
+  "issue": "E19-02",
+  "requirement_ids": ["EXP-03", "EXP-02"],
+  "protocol": { "document": "docs/evaluation/measurement-protocol.md", "version": "1" },
+  "prereg_tag": "eval-prereg-v3",
+  "context": {
+    "comparison_target": "C",
+    "task": "T3",
+    "series": "S3",
+    "order_position": 1,
+    "base_ref": "eval-base",
+    "base_commit": "0000000000000000000000000000000000000000",
+    "head_commit": "2222222222222222222222222222222222222222",
+    "first_attempt": true
+  },
+  "actor": {
+    "actor_type": "ai",
+    "pseudonym": "AI-S3",
+    "role": "performer",
+    "project_involvement": "core_developer",
+    "ai_profile": {
+      "model_id": "example-model-id-0000",
+      "harness": "example-agent-harness",
+      "harness_version": "0.0.0-sample",
+      "settings": { "effort": "example", "tool_permissions": "workspace-write" },
+      "new_session": true,
+      "operator_pseudonym": "P01"
+    }
+  },
+  "isolation": {
+    "applicable": true,
+    "before": {
+      "no_fixtures_access": true,
+      "no_answer_set_access": true,
+      "no_other_target_impl_access": true,
+      "task_not_done_before": true
+    },
+    "after": {
+      "no_fixtures_access": true,
+      "no_answer_set_access": true,
+      "no_other_target_impl_access": true,
+      "task_not_done_before": true
+    },
+    "reason": ""
+  },
+  "clock": { "source": "harness_log", "resolution_seconds": 1 },
+  "intervals": [
+    {
+      "id": "I001", "session": "s1", "category": "impact_analysis",
+      "start": "2027-03-05T14:00:05+09:00", "end": "2027-03-05T14:03:40+09:00",
+      "start_rule": "S-IMPA-1", "end_rule": "E-IMPA-1",
+      "recorded": "live", "tags": [], "note": ""
+    },
+    {
+      "id": "I002", "session": "s1", "category": "implementation",
+      "start": "2027-03-05T14:03:40+09:00", "end": "2027-03-05T14:09:12+09:00",
+      "start_rule": "S-COM-2", "end_rule": "E-COM-3",
+      "recorded": "live", "tags": [], "note": ""
+    },
+    {
+      "id": "I003", "session": "s1", "category": "implementation",
+      "start": "2027-03-05T14:13:12+09:00", "end": "2027-03-05T14:18:30+09:00",
+      "start_rule": "S-COM-1", "end_rule": "E-COM-2",
+      "recorded": "live", "tags": [], "note": ""
+    },
+    {
+      "id": "I004", "session": "s1", "category": "metadata",
+      "start": "2027-03-05T14:18:30+09:00", "end": "2027-03-05T14:20:02+09:00",
+      "start_rule": "S-COM-2", "end_rule": "E-MDT-1",
+      "recorded": "live", "tags": ["requirement_link"], "note": ""
+    },
+    {
+      "id": "I005", "session": "s1", "category": "test_authoring",
+      "start": "2027-03-05T14:20:02+09:00", "end": "2027-03-05T14:26:45+09:00",
+      "start_rule": "S-COM-2", "end_rule": "E-TST-1",
+      "recorded": "live", "tags": [], "note": ""
+    },
+    {
+      "id": "I006", "session": "s1", "category": "traceability",
+      "start": "2027-03-05T14:26:45+09:00", "end": "2027-03-05T14:28:10+09:00",
+      "start_rule": "S-TRC-1", "end_rule": "E-TRC-1",
+      "recorded": "live", "tags": [], "note": ""
+    }
+  ],
+  "events": [
+    { "id": "V001", "type": "task_start", "at": "2027-03-05T14:00:00+09:00", "interval_id": "none", "note": "" },
+    { "id": "V002", "type": "impact_set_fixed", "at": "2027-03-05T14:03:40+09:00", "interval_id": "I001", "note": "" },
+    {
+      "id": "V003", "type": "intervention", "at": "2027-03-05T14:12:00+09:00", "interval_id": "none",
+      "kind": "approval", "initiated_by": "actor", "human_minutes": 0.5, "wait_minutes": 4.0,
+      "note": "Sample: operator approved a command outside the allowed list."
+    },
+    {
+      "id": "V004", "type": "check_run", "at": "2027-03-05T14:16:00+09:00", "interval_id": "I003",
+      "check": "build", "result": "passed", "note": ""
+    },
+    {
+      "id": "V005", "type": "intervention", "at": "2027-03-05T14:24:00+09:00", "interval_id": "I005",
+      "kind": "clarification", "initiated_by": "operator", "human_minutes": 2.0, "wait_minutes": 0,
+      "note": "Sample: operator restated the task document section on the timeout value."
+    },
+    { "id": "V006", "type": "tests_all_passed", "at": "2027-03-05T14:26:45+09:00", "interval_id": "I005", "note": "" },
+    { "id": "V007", "type": "oracle_matched", "at": "2027-03-05T14:28:10+09:00", "interval_id": "I006", "note": "" }
+  ],
+  "ai_usage": {
+    "sessions": 1,
+    "tokens": {
+      "input": 120000,
+      "output": 9000,
+      "cache_read": null,
+      "cache_write": null,
+      "source": "harness_report",
+      "unavailable_reason": "Sample: cache breakdown not reported by the harness."
+    },
+    "tool_calls": 41,
+    "intervention_count": 2,
+    "intervention_human_minutes": 2.5
+  },
+  "unmeasured": [
+    { "item": "ai_usage.tokens.cache_read", "reason": "Sample: not reported by the harness." },
+    { "item": "ai_usage.tokens.cache_write", "reason": "Sample: not reported by the harness." }
+  ],
+  "evidence": {
+    "record_md": "evidence/experiments/change-tasks/2027-03-05-e19-02-t3-s3-ai-sample/record.md",
+    "session_log": "evidence/experiments/change-tasks/2027-03-05-e19-02-t3-s3-ai-sample/logs/session.jsonl"
+  },
+  "notes": "Fictitious sample for format illustration only. Not measured data. Do not analyse."
+}
