@@ -1,0 +1,17 @@
+# Allow-list of external dependencies of the inner layers (Issue E09-03;
+# ARCH-01, CORE-01). Read by scripts/deps/check_deps.py for ADR-0004 DR-01
+# (`domain`) and DR-02 (`application`).
+#
+# An entry is added only through a reviewed PR that passed the adoption gate
+# AG-03 (license; docs/adoption/adoption-gates.md §4.3) and the abstraction
+# gate G6 (ADR-0005 §8), with the owner's approval recorded in the PR.
+# The forbidden patterns of DR-03 and the HS-* checks still apply to the
+# crate and to its transitive dependencies.
+#
+# [[domain]]                      # or [[application]]
+# crate = "heapless"              # package name
+# reason = "why ordinary Rust (core) is not enough"
+# ag03 = "license and AG-03 record (PR URL)"
+# tracking = "#<issue or PR number>"
+#
+# Empty (2026-12-07): ADR-0004 DR-01 starts with an empty allow-list.

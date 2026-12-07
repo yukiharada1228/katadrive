@@ -1,0 +1,38 @@
+# Clippy configuration of the application crate (Issue E09-03; ARCH-01, CORE-04).
+#
+# A second line of defence for ADR-0004 DR-05 next to the source scan in
+# scripts/deps/check_deps.py: Clippy resolves paths, so it also catches uses
+# through `use` aliases that a text scan misses. Clippy reads this file only
+# for the crate in this directory (checked 2026-12-07, see
+# docs/development/dependency-rules.md §6). The `clippy` CI check runs with
+# `-D warnings`, so a hit fails CI. Keep domain/clippy.toml identical (apart from this header).
+disallowed-types = [
+  { path = "core::cell::UnsafeCell", reason = "DR-05: no shared mutable state; take state as an argument" },
+  { path = "core::sync::atomic::AtomicBool", reason = "DR-05: no global mutable state" },
+  { path = "core::sync::atomic::AtomicU8", reason = "DR-05: no global mutable state" },
+  { path = "core::sync::atomic::AtomicU16", reason = "DR-05: no global mutable state" },
+  { path = "core::sync::atomic::AtomicU32", reason = "DR-05: no global mutable state" },
+  { path = "core::sync::atomic::AtomicU64", reason = "DR-05: no global mutable state" },
+  { path = "core::sync::atomic::AtomicUsize", reason = "DR-05: no global mutable state" },
+  { path = "core::sync::atomic::AtomicI8", reason = "DR-05: no global mutable state" },
+  { path = "core::sync::atomic::AtomicI16", reason = "DR-05: no global mutable state" },
+  { path = "core::sync::atomic::AtomicI32", reason = "DR-05: no global mutable state" },
+  { path = "core::sync::atomic::AtomicI64", reason = "DR-05: no global mutable state" },
+  { path = "core::sync::atomic::AtomicIsize", reason = "DR-05: no global mutable state" },
+  { path = "core::sync::atomic::AtomicPtr", reason = "DR-05: no global mutable state" },
+  { path = "std::time::Instant", reason = "DR-05/CORE-04: time is an input (argument or event)" },
+  { path = "std::time::SystemTime", reason = "DR-05/CORE-04: time is an input (argument or event)" },
+]
+disallowed-methods = [
+  { path = "std::time::Instant::now", reason = "DR-05/CORE-04: time is an input (argument or event)" },
+  { path = "std::time::SystemTime::now", reason = "DR-05/CORE-04: time is an input (argument or event)" },
+  { path = "std::thread::sleep", reason = "CORE-04: no waiting in the domain" },
+  { path = "std::env::var", reason = "CORE-04: configuration is an explicit argument" },
+]
+disallowed-macros = [
+  { path = "std::print", reason = "DR-05: no I/O; return a reason code instead" },
+  { path = "std::println", reason = "DR-05: no I/O; return a reason code instead" },
+  { path = "std::eprint", reason = "DR-05: no I/O; return a reason code instead" },
+  { path = "std::eprintln", reason = "DR-05: no I/O; return a reason code instead" },
+  { path = "std::dbg", reason = "DR-05: no I/O; return a reason code instead" },
+]

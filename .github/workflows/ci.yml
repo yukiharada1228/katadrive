@@ -2,7 +2,8 @@
 #
 # Not triggered on its own: each check has its own caller workflow file
 # (ci-fmt.yml, ci-clippy.yml, ci-test.yml, ci-c-harness.yml, ci-harness.yml,
-# ci-baseline-rust.yml, ci-no-std.yml, ci-no-std-selftest.yml; AGENTS.md §6).
+# ci-baseline-rust.yml, ci-no-std.yml, ci-no-std-selftest.yml, ci-deps.yml,
+# ci-deps-selftest.yml; AGENTS.md §6).
 # Every caller gets the same two jobs:
 #   run     - runs `scripts/ci/check.sh <check>` (the same command as a local
 #             run, see docs/development/reproduce.md) and uploads the log.
@@ -15,7 +16,7 @@ on:
   workflow_call:
     inputs:
       check:
-        description: "Check name passed to scripts/ci/check.sh (fmt, clippy, test, c-harness, harness, baseline-rust, no-std, no-std-selftest)"
+        description: "Check name passed to scripts/ci/check.sh (fmt, clippy, test, c-harness, harness, baseline-rust, no-std, no-std-selftest, deps, deps-selftest)"
         type: string
         required: true
       run:

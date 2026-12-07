@@ -27,7 +27,7 @@ git checkout develop        # 検証したいブランチまたはコミット
 scripts/ci/check.sh all
 ```
 
-- `scripts/ci/check.sh all` は `fmt`，`clippy`，`test`，`c-harness`，`harness`，`baseline-rust`，`no-std`，`no-std-selftest` の順にすべて実行し，最後に検査ごとの結果（`passed`／`failed`／`not_run`）の表を出す．終了コードは，要求した検査がすべて `passed` の場合だけ0である．
+- `scripts/ci/check.sh all` は `fmt`，`clippy`，`test`，`c-harness`，`harness`，`baseline-rust`，`no-std`，`no-std-selftest`，`deps`，`deps-selftest` の順にすべて実行し，最後に検査ごとの結果（`passed`／`failed`／`not_run`）の表を出す．終了コードは，要求した検査がすべて `passed` の場合だけ0である．
 - 個別に実行する場合は `scripts/ci/check.sh fmt clippy` のように検査名を並べる．`scripts/ci/check.sh --list` は実行せずにコマンドを表示する．
 - ログは `target/ci-logs/<検査名>.log` に保存される（gitの追跡対象外）．先頭にコマンド，コミットSHA，日時（UTC），OS，ツールの版を書き，末尾に終了コードを書く．
 - 必要な道具（`cargo`，`rustfmt`，`cargo-clippy`，`make`，`$CC`）が見つからない検査は実行せず `not_run` と報告し，全体の終了コードを1にする．未実行を成功と表示しないためである．
@@ -43,12 +43,14 @@ scripts/ci/check.sh all
 | `baseline-rust` | `benchmarks/rust/check.sh`（E05-03で追加．ベースラインBの書式・clippy・テスト・no_stdビルド・alloc不使用の検査・ゴールデン全シナリオ．[`benchmarks/rust/README.md`](../../benchmarks/rust/README.md)） | `.github/workflows/ci-baseline-rust.yml` |
 | `no-std` | `python3 scripts/no-std/check.py --out target/ci-logs/no-std`（E10-01で追加．ターゲット側のcrateの `thumbv7em-none-eabihf` 向けビルド，グローバルアロケータなしのリンク，依存のfeature，featureの組合せ．依存グラフを `target/ci-logs/no-std/` に出力．[`scripts/no-std/README.md`](../../scripts/no-std/README.md)） | `.github/workflows/ci-no-std.yml` |
 | `no-std-selftest` | `python3 scripts/no-std/selftest.py`（E10-01で追加．`no-std` 検査の負例） | `.github/workflows/ci-no-std-selftest.yml` |
+| `deps` | `python3 scripts/deps/check_deps.py`（E09-03で追加．禁止依存の検査．[`dependency-rules.md`](dependency-rules.md)） | `.github/workflows/ci-deps.yml` |
+| `deps-selftest` | `python3 -m unittest discover -s scripts/deps/tests -v`（E09-03で追加．禁止依存の検査の負例による自己テスト） | `.github/workflows/ci-deps-selftest.yml` |
 
 コマンドの正は `scripts/ci/check.sh` の `command_of` であり，上の表はその写しである．
 
 ## 3. CIの構成
 
-- **1ファイル1検査．** `ci-fmt.yml`，`ci-clippy.yml`，`ci-test.yml`，`ci-c-harness.yml`，`ci-harness.yml`（E05-01で追加），`ci-baseline-rust.yml`（E05-03で追加），`ci-no-std.yml`・`ci-no-std-selftest.yml`（E10-01で追加）がそれぞれ1つの検査を受け持つ（`AGENTS.md` §6）．どれも `develop`・`main` へのpushとpull request，手動実行（`workflow_dispatch`）で起動する．パスによる起動の絞り込みはしない（検査が起動しなかったことと成功を取り違えないため）．
+- **1ファイル1検査．** `ci-fmt.yml`，`ci-clippy.yml`，`ci-test.yml`，`ci-c-harness.yml`，`ci-harness.yml`（E05-01で追加），`ci-baseline-rust.yml`（E05-03で追加），`ci-no-std.yml`・`ci-no-std-selftest.yml`（E10-01で追加），`ci-deps.yml`・`ci-deps-selftest.yml`（E09-03で追加）がそれぞれ1つの検査を受け持つ（`AGENTS.md` §6）．どれも `develop`・`main` へのpushとpull request，手動実行（`workflow_dispatch`）で起動する．パスによる起動の絞り込みはしない（検査が起動しなかったことと成功を取り違えないため）．
 - **共通の手順は `ci.yml`．** `ci.yml` は `workflow_call` だけで起動する再利用可能なワークフローで，各検査ファイルから呼ばれる．2つのジョブを持つ．
   - `run`: `ubuntu-24.04` で，`scripts/ci/setup-rust.sh`（`rust-toolchain.toml` の版を導入）と `scripts/ci/check.sh <検査名>` を実行し，`target/ci-logs/` をartifact `ci-log-<検査名>` として保存する（保存期間90日．失敗時も保存する）．
   - `summary`: `run` の結果によらず必ず実行し，`scripts/ci/summary.sh` が実行サマリ（`GITHUB_STEP_SUMMARY`）に結果を書く．`success` は「成功」，`failure` は「失敗」，`skipped` は「未実行（スキップ）」，`cancelled` は「未実行（取消）」，それ以外は「未実行（結果不明）」と表示する．`success` 以外では `summary` ジョブ自体が失敗して終わる．
