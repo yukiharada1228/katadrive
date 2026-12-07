@@ -83,7 +83,7 @@ AG-04-M4が求める6項目（ターゲット，クロック，コンパイラ�
 |---|---|---|
 | Rustツールチェーン | `rust-toolchain.toml` の固定版（2026-12-07時点で1.97.1）．`rustc -Vv` の出力を記録する | E04-03の選定値を参照（ADR-0006 §1） |
 | Rustターゲット | `thumbv7em-none-eabihf`，`-C target-cpu=cortex-m4` | E04-03の選定値を参照（ADR-0006 §3） |
-| Rustのリリースプロファイル | `opt-level = 2`，`lto = "fat"`，`codegen-units = 1`，`panic = "abort"`，`debug = 2`，`debug-assertions = false`，`overflow-checks = false`（既定） | E04-03の選定値を参照（ADR-0006 §3）．B，C，Dで同一 |
+| Rustのリリースプロファイル | `opt-level = 2`，`lto = "fat"`，`codegen-units = 1`，`panic = "abort"`，`debug = 2`，`debug-assertions = false`，`overflow-checks = false`（既定） | E04-03の選定値を参照（ADR-0006 §3）．B，C，Dで同一．ルートのワークスペースと `benchmarks/` 配下の独立ワークスペース（ADR-0005 §1）のそれぞれに同じ値を設定し，計測の記録に各 `Cargo.toml` の `[profile.release]` を記録する |
 | Rustのリンカ | ターゲットの既定（`rust-lld`）．リンカスクリプトは使うランタイムcrate（`cortex-m-rt` 等）のものを使い，E17-01で記録する | 推測: 既定から変えない方が再現しやすい |
 | Cコンパイラ | Arm GNU Toolchain 15.3.Rel2（`arm-none-eabi-gcc` 15.3.1 20260627，Build arm-15.181）．`--version` の出力を記録する | E04-03の選定値を参照（ADR-0006 §4） |
 | Cのフラグ | ADR-0006 §4のターゲット用フラグ（`-mcpu=cortex-m4 -mthumb -mfloat-abi=hard -mfpu=fpv4-sp-d16 -std=c11 -O2 -g -ffunction-sections -fdata-sections -fno-common -Wall -Wextra -Wpedantic -Werror`）に，**`-flto` をコンパイルとリンクの両方に加える**．リンクは `-Wl,--gc-sections` | E04-03の選定値を参照．`-flto` の追加は本書の登録（§2.2.1） |
