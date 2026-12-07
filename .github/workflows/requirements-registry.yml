@@ -1,0 +1,51 @@
+name: requirements-registry
+
+# Requirement registry checks (Issue E23-01, ADR-0012).
+on:
+  pull_request:
+    paths:
+      - "requirements/**"
+      - "docs/schemas/requirements-v0.schema.json"
+      - "docs/requirements/**"
+      - "docs/planning/requirements.json"
+      - "scripts/registry/**"
+      - ".github/workflows/requirements-registry.yml"
+  push:
+    branches: [develop, main]
+    paths:
+      - "requirements/**"
+      - "docs/schemas/requirements-v0.schema.json"
+      - "docs/requirements/**"
+      - "docs/planning/requirements.json"
+      - "scripts/registry/**"
+      - ".github/workflows/requirements-registry.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  requirements-registry:
+    runs-on: ubuntu-latest
+    steps:
+      # actions/checkout v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Install pinned dependencies
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install --require-hashes --no-deps -r scripts/registry/requirements.txt
+      - name: Check registries (schema, duplicate ids, fingerprints, agreement with the source documents)
+        run: .venv/bin/python scripts/registry/check_registry.py --summary "$GITHUB_STEP_SUMMARY"
+      - name: Check changes against the PR base (deletion, reuse, version bumps) and list requirements to review
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: .venv/bin/python scripts/registry/check_registry.py --base "origin/${BASE_REF}" --summary "$GITHUB_STEP_SUMMARY"
+      - name: Check changes against the previous commit on push
+        if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: .venv/bin/python scripts/registry/check_registry.py --base "${BEFORE}" --summary "$GITHUB_STEP_SUMMARY"
+      - name: Run checker self-tests (positive and negative cases)
+        run: .venv/bin/python -m unittest discover -s scripts/registry -p 'test_*.py' -v
