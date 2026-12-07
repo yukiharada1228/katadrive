@@ -16,6 +16,15 @@ Checks:
   7. New transition rows of task Tn use row IDs in T-n01..T-n99.
   8. Diff files contain no language-specific type names or code fragments
      (same forbidden patterns as check_lighting_spec.py).
+  9. Pending-command liveness (lighting.md v1 section 5.3, LGT-005.6): in the patched
+     transition table, a row of ACK_OK / ACK_FAIL / ACK_TIMEOUT that can fire while the
+     event's command ID matches the pending command (it comes before the MATCHES_PENDING
+     row of its pair and its guard is not COMMAND_ID_OUT_OF_RANGE) must either clear the
+     pending command, or -- for ACK_OK / ACK_FAIL only -- have its reason code declared in a
+     `<!-- deadline:keep-running: REASON[, ...] -->` marker, meaning the diff changes the
+     deadline contract (section 7.4) so that the response deadline is not stopped and
+     ACK_TIMEOUT still resolves the command.  ACK_TIMEOUT is generated once, so a
+     non-resolving ACK_TIMEOUT row is always an error.
 
 Exit codes: 0 = pass, 1 = fail, 2 = input error.  Standard library only.
 """
@@ -185,6 +194,43 @@ def apply_row_patches(csv_text: str, diff: str, task: str, errors: list[str]) ->
     return out.getvalue()
 
 
+ACK_EVENTS = {"ACK_OK", "ACK_FAIL", "ACK_TIMEOUT"}
+NON_MATCH_GUARDS = {"COMMAND_ID_OUT_OF_RANGE"}
+
+
+def check_pending_liveness(csv_text: str, diff: str, where: str, errors: list[str]) -> None:
+    rows = list(csv.DictReader(io.StringIO(csv_text)))
+    declared = {
+        r.strip()
+        for line in re.findall(r"<!-- deadline:keep-running: (.+?) -->", diff)
+        for r in line.split(",")
+    }
+    groups: dict[tuple[str, str], list[dict[str, str]]] = {}
+    for r in rows:
+        if r["event"] in ACK_EVENTS:
+            groups.setdefault((r["state"], r["event"]), []).append(r)
+    for (state, event), group in groups.items():
+        group.sort(key=lambda r: int(r["priority"]) if r["priority"].isdigit() else 0)
+        for r in group:
+            if r["guard"] == "MATCHES_PENDING":
+                break
+            if r["guard"] in NON_MATCH_GUARDS or "保留中指令:=なし" in r["updates"]:
+                continue
+            rid = r["row_id"]
+            if event == "ACK_TIMEOUT":
+                errors.append(
+                    f"{where}: {rid} ({state}, {event}) can match the pending command without "
+                    "clearing it; ACK_TIMEOUT is generated once, so the command is never resolved (LGT-005.6)"
+                )
+            elif r["reason"] not in declared:
+                errors.append(
+                    f"{where}: {rid} ({state}, {event}) can match the pending command without "
+                    f"clearing it, and reason {r['reason']} is not declared in a "
+                    "'deadline:keep-running' marker; the response deadline would be stopped and "
+                    "the command never resolved (LGT-005.6)"
+                )
+
+
 def has_patches(diff: str) -> bool:
     return bool(re.search(r"<!-- patch:", diff))
 
@@ -234,6 +280,7 @@ def check_task(task: str, path: Path, reg: dict[str, str], errors: list[str]) ->
         dpath, cpath = Path(tmp) / "lighting.md", Path(tmp) / "lighting-transitions.csv"
         dpath.write_text(doc, encoding="utf-8")
         cpath.write_text(rows, encoding="utf-8")
+        check_pending_liveness(rows, text, where, errors)
         saved = spec.COMMAND_RE
         if extra:
             alts = "0|要求輝度|自動輝度|目標出力|" + "|".join(re.escape(e) for e in extra)

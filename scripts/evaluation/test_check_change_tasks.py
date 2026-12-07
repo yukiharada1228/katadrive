@@ -12,6 +12,7 @@ import check_change_tasks as cct  # noqa: E402
 
 T1 = cct.CHANGES_DIR / "t1-welcome-mode.md"
 T3 = cct.CHANGES_DIR / "eval-t3-timeout.md"
+T4 = cct.CHANGES_DIR / "eval-t4-error-kind.md"
 T1_REG = {"category": "開発用", "base": "eval-base"}
 T3_REG = {"category": "評価用", "base": "eval-base"}
 
@@ -70,6 +71,22 @@ class NegativeTest(unittest.TestCase):
         text = T1.read_text(encoding="utf-8") + "\n輝度は u8 で表す．\n"
         errors = check_text("T1", T1.name, text, T1_REG)
         self.assertTrue(any("Rust の数値型名" in e for e in errors), errors)
+
+    def test_unresolved_pending_command_is_detected(self) -> None:
+        # change-tasks-v1 of T4: an out-of-range failure kind matching the pending command
+        # was an ERROR that stopped the response deadline, so the command was never resolved.
+        text = T4.read_text(encoding="utf-8").replace("<!-- deadline:keep-running: INVALID_FAILURE_KIND -->", "")
+        errors = check_text("T4", T4.name, text, T3_REG)
+        hits = [e for e in errors if "never resolved" in e]
+        self.assertEqual(len(hits), 4, errors)
+        self.assertTrue(any("T-401" in e for e in hits), errors)
+
+    def test_unresolving_ack_timeout_row_is_detected(self) -> None:
+        # Sorted after T-014 (same priority, earlier row) and before T-015 (MATCHES_PENDING).
+        bad = "add,T-409,OFF,ACK_TIMEOUT,1,FAILURE_KIND_OUT_OF_RANGE,ERROR,OFF,-,NO_CHANGE,INVALID_FAILURE_KIND,LGT-005.8"
+        text = T4.read_text(encoding="utf-8").replace("```\n<!-- patch:transitions:end -->", bad + "\n```\n<!-- patch:transitions:end -->")
+        errors = check_text("T4", T4.name, text, T3_REG)
+        self.assertTrue(any("T-409" in e and "generated once" in e for e in errors), errors)
 
     def test_hash_mismatch_is_detected(self) -> None:
         index = cct.INDEX.read_text(encoding="utf-8")
