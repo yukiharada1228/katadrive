@@ -100,6 +100,14 @@ class ExceptionRecords(unittest.TestCase):
         _, errs = self._load("[[exception]]\n" + body + "recorded = 2026-12-01\nexpires = 2027-01-01\n")
         self.assertTrue(any("cannot be waived" in e for e in errs), errs)
 
+    def test_dr08_cannot_be_waived(self):
+        # DR-08 findings are reported as HS-1/HS-3, so a DR-08 record is rejected
+        # instead of being accepted and never matching.
+        body = self.BASE.replace('rule = "DR-01"', 'rule = "DR-08"')
+        recs, errs = self._load("[[exception]]\n" + body + "recorded = 2026-12-01\nexpires = 2027-01-01\n")
+        self.assertEqual(recs, [])
+        self.assertTrue(any("DR-08 cannot be waived" in e for e in errs), errs)
+
 
 def add_dep(manifest: Path, section: str, line: str) -> None:
     text = manifest.read_text(encoding="utf-8")

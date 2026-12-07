@@ -3,7 +3,8 @@
 # Read by scripts/deps/check_deps.py. The procedure is in
 # docs/development/dependency-rules.md §7. A record waives only the findings
 # of one rule for one crate whose text contains `match`; a whole rule is never
-# disabled. DR-00 and HS-1 to HS-5 cannot be waived (ADR-0005 §5).
+# disabled. DR-00, DR-08 and HS-1 to HS-5 cannot be waived (ADR-0005 §5;
+# DR-08 is reported as HS-1/HS-3).
 #
 # Every record needs all fields below. The check fails when a record is
 # invalid, has expired, or is valid for more than 90 days. A record that
@@ -11,7 +12,7 @@
 #
 # [[exception]]
 # crate = "kd-lighting-domain"    # package name; "(C sources)" for DR-10
-# rule = "DR-05"                  # one of DR-01..DR-10, HO-1, HO-5
+# rule = "DR-05"                  # one of DR-01..DR-07, DR-09, DR-10, HO-1, HO-5
 # match = "src/kani.rs:"          # substring of the finding text or path (required)
 # reason = "why the rule cannot be met yet, and the mitigation"
 # decided_by = "account of the approver (not the PR author)"

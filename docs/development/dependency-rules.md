@@ -12,7 +12,7 @@
 | 使う既存ツール | `cargo metadata`，`cargo tree`（Cargo付属），正規表現によるソースの照合，Clippyの `disallowed_*` 設定（§6） |
 | 許可リスト | [`dependency-allowlist.toml`](dependency-allowlist.toml)（DR-01・DR-02．初期値は空） |
 | 例外の記録 | [`dependency-exceptions.toml`](dependency-exceptions.toml)（§7．2026-12-07時点で0件） |
-| 自己テスト | [`scripts/deps/tests/test_check_deps.py`](../../scripts/deps/tests/test_check_deps.py)（負例16件・正例1件を含む25件．§8） |
+| 自己テスト | [`scripts/deps/tests/test_check_deps.py`](../../scripts/deps/tests/test_check_deps.py)（負例16件・正例1件を含む26件．§8） |
 | CI | `.github/workflows/ci-deps.yml`（検査名 `deps`），`.github/workflows/ci-deps-selftest.yml`（検査名 `deps-selftest`）．どちらも `ci.yml` を呼び，`scripts/ci/check.sh <検査名>` を実行する（[`reproduce.md`](reproduce.md) §2，§3） |
 
 独自の静的解析器は作らない（E09-03のNon-goals）．型や名前の解決を要する検査はコンパイラ（`no_std` のビルド）とClippyに任せ，残りは依存グラフとソースの文字列の照合で行う．
@@ -55,7 +55,7 @@ E09-03の受入条件の語とcrateの対応はADR-0005 §4のとおりである
 | HS-1（DR-08(a)） | ホストツール以外の全メンバー | ホストツールへの依存（通常・build・devのすべて） | 同上 | ERROR | 不可 |
 | HS-2（HO-3） | ホストツール | ターゲット側のcrateへの依存（全種別） | 同上 | ERROR | 不可 |
 | HS-3（DR-08(b)） | `target` が `any`・`mcu` のターゲット側のcrate | `thumbv7em-none-eabihf` 向けに解決した通常・build依存の木にホストツールが現れる | `cargo tree -p <crate> --target thumbv7em-none-eabihf -e normal,build` | ERROR | 不可 |
-| HS-4 | 同上 | 同じ依存木で feature `std` または `alloc` が有効になっている | `cargo tree -p <crate> --target thumbv7em-none-eabihf -e normal,build,features` | ERROR | 不可 |
+| HS-4 | 同上 | 同じ依存木で feature `std` または `alloc` が有効になっている（E10-01のNS-4と同じ条件．§4.1） | `cargo tree -p <crate> --target thumbv7em-none-eabihf -e normal,build,features` | ERROR | 不可 |
 | HS-5 | `.github/workflows/`，`scripts/`，`tools/`，`examples/` の `*.yml`・`*.yaml`・`*.sh`・`*.mk`・`Makefile` | 同じ行に `--workspace` と `thumbv` がある（`--workspace` と `--target` だけの行は警告） | 行の照合 | ERROR | 不可 |
 | DR-09 | 内側の層 | dev依存の先が `adapter`・`composition`・ホストツール | `cargo metadata --no-deps` | ERROR | 可 |
 | DR-10 | `examples/`・`tools/` の `*.c`・`*.h` | (a) `#include "Rte_` またはRTE APIの呼出し（`Rte_[A-Z]\w*\s*\(`）が `adapter` 層のcrateの `c/shim/` 以外にある，(b) `examples/**/include/*.h` が `<stdint.h>`・`<stddef.h>`・`<stdbool.h>` 以外をincludeする | 正規表現 | ERROR | 可 |
@@ -67,12 +67,28 @@ E09-03の受入条件の語とcrateの対応はADR-0005 §4のとおりである
 
 ADRの記載からの解釈・変更（いずれも推測ではなく本Issueでの決定）:
 
-1. **HS-4の辺の種別．** ADR-0005 §5はHS-4のコマンドを `-e features` と書いているが，この指定はdev依存も含む．`kd-lighting-domain` のdev依存 `trybuild`（ホストのテスト用）を通じて `serde` 等の `std` featureが現れ，ターゲットのビルドと無関係な違反になる（2026-12-07にローカルで確認．E07-02の証跡 `evidence/test/2026-12-08-e07-02-domain-types/record.md` にも同じ所見がある）．本検査は `-e normal,build,features` を使う．
+1. **HS-4の辺の種別．** ADR-0005 §5はHS-4のコマンドを `-e features` と書いているが，この指定はdev依存も含む．`kd-lighting-domain` のdev依存 `trybuild`（ホストのテスト用）を通じて `serde` 等の `std` featureが現れ，ターゲットのビルドと無関係な違反になる（2026-12-07にローカルで確認．E07-02の証跡 `evidence/test/2026-12-08-e07-02-domain-types/record.md` にも同じ所見がある）．本検査は `-e normal,build,features` を使う．E10-01のNS-4（[`scripts/no-std/README.md`](../../scripts/no-std/README.md) §2）も同じ辺の種別を使い，dev依存を対象にしない理由を同書に記録している．
 2. **DR-03の推移的依存．** ADR-0004は `cargo tree -p <crate> -e normal,build` とだけ書く．プラットフォーム条件付きの依存（`[target.'cfg(...)'.dependencies]`）を見落とさないため `--target all` を付ける．
 3. **DR-05の `#[cfg(test)]`．** ADR-0004 DR-05の「ユニットテストは `src/` に置かず `tests/` に置く」を違反の条件として検査する．`#[cfg(kani)]` と `kani::` は対象にしない（ADR-0004 §3）．
 4. **DR-10の範囲．** ベースラインA（`benchmarks/c/`）は層の規則の対象外（ADR-0005 §1）のため照合しない．公開ヘッダの検査(b)は例題の `include/` に限る．
-5. **例外にできない規則．** HS-1〜HS-5はADR-0005 §5が例外を認めない．DR-00は宣言が無いと他の規則を適用できないため例外にしない．
+5. **例外にできない規則．** HS-1〜HS-5はADR-0005 §5が例外を認めない．DR-00は宣言が無いと他の規則を適用できないため例外にしない．DR-08は独立した規則IDとしては報告せず，(a)をHS-1，(b)をHS-3として報告する（上表）．そのためDR-08も例外にできず，`rule = "DR-08"` の例外記録は検査を失敗させる（一致する違反が生じないまま受け付けられることを防ぐ）．
 6. **DR-07の対象．** 通常・build依存だけを見る．内側の層からのdev依存はDR-09，ホストツールへの依存はHS-1が扱う．
+
+### 4.1 E10-01（no_std・allocator不要のターゲットビルド検査）との分担
+
+E10-01（#241でマージ済み）は `scripts/ci/check.sh no-std`（`python3 scripts/no-std/check.py`．[`scripts/no-std/README.md`](../../scripts/no-std/README.md)）で，ターゲット側のcrateを `thumbv7em-none-eabihf` 向けに実際にビルド・リンクする．本検査（E09-03）は依存グラフとソースの照合による規則（ADR-0004 DR-*，ADR-0005 HS-*）の検査で，ビルドはしない．両者の分担は次のとおりである．
+
+| 観点 | E09-03（`deps`） | E10-01（`no-std`） |
+|---|---|---|
+| ターゲット向けのビルド・リンク | しない | NS-1（`-p` によるビルド），NS-2（グローバルアロケータなしのリンク） |
+| 依存の層・ホストツール・禁止crate | DR-01〜DR-03，DR-06，DR-07，DR-09，HS-1〜HS-3 | 扱わない（同書§5） |
+| 依存のfeature `std`・`alloc` | HS-4 | NS-4 |
+| ソースの `std`・`alloc` | DR-04(a)(c)，DR-05（時刻・I/O・グローバル状態等も含む） | NS-3（`#![no_std]`，`std::`・`alloc::`・`extern crate` だけ） |
+| featureの組合せ | 扱わない（L-9） | NS-5 |
+| `--workspace` とMCUターゲットの同時指定 | HS-5 | 扱わない（NS-1は `-p` を使う） |
+
+- **HS-4とNS-4の重複．** 両者は同じコマンド（`cargo tree -p <crate> --target thumbv7em-none-eabihf -e normal,build,features`）で同じ条件を検査する．本検査ではHS-4を残す．理由: (1) HS-4はADR-0005 §5の分離規則の一部であり，HS-1〜HS-5を本検査が一括して例外不可として扱う（§7），(2) 本検査の負例（N1c，N3a）は依存規則の違反とfeatureの違反が同じ変更から同時に出ることを示すために使う，(3) NS-4はprobe（`kd-no-std-link-probe`）の依存木も検査するが，本検査はワークスペースのメンバーだけを見る．重複の費用は `cargo tree` の実行1回/crateである．条件（辺の種別，対象のfeature名，対象のcrate）を変える場合は両方を同時に変える．
+- **ソースの照合の重複．** DR-04(a)・DR-05とNS-3は `std::`・`alloc::` 等で重なる．NS-3は `no_std` のビルド検査の補助，DR-05は層の規則であり，対象の語句はDR-05が広い．実際の `std`・`alloc` の使用はNS-1・NS-2（コンパイルとリンク）が検出する．
 
 ## 5. 検査できない範囲
 
@@ -86,11 +102,11 @@ ADRの記載からの解釈・変更（いずれも推測ではなく本Issueで
 | L-4 | 許可した外部crateの中身 | 許可リストのcrateが内部で時刻・乱数・グローバル状態を使っても，DR-03のglobに一致しない限り検出しない．DR-03の禁止リストは網羅的でない（ADR-0004「規則の運用」） | 許可リストへの追加時のAG-03とG6のレビュー．HS-4でfeature `std`・`alloc` は検出する |
 | L-5 | 動的な振る舞い | 実行時のパニック，無限ループ，浮動小数点の環境差，未定義動作はこの検査の対象外 | テスト（E08系），形式検証（E24系），差分テスト（LGT-006） |
 | L-6 | ワークスペース外のコード | `benchmarks/`，`spikes/`，Cのベースライン，ベンダーのRTE生成コード | 各Issueの検査．C shimのパスはE16系・E18系で確定する |
-| L-7 | HS-5の照合の範囲 | 1行に `--workspace` と `thumbv` が書かれた場合だけを違反とする．変数（`--target "$TARGET"`）経由，複数行に分けたコマンド，`scripts/` 等の外のファイル，Python等のスクリプトの中は検出しない（`--workspace` と `--target` の組合せは警告にとどまる） | レビュー．ターゲットビルドはE10-01が `-p` で定める |
+| L-7 | HS-5の照合の範囲 | 1行に `--workspace` と `thumbv` が書かれた場合だけを違反とする．変数（`--target "$TARGET"`）経由，複数行に分けたコマンド，`scripts/` 等の外のファイル，Python等のスクリプトの中は検出しない（`--workspace` と `--target` の組合せは警告にとどまる） | レビュー．E10-01のターゲットビルド（NS-1）は `-p` で行う（§4.1） |
 | L-8 | `layer` の宣言自体の誤り | `layer` を偽って宣言すると多くの規則が意味を失う．`tools/` 配下（HO-1）と名前の役割（NAME-LAYER，警告）だけで食い違いを見る | `Cargo.toml` の `[package.metadata.katadrive]` の変更をレビュー対象にする（ADR-0004「影響」） |
-| L-9 | featureの組合せ | 検査はターゲット側のcrateを1つずつ `-p` で解決する．複数のcrateを同時にビルドしたときのfeature unificationの影響（HS-5の理由）は依存木に現れない | HS-5の運用規則．ワークスペース全体のfeature組合せはE10-01 |
-| L-10 | MCU以外のターゲット | HS-3・HS-4は `thumbv7em-none-eabihf`（ADR-0006）だけで解決する | ターゲットを追加する場合はADR-0006の更新と同時に本検査を更新する |
-| L-11 | ビルド成果物 | 依存木に現れないリンク（`build.rs` による外部ライブラリのリンク，`#[link]`）は見ない．内側の層は `build.rs`（DR-04(d)）と `extern "C"`（DR-05）を禁止して間接的に防ぐ | E10-01のターゲットビルド，E17系のサイズ計測 |
+| L-9 | featureの組合せ | 検査はターゲット側のcrateを1つずつ `-p` で解決する．複数のcrateを同時にビルドしたときのfeature unificationの影響（HS-5の理由）は依存木に現れない | HS-5の運用規則．ターゲット側のcrateを同時にビルドしたときの結果はE10-01のNS-1（`-p kd-lighting-domain -p kd-lighting-app` を1回でビルド），featureの組合せはNS-5が検査する（§4.1） |
+| L-10 | MCU以外のターゲット | HS-3・HS-4は `thumbv7em-none-eabihf`（ADR-0006）だけで解決する | ターゲットを追加する場合はADR-0006の更新と同時に本検査とE10-01の検査（`scripts/no-std/check.py` の `TARGET`）を更新する |
+| L-11 | ビルド成果物 | 依存木に現れないリンク（`build.rs` による外部ライブラリのリンク，`#[link]`）は見ない．内側の層は `build.rs`（DR-04(d)）と `extern "C"`（DR-05）を禁止して間接的に防ぐ | E10-01のターゲットビルド（NS-1）とアロケータなしのリンク（NS-2），E17系のサイズ計測 |
 
 ## 6. Clippyの `disallowed_*` による補助
 
@@ -106,10 +122,10 @@ ADR-0004の仮定「Clippyの `disallowed_methods` 等をcrateごとに設定で
 例外は「対象crate・規則ID・一致する違反の文字列・理由・期限・担当Issue」を個別に宣言して行い，規則全体の無効化はしない（ADR-0004「規則の運用」）．
 
 1. **先に代替を検討する．** 違反をなくす設計（時刻を引数にする，副作用をアダプタへ移す，ソースをファイルとして読む等）を探す．例外が必要な抽象（X）は原則として採用しない（ADR-0005 §8.3 E-5，§8.7 D-5）．
-2. **記録を追加する．** [`dependency-exceptions.toml`](dependency-exceptions.toml) に `[[exception]]` を1件追加する．必須の項目: `crate`（パッケージ名．C sourcesのDR-10は `"(C sources)"`），`rule`（DR-01〜DR-10，HO-1，HO-5），`match`（違反の行の文字列またはパスの一部．空にできない），`reason`（例外が必要な理由と緩和策），`decided_by`（承認者．PRの作成者以外），`recorded`・`expires`（TOMLの日付．期間は90日以内），`tracking`（Issue・PR番号）．
+2. **記録を追加する．** [`dependency-exceptions.toml`](dependency-exceptions.toml) に `[[exception]]` を1件追加する．必須の項目: `crate`（パッケージ名．C sourcesのDR-10は `"(C sources)"`），`rule`（DR-01〜DR-07，DR-09，DR-10，HO-1，HO-5．DR-08の違反はHS-1・HS-3として報告されるため指定できない），`match`（違反の行の文字列またはパスの一部．空にできない），`reason`（例外が必要な理由と緩和策），`decided_by`（承認者．PRの作成者以外），`recorded`・`expires`（TOMLの日付．期間は90日以内），`tracking`（Issue・PR番号）．
 3. **PRで申請する．** PR本文に，対象の違反の出力（`check_deps.py` の `ERROR` 行），検討した代替，期限までに解消する計画を書く．例外を入れた状態で `scripts/ci/check.sh deps` が成功し，違反が `EXCEPTED` と表示されることを記録する．
 4. **承認．** 実装担当と別のレビュー担当が理由を確認し，プロジェクトオーナーがPRのコメントで承認する（ADR-0005 §8.5のターゲット側の変更と同じ扱い）．実装担当は自分の例外を承認しない．
-5. **期限と削除．** 期限を過ぎた記録，90日を超える記録，必須項目の欠けた記録，例外にできない規則（DR-00，HS-1〜HS-5）への記録は，検査を失敗させる．どの違反にも一致しない記録は `EXCEPTION-UNUSED` の警告になるため削除する．延長は新しいPRで同じ手順を踏む．
+5. **期限と削除．** 期限を過ぎた記録，90日を超える記録，必須項目の欠けた記録，例外にできない規則（DR-00，DR-08，HS-1〜HS-5）への記録は，検査を失敗させる．どの違反にも一致しない記録は `EXCEPTION-UNUSED` の警告になるため削除する．延長は新しいPRで同じ手順を踏む．
 6. **見直し．** 例外が特定の規則に集中した場合は，ADR-0004の見直しの条件(c)として新しいADRで規則を見直す．
 
 許可リスト（DR-01・DR-02）への外部crateの追加は例外ではなく，[`dependency-allowlist.toml`](dependency-allowlist.toml) にAG-03（ライセンス）とゲートG6の記録を付けて行う．許可したcrateにもDR-03とHS-*は適用される．
@@ -137,7 +153,7 @@ ADR-0004の仮定「Clippyの `disallowed_methods` 等をcrateごとに設定で
 | N6 | 例題の下のCファイルに `#include "Rte_…"` と `Rte_Write_…()` の呼出し | DR-10 | — |
 | N5 | N1cに DR-01 の例外記録を追加 | DR-01は `EXCEPTED`，HS-4は残り失敗 | 例外手順 |
 
-このほか，コメントの除去，`unsafe_code` の扱い，GT-*の正規表現，例外記録の検証（期限切れ・90日超・`match` 欠落・HS-*の例外）を単体テストで確かめる．
+このほか，コメントの除去，`unsafe_code` の扱い，GT-*の正規表現，例外記録の検証（期限切れ・90日超・`match` 欠落・HS-*とDR-08の例外）を単体テストで確かめる．
 
 負例を一時ディレクトリのコピーで実行するのは，負例のためだけのブランチやPRを作らずに，CIの中で毎回「違反でCIが失敗すること」を確かめるためである．本Issueの受入条件の判定に使った実行の記録は [`evidence/test/2026-12-08-e09-03-dependency-rules/record.md`](../../evidence/test/2026-12-08-e09-03-dependency-rules/record.md) にある．
 

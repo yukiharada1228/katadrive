@@ -143,7 +143,9 @@ ROLE_LAYER = (
 
 # Rules that may not be waived. HS-*: ADR-0005 §5 ("例外は認めない");
 # DR-00: without a valid declaration no other rule can be applied.
-NON_EXCEPTABLE = frozenset({"DR-00", "HS-1", "HS-2", "HS-3", "HS-4", "HS-5"})
+# DR-08: its violations are reported as HS-1 (DR-08(a)) and HS-3 (DR-08(b)),
+# never under the ID DR-08, so a DR-08 record could never match anything.
+NON_EXCEPTABLE = frozenset({"DR-00", "DR-08", "HS-1", "HS-2", "HS-3", "HS-4", "HS-5"})
 EXCEPTABLE = frozenset(
     {
         "DR-01",
@@ -153,7 +155,6 @@ EXCEPTABLE = frozenset(
         "DR-05",
         "DR-06",
         "DR-07",
-        "DR-08",
         "DR-09",
         "DR-10",
         "HO-1",
@@ -652,7 +653,8 @@ def load_exceptions(path: Path, today: dt.date) -> tuple[list[Exception_], list[
             errors.append(f"{where}: missing {', '.join(missing)}")
             continue
         if r["rule"] in NON_EXCEPTABLE:
-            errors.append(f"{where}: rule {r['rule']} cannot be waived (dependency-rules.md §7)")
+            why = " (reported as HS-1/HS-3)" if r["rule"] == "DR-08" else ""
+            errors.append(f"{where}: rule {r['rule']} cannot be waived{why} (dependency-rules.md §7)")
             continue
         if r["rule"] not in EXCEPTABLE:
             errors.append(f"{where}: unknown rule {r['rule']!r}")

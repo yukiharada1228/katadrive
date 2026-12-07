@@ -38,6 +38,8 @@ copy() { # name -> path of a fresh copy
 run p0-check-deps "$ROOT" scripts/ci/check.sh deps
 run selftest "$ROOT" scripts/ci/check.sh deps-selftest
 run fmt-clippy-test "$ROOT" scripts/ci/check.sh fmt clippy test
+# E10-01 checks that share scripts/ci/check.sh with this Issue (after the rebase onto develop)
+run no-std-checks "$ROOT" scripts/ci/check.sh no-std no-std-selftest
 
 # 2. AC1: std dependency in the domain
 D="$(copy ac1-std)"
