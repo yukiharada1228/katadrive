@@ -1,0 +1,17 @@
+ci-c-harness.yml: jobs=['c-harness']
+ci-clippy.yml: jobs=['clippy']
+ci-fmt.yml: jobs=['fmt']
+ci-test.yml: jobs=['test']
+ci.yml: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 pinned=True
+ci.yml: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 pinned=True
+ci.yml: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 pinned=True
+ci.yml: jobs=['run', 'summary']
+claims-docs.yml: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 pinned=True
+claims-issues.yml: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 pinned=True
+claims-release.yml: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 pinned=True
+claims-selftest.yml: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 pinned=True
+golden-oracle.yml: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 pinned=True
+lighting-spec.yml: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 pinned=True
+planning-verify.yml: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 pinned=True
+planning.yml: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 pinned=True
+violations: 0

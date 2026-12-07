@@ -64,10 +64,11 @@ scripts/ci/check.sh all
 
 ## 5. 再現の記録
 
-2026-12-07に，次の2つの環境で `scripts/ci/check.sh all` を実行した．詳細（コミット，ツールの版，ログ）は `evidence/test/2026-12-07-e04-05-ci-reproduce/record.md` にある．
+2026-12-07の実行結果．詳細（コミット，ツールの版，ログ，負例の内容）は [`evidence/test/2026-12-07-e04-05-ci-reproduce/record.md`](../../evidence/test/2026-12-07-e04-05-ci-reproduce/record.md) にある．
 
-- macOS（arm64）の作業ツリー: 4検査とも `passed`．Cコンパイラは Apple clang．
-- Docker コンテナ（Ubuntu 24.04，x86_64ではなくホストと同じarm64）のクリーンクローン: 結果は上記の記録を参照．
+- macOS 26.5（arm64）上のクリーンクローンで，空の `RUSTUP_HOME` に `scripts/ci/setup-rust.sh` でRust 1.97.1を導入し，`CC=gcc scripts/ci/check.sh all` を実行した: 4検査とも `passed`，終了コード0．`CC=gcc` はmacOSではApple clangを指す．
+- 負例: 整形の誤り（`fmt`），未使用関数（`clippy`），失敗するテスト（`test`），Cの未使用変数（`c-harness`）でそれぞれ `failed`，Cコンパイラがない場合は `not_run` となり，いずれも終了コード1．
+- 未実行（`not_run`）: 別OS・コンテナでの再現．Dockerの `ubuntu:24.04` での実行を試みたが，ローカルのDockerのストレージが読み取り専用で開始できなかった．
 
 GitHub Actions上のCIは2026-12-07時点で未実行である（このアカウントのジョブにランナーが割り当てられず，待機状態のまま進まない）．CI上で初めて実行した際に，ログのartifactとサマリの表示を確かめ，ADR-0006 §4の「ホストのCコンパイラ（`gcc --version`）」の記録を行う．
 
