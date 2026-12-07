@@ -3,6 +3,13 @@
 version = 4
 
 [[package]]
+name = "kd-generate"
+version = "0.0.0"
+dependencies = [
+ "kd-graph",
+]
+
+[[package]]
 name = "kd-graph"
 version = "0.0.0"
 dependencies = [
