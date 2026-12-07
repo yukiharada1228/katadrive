@@ -1,0 +1,58 @@
+{
+  "schema": "katadrive.evidence",
+  "schema_version": "0.1.0",
+  "run_id": "2026-12-07-e25-02-claims-ci-sample",
+  "issue": "E25-02",
+  "requirement_ids": ["OPS-01"],
+  "kind": "check",
+  "producer": {"name": "katadrive", "version": "0.0.0-sample", "command": "check"},
+  "actor": {"type": "tool", "role": "CI job (sample)", "ai_model": null},
+  "site": "ci",
+  "ci": {"provider": "github-actions", "run_url": "https://github.com/yukiharada1228/katadrive/actions/runs/1", "job": "claims-selftest", "run_attempt": 1},
+  "started_at": "2026-12-07T01:00:00Z",
+  "finished_at": "2026-12-07T01:10:00Z",
+  "source": {
+    "commit": "2669ec4194515a79bc434e3d585273c56f2b208f",
+    "base_commit": null,
+    "head_commit": null,
+    "worktree_clean": true,
+    "worktree_patch": null
+  },
+  "config": {"id": "claims-rules", "path": "scripts/check_claims/rules.json", "sha256": "9dec3ad72df4ba24239dcfbcb8c7eafcea28d53078c0e8d34fec9166f55d4bbe"},
+  "tools": [{"name": "python3", "version": "3.12", "version_output": null}],
+  "environment": {"os": "Ubuntu 24.04", "arch": "x86_64", "target": null},
+  "inputs": [],
+  "commands": [
+    {
+      "id": "negative-fixture",
+      "execution": "process",
+      "cmd": "python3 scripts/check_claims/check_claims.py scripts/check_claims/tests/fixtures/negative-release-notes.md",
+      "cwd": ".",
+      "started_at": "2026-12-07T01:00:00Z",
+      "finished_at": "2026-12-07T01:00:01Z",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "result": "passed",
+      "reason": "The checker is expected to reject the negative fixture.",
+      "log": null
+    },
+    {
+      "id": "selftest",
+      "execution": "process",
+      "cmd": "python3 -m unittest discover -s scripts/check_claims/tests -v",
+      "cwd": ".",
+      "started_at": "2026-12-07T01:00:01Z",
+      "finished_at": "2026-12-07T01:10:00Z",
+      "exit_code": null,
+      "timeout_s": 600,
+      "result": "timeout",
+      "reason": "Killed by the job time limit (sample).",
+      "log": null
+    }
+  ],
+  "outputs": [],
+  "result": "timeout",
+  "result_reason": "selftest did not finish within 600 s.",
+  "supersedes": null,
+  "notes": "Sample record. The CI run URL is illustrative."
+}

@@ -1,0 +1,976 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:katadrive:schema:evidence:v0",
+  "title": "KataDrive evidence record (evidence-v0)",
+  "description": "One evidence record per run of a tool or a manual procedure. Owner: E23-03. Spec: docs/architecture/evidence.md. Requirement IDs: EVD-01, OPS-01. Semantic rules that JSON Schema cannot express (result priority, expected exit codes, time order, run_id and issue agreement, user/host names) are checked by scripts/evidence/check_evidence.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "schema_version",
+    "run_id",
+    "issue",
+    "requirement_ids",
+    "kind",
+    "producer",
+    "actor",
+    "site",
+    "started_at",
+    "finished_at",
+    "source",
+    "config",
+    "tools",
+    "environment",
+    "inputs",
+    "commands",
+    "outputs",
+    "result",
+    "result_reason",
+    "supersedes"
+  ],
+  "properties": {
+    "schema": {
+      "const": "katadrive.evidence"
+    },
+    "schema_version": {
+      "description": "This file accepts 0.1.z. In version 0 a change of the minor number is incompatible (ADR-0007 decision 5).",
+      "type": "string",
+      "pattern": "^0\\.1\\.(0|[1-9][0-9]*)$"
+    },
+    "run_id": {
+      "description": "<YYYY-MM-DD>-<issue key in lower case, or producer command>-<short description>[-rN]. Same as the run directory name in evidence/README.md section 3.1.",
+      "type": "string",
+      "maxLength": 80,
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(-[a-z0-9]+)+$"
+    },
+    "issue": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^E[0-9]{2}-[0-9]{2}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "requirement_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z]{2,5}-[0-9]{2}$"
+      }
+    },
+    "kind": {
+      "description": "Superset of the kinds in evidence/README.md section 4.",
+      "enum": [
+        "research",
+        "experiment",
+        "measurement",
+        "test-run",
+        "review",
+        "check",
+        "build",
+        "analysis",
+        "generation",
+        "verification",
+        "other"
+      ]
+    },
+    "producer": {
+      "description": "The program that wrote this record. null only when the record was written by hand (actor.type human or ai).",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "version",
+            "command"
+          ],
+          "properties": {
+            "name": {
+              "$ref": "#/$defs/text"
+            },
+            "version": {
+              "$ref": "#/$defs/text"
+            },
+            "command": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/text"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "role",
+        "ai_model"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "human",
+            "ai",
+            "tool"
+          ]
+        },
+        "role": {
+          "$ref": "#/$defs/text"
+        },
+        "ai_model": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "ai"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "ai_model": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "human",
+                  "tool"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "ai_model": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "site": {
+      "description": "Where the commands ran. A CI job that never started is not_run (evidence/README.md section 4.2).",
+      "enum": [
+        "local",
+        "ci",
+        "target",
+        "other"
+      ]
+    },
+    "ci": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "run_url",
+        "job",
+        "run_attempt"
+      ],
+      "properties": {
+        "provider": {
+          "$ref": "#/$defs/text"
+        },
+        "run_url": {
+          "$ref": "#/$defs/url"
+        },
+        "job": {
+          "$ref": "#/$defs/text"
+        },
+        "run_attempt": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "started_at": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "finished_at": {
+      "$ref": "#/$defs/timestamp"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "commit",
+        "base_commit",
+        "head_commit",
+        "worktree_clean",
+        "worktree_patch"
+      ],
+      "properties": {
+        "commit": {
+          "$ref": "#/$defs/commit"
+        },
+        "base_commit": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/commit"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "head_commit": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/commit"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "worktree_clean": {
+          "type": "boolean"
+        },
+        "worktree_patch": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/fileRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "base_commit": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "head_commit": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "head_commit": {
+                "$ref": "#/$defs/commit"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "worktree_clean": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "worktree_patch": {
+                "$ref": "#/$defs/fileRef"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "worktree_patch": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "config": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/text"
+        },
+        "path": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/relPath"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sha256": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "path": {
+            "$ref": "#/$defs/relPath"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sha256": {
+            "$ref": "#/$defs/sha256"
+          }
+        }
+      }
+    },
+    "tools": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "version",
+          "version_output"
+        ],
+        "properties": {
+          "name": {
+            "$ref": "#/$defs/text"
+          },
+          "version": {
+            "$ref": "#/$defs/text"
+          },
+          "version_output": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/text"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "os",
+        "arch",
+        "target"
+      ],
+      "properties": {
+        "os": {
+          "$ref": "#/$defs/text"
+        },
+        "arch": {
+          "$ref": "#/$defs/text"
+        },
+        "target": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/artifact"
+          },
+          {
+            "$ref": "#/$defs/externalInput"
+          }
+        ]
+      }
+    },
+    "commands": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/command"
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/artifact"
+      }
+    },
+    "result": {
+      "$ref": "#/$defs/result"
+    },
+    "result_reason": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/text"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "links": {
+      "description": "Graph nodes (stable ids of graph-v0, E11-01) this record gives evidence for, e.g. Test or Proof nodes.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "graph_sha256"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/text"
+          },
+          "graph_sha256": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/sha256"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "supersedes": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/relPath"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "redactions": {
+      "description": "Kinds of values replaced before saving (never the original values).",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "absolute-path",
+          "username",
+          "hostname",
+          "email",
+          "ip-address",
+          "credential",
+          "personal-name",
+          "other"
+        ]
+      }
+    },
+    "notes": {
+      "$ref": "#/$defs/text"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "result": {
+            "const": "passed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "commands": {
+            "items": {
+              "properties": {
+                "result": {
+                  "const": "passed"
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "result_reason": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "site": {
+            "const": "ci"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "ci"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "actor": {
+            "properties": {
+              "type": {
+                "const": "tool"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "producer": {
+            "not": {
+              "type": "null"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "noAbsolutePath": {
+      "description": "Rejects absolute paths (Unix, home-relative, Windows drive, UNC, file: URI) at a token boundary. /dev/null is allowed. Rule R-PRIV-1 in docs/architecture/evidence.md.",
+      "not": {
+        "pattern": "(^|[\\s\\\"'`=(\\[{,;<>|])(/(?!dev/null(?![A-Za-z0-9._/-]))[A-Za-z0-9._~$-]|~[A-Za-z0-9._-]*/)|(^|[^A-Za-z0-9])[A-Za-z]:[\\\\/]|(^|[\\s\\\"'`=])\\\\\\\\[A-Za-z0-9]|file:/"
+      }
+    },
+    "noPersonalData": {
+      "description": "Rejects e-mail addresses, GitHub tokens and PEM private keys. Rule R-PRIV-3. User and host names cannot be detected by a schema; see R-PRIV-2.",
+      "not": {
+        "pattern": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----"
+      }
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000,
+      "allOf": [
+        {
+          "$ref": "#/$defs/noAbsolutePath"
+        },
+        {
+          "$ref": "#/$defs/noPersonalData"
+        }
+      ]
+    },
+    "relPath": {
+      "description": "Repository-relative (or run-directory-relative) path with forward slashes. No leading slash, drive letter, '~', backslash or '..' segment.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "pattern": "^(?![/~])(?![A-Za-z]:)(?!(.*/)?\\.\\.(/|$))[A-Za-z0-9._+@=,/-]+$",
+      "allOf": [
+        {
+          "$ref": "#/$defs/noPersonalData"
+        }
+      ]
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "commit": {
+      "description": "Full commit id (40 hex for SHA-1 repositories, 64 hex for SHA-256 repositories). Abbreviated ids are not allowed.",
+      "type": "string",
+      "pattern": "^([0-9a-f]{40}|[0-9a-f]{64})$"
+    },
+    "timestamp": {
+      "description": "RFC 3339 date-time with an explicit offset.",
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?(Z|[+-][0-9]{2}:[0-9]{2})$"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "url": {
+      "type": "string",
+      "maxLength": 2048,
+      "pattern": "^https://[^\\s/@]+(/[^\\s]*)?$",
+      "allOf": [
+        {
+          "$ref": "#/$defs/noPersonalData"
+        }
+      ]
+    },
+    "result": {
+      "description": "Result domain shared with evidence/README.md section 4.2. not_run, error and timeout are distinct from passed and failed.",
+      "enum": [
+        "passed",
+        "failed",
+        "not_run",
+        "error",
+        "timeout"
+      ]
+    },
+    "fileRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/relPath"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/relPath"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "schema": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "schema_version": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "externalInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "retrieved_on",
+        "sha256"
+      ],
+      "properties": {
+        "url": {
+          "$ref": "#/$defs/url"
+        },
+        "retrieved_on": {
+          "$ref": "#/$defs/date"
+        },
+        "sha256": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/sha256"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "command": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "execution",
+        "cmd",
+        "cwd",
+        "started_at",
+        "finished_at",
+        "exit_code",
+        "result",
+        "reason",
+        "log"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+        },
+        "execution": {
+          "description": "process: an OS process was started and its exit code observed. manual: a human procedure (reading, interview, visual check); exit_code is null.",
+          "enum": [
+            "process",
+            "manual"
+          ]
+        },
+        "cmd": {
+          "$ref": "#/$defs/text"
+        },
+        "cwd": {
+          "$ref": "#/$defs/relPath"
+        },
+        "started_at": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "finished_at": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "exit_code": {
+          "oneOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expected_exit_code": {
+          "type": "integer",
+          "default": 0
+        },
+        "timeout_s": {
+          "oneOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "result": {
+          "$ref": "#/$defs/result"
+        },
+        "reason": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "log": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/fileRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "execution": {
+                "const": "manual"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exit_code": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "result": {
+                "const": "passed"
+              },
+              "execution": {
+                "const": "process"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exit_code": {
+                "type": "integer"
+              },
+              "started_at": {
+                "$ref": "#/$defs/timestamp"
+              },
+              "finished_at": {
+                "$ref": "#/$defs/timestamp"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "result": {
+                "const": "failed"
+              },
+              "execution": {
+                "const": "process"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exit_code": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "result": {
+                "const": "not_run"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exit_code": {
+                "type": "null"
+              },
+              "reason": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "result": {
+                "const": "error"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reason": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "result": {
+                "const": "timeout"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "timeout_s"
+            ],
+            "properties": {
+              "reason": {
+                "$ref": "#/$defs/text"
+              },
+              "timeout_s": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
