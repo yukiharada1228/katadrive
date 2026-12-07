@@ -1,0 +1,1 @@
+examples/cabin-lighting/app/src/lib.rs:19:#![forbid(unsafe_code)]
