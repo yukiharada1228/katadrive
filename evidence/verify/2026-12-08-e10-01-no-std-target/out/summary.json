@@ -1,0 +1,77 @@
+{
+  "check": "no-std",
+  "issue": "E10-01",
+  "requirement_ids": [
+    "CORE-01"
+  ],
+  "target": "thumbv7em-none-eabihf",
+  "rustflags": "from .cargo/config.toml [target.thumbv7em-none-eabihf]",
+  "tools": [
+    "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+    "cargo 1.97.1 (c980f4866 2026-06-30)"
+  ],
+  "target_side_crates": [
+    "kd-lighting-domain",
+    "kd-lighting-app"
+  ],
+  "dependencies_normal_build": {
+    "kd-lighting-domain": [
+      "kd-lighting-domain v0.0.0 (<repo>/examples/cabin-lighting/domain)"
+    ],
+    "kd-lighting-app": [
+      "kd-lighting-app v0.0.0 (<repo>/examples/cabin-lighting/app)"
+    ],
+    "kd-no-std-link-probe": [
+      "kd-lighting-app v0.0.0 (<repo>/examples/cabin-lighting/app)",
+      "kd-lighting-domain v0.0.0 (<repo>/examples/cabin-lighting/domain)",
+      "kd-no-std-link-probe v0.0.0 (<repo>/scripts/no-std/link-probe)"
+    ]
+  },
+  "steps": {
+    "NS-1": {
+      "result": "passed",
+      "details": [
+        "ok: cargo build -p kd-lighting-domain -p kd-lighting-app --target thumbv7em-none-eabihf --locked",
+        "ok: cargo build -p kd-lighting-domain -p kd-lighting-app --target thumbv7em-none-eabihf --locked --release"
+      ]
+    },
+    "NS-2": {
+      "result": "passed",
+      "details": [
+        "ok: link kd-no-std-link-probe without #[global_allocator]",
+        "ok: link kd-no-std-link-probe without #[global_allocator] --release",
+        "ok: rustfmt --check of the link probe",
+        "ok: cargo clippy -D warnings of the link probe"
+      ]
+    },
+    "NS-3": {
+      "result": "passed",
+      "details": [
+        "ok: kd-lighting-domain: #![no_std]",
+        "ok: kd-lighting-domain: alloc/std in src/: none",
+        "ok: kd-lighting-app: #![no_std]",
+        "ok: kd-lighting-app: alloc/std in src/: none"
+      ]
+    },
+    "NS-4": {
+      "result": "passed",
+      "details": [
+        "ok: kd-lighting-domain: std/alloc features in the target tree: none",
+        "ok: kd-lighting-app: std/alloc features in the target tree: none",
+        "ok: kd-no-std-link-probe: std/alloc features in the target tree: none"
+      ]
+    },
+    "NS-5": {
+      "result": "passed",
+      "details": [
+        "ok: build -p kd-lighting-domain --target thumbv7em-none-eabihf --locked --no-default-features",
+        "ok: build -p kd-lighting-app --target thumbv7em-none-eabihf --locked --no-default-features",
+        "ok: check -p kd-lighting-host --locked --no-default-features",
+        "ok: check -p kd-graph --locked --no-default-features",
+        "ok: check -p kd-impact --locked --no-default-features",
+        "ok: check -p kd-harness --locked --no-default-features"
+      ]
+    }
+  },
+  "result": "passed"
+}

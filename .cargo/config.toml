@@ -1,0 +1,8 @@
+# Cargo configuration of the workspace (Issue E10-01; ADR-0006 §3).
+#
+# The CPU of the selected MCU target (STM32F446RE, Cortex-M4F). Applies only
+# to builds with `--target thumbv7em-none-eabihf`; host builds are unchanged.
+# Cargo reads this file from the current directory upwards, so run target
+# builds from the repository root (scripts/no-std/check.sh does).
+[target.thumbv7em-none-eabihf]
+rustflags = ["-C", "target-cpu=cortex-m4"]

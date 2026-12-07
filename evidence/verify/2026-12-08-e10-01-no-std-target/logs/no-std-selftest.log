@@ -1,0 +1,45 @@
+== check: no-std-selftest
+== command: python3 scripts/no-std/selftest.py
+== commit: 138ba5aaf1d20094d36ffe46c24d79c8df647c71
+== date: 2026-12-07T18:05:50Z
+== os: Darwin arm64
+== tool versions:
+rustc 1.97.1 (8bab26f4f 2026-07-14)
+cargo 1.97.1 (c980f4866 2026-06-30)
+rustup 1.29.3 (edbc831ce 2026-11-02)
+Python 3.14.2
+[positive] exit=0 failed_steps=[] expected_failed=[] expected_passed=['NS-1', 'NS-2', 'NS-3', 'NS-4', 'NS-5'] -> ok
+[domain-alloc] exit=1 failed_steps=['NS-2', 'NS-3'] expected_failed=['NS-2', 'NS-3'] expected_passed=[] -> ok
+    NS-2 FAIL: link kd-no-std-link-probe without #[global_allocator]: the graph links the alloc crate
+    NS-2 FAIL: link kd-no-std-link-probe without #[global_allocator] --release: the graph links the alloc crate
+    NS-2 FAIL: cargo clippy -D warnings of the link probe
+    NS-3 FAIL: kd-lighting-domain: alloc/std in src/
+[app-alloc] exit=1 failed_steps=['NS-2', 'NS-3'] expected_failed=['NS-2', 'NS-3'] expected_passed=[] -> ok
+    NS-2 FAIL: link kd-no-std-link-probe without #[global_allocator]: the graph links the alloc crate
+    NS-2 FAIL: link kd-no-std-link-probe without #[global_allocator] --release: the graph links the alloc crate
+    NS-2 FAIL: cargo clippy -D warnings of the link probe
+    NS-3 FAIL: kd-lighting-app: alloc/std in src/
+[dep-alloc] exit=1 failed_steps=['NS-2'] expected_failed=['NS-2'] expected_passed=['NS-3', 'NS-4'] -> ok
+    NS-2 FAIL: link kd-no-std-link-probe without #[global_allocator]: the graph links the alloc crate
+    NS-2 FAIL: link kd-no-std-link-probe without #[global_allocator] --release: the graph links the alloc crate
+    NS-2 FAIL: cargo clippy -D warnings of the link probe
+[dep-std-feature] exit=1 failed_steps=['NS-1', 'NS-2', 'NS-4', 'NS-5'] expected_failed=['NS-4'] expected_passed=[] -> ok
+    NS-4 FAIL: kd-lighting-domain: std/alloc features in the target tree
+    NS-4 FAIL: kd-no-std-link-probe: std/alloc features in the target tree
+[domain-feature] exit=1 failed_steps=['NS-5'] expected_failed=['NS-5'] expected_passed=[] -> ok
+    NS-5 FAIL: kd-lighting-domain (layer domain) declares features ['negative-extra'] (ADR-0005 §7 allows none)
+[domain-extern-std] exit=1 failed_steps=['NS-1', 'NS-2', 'NS-3', 'NS-5'] expected_failed=['NS-1', 'NS-3'] expected_passed=[] -> ok
+    NS-1 FAIL: cargo build -p kd-lighting-domain -p kd-lighting-app --target thumbv7em-none-eabihf --locked
+    NS-1 FAIL: cargo build -p kd-lighting-domain -p kd-lighting-app --target thumbv7em-none-eabihf --locked --release
+    NS-3 FAIL: kd-lighting-domain: alloc/std in src/
+
+| case | result |
+|---|---|
+| positive | as expected |
+| domain-alloc | as expected |
+| app-alloc | as expected |
+| dep-alloc | as expected |
+| dep-std-feature | as expected |
+| domain-feature | as expected |
+| domain-extern-std | as expected |
+== exit_code: 0

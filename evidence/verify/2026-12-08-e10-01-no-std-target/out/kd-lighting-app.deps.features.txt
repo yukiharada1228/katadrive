@@ -1,0 +1,1 @@
+kd-lighting-app v0.0.0 (<repo>/examples/cabin-lighting/app)

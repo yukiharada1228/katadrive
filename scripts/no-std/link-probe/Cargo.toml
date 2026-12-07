@@ -1,0 +1,45 @@
+# Link probe of the no_std / no-allocator check (Issue E10-01; CORE-01).
+#
+# A bare-metal executable for thumbv7em-none-eabihf that links the target-side
+# crates (kd-lighting-domain, kd-lighting-app) WITHOUT a `#[global_allocator]`.
+# If any crate in its dependency graph links the `alloc` crate, rustc stops
+# with "no global memory allocator found" and the check fails.
+#
+# This package is its own workspace (the empty [workspace] table below) so
+# that (a) it is not a member of the root workspace (ADR-0005 §1 lists the
+# members explicitly) and (b) its dependency graph is resolved for the target
+# only, without feature unification with the host tools (ADR-0005 HS-5).
+# It is a verification fixture, not the MCU composition root (that is
+# kd-lighting-mcu, E17-01). Nothing here is run on hardware.
+[package]
+name = "kd-no-std-link-probe"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.97"
+license = "Apache-2.0"
+publish = false
+
+[workspace]
+
+[[bin]]
+name = "kd-no-std-link-probe"
+path = "src/main.rs"
+test = false
+bench = false
+
+# Only the target-side crates of the lighting example (ADR-0005 §4: the
+# "domain-core" and "shell" of the E10-01 acceptance criteria).
+[dependencies]
+kd-lighting-domain = { path = "../../../examples/cabin-lighting/domain" }
+kd-lighting-app = { path = "../../../examples/cabin-lighting/app" }
+
+# ADR-0006 §3 (release profile of the target build).
+[profile.release]
+opt-level = 2
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+debug = 2
+
+[profile.dev]
+panic = "abort"
