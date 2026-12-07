@@ -33,6 +33,23 @@ step() {
   return 0
 }
 
+# copy_converted <conv dir> <dest> <label> <names file>: copy the SDoc made by `strictdoc convert`.
+# StrictDoc derives the file name from the document title; a title with no ASCII letters
+# (e.g. Japanese) yields ".sdoc" (a dot file), which a plain `*.sdoc` glob misses. List every
+# produced file (dot files included) and record its name, since the name itself is a
+# round-trip artefact.
+copy_converted() {
+  local f n=0
+  while IFS= read -r f; do
+    n=$((n + 1))
+    printf '%s\t%s\n' "$3" "$(basename "$f")" >> "$4"
+    [ "$n" -eq 1 ] && cp "$f" "$2"
+  done < <(find "$1" -maxdepth 1 -type f -name '*.sdoc' | sort)
+  [ "$n" -eq 0 ] && printf '%s\t<none>\n' "$3" >> "$4"
+  [ "$n" -gt 1 ] && printf '%s\t<warning: %s files, first copied>\n' "$3" "$n" >> "$4"
+  return 0
+}
+
 # strictdoc: export one SDoc/ReqIF directory to JSON and convert it back to the registry shape.
 strictdoc_to_registry() {  # <name> <sdoc dir> <out json>
   step "$1-export-json" "$SD" export "$2" --formats json --output-dir "$WORK/$1-json"
@@ -62,6 +79,8 @@ for case in lighting edge; do
   if [ "$case" = lighting ]; then REG=requirements/lighting.yaml; else REG=$SPIKE/fixtures/edge.yaml; fi
   D="$OUT/out/$case"
   mkdir -p "$D" "$WORK/$case-sdoc"
+  NAMES="$D/convert-filenames.tsv"
+  printf 'route\tsdoc_file_name\n' > "$NAMES"
   step "$case-normalize" $TOOL normalize "$REG" "$D/original.json"
   step "$case-to-sdoc" $TOOL to-sdoc "$REG" "$WORK/$case-sdoc/$case.sdoc"
   cp "$WORK/$case-sdoc/$case.sdoc" "$D/registry.sdoc"
@@ -80,7 +99,7 @@ for case in lighting edge; do
 
     # (1) StrictDoc ReqIF -> StrictDoc import -> registry
     step "$case-convert-$variant" "$SD" convert "$D/strictdoc-$variant.reqif" "$WORK/$case-conv-$variant"
-    cp "$WORK/$case-conv-$variant"/*.sdoc "$D/reimported-$variant.sdoc" 2>/dev/null
+    copy_converted "$WORK/$case-conv-$variant" "$D/reimported-$variant.sdoc" "strictdoc-$variant" "$NAMES"
     strictdoc_to_registry "$case-conv-$variant" "$WORK/$case-conv-$variant" "$D/rt-strictdoc-$variant.json"
     step "$case-compare-strictdoc-$variant" $TOOL compare "$D/original.json" "$D/rt-strictdoc-$variant.json" \
       --label "$case: StrictDoc ReqIF ($variant) -> StrictDoc import" --out-prefix "$D/rt-strictdoc-$variant"
@@ -95,7 +114,7 @@ for case in lighting edge; do
   for vt in string integer; do
     step "$case-generic-write-$vt" $TOOL write-reqif "$REG" "$D/generic-$vt.reqif" --version-type "$vt"
     step "$case-generic-convert-$vt" "$SD" convert "$D/generic-$vt.reqif" "$WORK/$case-gconv-$vt"
-    cp "$WORK/$case-gconv-$vt"/*.sdoc "$D/generic-$vt-reimported.sdoc" 2>/dev/null
+    copy_converted "$WORK/$case-gconv-$vt" "$D/generic-$vt-reimported.sdoc" "generic-$vt" "$NAMES"
     strictdoc_to_registry "$case-gconv-$vt" "$WORK/$case-gconv-$vt" "$D/rt-generic-$vt.json"
     step "$case-compare-generic-$vt" $TOOL compare "$D/original.json" "$D/rt-generic-$vt.json" \
       --label "$case: generic ReqIF ($vt version) -> StrictDoc import" --out-prefix "$D/rt-generic-$vt"
