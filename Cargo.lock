@@ -54,6 +54,9 @@ version = "0.0.0"
 [[package]]
 name = "kd-lighting-app"
 version = "0.0.0"
+dependencies = [
+ "trybuild",
+]
 
 [[package]]
 name = "kd-lighting-domain"

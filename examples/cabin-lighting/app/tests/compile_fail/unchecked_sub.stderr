@@ -1,0 +1,13 @@
+error[E0369]: cannot subtract `TimestampMs` from `TimestampMs`
+ --> tests/compile_fail/unchecked_sub.rs:5:39
+  |
+5 |     let _ = TimestampMs::from_ms(500) - TimestampMs::from_ms(0);
+  |             ------------------------- ^ ----------------------- TimestampMs
+  |             |
+  |             TimestampMs
+  |
+note: `TimestampMs` does not implement `Sub`
+ --> src/time.rs
+  |
+  | pub struct TimestampMs(u64);
+  | ^^^^^^^^^^^^^^^^^^^^^^ `TimestampMs` is defined in another crate

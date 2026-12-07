@@ -8,7 +8,10 @@
 /// because rejecting them with an ERROR decision is part of the decision
 /// (lighting.md §5.2, ADR-0008 E-1). Negative, fractional and missing values
 /// are receive errors of the input adapter and never become an event (E-2).
-/// The integer width is provisional; E07-03 and E16-01 decide it.
+/// The values are `u32` (E07-03, `docs/domain/numeric-spec.md` §3): the
+/// narrowest unsigned width that can carry an out-of-range value of every
+/// field (illuminance 100001 needs more than 16 bits, command ID 65536 more
+/// than 16 bits). The encoding width at the C ABI is decided by E16-01.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum LightingEvent {
     /// Request to switch off.
