@@ -1,0 +1,43 @@
+{
+  "schema": "katadrive.evidence",
+  "schema_version": "0.1.0",
+  "run_id": "2026-12-07-e06-02-golden-oracle-abs-path",
+  "issue": "E06-02",
+  "requirement_ids": ["EVD-01"],
+  "kind": "test-run",
+  "producer": {"name": "katadrive", "version": "0.0.0-sample", "command": "test"},
+  "actor": {"type": "tool", "role": "katadrive test (negative sample)", "ai_model": null},
+  "site": "local",
+  "started_at": "2026-12-07T10:00:00+09:00",
+  "finished_at": "2026-12-07T10:00:05+09:00",
+  "source": {
+    "commit": "2669ec4194515a79bc434e3d585273c56f2b208f",
+    "base_commit": null,
+    "head_commit": null,
+    "worktree_clean": true,
+    "worktree_patch": null
+  },
+  "config": {"id": "host-default", "path": null, "sha256": null},
+  "tools": [{"name": "python3", "version": "3.14.2", "version_output": "Python 3.14.2"}],
+  "environment": {"os": "macOS 26.5", "arch": "aarch64", "target": null},
+  "inputs": [],
+  "commands": [
+    {
+      "id": "golden-oracle",
+      "execution": "process",
+      "cmd": "python3 /Users/alice/src/katadrive/scripts/golden/check_golden.py",
+      "cwd": ".",
+      "started_at": "2026-12-07T10:00:00+09:00",
+      "finished_at": "2026-12-07T10:00:05+09:00",
+      "exit_code": 0,
+      "result": "passed",
+      "reason": null,
+      "log": null
+    }
+  ],
+  "outputs": [],
+  "result": "passed",
+  "result_reason": null,
+  "supersedes": null,
+  "notes": "Negative sample: the command contains an absolute path and must be rejected."
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "katadrive.evidence",
+  "schema_version": "0.1.0",
+  "run_id": "2026-12-07-impact-lighting-sample",
+  "issue": null,
+  "requirement_ids": ["IMP-01", "IMP-02", "EVD-01"],
+  "kind": "analysis",
+  "producer": {"name": "katadrive", "version": "0.0.0-sample", "command": "impact"},
+  "actor": {"type": "tool", "role": "katadrive impact (sample)", "ai_model": null},
+  "site": "local",
+  "started_at": "2026-12-07T11:00:00+09:00",
+  "finished_at": "2026-12-07T11:00:30+09:00",
+  "source": {
+    "commit": "2669ec4194515a79bc434e3d585273c56f2b208f",
+    "base_commit": "31e29b20e715fa19abf17bf64ac1f600ccd34385",
+    "head_commit": "2669ec4194515a79bc434e3d585273c56f2b208f",
+    "worktree_clean": false,
+    "worktree_patch": {"path": "raw/worktree.patch", "sha256": "0000000000000000000000000000000000000000000000000000000000000002"}
+  },
+  "config": {"id": "host-default", "path": null, "sha256": null},
+  "tools": [
+    {"name": "katadrive-graph", "version": "0.0.0-sample", "version_output": null},
+    {"name": "rustc", "version": "1.97.1", "version_output": null}
+  ],
+  "environment": {"os": "Ubuntu 24.04", "arch": "x86_64", "target": null},
+  "inputs": [
+    {"path": "out/base.graph.json", "sha256": "0000000000000000000000000000000000000000000000000000000000000003", "schema": "katadrive.graph", "schema_version": "0.1.0"},
+    {"path": "out/head.graph.json", "sha256": "0000000000000000000000000000000000000000000000000000000000000004", "schema": "katadrive.graph", "schema_version": "0.1.0"},
+    {"url": "https://github.com/yukiharada1228/katadrive", "retrieved_on": "2026-12-07", "sha256": null}
+  ],
+  "commands": [
+    {
+      "id": "impact",
+      "execution": "process",
+      "cmd": "katadrive impact --base 31e29b20e715fa19abf17bf64ac1f600ccd34385 --head 2669ec4194515a79bc434e3d585273c56f2b208f --out out/impact.json 2>/dev/null",
+      "cwd": ".",
+      "started_at": "2026-12-07T11:00:00+09:00",
+      "finished_at": "2026-12-07T11:00:30+09:00",
+      "exit_code": 0,
+      "result": "passed",
+      "reason": null,
+      "log": null
+    },
+    {
+      "id": "retest",
+      "execution": "process",
+      "cmd": "cargo test --workspace",
+      "cwd": ".",
+      "started_at": null,
+      "finished_at": null,
+      "exit_code": null,
+      "result": "not_run",
+      "reason": "No Rust crate exists at the head commit (sample).",
+      "log": null
+    }
+  ],
+  "outputs": [
+    {"path": "out/impact.json", "sha256": "0000000000000000000000000000000000000000000000000000000000000005", "schema": "katadrive.impact", "schema_version": "0.1.0"}
+  ],
+  "result": "not_run",
+  "result_reason": "impact passed; the re-verification command was not run.",
+  "supersedes": null,
+  "redactions": ["absolute-path"],
+  "notes": "Sample record. Graph and impact formats are not defined yet (E11-01, E12-03); hashes are placeholders."
+}
