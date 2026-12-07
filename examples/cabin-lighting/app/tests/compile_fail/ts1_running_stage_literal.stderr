@@ -1,0 +1,11 @@
+error[E0451]: fields `config`, `started_at_ms` and `state` of struct `Running` are private
+  --> tests/compile_fail/ts1_running_stage_literal.rs:11:9
+   |
+10 |     let _ = Running {
+   |             ------- in this type
+11 |         config: DeadlineConfig::SPEC,
+   |         ^^^^^^ private field
+12 |         started_at_ms: 0,
+   |         ^^^^^^^^^^^^^ private field
+13 |         state: LightingState::initial(),
+   |         ^^^^^ private field

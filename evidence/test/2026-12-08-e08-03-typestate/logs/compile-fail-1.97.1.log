@@ -1,0 +1,25 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+     Running tests/compile_fail.rs (target/debug/deps/compile_fail-43243270c6bb6e5d)
+
+running 2 tests
+test case_headers_cover_adr_and_match_stderr ... ok
+   Compiling kd-lighting-app-tests v0.0.0 (<repo>/target/tests/trybuild/kd-lighting-app)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s
+
+
+test tests/compile_fail/ts1_f1_handle_before_configure.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f2_handle_before_start.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f3_configure_after_configure.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f3_configure_same_value_twice.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f4_start_after_start.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f4_start_copied_value.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f4_start_same_value_twice.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_running_stage_literal.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_start_before_configure.rs [should fail to compile] ... ok
+test tests/compile_fail/pass/valid_sequence.rs [should pass] ... ok
+
+
+test compile_fail ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.06s
+

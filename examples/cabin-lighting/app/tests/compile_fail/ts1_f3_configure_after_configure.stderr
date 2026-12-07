@@ -1,0 +1,11 @@
+error[E0599]: no method named `configure` found for struct `LightingProcedure<Configured>` in the current scope
+  --> tests/compile_fail/ts1_f3_configure_after_configure.rs:10:24
+   |
+10 |     let _ = configured.configure(DeadlineConfig::SPEC);
+   |                        ^^^^^^^^^
+   |
+help: there is a method `config` with a similar name, but with different arguments
+  --> src/procedure.rs
+   |
+   |     pub const fn config(&self) -> DeadlineConfig {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

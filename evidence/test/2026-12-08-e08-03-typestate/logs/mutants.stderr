@@ -1,0 +1,626 @@
+--- M1-copyable-stages exit=101
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test case_headers_cover_adr_and_match_stderr ... ok
+test compile_fail ... FAILED
+
+failures:
+
+---- compile_fail stdout ----
+
+thread 'compile_fail' (418332910) panicked at <home>/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/trybuild-1.0.126/src/run.rs:104:13:
+3 of 10 tests failed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    compile_fail
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.25s
+
+
+running 5 tests
+test handle_passes_state_and_event_and_stores_next_state ... ok
+test start_time_bounds_are_kept_as_given ... ok
+test spec_deadlines_are_500_and_200_ms ... ok
+test configure_then_start_keeps_config_and_start_time ... ok
+test zero_deadlines_are_rejected_and_one_is_accepted ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test f2_event_before_start_is_an_error ... ok
+test valid_sequence_runs ... ok
+test f1_event_before_configuration_is_an_error ... ok
+test f3_second_configuration_is_an_error ... ok
+test f4_second_start_is_an_error_and_keeps_the_first_start_time ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Compiling kd-lighting-app v0.0.0 (<repo>/examples/cabin-lighting/app)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.42s
+     Running unittests src/lib.rs (target/debug/deps/kd_lighting_app-cdf81a80b9f48844)
+     Running tests/compile_fail.rs (target/debug/deps/compile_fail-43243270c6bb6e5d)
+   Compiling kd-lighting-app v0.0.0 (<repo>/examples/cabin-lighting/app)
+   Compiling kd-lighting-app-tests v0.0.0 (<repo>/target/tests/trybuild/kd-lighting-app)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.11s
+
+
+test tests/compile_fail/ts1_f1_handle_before_configure.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f2_handle_before_start.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f3_configure_after_configure.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f3_configure_same_value_twice.rs [should fail to compile] ... error
+Expected test case to fail to compile, but it succeeded.
+
+test tests/compile_fail/ts1_f4_start_after_start.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f4_start_copied_value.rs [should fail to compile] ... error
+Expected test case to fail to compile, but it succeeded.
+
+test tests/compile_fail/ts1_f4_start_same_value_twice.rs [should fail to compile] ... error
+Expected test case to fail to compile, but it succeeded.
+
+test tests/compile_fail/ts1_running_stage_literal.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_start_before_configure.rs [should fail to compile] ... ok
+test tests/compile_fail/pass/valid_sequence.rs [should pass] ... ok
+
+
+error: test failed, to rerun pass `-p kd-lighting-app --test compile_fail`
+     Running tests/procedure.rs (target/debug/deps/procedure-50f141aa10e18030)
+     Running tests/runtime_check.rs (target/debug/deps/runtime_check-76e86993b0a2b065)
+   Doc-tests kd_lighting_app
+error: 1 target failed:
+    `-p kd-lighting-app --test compile_fail`
+
+--- M2-handle-when-configured exit=101
+)
+warning: missing documentation for a method
+   --> <repo>/examples/cabin-lighting/app/src/procedure.rs:146:5
+    |
+146 |     pub fn handle<R>(&mut self, event: LightingEvent, step: impl FnOnce(&LightingState, LightingEvent) -> (LightingState, R)) -> R {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: requested on the command line with `-W missing-docs`
+
+warning: `kd-lighting-app` (lib) generated 1 warning
+   Compiling kd-lighting-app-tests v0.0.0 (<repo>/target/tests/trybuild/kd-lighting-app)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.11s
+
+
+test tests/compile_fail/ts1_f1_handle_before_configure.rs [should fail to compile] ... mismatch
+
+EXPECTED:
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+error[E0599]: no method named `handle` found for struct `LightingProcedure<Unconfigured>` in the current scope
+  --> tests/compile_fail/ts1_f1_handle_before_configure.rs:10:15
+   |
+10 |     procedure.handle(LightingEvent::ReqOff, |s, _| (*s, ()));
+   |               ^^^^^^ method not found in `LightingProcedure<Unconfigured>`
+   |
+   = note: the method was found for `LightingProcedure<Running>`
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+
+ACTUAL OUTPUT:
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+error[E0599]: no method named `handle` found for struct `LightingProcedure<Unconfigured>` in the current scope
+  --> tests/compile_fail/ts1_f1_handle_before_configure.rs:10:15
+   |
+10 |     procedure.handle(LightingEvent::ReqOff, |s, _| (*s, ()));
+   |               ^^^^^^ method not found in `LightingProcedure<Unconfigured>`
+   |
+   = note: the method was found for
+           - `LightingProcedure<Configured>`
+           - `LightingProcedure<Running>`
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+note: If the actual output is the correct output you can bless it by rerunning
+      your test with the environment variable TRYBUILD=overwrite
+
+test tests/compile_fail/ts1_f2_handle_before_start.rs [should fail to compile] ... error
+Expected test case to fail to compile, but it succeeded.
+
+test tests/compile_fail/ts1_f3_configure_after_configure.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f3_configure_same_value_twice.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f4_start_after_start.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f4_start_copied_value.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f4_start_same_value_twice.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_running_stage_literal.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_start_before_configure.rs [should fail to compile] ... ok
+test tests/compile_fail/pass/valid_sequence.rs [should pass] ... ok
+
+STDERR:
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+warning: missing documentation for a method
+   --> <repo>/examples/cabin-lighting/app/src/procedure.rs:146:5
+    |
+146 |     pub fn handle<R>(&mut self, event: LightingEvent, step: impl FnOnce(&LightingState, LightingEvent) -> (LightingState, R)) -> R {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: requested on the command line with `-W missing-docs`
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+
+
+
+error: test failed, to rerun pass `-p kd-lighting-app --test compile_fail`
+     Running tests/procedure.rs (target/debug/deps/procedure-50f141aa10e18030)
+     Running tests/runtime_check.rs (target/debug/deps/runtime_check-76e86993b0a2b065)
+   Doc-tests kd_lighting_app
+error: 1 target failed:
+    `-p kd-lighting-app --test compile_fail`
+
+--- M3-handle-when-unconfigured exit=101
+ghting/app)
+warning: missing documentation for a method
+   --> <repo>/examples/cabin-lighting/app/src/procedure.rs:123:5
+    |
+123 |     pub fn handle<R>(&mut self, event: LightingEvent, step: impl FnOnce(&LightingState, LightingEvent) -> (LightingState, R)) -> R {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: requested on the command line with `-W missing-docs`
+
+warning: `kd-lighting-app` (lib) generated 1 warning
+   Compiling kd-lighting-app-tests v0.0.0 (<repo>/target/tests/trybuild/kd-lighting-app)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.11s
+
+
+test tests/compile_fail/ts1_f1_handle_before_configure.rs [should fail to compile] ... error
+Expected test case to fail to compile, but it succeeded.
+
+test tests/compile_fail/ts1_f2_handle_before_start.rs [should fail to compile] ... mismatch
+
+EXPECTED:
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+error[E0599]: no method named `handle` found for struct `LightingProcedure<Configured>` in the current scope
+  --> tests/compile_fail/ts1_f2_handle_before_start.rs:11:16
+   |
+11 |     configured.handle(LightingEvent::ReqOff, |s, _| (*s, ()));
+   |                ^^^^^^ method not found in `LightingProcedure<Configured>`
+   |
+   = note: the method was found for `LightingProcedure<Running>`
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+
+ACTUAL OUTPUT:
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+error[E0599]: no method named `handle` found for struct `LightingProcedure<Configured>` in the current scope
+  --> tests/compile_fail/ts1_f2_handle_before_start.rs:11:16
+   |
+11 |     configured.handle(LightingEvent::ReqOff, |s, _| (*s, ()));
+   |                ^^^^^^ method not found in `LightingProcedure<Configured>`
+   |
+   = note: the method was found for
+           - `LightingProcedure<Running>`
+           - `LightingProcedure<Unconfigured>`
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+note: If the actual output is the correct output you can bless it by rerunning
+      your test with the environment variable TRYBUILD=overwrite
+
+test tests/compile_fail/ts1_f3_configure_after_configure.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f3_configure_same_value_twice.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f4_start_after_start.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f4_start_copied_value.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f4_start_same_value_twice.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_running_stage_literal.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_start_before_configure.rs [should fail to compile] ... ok
+test tests/compile_fail/pass/valid_sequence.rs [should pass] ... ok
+
+STDERR:
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+warning: missing documentation for a method
+   --> <repo>/examples/cabin-lighting/app/src/procedure.rs:123:5
+    |
+123 |     pub fn handle<R>(&mut self, event: LightingEvent, step: impl FnOnce(&LightingState, LightingEvent) -> (LightingState, R)) -> R {
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: requested on the command line with `-W missing-docs`
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+
+
+
+error: test failed, to rerun pass `-p kd-lighting-app --test compile_fail`
+     Running tests/procedure.rs (target/debug/deps/procedure-50f141aa10e18030)
+     Running tests/runtime_check.rs (target/debug/deps/runtime_check-76e86993b0a2b065)
+   Doc-tests kd_lighting_app
+error: 1 target failed:
+    `-p kd-lighting-app --test compile_fail`
+
+--- M4-configure-by-reference exit=101
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test case_headers_cover_adr_and_match_stderr ... ok
+test compile_fail ... FAILED
+
+failures:
+
+---- compile_fail stdout ----
+
+thread 'compile_fail' (418344467) panicked at <home>/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/trybuild-1.0.126/src/run.rs:104:13:
+1 of 10 tests failed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    compile_fail
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.25s
+
+
+running 5 tests
+test spec_deadlines_are_500_and_200_ms ... ok
+test configure_then_start_keeps_config_and_start_time ... ok
+test handle_passes_state_and_event_and_stores_next_state ... ok
+test start_time_bounds_are_kept_as_given ... ok
+test zero_deadlines_are_rejected_and_one_is_accepted ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test f2_event_before_start_is_an_error ... ok
+test f3_second_configuration_is_an_error ... ok
+test f4_second_start_is_an_error_and_keeps_the_first_start_time ... ok
+test f1_event_before_configuration_is_an_error ... ok
+test valid_sequence_runs ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Compiling kd-lighting-app v0.0.0 (<repo>/examples/cabin-lighting/app)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.30s
+     Running unittests src/lib.rs (target/debug/deps/kd_lighting_app-cdf81a80b9f48844)
+     Running tests/compile_fail.rs (target/debug/deps/compile_fail-43243270c6bb6e5d)
+   Compiling kd-lighting-app v0.0.0 (<repo>/examples/cabin-lighting/app)
+   Compiling kd-lighting-app-tests v0.0.0 (<repo>/target/tests/trybuild/kd-lighting-app)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.12s
+
+
+test tests/compile_fail/ts1_f1_handle_before_configure.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f2_handle_before_start.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f3_configure_after_configure.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f3_configure_same_value_twice.rs [should fail to compile] ... error
+Expected test case to fail to compile, but it succeeded.
+
+test tests/compile_fail/ts1_f4_start_after_start.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f4_start_copied_value.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f4_start_same_value_twice.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_running_stage_literal.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_start_before_configure.rs [should fail to compile] ... ok
+test tests/compile_fail/pass/valid_sequence.rs [should pass] ... ok
+
+
+error: test failed, to rerun pass `-p kd-lighting-app --test compile_fail`
+     Running tests/procedure.rs (target/debug/deps/procedure-50f141aa10e18030)
+     Running tests/runtime_check.rs (target/debug/deps/runtime_check-76e86993b0a2b065)
+   Doc-tests kd_lighting_app
+error: 1 target failed:
+    `-p kd-lighting-app --test compile_fail`
+
+--- M5-running-public-fields exit=101
+field
+   --> examples/cabin-lighting/app/src/procedure.rs:107:5
+    |
+107 |     pub state: LightingState,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `kd-lighting-app` (lib) generated 3 warnings
+warning: `kd-lighting-app` (lib test) generated 3 warnings (3 duplicates)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.28s
+     Running unittests src/lib.rs (target/debug/deps/kd_lighting_app-cdf81a80b9f48844)
+     Running tests/compile_fail.rs (target/debug/deps/compile_fail-43243270c6bb6e5d)
+   Compiling kd-lighting-app v0.0.0 (<repo>/examples/cabin-lighting/app)
+warning: missing documentation for a struct field
+   --> <repo>/examples/cabin-lighting/app/src/procedure.rs:105:5
+    |
+105 |     pub config: DeadlineConfig,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: requested on the command line with `-W missing-docs`
+
+warning: missing documentation for a struct field
+   --> <repo>/examples/cabin-lighting/app/src/procedure.rs:106:5
+    |
+106 |     pub started_at_ms: u64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> <repo>/examples/cabin-lighting/app/src/procedure.rs:107:5
+    |
+107 |     pub state: LightingState,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `kd-lighting-app` (lib) generated 3 warnings
+   Compiling kd-lighting-app-tests v0.0.0 (<repo>/target/tests/trybuild/kd-lighting-app)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.10s
+
+
+test tests/compile_fail/ts1_f1_handle_before_configure.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f2_handle_before_start.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f3_configure_after_configure.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f3_configure_same_value_twice.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f4_start_after_start.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f4_start_copied_value.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f4_start_same_value_twice.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_running_stage_literal.rs [should fail to compile] ... error
+Expected test case to fail to compile, but it succeeded.
+
+test tests/compile_fail/ts1_start_before_configure.rs [should fail to compile] ... ok
+test tests/compile_fail/pass/valid_sequence.rs [should pass] ... ok
+
+STDERR:
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+warning: missing documentation for a struct field
+   --> <repo>/examples/cabin-lighting/app/src/procedure.rs:105:5
+    |
+105 |     pub config: DeadlineConfig,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: requested on the command line with `-W missing-docs`
+
+warning: missing documentation for a struct field
+   --> <repo>/examples/cabin-lighting/app/src/procedure.rs:106:5
+    |
+106 |     pub started_at_ms: u64,
+    |     ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: missing documentation for a struct field
+   --> <repo>/examples/cabin-lighting/app/src/procedure.rs:107:5
+    |
+107 |     pub state: LightingState,
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+
+
+
+error: test failed, to rerun pass `-p kd-lighting-app --test compile_fail`
+     Running tests/procedure.rs (target/debug/deps/procedure-50f141aa10e18030)
+     Running tests/runtime_check.rs (target/debug/deps/runtime_check-76e86993b0a2b065)
+   Doc-tests kd_lighting_app
+error: 1 target failed:
+    `-p kd-lighting-app --test compile_fail`
+
+--- M6-stderr-drift exit=101
+e_then_start_keeps_config_and_start_time ... ok
+test handle_passes_state_and_event_and_stores_next_state ... ok
+test spec_deadlines_are_500_and_200_ms ... ok
+test start_time_bounds_are_kept_as_given ... ok
+test zero_deadlines_are_rejected_and_one_is_accepted ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test f2_event_before_start_is_an_error ... ok
+test f1_event_before_configuration_is_an_error ... ok
+test f3_second_configuration_is_an_error ... ok
+test f4_second_start_is_an_error_and_keeps_the_first_start_time ... ok
+test valid_sequence_runs ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Compiling kd-lighting-app v0.0.0 (<repo>/examples/cabin-lighting/app)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.37s
+     Running unittests src/lib.rs (target/debug/deps/kd_lighting_app-cdf81a80b9f48844)
+     Running tests/compile_fail.rs (target/debug/deps/compile_fail-43243270c6bb6e5d)
+   Compiling kd-lighting-app v0.0.0 (<repo>/examples/cabin-lighting/app)
+   Compiling kd-lighting-app-tests v0.0.0 (<repo>/target/tests/trybuild/kd-lighting-app)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.13s
+
+
+test tests/compile_fail/ts1_f1_handle_before_configure.rs [should fail to compile] ... mismatch
+
+EXPECTED:
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+error[E0599]: no method named `handle` found for struct `LightingProcedure<Unconfigured>` in the current scope
+  --> tests/compile_fail/ts1_f1_handle_before_configure.rs:10:15
+   |
+10 |     procedure.handle(LightingEvent::ReqOff, |s, _| (*s, ()));
+   |               ^^^^^^ method not found for `LightingProcedure<Unconfigured>`
+   |
+   = note: the method was found for `LightingProcedure<Running>`
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+
+ACTUAL OUTPUT:
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+error[E0599]: no method named `handle` found for struct `LightingProcedure<Unconfigured>` in the current scope
+  --> tests/compile_fail/ts1_f1_handle_before_configure.rs:10:15
+   |
+10 |     procedure.handle(LightingEvent::ReqOff, |s, _| (*s, ()));
+   |               ^^^^^^ method not found in `LightingProcedure<Unconfigured>`
+   |
+   = note: the method was found for `LightingProcedure<Running>`
+┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
+note: If the actual output is the correct output you can bless it by rerunning
+      your test with the environment variable TRYBUILD=overwrite
+
+test tests/compile_fail/ts1_f2_handle_before_start.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f3_configure_after_configure.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f3_configure_same_value_twice.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f4_start_after_start.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f4_start_copied_value.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f4_start_same_value_twice.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_running_stage_literal.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_start_before_configure.rs [should fail to compile] ... ok
+test tests/compile_fail/pass/valid_sequence.rs [should pass] ... ok
+
+
+error: test failed, to rerun pass `-p kd-lighting-app --test compile_fail`
+     Running tests/procedure.rs (target/debug/deps/procedure-50f141aa10e18030)
+     Running tests/runtime_check.rs (target/debug/deps/runtime_check-76e86993b0a2b065)
+   Doc-tests kd_lighting_app
+error: 1 target failed:
+    `-p kd-lighting-app --test compile_fail`
+
+--- M7-wrong-declared-code exit=101
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test case_headers_cover_adr_and_match_stderr ... FAILED
+test compile_fail ... ok
+
+failures:
+
+---- case_headers_cover_adr_and_match_stderr stdout ----
+
+thread 'case_headers_cover_adr_and_match_stderr' (418350724) panicked at examples/cabin-lighting/app/tests/compile_fail.rs:79:9:
+ts1_f2_handle_before_start.rs: first error is `error[E0599]: no method named `handle` found for struct `LightingProcedure<Configured>` in the current scope`, expected code E0308
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    case_headers_cover_adr_and_match_stderr
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.43s
+
+
+running 5 tests
+test configure_then_start_keeps_config_and_start_time ... ok
+test handle_passes_state_and_event_and_stores_next_state ... ok
+test spec_deadlines_are_500_and_200_ms ... ok
+test zero_deadlines_are_rejected_and_one_is_accepted ... ok
+test start_time_bounds_are_kept_as_given ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test f2_event_before_start_is_an_error ... ok
+test f1_event_before_configuration_is_an_error ... ok
+test f4_second_start_is_an_error_and_keeps_the_first_start_time ... ok
+test f3_second_configuration_is_an_error ... ok
+test valid_sequence_runs ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+     Running unittests src/lib.rs (target/debug/deps/kd_lighting_app-cdf81a80b9f48844)
+     Running tests/compile_fail.rs (target/debug/deps/compile_fail-43243270c6bb6e5d)
+   Compiling kd-lighting-app-tests v0.0.0 (<repo>/target/tests/trybuild/kd-lighting-app)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.21s
+
+
+test tests/compile_fail/ts1_f1_handle_before_configure.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f2_handle_before_start.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f3_configure_after_configure.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f3_configure_same_value_twice.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f4_start_after_start.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f4_start_copied_value.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f4_start_same_value_twice.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_running_stage_literal.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_start_before_configure.rs [should fail to compile] ... ok
+test tests/compile_fail/pass/valid_sequence.rs [should pass] ... ok
+
+
+error: test failed, to rerun pass `-p kd-lighting-app --test compile_fail`
+     Running tests/procedure.rs (target/debug/deps/procedure-50f141aa10e18030)
+     Running tests/runtime_check.rs (target/debug/deps/runtime_check-76e86993b0a2b065)
+   Doc-tests kd_lighting_app
+error: 1 target failed:
+    `-p kd-lighting-app --test compile_fail`
+
+--- M8-f2-uncovered exit=101
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 2 tests
+test case_headers_cover_adr_and_match_stderr ... FAILED
+test compile_fail ... ok
+
+failures:
+
+---- case_headers_cover_adr_and_match_stderr stdout ----
+
+thread 'case_headers_cover_adr_and_match_stderr' (418351211) panicked at examples/cabin-lighting/app/tests/compile_fail.rs:85:9:
+forbidden operation TS1-F2 of ADR-0008 TS-1 has no compile-fail case
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    case_headers_cover_adr_and_match_stderr
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.20s
+
+
+running 5 tests
+test handle_passes_state_and_event_and_stores_next_state ... ok
+test zero_deadlines_are_rejected_and_one_is_accepted ... ok
+test configure_then_start_keeps_config_and_start_time ... ok
+test spec_deadlines_are_500_and_200_ms ... ok
+test start_time_bounds_are_kept_as_given ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test f1_event_before_configuration_is_an_error ... ok
+test f2_event_before_start_is_an_error ... ok
+test f4_second_start_is_an_error_and_keeps_the_first_start_time ... ok
+test f3_second_configuration_is_an_error ... ok
+test valid_sequence_runs ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running unittests src/lib.rs (target/debug/deps/kd_lighting_app-cdf81a80b9f48844)
+     Running tests/compile_fail.rs (target/debug/deps/compile_fail-43243270c6bb6e5d)
+   Compiling kd-lighting-app-tests v0.0.0 (<repo>/target/tests/trybuild/kd-lighting-app)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.11s
+
+
+test tests/compile_fail/ts1_f1_handle_before_configure.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f2_handle_before_start.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f3_configure_after_configure.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f3_configure_same_value_twice.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f4_start_after_start.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f4_start_copied_value.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_f4_start_same_value_twice.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_running_stage_literal.rs [should fail to compile] ... ok
+test tests/compile_fail/ts1_start_before_configure.rs [should fail to compile] ... ok
+test tests/compile_fail/pass/valid_sequence.rs [should pass] ... ok
+
+
+error: test failed, to rerun pass `-p kd-lighting-app --test compile_fail`
+     Running tests/procedure.rs (target/debug/deps/procedure-50f141aa10e18030)
+     Running tests/runtime_check.rs (target/debug/deps/runtime_check-76e86993b0a2b065)
+   Doc-tests kd_lighting_app
+error: 1 target failed:
+    `-p kd-lighting-app --test compile_fail`
+
