@@ -1,0 +1,7 @@
+# E23-05 spike dependencies (experimental; not used by CI).
+# StrictDoc pulls in ~90 packages (incl. lxml, reqif, PyYAML); the resolved set of the
+# recorded run is saved in evidence/.../out/pip-freeze.txt.
+# Install into an isolated venv, e.g.:
+#   uv venv --python 3.12 <venv> && uv pip install --python <venv>/bin/python -r spikes/e23-05-requirements-interop/requirements.in
+strictdoc==0.33.0
+jsonschema==4.26.0
