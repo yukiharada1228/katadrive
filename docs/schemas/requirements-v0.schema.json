@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yukiharada1228/katadrive/docs/schemas/requirements-v0.schema.json",
+  "title": "KataDrive requirements registry (requirements-v0)",
+  "description": "Requirement registry document. Decided by ADR-0012 (Issue E23-01). Cross-entry rules (unique id, statement fingerprint, no deletion or reuse of ids against a base revision, agreement with the source document) are enforced by scripts/registry/check_registry.py, not by this schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "schema_version", "document", "requirements"],
+  "properties": {
+    "schema": {
+      "const": "katadrive.requirements"
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^0\\.[0-9]+\\.[0-9]+$",
+      "description": "MAJOR.MINOR.PATCH. This schema file accepts MAJOR 0 only."
+    },
+    "document": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "source"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "description": "Registry document id. Equals the file stem under requirements/."
+        },
+        "title": { "type": "string", "minLength": 1 },
+        "source": {
+          "$ref": "#/$defs/repoPath",
+          "description": "Human-readable specification that the active requirements must agree with."
+        },
+        "source_version": { "type": "string", "minLength": 1 },
+        "issue": { "$ref": "#/$defs/issueKey" }
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/requirement" }
+    }
+  },
+  "$defs": {
+    "repoPath": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+(/[A-Za-z0-9_.-]+)*$",
+      "not": { "pattern": "(^|/)\\.\\.(/|$)" }
+    },
+    "issueKey": {
+      "type": "string",
+      "pattern": "^E[0-9]{2}-[0-9]{2}$"
+    },
+    "requirementId": {
+      "type": "string",
+      "pattern": "^[A-Z]{2,5}-[0-9]{2,3}\\.[1-9][0-9]*$",
+      "description": "Stable id: parent id from docs/planning/requirements.json plus a branch number starting at 1."
+    },
+    "parentId": {
+      "type": "string",
+      "pattern": "^[A-Z]{2,5}-[0-9]{2,3}$"
+    },
+    "method": {
+      "enum": [
+        "review",
+        "compile-fail",
+        "unit-test",
+        "transition-row-test",
+        "table-check",
+        "boundary-test",
+        "exhaustive-test",
+        "property-test",
+        "scenario-test",
+        "fault-injection",
+        "integration-test",
+        "differential-test",
+        "model-check"
+      ]
+    },
+    "requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "parent", "version", "status", "statement", "statement_sha256", "verification", "source"],
+      "properties": {
+        "id": { "$ref": "#/$defs/requirementId" },
+        "parent": { "$ref": "#/$defs/parentId" },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Starts at 1. Incremented by exactly 1 whenever statement changes."
+        },
+        "status": {
+          "enum": ["draft", "active", "deprecated"]
+        },
+        "statement": { "type": "string", "minLength": 1 },
+        "statement_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "SHA-256 of the UTF-8 bytes of the NFC-normalized statement."
+        },
+        "verification": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["text", "methods"],
+          "properties": {
+            "text": { "type": "string", "minLength": 1 },
+            "methods": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "$ref": "#/$defs/method" }
+            }
+          }
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["path", "section"],
+          "properties": {
+            "path": { "$ref": "#/$defs/repoPath" },
+            "section": { "type": "string", "minLength": 1 },
+            "table": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$",
+              "description": "Name of the <!-- name:begin --> ... <!-- name:end --> table marker in the source document."
+            }
+          }
+        },
+        "deprecated": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["reason", "issue"],
+          "properties": {
+            "reason": { "type": "string", "minLength": 1 },
+            "issue": { "$ref": "#/$defs/issueKey" },
+            "superseded_by": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": { "$ref": "#/$defs/requirementId" }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "deprecated" } } },
+          "then": { "required": ["deprecated"] },
+          "else": { "not": { "required": ["deprecated"] } }
+        }
+      ]
+    }
+  }
+}
