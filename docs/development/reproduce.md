@@ -27,7 +27,7 @@ git checkout develop        # 検証したいブランチまたはコミット
 scripts/ci/check.sh all
 ```
 
-- `scripts/ci/check.sh all` は `fmt`，`clippy`，`test`，`c-harness` の順にすべて実行し，最後に検査ごとの結果（`passed`／`failed`／`not_run`）の表を出す．終了コードは，要求した検査がすべて `passed` の場合だけ0である．
+- `scripts/ci/check.sh all` は `fmt`，`clippy`，`test`，`c-harness`，`harness` の順にすべて実行し，最後に検査ごとの結果（`passed`／`failed`／`not_run`）の表を出す．終了コードは，要求した検査がすべて `passed` の場合だけ0である．
 - 個別に実行する場合は `scripts/ci/check.sh fmt clippy` のように検査名を並べる．`scripts/ci/check.sh --list` は実行せずにコマンドを表示する．
 - ログは `target/ci-logs/<検査名>.log` に保存される（gitの追跡対象外）．先頭にコマンド，コミットSHA，日時（UTC），OS，ツールの版を書き，末尾に終了コードを書く．
 - 必要な道具（`cargo`，`rustfmt`，`cargo-clippy`，`make`，`$CC`）が見つからない検査は実行せず `not_run` と報告し，全体の終了コードを1にする．未実行を成功と表示しないためである．
@@ -39,12 +39,13 @@ scripts/ci/check.sh all
 | `clippy` | `cargo clippy --workspace --all-targets --locked -- -D warnings` | `.github/workflows/ci-clippy.yml` |
 | `test` | `cargo test --workspace --locked` | `.github/workflows/ci-test.yml` |
 | `c-harness` | `make -C tools/harness/c CC=$CC test` | `.github/workflows/ci-c-harness.yml` |
+| `harness` | `CC=$CC tools/harness/selftest.sh`（E05-01で追加．シナリオ実行器の自己テスト．[`harness.md`](harness.md) §8） | `.github/workflows/ci-harness.yml` |
 
 コマンドの正は `scripts/ci/check.sh` の `command_of` であり，上の表はその写しである．
 
 ## 3. CIの構成
 
-- **1ファイル1検査．** `ci-fmt.yml`，`ci-clippy.yml`，`ci-test.yml`，`ci-c-harness.yml` がそれぞれ1つの検査を受け持つ（`AGENTS.md` §6）．どれも `develop`・`main` へのpushとpull request，手動実行（`workflow_dispatch`）で起動する．パスによる起動の絞り込みはしない（検査が起動しなかったことと成功を取り違えないため）．
+- **1ファイル1検査．** `ci-fmt.yml`，`ci-clippy.yml`，`ci-test.yml`，`ci-c-harness.yml`，`ci-harness.yml`（E05-01で追加）がそれぞれ1つの検査を受け持つ（`AGENTS.md` §6）．どれも `develop`・`main` へのpushとpull request，手動実行（`workflow_dispatch`）で起動する．パスによる起動の絞り込みはしない（検査が起動しなかったことと成功を取り違えないため）．
 - **共通の手順は `ci.yml`．** `ci.yml` は `workflow_call` だけで起動する再利用可能なワークフローで，各検査ファイルから呼ばれる．2つのジョブを持つ．
   - `run`: `ubuntu-24.04` で，`scripts/ci/setup-rust.sh`（`rust-toolchain.toml` の版を導入）と `scripts/ci/check.sh <検査名>` を実行し，`target/ci-logs/` をartifact `ci-log-<検査名>` として保存する（保存期間90日．失敗時も保存する）．
   - `summary`: `run` の結果によらず必ず実行し，`scripts/ci/summary.sh` が実行サマリ（`GITHUB_STEP_SUMMARY`）に結果を書く．`success` は「成功」，`failure` は「失敗」，`skipped` は「未実行（スキップ）」，`cancelled` は「未実行（取消）」，それ以外は「未実行（結果不明）」と表示する．`success` 以外では `summary` ジョブ自体が失敗して終わる．
